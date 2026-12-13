@@ -1239,6 +1239,7 @@ class ThreeDoorQwen3VLAdapter:
         pass1_probe: bool = False,
         global_unit_prior: Optional[Tuple[torch.Tensor, torch.Tensor]] = None,
         routing_collect: Optional[Dict[str, Any]] = None,
+        routing_overrides: Optional[Dict[str, Any]] = None,
     ) -> torch.Tensor:
         layer = self.model.model.language_model.layers[layer_idx]
         attn = layer.self_attn
@@ -1378,6 +1379,7 @@ class ThreeDoorQwen3VLAdapter:
             and layer_idx in self.tcfg.c3_probe_layers
             and routing_collect is not None
         ):
+            ov = routing_overrides or {}
             u_p, s_p = st["c3_archive"].score_unit_evidence(
                 q,
                 query_salience_mode=self.tcfg.c3_query_salience_mode,
@@ -1385,6 +1387,13 @@ class ThreeDoorQwen3VLAdapter:
                 exclude_pos=st.get("c2_pos"),
                 tile_size=self.tcfg.c3_tile_size,
                 out_dtype=self.dtype,
+                exclude_units=ov.get("exclude_units"),
+                neg_vac_units=ov.get("neg_vac_units"),
+                pos_vac_units=ov.get("pos_vac_units"),
+                lambda_neg=float(ov.get("lambda_neg", 2.0)),
+                tau_neg=float(ov.get("tau_neg", 0.70)),
+                lambda_pos=float(ov.get("lambda_pos", 1.0)),
+                tau_pos=float(ov.get("tau_pos", 0.70)),
             )
             if u_p is not None and s_p is not None:
                 routing_collect.setdefault("c3_probes", []).append((u_p, s_p))
@@ -1397,35 +1406,54 @@ class ThreeDoorQwen3VLAdapter:
             and 1 < t <= self.tcfg.c3_recall_max_chunk
             and st.get("c2_k") is not None
         ):
-            if layer_idx < 12:
-                w_prior = float(self.tcfg.c3_prior_weight_shallow)
-            elif layer_idx < 26:
-                w_prior = float(self.tcfg.c3_prior_weight_mid)
-            else:
-                w_prior = float(self.tcfg.c3_prior_weight_deep)
+            ov = routing_overrides or {}
             diag_layer: Dict[str, Any] = {}
-            rk, rv, rp = st["c3_archive"].recall_topk(
-                q,
-                top_k=self.tcfg.c3_recall_slots,
-                span_mode=self.tcfg.c3_span_mode,
-                query_salience_mode=self.tcfg.c3_query_salience_mode,
-                query_valid_mask=query_valid_mask,
-                exclude_pos=st.get("c2_pos"),
-                tile_size=self.tcfg.c3_tile_size,
-                out_dtype=self.dtype,
-                global_unit_prior=global_unit_prior,
-                prior_weight=w_prior,
-                unit_temp=self.tcfg.c3_unit_temp,
-                unit_z_floor=self.tcfg.c3_unit_z_floor,
-                shared_ratio=self.tcfg.c3_shared_ratio,
-                conf_gate_low=self.tcfg.c3_conf_gate_low,
-                conf_gate_high=self.tcfg.c3_conf_gate_high,
-                adaptive_budget=self.tcfg.c3_adaptive_budget,
-                min_slots=self.tcfg.c3_min_slots,
-                demand_z_thresh=self.tcfg.c3_demand_z_thresh,
-                demand_max_units=self.tcfg.c3_demand_max_units,
-                diag_out=diag_layer,
-            )
+            force_u = ov.get("force_units")
+            if force_u:
+                rk, rv, rp = st["c3_archive"].recall_by_units(
+                    force_u,
+                    top_k=int(ov.get("force_top_k", ov.get("top_k_override", self.tcfg.c3_recall_slots))),
+                    exclude_pos=st.get("c2_pos"),
+                    device=q.device,
+                    out_dtype=self.dtype,
+                    diag_out=diag_layer,
+                )
+            else:
+                if layer_idx < 12:
+                    w_prior = float(self.tcfg.c3_prior_weight_shallow)
+                elif layer_idx < 26:
+                    w_prior = float(self.tcfg.c3_prior_weight_mid)
+                else:
+                    w_prior = float(self.tcfg.c3_prior_weight_deep)
+                rk, rv, rp = st["c3_archive"].recall_topk(
+                    q,
+                    top_k=int(ov.get("top_k_override", self.tcfg.c3_recall_slots)),
+                    span_mode=self.tcfg.c3_span_mode,
+                    query_salience_mode=self.tcfg.c3_query_salience_mode,
+                    query_valid_mask=query_valid_mask,
+                    exclude_pos=st.get("c2_pos"),
+                    tile_size=self.tcfg.c3_tile_size,
+                    out_dtype=self.dtype,
+                    global_unit_prior=global_unit_prior,
+                    prior_weight=w_prior,
+                    unit_temp=self.tcfg.c3_unit_temp,
+                    unit_z_floor=self.tcfg.c3_unit_z_floor,
+                    shared_ratio=self.tcfg.c3_shared_ratio,
+                    conf_gate_low=self.tcfg.c3_conf_gate_low,
+                    conf_gate_high=self.tcfg.c3_conf_gate_high,
+                    adaptive_budget=bool(ov.get("adaptive_budget", self.tcfg.c3_adaptive_budget)),
+                    min_slots=int(ov.get("min_slots", self.tcfg.c3_min_slots)),
+                    demand_z_thresh=self.tcfg.c3_demand_z_thresh,
+                    demand_max_units=self.tcfg.c3_demand_max_units,
+                    exclude_units=ov.get("exclude_units"),
+                    neg_vac_units=ov.get("neg_vac_units"),
+                    pos_vac_units=ov.get("pos_vac_units"),
+                    lambda_neg=float(ov.get("lambda_neg", 2.0)),
+                    tau_neg=float(ov.get("tau_neg", 0.70)),
+                    lambda_pos=float(ov.get("lambda_pos", 1.0)),
+                    tau_pos=float(ov.get("tau_pos", 0.70)),
+                    diag_out=diag_layer,
+                )
             if routing_collect is not None and diag_layer:
                 routing_collect.setdefault("layer_diags", []).append(diag_layer)
             st["c2_recall_k"], st["c2_recall_v"], st["c2_recall_pos"] = rk, rv, rp
@@ -1502,16 +1530,19 @@ class ThreeDoorQwen3VLAdapter:
         vis_cursor: int = 0,
         vm_c_gpu: Optional[torch.Tensor] = None,
         n_vis_c: int = 0,
+        routing_overrides: Optional[Dict[str, Any]] = None,
     ) -> torch.Tensor:
         """Execute Pass-1 top-down consensus routing + Pass-2 recall over one query chunk."""
         has_c3 = any(
             st.get("c3_archive") is not None and st["c3_archive"].total_tokens > 0 for st in state.layer_states
         )
+        ov = routing_overrides or {}
+        force_u = ov.get("force_units")
         global_prior: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
         routing_collect: Dict[str, Any] = {}
         t_p1_ms = 0.0
 
-        if self.tcfg.c3_two_pass_routing and has_c3:
+        if self.tcfg.c3_two_pass_routing and has_c3 and not force_u:
             if torch.cuda.is_available():
                 torch.cuda.synchronize(self.device)
             t0 = time.perf_counter()
@@ -1532,6 +1563,7 @@ class ThreeDoorQwen3VLAdapter:
                     query_valid_mask=q_valid,
                     pass1_probe=True,
                     routing_collect=routing_collect,
+                    routing_overrides=routing_overrides,
                 )
                 if ds_full is not None and li < len(ds_full) and n_vis_c > 0 and vm_c_gpu is not None:
                     ds_slice = ds_full[li][vis_cursor : vis_cursor + n_vis_c].to(device=self.device, dtype=xp1.dtype)
@@ -1564,6 +1596,7 @@ class ThreeDoorQwen3VLAdapter:
                 pass1_probe=False,
                 global_unit_prior=global_prior,
                 routing_collect=routing_collect,
+                routing_overrides=routing_overrides,
             )
             if ds_full is not None and li < len(ds_full) and n_vis_c > 0 and vm_c_gpu is not None:
                 ds_slice = ds_full[li][vis_cursor : vis_cursor + n_vis_c].to(device=self.device, dtype=x.dtype)
@@ -1576,12 +1609,19 @@ class ThreeDoorQwen3VLAdapter:
 
         diags = routing_collect.get("layer_diags", [])
         top3_u: List[int] = []
+        top_vis_u: List[int] = []
         if global_prior is not None and global_prior[0].numel() > 0:
             gu, gs = global_prior
             _, ti = torch.topk(gs, k=min(5, gs.numel()))
             top3_u = [int(gu[i].item()) for i in ti]
+            vis_m = gu >= 0
+            if vis_m.any():
+                gu_v, gs_v = gu[vis_m], gs[vis_m]
+                _, tvi = torch.topk(gs_v, k=min(5, gs_v.numel()))
+                top_vis_u = [int(gu_v[i].item()) for i in tvi]
         elif diags:
             top3_u = diags[len(diags) // 2].get("top3_units", [])
+            top_vis_u = [int(u) for u in top3_u if int(u) >= 0]
 
         state.last_routing_stats = {
             "pass1_ms": round(t_p1_ms, 2),
@@ -1592,6 +1632,7 @@ class ThreeDoorQwen3VLAdapter:
             "mean_sig_units": round(float(np.mean([d.get("sig_units", 0) for d in diags])) if diags else 0.0, 2),
             "mean_demand_tok": round(float(np.mean([d.get("demand_tok", 0) for d in diags])) if diags else 0.0, 1),
             "top_units": top3_u,
+            "top_vis_units": top_vis_u,
         }
         return x
 
@@ -1932,6 +1973,7 @@ class ThreeDoorQwen3VLAdapter:
         chunk_size: int = 256,
         trigger_c3_recall: bool = True,
         return_last_logits: bool = True,
+        routing_overrides: Optional[Dict[str, Any]] = None,
     ) -> Tuple[ThreeDoorVLMState, Optional[torch.Tensor]]:
         """Prefill a text question + assistant header onto a branched visual prefix state."""
         suffix_str = f"{query_text}<|im_end|>\n<|im_start|>assistant\n"
@@ -1974,6 +2016,7 @@ class ThreeDoorQwen3VLAdapter:
                     yx_full[cs:ce],
                     mod_full[cs:ce],
                     q_valid,
+                    routing_overrides=routing_overrides,
                 )
             else:
                 x, _ = self._door1_anomaly_quarantine(x)
@@ -1990,6 +2033,7 @@ class ThreeDoorQwen3VLAdapter:
                         state.layer_states[li],
                         trigger_c3_recall=trigger_c3_recall and (ce == q_len),
                         query_valid_mask=q_valid,
+                        routing_overrides=routing_overrides,
                     )
             state.pos_cursor = int(pos_cur[-1].item()) + 1
             last_hidden = x

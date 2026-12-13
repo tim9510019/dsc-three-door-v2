@@ -1,0 +1,6659 @@
+{
+  "summary": {
+    "n_docs": 5,
+    "n_qas": 38,
+    "native_ref": {
+      "hits": 14,
+      "total": 38,
+      "acc_pct": 36.84,
+      "score_pct": 39.72,
+      "none_hits": 5,
+      "none_total": 5,
+      "none_acc_pct": 100.0,
+      "buckets": {
+        "<=32K": {
+          "hits": 0,
+          "total": 0,
+          "acc_pct": 0.0
+        },
+        "32K-64K": {
+          "hits": 7,
+          "total": 15,
+          "acc_pct": 46.67
+        },
+        ">64K": {
+          "hits": 7,
+          "total": 23,
+          "acc_pct": 30.43
+        }
+      },
+      "mean_tps": 32.05,
+      "max_vram_mb": 39754.98
+    },
+    "e0_dir10c_ref": {
+      "hits": 7,
+      "total": 38,
+      "acc_pct": 18.42,
+      "score_pct": 21.38,
+      "none_hits": 3,
+      "none_total": 5,
+      "none_acc_pct": 60.0,
+      "buckets": {
+        "<=32K": {
+          "hits": 0,
+          "total": 0,
+          "acc_pct": 0.0
+        },
+        "32K-64K": {
+          "hits": 4,
+          "total": 15,
+          "acc_pct": 26.67
+        },
+        ">64K": {
+          "hits": 3,
+          "total": 23,
+          "acc_pct": 13.04
+        }
+      },
+      "mean_tps": 69.06,
+      "max_vram_mb": 25308.22
+    },
+    "e1": {
+      "hits": 7,
+      "total": 38,
+      "acc_pct": 18.42,
+      "score_pct": 21.38,
+      "none_hits": 3,
+      "none_total": 5,
+      "none_acc_pct": 60.0,
+      "buckets": {
+        "<=32K": {
+          "hits": 0,
+          "total": 0,
+          "acc_pct": 0.0
+        },
+        "32K-64K": {
+          "hits": 4,
+          "total": 15,
+          "acc_pct": 26.67
+        },
+        ">64K": {
+          "hits": 3,
+          "total": 23,
+          "acc_pct": 13.04
+        }
+      }
+    },
+    "e2": {
+      "hits": 7,
+      "total": 38,
+      "acc_pct": 18.42,
+      "score_pct": 21.38,
+      "none_hits": 3,
+      "none_total": 5,
+      "none_acc_pct": 60.0,
+      "buckets": {
+        "<=32K": {
+          "hits": 0,
+          "total": 0,
+          "acc_pct": 0.0
+        },
+        "32K-64K": {
+          "hits": 4,
+          "total": 15,
+          "acc_pct": 26.67
+        },
+        ">64K": {
+          "hits": 3,
+          "total": 23,
+          "acc_pct": 13.04
+        }
+      }
+    },
+    "e3": {
+      "hits": 10,
+      "total": 38,
+      "acc_pct": 26.32,
+      "score_pct": 28.75,
+      "none_hits": 3,
+      "none_total": 5,
+      "none_acc_pct": 60.0,
+      "buckets": {
+        "<=32K": {
+          "hits": 0,
+          "total": 0,
+          "acc_pct": 0.0
+        },
+        "32K-64K": {
+          "hits": 6,
+          "total": 15,
+          "acc_pct": 40.0
+        },
+        ">64K": {
+          "hits": 4,
+          "total": 23,
+          "acc_pct": 17.39
+        }
+      },
+      "mean_fast_tps": 93.16,
+      "max_vram_mb": 25209.82
+    },
+    "routing_telemetry": {
+      "path_counts": {
+        "slow_zoom": 27,
+        "fast_semantic": 10,
+        "slow_contiguous": 1
+      },
+      "fast_path_pct": 26.32,
+      "b2_trigger_pct": 44.74,
+      "zoom_trigger_pct": 71.05,
+      "mean_hops": 2.18,
+      "mean_rollback_ms": 16.451,
+      "mean_zoom_ms": 1089.6,
+      "mean_total_query_ms": 7821.2
+    },
+    "nat_only_ok_recovered": {
+      "total": 7,
+      "e1": 0,
+      "e2": 0,
+      "e3": 1
+    },
+    "c10_only_ok_retained": {
+      "total": 0,
+      "e1": 0,
+      "e2": 0,
+      "e3": 0
+    },
+    "newly_solved_both_fail_count": 2
+  },
+  "nat_only_ok_track": [
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "fmt": "Float",
+      "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+      "gold": "$1577.00",
+      "nat": "$1,577",
+      "e0": "1,420",
+      "e1_hit": false,
+      "e1_pred": "596",
+      "e2_hit": false,
+      "e2_pred": "596",
+      "e3_hit": false,
+      "e3_pred": "596",
+      "path": "slow_zoom",
+      "zoom_units": [
+        124,
+        145
+      ]
+    },
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "fmt": "Float",
+      "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+      "gold": "6063.00",
+      "nat": "6,063",
+      "e0": "1,603",
+      "e1_hit": false,
+      "e1_pred": "1,603",
+      "e2_hit": false,
+      "e2_pred": "1,603",
+      "e3_hit": false,
+      "e3_pred": "1,603",
+      "path": "fast_semantic",
+      "zoom_units": []
+    },
+    {
+      "doc_id": "Macbook_air.pdf",
+      "fmt": "List",
+      "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+      "gold": "['Page 45', 'Page 49', 'Page 50']",
+      "nat": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\", \"Page 50\"]",
+      "e0": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+      "e1_hit": false,
+      "e1_pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+      "e2_hit": false,
+      "e2_pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+      "e3_hit": false,
+      "e3_pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+      "path": "slow_contiguous",
+      "zoom_units": []
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "fmt": "Str",
+      "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+      "gold": "Lower thoracic esophagus",
+      "nat": "Thoracic esophagus",
+      "e0": "Not answerable",
+      "e1_hit": false,
+      "e1_pred": "Not answerable",
+      "e2_hit": false,
+      "e2_pred": "Not answerable",
+      "e3_hit": true,
+      "e3_pred": "Thoracic esophagus",
+      "path": "slow_zoom",
+      "zoom_units": [
+        7,
+        14
+      ]
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "fmt": "None",
+      "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+      "gold": "Not answerable",
+      "nat": "Not answerable",
+      "e0": "bottom",
+      "e1_hit": false,
+      "e1_pred": "bottom",
+      "e2_hit": false,
+      "e2_pred": "bottom",
+      "e3_hit": false,
+      "e3_pred": "bottom",
+      "path": "slow_zoom",
+      "zoom_units": [
+        76
+      ]
+    },
+    {
+      "doc_id": "t480_ug_en.pdf",
+      "fmt": "Int",
+      "question": "How many switches do you need to flip to remove the battery?",
+      "gold": "2",
+      "nat": "2",
+      "e0": "Not answerable",
+      "e1_hit": false,
+      "e1_pred": "Not answerable",
+      "e2_hit": false,
+      "e2_pred": "Not answerable",
+      "e3_hit": false,
+      "e3_pred": "Not answerable",
+      "path": "slow_zoom",
+      "zoom_units": [
+        124,
+        23
+      ]
+    },
+    {
+      "doc_id": "t480_ug_en.pdf",
+      "fmt": "None",
+      "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+      "gold": "Not answerable",
+      "nat": "Not answerable",
+      "e0": "SC",
+      "e1_hit": false,
+      "e1_pred": "SC",
+      "e2_hit": false,
+      "e2_pred": "SC",
+      "e3_hit": false,
+      "e3_pred": "SC",
+      "path": "fast_semantic",
+      "zoom_units": []
+    }
+  ],
+  "c10_only_ok_track": [],
+  "both_fail_solved": [
+    {
+      "doc_id": "Macbook_air.pdf",
+      "fmt": "Str",
+      "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+      "gold": "Ambient light sensor",
+      "nat": "Microphone",
+      "e0": "The built-in microphone",
+      "e1_hit": false,
+      "e1_pred": "The built-in microphone",
+      "e2_hit": false,
+      "e2_pred": "The built-in microphone",
+      "e3_hit": true,
+      "e3_pred": "Ambient light sensor",
+      "path": "slow_zoom",
+      "zoom_units": [
+        25,
+        1
+      ]
+    },
+    {
+      "doc_id": "t480_ug_en.pdf",
+      "fmt": "Str",
+      "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+      "gold": "Pb",
+      "nat": "Not answerable",
+      "e0": "Not answerable",
+      "e1_hit": false,
+      "e1_pred": "Not answerable",
+      "e2_hit": false,
+      "e2_pred": "Not answerable",
+      "e3_hit": true,
+      "e3_pred": "Lead (Pb)",
+      "path": "slow_zoom",
+      "zoom_units": [
+        159,
+        29
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "doc_type": "Financial report",
+      "pages": 160,
+      "prefix_tokens": 98883,
+      "prefix_s": 81.4,
+      "fast_decode_tps": 93.17,
+      "peak_vram_mb": 24836.3,
+      "host_rss_mb": 11788.08,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 98883,
+        "peak_vram_mb": 36499.59,
+        "decode_tps": 23.75,
+        "qas": [
+          {
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold": "$1577.00",
+            "fmt": "Float",
+            "pred": "$1,577",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "fmt": "List",
+            "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold": "93",
+            "fmt": "Float",
+            "pred": "146",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold": "-3.65%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10c_unified_v25": {
+        "status": "OK",
+        "prefix_tokens": 98883,
+        "prefix_s": 81.14,
+        "peak_vram_mb": 25090.77,
+        "host_rss_mb": 21631.24,
+        "decode_tps": 70.57,
+        "mean_routing_ttft_ms": 3571.23,
+        "mean_k_eff": 1536.0,
+        "qas": [
+          {
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold": "$1577.00",
+            "fmt": "Float",
+            "pred": "1,420",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 465.28,
+              "pass2_ms": 2967.56,
+              "peak_unit_z": 11.625,
+              "mean_unit_z": 2.991,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                125,
+                124,
+                126,
+                145,
+                158
+              ]
+            }
+          },
+          {
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "fmt": "List",
+            "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 492.59,
+              "pass2_ms": 3104.71,
+              "peak_unit_z": 11.562,
+              "mean_unit_z": 3.357,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                124,
+                3,
+                4,
+                71,
+                75
+              ]
+            }
+          },
+          {
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold": "93",
+            "fmt": "Float",
+            "pred": "146",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 496.92,
+              "pass2_ms": 3084.88,
+              "peak_unit_z": 12.507,
+              "mean_unit_z": 3.061,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                145,
+                158,
+                103,
+                55,
+                107
+              ]
+            }
+          },
+          {
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold": "-3.65%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 493.88,
+              "pass2_ms": 3179.08,
+              "peak_unit_z": 12.5,
+              "mean_unit_z": 3.212,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                124,
+                145,
+                26,
+                4,
+                3
+              ]
+            }
+          }
+        ]
+      },
+      "e1": {
+        "qas": [
+          {
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold": "$1577.00",
+            "fmt": "Float",
+            "pred": "596",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 489.62,
+              "pass2_ms": 2904.66,
+              "peak_unit_z": 5.713,
+              "mean_unit_z": 3.666,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 15.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                145,
+                125,
+                158,
+                126
+              ],
+              "top_vis_units": [
+                124,
+                145,
+                125,
+                158,
+                126
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.2846,
+              "mean_logprob": -0.5267,
+              "min_logprob": -1.2568,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "fmt": "List",
+            "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 479.24,
+              "pass2_ms": 2936.25,
+              "peak_unit_z": 5.364,
+              "mean_unit_z": 3.795,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                3,
+                71,
+                4,
+                145
+              ],
+              "top_vis_units": [
+                124,
+                3,
+                71,
+                4,
+                145
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9864,
+              "mean_logprob": -0.0051,
+              "min_logprob": -0.0486,
+              "n_tokens": 14
+            }
+          },
+          {
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold": "93",
+            "fmt": "Float",
+            "pred": "1,043",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 466.11,
+              "pass2_ms": 3001.2,
+              "peak_unit_z": 5.498,
+              "mean_unit_z": 3.677,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                145,
+                158,
+                103,
+                55,
+                107
+              ],
+              "top_vis_units": [
+                145,
+                158,
+                103,
+                55,
+                107
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.3009,
+              "mean_logprob": -1.2489,
+              "min_logprob": -1.5826,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold": "-3.65%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 467.69,
+              "pass2_ms": 2932.58,
+              "peak_unit_z": 5.471,
+              "mean_unit_z": 3.963,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 17.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                145,
+                158,
+                4,
+                26
+              ],
+              "top_vis_units": [
+                124,
+                145,
+                158,
+                4,
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8817,
+              "mean_logprob": -0.042,
+              "min_logprob": -0.1259,
+              "n_tokens": 3
+            }
+          }
+        ]
+      },
+      "e2": {
+        "qas": [
+          {
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold": "$1577.00",
+            "fmt": "Float",
+            "pred": "596",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 489.62,
+              "pass2_ms": 2904.66,
+              "peak_unit_z": 5.713,
+              "mean_unit_z": 3.666,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 15.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                145,
+                125,
+                158,
+                126
+              ],
+              "top_vis_units": [
+                124,
+                145,
+                125,
+                158,
+                126
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.2846,
+              "mean_logprob": -0.5267,
+              "min_logprob": -1.2568,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "fmt": "List",
+            "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 479.24,
+              "pass2_ms": 2936.25,
+              "peak_unit_z": 5.364,
+              "mean_unit_z": 3.795,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                3,
+                71,
+                4,
+                145
+              ],
+              "top_vis_units": [
+                124,
+                3,
+                71,
+                4,
+                145
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9864,
+              "mean_logprob": -0.0051,
+              "min_logprob": -0.0486,
+              "n_tokens": 14
+            }
+          },
+          {
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold": "93",
+            "fmt": "Float",
+            "pred": "1,043",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 466.11,
+              "pass2_ms": 3001.2,
+              "peak_unit_z": 5.498,
+              "mean_unit_z": 3.677,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                145,
+                158,
+                103,
+                55,
+                107
+              ],
+              "top_vis_units": [
+                145,
+                158,
+                103,
+                55,
+                107
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.3009,
+              "mean_logprob": -1.2489,
+              "min_logprob": -1.5826,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold": "-3.65%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 467.69,
+              "pass2_ms": 2932.58,
+              "peak_unit_z": 5.471,
+              "mean_unit_z": 3.963,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 17.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                145,
+                158,
+                4,
+                26
+              ],
+              "top_vis_units": [
+                124,
+                145,
+                158,
+                4,
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8817,
+              "mean_logprob": -0.042,
+              "min_logprob": -0.1259,
+              "n_tokens": 3
+            }
+          }
+        ]
+      },
+      "e3": {
+        "qas": [
+          {
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold": "$1577.00",
+            "fmt": "Float",
+            "pred": "596",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 489.62,
+              "pass2_ms": 2904.66,
+              "peak_unit_z": 5.713,
+              "mean_unit_z": 3.666,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 15.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                145,
+                125,
+                158,
+                126
+              ],
+              "top_vis_units": [
+                124,
+                145,
+                125,
+                158,
+                126
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.2846,
+              "mean_logprob": -0.5267,
+              "min_logprob": -1.2568,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "fmt": "List",
+            "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 479.24,
+              "pass2_ms": 2936.25,
+              "peak_unit_z": 5.364,
+              "mean_unit_z": 3.795,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                3,
+                71,
+                4,
+                145
+              ],
+              "top_vis_units": [
+                124,
+                3,
+                71,
+                4,
+                145
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9864,
+              "mean_logprob": -0.0051,
+              "min_logprob": -0.0486,
+              "n_tokens": 14
+            }
+          },
+          {
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold": "93",
+            "fmt": "Float",
+            "pred": "1,043",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 466.11,
+              "pass2_ms": 3001.2,
+              "peak_unit_z": 5.498,
+              "mean_unit_z": 3.677,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                145,
+                158,
+                103,
+                55,
+                107
+              ],
+              "top_vis_units": [
+                145,
+                158,
+                103,
+                55,
+                107
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.3009,
+              "mean_logprob": -1.2489,
+              "min_logprob": -1.5826,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold": "-3.65%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 467.69,
+              "pass2_ms": 2932.58,
+              "peak_unit_z": 5.471,
+              "mean_unit_z": 3.963,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 17.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                145,
+                158,
+                4,
+                26
+              ],
+              "top_vis_units": [
+                124,
+                145,
+                158,
+                4,
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8817,
+              "mean_logprob": -0.042,
+              "min_logprob": -0.1259,
+              "n_tokens": 3
+            }
+          }
+        ]
+      },
+      "telemetry": [
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            124,
+            145
+          ],
+          "zoom_ms": 1195.58,
+          "zoom_tokens": 2595,
+          "rollback_ms_list": [
+            70.729
+          ],
+          "mean_rollback_ms": 70.729,
+          "total_ms": 4990.65
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            13.567
+          ],
+          "mean_rollback_ms": 13.567,
+          "total_ms": 3590.89
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            145,
+            158
+          ],
+          "zoom_ms": 1122.32,
+          "zoom_tokens": 2593,
+          "rollback_ms_list": [
+            14.911
+          ],
+          "mean_rollback_ms": 14.911,
+          "total_ms": 4682.51
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            124,
+            4
+          ],
+          "zoom_ms": 1114.5,
+          "zoom_tokens": 2601,
+          "rollback_ms_list": [
+            13.907,
+            15.396
+          ],
+          "mean_rollback_ms": 14.652,
+          "total_ms": 17216.54
+        }
+      ]
+    },
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "doc_type": "Financial report",
+      "pages": 109,
+      "prefix_tokens": 67365,
+      "prefix_s": 55.01,
+      "fast_decode_tps": 93.14,
+      "peak_vram_mb": 24610.1,
+      "host_rss_mb": 17425.5,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 67365,
+        "peak_vram_mb": 30015.94,
+        "decode_tps": 30.64,
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "0.37",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "6,063",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Nike Basketball, Jordan Brand, Football (Soccer), Training and Sportswear",
+            "hit": false,
+            "score": 0.667
+          }
+        ]
+      },
+      "dir10c_unified_v25": {
+        "status": "OK",
+        "prefix_tokens": 67365,
+        "prefix_s": 54.37,
+        "peak_vram_mb": 24814.33,
+        "host_rss_mb": 23312.64,
+        "decode_tps": 72.79,
+        "mean_routing_ttft_ms": 2509.36,
+        "mean_k_eff": 1536.0,
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 383.14,
+              "pass2_ms": 2261.65,
+              "peak_unit_z": 5.308,
+              "mean_unit_z": 3.066,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ]
+            }
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 400.67,
+              "pass2_ms": 2097.53,
+              "peak_unit_z": 5.121,
+              "mean_unit_z": 3.388,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ]
+            }
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 400.07,
+              "pass2_ms": 2072.25,
+              "peak_unit_z": 5.01,
+              "mean_unit_z": 3.237,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            }
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.66,
+              "pass2_ms": 2071.3,
+              "peak_unit_z": 4.455,
+              "mean_unit_z": 3.119,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ]
+            }
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 407.31,
+              "pass2_ms": 2114.54,
+              "peak_unit_z": 4.645,
+              "mean_unit_z": 3.08,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                60
+              ]
+            }
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "1.57",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 397.51,
+              "pass2_ms": 2059.97,
+              "peak_unit_z": 5.945,
+              "mean_unit_z": 3.481,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            }
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "0.73",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 401.89,
+              "pass2_ms": 2096.2,
+              "peak_unit_z": 4.718,
+              "mean_unit_z": 3.127,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            }
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 397.96,
+              "pass2_ms": 2118.11,
+              "peak_unit_z": 5.665,
+              "mean_unit_z": 3.399,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            }
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "1,603",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 400.49,
+              "pass2_ms": 2090.93,
+              "peak_unit_z": 6.453,
+              "mean_unit_z": 3.042,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ]
+            }
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Basketball, Football, Training, and Lifestyle.",
+            "hit": false,
+            "score": 0.333,
+            "routing": {
+              "pass1_ms": 397.1,
+              "pass2_ms": 2129.36,
+              "peak_unit_z": 5.203,
+              "mean_unit_z": 3.55,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ]
+            }
+          }
+        ]
+      },
+      "e1": {
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 381.46,
+              "pass2_ms": 2084.24,
+              "peak_unit_z": 5.308,
+              "mean_unit_z": 3.066,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8349,
+              "mean_logprob": -0.0602,
+              "min_logprob": -0.1805,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 580.72,
+              "pass2_ms": 2344.63,
+              "peak_unit_z": 5.121,
+              "mean_unit_z": 3.388,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.89,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.992,
+              "mean_logprob": -0.0027,
+              "min_logprob": -0.008,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 397.61,
+              "pass2_ms": 2365.03,
+              "peak_unit_z": 5.01,
+              "mean_unit_z": 3.237,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.25,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9961,
+              "mean_logprob": -0.0013,
+              "min_logprob": -0.0039,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.25,
+              "pass2_ms": 2338.41,
+              "peak_unit_z": 4.455,
+              "mean_unit_z": 3.119,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.5669,
+              "mean_logprob": -1.0801,
+              "min_logprob": -1.9774,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.72,
+              "pass2_ms": 2272.63,
+              "peak_unit_z": 4.645,
+              "mean_unit_z": 3.08,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.69,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                60
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                60
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9999,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0001,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "1.57",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.78,
+              "pass2_ms": 2285.0,
+              "peak_unit_z": 5.945,
+              "mean_unit_z": 3.481,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.7757,
+              "mean_logprob": -0.9501,
+              "min_logprob": -1.7738,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "0.73",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 391.36,
+              "pass2_ms": 2305.13,
+              "peak_unit_z": 4.718,
+              "mean_unit_z": 3.127,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.11,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8393,
+              "mean_logprob": -0.6737,
+              "min_logprob": -1.8655,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 406.94,
+              "pass2_ms": 2341.75,
+              "peak_unit_z": 5.665,
+              "mean_unit_z": 3.399,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9964,
+              "mean_logprob": -0.0012,
+              "min_logprob": -0.0036,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "1,603",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 411.09,
+              "pass2_ms": 2383.06,
+              "peak_unit_z": 6.453,
+              "mean_unit_z": 3.042,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9619,
+              "mean_logprob": -0.2085,
+              "min_logprob": -0.6586,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Basketball, Football, Training, and Lifestyle.",
+            "hit": false,
+            "score": 0.333,
+            "routing": {
+              "pass1_ms": 407.45,
+              "pass2_ms": 2367.97,
+              "peak_unit_z": 5.203,
+              "mean_unit_z": 3.55,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9908,
+              "mean_logprob": -0.1271,
+              "min_logprob": -0.5742,
+              "n_tokens": 11
+            }
+          }
+        ]
+      },
+      "e2": {
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 381.46,
+              "pass2_ms": 2084.24,
+              "peak_unit_z": 5.308,
+              "mean_unit_z": 3.066,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8349,
+              "mean_logprob": -0.0602,
+              "min_logprob": -0.1805,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 580.72,
+              "pass2_ms": 2344.63,
+              "peak_unit_z": 5.121,
+              "mean_unit_z": 3.388,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.89,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.992,
+              "mean_logprob": -0.0027,
+              "min_logprob": -0.008,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 397.61,
+              "pass2_ms": 2365.03,
+              "peak_unit_z": 5.01,
+              "mean_unit_z": 3.237,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.25,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9961,
+              "mean_logprob": -0.0013,
+              "min_logprob": -0.0039,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.25,
+              "pass2_ms": 2338.41,
+              "peak_unit_z": 4.455,
+              "mean_unit_z": 3.119,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.5669,
+              "mean_logprob": -1.0801,
+              "min_logprob": -1.9774,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.72,
+              "pass2_ms": 2272.63,
+              "peak_unit_z": 4.645,
+              "mean_unit_z": 3.08,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.69,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                60
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                60
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9999,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0001,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "1.57",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.78,
+              "pass2_ms": 2285.0,
+              "peak_unit_z": 5.945,
+              "mean_unit_z": 3.481,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.7757,
+              "mean_logprob": -0.9501,
+              "min_logprob": -1.7738,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "0.73",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 391.36,
+              "pass2_ms": 2305.13,
+              "peak_unit_z": 4.718,
+              "mean_unit_z": 3.127,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.11,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8393,
+              "mean_logprob": -0.6737,
+              "min_logprob": -1.8655,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 406.94,
+              "pass2_ms": 2341.75,
+              "peak_unit_z": 5.665,
+              "mean_unit_z": 3.399,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9964,
+              "mean_logprob": -0.0012,
+              "min_logprob": -0.0036,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "1,603",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 411.09,
+              "pass2_ms": 2383.06,
+              "peak_unit_z": 6.453,
+              "mean_unit_z": 3.042,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9619,
+              "mean_logprob": -0.2085,
+              "min_logprob": -0.6586,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Basketball, Football, Training, and Lifestyle.",
+            "hit": false,
+            "score": 0.333,
+            "routing": {
+              "pass1_ms": 407.45,
+              "pass2_ms": 2367.97,
+              "peak_unit_z": 5.203,
+              "mean_unit_z": 3.55,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9908,
+              "mean_logprob": -0.1271,
+              "min_logprob": -0.5742,
+              "n_tokens": 11
+            }
+          }
+        ]
+      },
+      "e3": {
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 381.46,
+              "pass2_ms": 2084.24,
+              "peak_unit_z": 5.308,
+              "mean_unit_z": 3.066,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8349,
+              "mean_logprob": -0.0602,
+              "min_logprob": -0.1805,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 580.72,
+              "pass2_ms": 2344.63,
+              "peak_unit_z": 5.121,
+              "mean_unit_z": 3.388,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.89,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.992,
+              "mean_logprob": -0.0027,
+              "min_logprob": -0.008,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 397.61,
+              "pass2_ms": 2365.03,
+              "peak_unit_z": 5.01,
+              "mean_unit_z": 3.237,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.25,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9961,
+              "mean_logprob": -0.0013,
+              "min_logprob": -0.0039,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.25,
+              "pass2_ms": 2338.41,
+              "peak_unit_z": 4.455,
+              "mean_unit_z": 3.119,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.5669,
+              "mean_logprob": -1.0801,
+              "min_logprob": -1.9774,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.72,
+              "pass2_ms": 2272.63,
+              "peak_unit_z": 4.645,
+              "mean_unit_z": 3.08,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.69,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                60
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                60
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9999,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0001,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "1.57",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 395.78,
+              "pass2_ms": 2285.0,
+              "peak_unit_z": 5.945,
+              "mean_unit_z": 3.481,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.7757,
+              "mean_logprob": -0.9501,
+              "min_logprob": -1.7738,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "0.73",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 391.36,
+              "pass2_ms": 2305.13,
+              "peak_unit_z": 4.718,
+              "mean_unit_z": 3.127,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.11,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8393,
+              "mean_logprob": -0.6737,
+              "min_logprob": -1.8655,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 406.94,
+              "pass2_ms": 2341.75,
+              "peak_unit_z": 5.665,
+              "mean_unit_z": 3.399,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9964,
+              "mean_logprob": -0.0012,
+              "min_logprob": -0.0036,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "1,603",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 411.09,
+              "pass2_ms": 2383.06,
+              "peak_unit_z": 6.453,
+              "mean_unit_z": 3.042,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9619,
+              "mean_logprob": -0.2085,
+              "min_logprob": -0.6586,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Basketball, Football, Training, and Lifestyle.",
+            "hit": false,
+            "score": 0.333,
+            "routing": {
+              "pass1_ms": 407.45,
+              "pass2_ms": 2367.97,
+              "peak_unit_z": 5.203,
+              "mean_unit_z": 3.55,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9908,
+              "mean_logprob": -0.1271,
+              "min_logprob": -0.5742,
+              "n_tokens": 11
+            }
+          }
+        ]
+      },
+      "telemetry": [
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            89
+          ],
+          "zoom_ms": 1148.12,
+          "zoom_tokens": 2588,
+          "rollback_ms_list": [
+            13.473,
+            30.15
+          ],
+          "mean_rollback_ms": 21.811,
+          "total_ms": 12856.3
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            33
+          ],
+          "zoom_ms": 1124.12,
+          "zoom_tokens": 2587,
+          "rollback_ms_list": [
+            13.726,
+            17.709
+          ],
+          "mean_rollback_ms": 15.718,
+          "total_ms": 13504.6
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            89
+          ],
+          "zoom_ms": 1119.5,
+          "zoom_tokens": 2589,
+          "rollback_ms_list": [
+            12.757,
+            15.317
+          ],
+          "mean_rollback_ms": 14.037,
+          "total_ms": 13136.6
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            4
+          ],
+          "zoom_ms": 1119.84,
+          "zoom_tokens": 2587,
+          "rollback_ms_list": [
+            12.985
+          ],
+          "mean_rollback_ms": 12.985,
+          "total_ms": 3932.85
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            60
+          ],
+          "zoom_ms": 1121.82,
+          "zoom_tokens": 2589,
+          "rollback_ms_list": [
+            13.223,
+            14.277
+          ],
+          "mean_rollback_ms": 13.75,
+          "total_ms": 12906.06
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            4
+          ],
+          "zoom_ms": 1118.84,
+          "zoom_tokens": 2587,
+          "rollback_ms_list": [
+            15.765
+          ],
+          "mean_rollback_ms": 15.765,
+          "total_ms": 3881.71
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            4
+          ],
+          "zoom_ms": 1123.91,
+          "zoom_tokens": 2588,
+          "rollback_ms_list": [
+            12.972
+          ],
+          "mean_rollback_ms": 12.972,
+          "total_ms": 3897.21
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            3,
+            89
+          ],
+          "zoom_ms": 1122.53,
+          "zoom_tokens": 2588,
+          "rollback_ms_list": [
+            12.872,
+            17.547
+          ],
+          "mean_rollback_ms": 15.21,
+          "total_ms": 13429.16
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            12.872
+          ],
+          "mean_rollback_ms": 12.872,
+          "total_ms": 2872.33
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            16.067
+          ],
+          "mean_rollback_ms": 16.067,
+          "total_ms": 2920.65
+        }
+      ]
+    },
+    {
+      "doc_id": "Macbook_air.pdf",
+      "doc_type": "Guidebook",
+      "pages": 76,
+      "prefix_tokens": 59739,
+      "prefix_s": 47.6,
+      "fast_decode_tps": 93.17,
+      "peak_vram_mb": 25209.82,
+      "host_rss_mb": 18026.56,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 59739,
+        "peak_vram_mb": 28697.55,
+        "decode_tps": 33.01,
+        "qas": [
+          {
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold": "['Page 45', 'Page 49', 'Page 50']",
+            "fmt": "List",
+            "pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\", \"Page 50\"]",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold": "1",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "fmt": "List",
+            "pred": "Headphone jack, USB 2.0 port, Micro-DVI port",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "fmt": "List",
+            "pred": "Australia, Canada (English/French), Ireland, New Zealand, United Kingdom, Korea, Singapore, Taiwan, Russia, China",
+            "hit": false,
+            "score": 0.625
+          },
+          {
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold": "1-800-275-2273",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold": "Ambient light sensor",
+            "fmt": "Str",
+            "pred": "Microphone",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the Thinkpad's camera?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10c_unified_v25": {
+        "status": "OK",
+        "prefix_tokens": 59739,
+        "prefix_s": 47.63,
+        "peak_vram_mb": 24834.29,
+        "host_rss_mb": 22845.29,
+        "decode_tps": 82.87,
+        "mean_routing_ttft_ms": 2173.23,
+        "mean_k_eff": 1536.0,
+        "qas": [
+          {
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold": "['Page 45', 'Page 49', 'Page 50']",
+            "fmt": "List",
+            "pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+            "hit": false,
+            "score": 0.667,
+            "routing": {
+              "pass1_ms": 369.61,
+              "pass2_ms": 1746.44,
+              "peak_unit_z": 4.858,
+              "mean_unit_z": 3.283,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                44,
+                5,
+                46,
+                14,
+                48
+              ]
+            }
+          },
+          {
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold": "1",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 374.82,
+              "pass2_ms": 1851.82,
+              "peak_unit_z": 9.205,
+              "mean_unit_z": 6.459,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                32,
+                71,
+                33,
+                31,
+                26
+              ]
+            }
+          },
+          {
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "fmt": "List",
+            "pred": "Headphone jack, USB 2.0 port, Micro-DVI port",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 381.99,
+              "pass2_ms": 1798.79,
+              "peak_unit_z": 5.989,
+              "mean_unit_z": 4.244,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                30,
+                29,
+                9,
+                25,
+                8
+              ]
+            }
+          },
+          {
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "fmt": "List",
+            "pred": "Australia, Canada, Ireland, New Zealand, United Kingdom",
+            "hit": false,
+            "score": 0.125,
+            "routing": {
+              "pass1_ms": 378.39,
+              "pass2_ms": 1813.22,
+              "peak_unit_z": 10.66,
+              "mean_unit_z": 7.62,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                54,
+                65,
+                14,
+                74,
+                67
+              ]
+            }
+          },
+          {
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold": "1-800-275-2273",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 377.56,
+              "pass2_ms": 1823.22,
+              "peak_unit_z": 9.449,
+              "mean_unit_z": 5.443,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                54,
+                0,
+                14,
+                7,
+                53
+              ]
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold": "Ambient light sensor",
+            "fmt": "Str",
+            "pred": "The built-in microphone",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 371.33,
+              "pass2_ms": 1769.41,
+              "peak_unit_z": 5.669,
+              "mean_unit_z": 3.373,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                25,
+                1,
+                26,
+                9,
+                30
+              ]
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the Thinkpad's camera?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 370.02,
+              "pass2_ms": 1786.01,
+              "peak_unit_z": 5.39,
+              "mean_unit_z": 3.681,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                25,
+                26,
+                1,
+                9,
+                30
+              ]
+            }
+          }
+        ]
+      },
+      "e1": {
+        "qas": [
+          {
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold": "['Page 45', 'Page 49', 'Page 50']",
+            "fmt": "List",
+            "pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+            "hit": false,
+            "score": 0.667,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 990.28,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 4096.0,
+              "mean_sig_units": 7.0,
+              "mean_demand_tok": 4096.0,
+              "top_units": [
+                44,
+                45,
+                46,
+                47,
+                48
+              ],
+              "top_vis_units": [
+                44,
+                45,
+                46,
+                47,
+                48
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9991,
+              "mean_logprob": -0.0334,
+              "min_logprob": -0.5759,
+              "n_tokens": 30
+            }
+          },
+          {
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold": "1",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 378.18,
+              "pass2_ms": 1788.73,
+              "peak_unit_z": 9.205,
+              "mean_unit_z": 6.459,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                32,
+                71,
+                33,
+                31,
+                26
+              ],
+              "top_vis_units": [
+                32,
+                71,
+                33,
+                31,
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.992,
+              "mean_logprob": -0.008,
+              "min_logprob": -0.008,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "fmt": "List",
+            "pred": "Headphone jack, USB 2.0 port, Micro-DVI port",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 367.62,
+              "pass2_ms": 1732.09,
+              "peak_unit_z": 5.989,
+              "mean_unit_z": 4.244,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                30,
+                29,
+                9,
+                25,
+                8
+              ],
+              "top_vis_units": [
+                30,
+                29,
+                9,
+                25,
+                8
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9568,
+              "mean_logprob": -0.0032,
+              "min_logprob": -0.0442,
+              "n_tokens": 15
+            }
+          },
+          {
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "fmt": "List",
+            "pred": "Australia, Canada, Ireland, New Zealand, United Kingdom",
+            "hit": false,
+            "score": 0.125,
+            "routing": {
+              "pass1_ms": 574.34,
+              "pass2_ms": 1741.17,
+              "peak_unit_z": 10.66,
+              "mean_unit_z": 7.62,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                65,
+                14,
+                74,
+                67
+              ],
+              "top_vis_units": [
+                54,
+                65,
+                14,
+                74,
+                67
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9898,
+              "mean_logprob": -0.064,
+              "min_logprob": -0.6931,
+              "n_tokens": 11
+            }
+          },
+          {
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold": "1-800-275-2273",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 368.75,
+              "pass2_ms": 1718.37,
+              "peak_unit_z": 9.449,
+              "mean_unit_z": 5.443,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                0,
+                14,
+                7,
+                53
+              ],
+              "top_vis_units": [
+                54,
+                0,
+                14,
+                7,
+                53
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold": "Ambient light sensor",
+            "fmt": "Str",
+            "pred": "The built-in microphone",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 365.0,
+              "pass2_ms": 1715.3,
+              "peak_unit_z": 5.669,
+              "mean_unit_z": 3.373,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                1,
+                26,
+                9,
+                30
+              ],
+              "top_vis_units": [
+                25,
+                1,
+                26,
+                9,
+                30
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.6556,
+              "mean_logprob": -0.1466,
+              "min_logprob": -0.4222,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the Thinkpad's camera?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 363.07,
+              "pass2_ms": 1756.31,
+              "peak_unit_z": 5.39,
+              "mean_unit_z": 3.681,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                26,
+                1,
+                9,
+                30
+              ],
+              "top_vis_units": [
+                25,
+                26,
+                1,
+                9,
+                30
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9998,
+              "mean_logprob": -0.0001,
+              "min_logprob": -0.0002,
+              "n_tokens": 3
+            }
+          }
+        ]
+      },
+      "e2": {
+        "qas": [
+          {
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold": "['Page 45', 'Page 49', 'Page 50']",
+            "fmt": "List",
+            "pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+            "hit": false,
+            "score": 0.667,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 990.28,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 4096.0,
+              "mean_sig_units": 7.0,
+              "mean_demand_tok": 4096.0,
+              "top_units": [
+                44,
+                45,
+                46,
+                47,
+                48
+              ],
+              "top_vis_units": [
+                44,
+                45,
+                46,
+                47,
+                48
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9991,
+              "mean_logprob": -0.0334,
+              "min_logprob": -0.5759,
+              "n_tokens": 30
+            }
+          },
+          {
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold": "1",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 378.18,
+              "pass2_ms": 1788.73,
+              "peak_unit_z": 9.205,
+              "mean_unit_z": 6.459,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                32,
+                71,
+                33,
+                31,
+                26
+              ],
+              "top_vis_units": [
+                32,
+                71,
+                33,
+                31,
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.992,
+              "mean_logprob": -0.008,
+              "min_logprob": -0.008,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "fmt": "List",
+            "pred": "Headphone jack, USB 2.0 port, Micro-DVI port",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 367.62,
+              "pass2_ms": 1732.09,
+              "peak_unit_z": 5.989,
+              "mean_unit_z": 4.244,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                30,
+                29,
+                9,
+                25,
+                8
+              ],
+              "top_vis_units": [
+                30,
+                29,
+                9,
+                25,
+                8
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9568,
+              "mean_logprob": -0.0032,
+              "min_logprob": -0.0442,
+              "n_tokens": 15
+            }
+          },
+          {
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "fmt": "List",
+            "pred": "Australia, Canada, Ireland, New Zealand, United Kingdom",
+            "hit": false,
+            "score": 0.125,
+            "routing": {
+              "pass1_ms": 574.34,
+              "pass2_ms": 1741.17,
+              "peak_unit_z": 10.66,
+              "mean_unit_z": 7.62,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                65,
+                14,
+                74,
+                67
+              ],
+              "top_vis_units": [
+                54,
+                65,
+                14,
+                74,
+                67
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9898,
+              "mean_logprob": -0.064,
+              "min_logprob": -0.6931,
+              "n_tokens": 11
+            }
+          },
+          {
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold": "1-800-275-2273",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 368.75,
+              "pass2_ms": 1718.37,
+              "peak_unit_z": 9.449,
+              "mean_unit_z": 5.443,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                0,
+                14,
+                7,
+                53
+              ],
+              "top_vis_units": [
+                54,
+                0,
+                14,
+                7,
+                53
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold": "Ambient light sensor",
+            "fmt": "Str",
+            "pred": "The built-in microphone",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 365.0,
+              "pass2_ms": 1715.3,
+              "peak_unit_z": 5.669,
+              "mean_unit_z": 3.373,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                1,
+                26,
+                9,
+                30
+              ],
+              "top_vis_units": [
+                25,
+                1,
+                26,
+                9,
+                30
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.6556,
+              "mean_logprob": -0.1466,
+              "min_logprob": -0.4222,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the Thinkpad's camera?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 363.07,
+              "pass2_ms": 1756.31,
+              "peak_unit_z": 5.39,
+              "mean_unit_z": 3.681,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                26,
+                1,
+                9,
+                30
+              ],
+              "top_vis_units": [
+                25,
+                26,
+                1,
+                9,
+                30
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9998,
+              "mean_logprob": -0.0001,
+              "min_logprob": -0.0002,
+              "n_tokens": 3
+            }
+          }
+        ]
+      },
+      "e3": {
+        "qas": [
+          {
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold": "['Page 45', 'Page 49', 'Page 50']",
+            "fmt": "List",
+            "pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\"]",
+            "hit": false,
+            "score": 0.667,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 990.28,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 4096.0,
+              "mean_sig_units": 7.0,
+              "mean_demand_tok": 4096.0,
+              "top_units": [
+                44,
+                45,
+                46,
+                47,
+                48
+              ],
+              "top_vis_units": [
+                44,
+                45,
+                46,
+                47,
+                48
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9991,
+              "mean_logprob": -0.0334,
+              "min_logprob": -0.5759,
+              "n_tokens": 30
+            }
+          },
+          {
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold": "1",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 378.18,
+              "pass2_ms": 1788.73,
+              "peak_unit_z": 9.205,
+              "mean_unit_z": 6.459,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                32,
+                71,
+                33,
+                31,
+                26
+              ],
+              "top_vis_units": [
+                32,
+                71,
+                33,
+                31,
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.992,
+              "mean_logprob": -0.008,
+              "min_logprob": -0.008,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "fmt": "List",
+            "pred": "Headphone jack, USB 2.0 port, Micro-DVI port",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 367.62,
+              "pass2_ms": 1732.09,
+              "peak_unit_z": 5.989,
+              "mean_unit_z": 4.244,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                30,
+                29,
+                9,
+                25,
+                8
+              ],
+              "top_vis_units": [
+                30,
+                29,
+                9,
+                25,
+                8
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9568,
+              "mean_logprob": -0.0032,
+              "min_logprob": -0.0442,
+              "n_tokens": 15
+            }
+          },
+          {
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "fmt": "List",
+            "pred": "Australia, Canada, Ireland, New Zealand, United Kingdom",
+            "hit": false,
+            "score": 0.125,
+            "routing": {
+              "pass1_ms": 574.34,
+              "pass2_ms": 1741.17,
+              "peak_unit_z": 10.66,
+              "mean_unit_z": 7.62,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                65,
+                14,
+                74,
+                67
+              ],
+              "top_vis_units": [
+                54,
+                65,
+                14,
+                74,
+                67
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9898,
+              "mean_logprob": -0.064,
+              "min_logprob": -0.6931,
+              "n_tokens": 11
+            }
+          },
+          {
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold": "1-800-275-2273",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 368.75,
+              "pass2_ms": 1718.37,
+              "peak_unit_z": 9.449,
+              "mean_unit_z": 5.443,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                0,
+                14,
+                7,
+                53
+              ],
+              "top_vis_units": [
+                54,
+                0,
+                14,
+                7,
+                53
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold": "Ambient light sensor",
+            "fmt": "Str",
+            "pred": "Ambient light sensor",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 365.0,
+              "pass2_ms": 1715.3,
+              "peak_unit_z": 5.669,
+              "mean_unit_z": 3.373,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                1,
+                26,
+                9,
+                30
+              ],
+              "top_vis_units": [
+                25,
+                1,
+                26,
+                9,
+                30
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9999,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0001,
+              "n_tokens": 4,
+              "zoom_tokens": 3304
+            }
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the Thinkpad's camera?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 363.07,
+              "pass2_ms": 1756.31,
+              "peak_unit_z": 5.39,
+              "mean_unit_z": 3.681,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                26,
+                1,
+                9,
+                30
+              ],
+              "top_vis_units": [
+                25,
+                26,
+                1,
+                9,
+                30
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9998,
+              "mean_logprob": -0.0001,
+              "min_logprob": -0.0002,
+              "n_tokens": 3
+            }
+          }
+        ]
+      },
+      "telemetry": [
+        {
+          "path": "slow_contiguous",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": true,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            13.578,
+            23.47
+          ],
+          "mean_rollback_ms": 18.524,
+          "total_ms": 4226.67
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            15.362
+          ],
+          "mean_rollback_ms": 15.362,
+          "total_ms": 2203.6
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            13.26
+          ],
+          "mean_rollback_ms": 13.26,
+          "total_ms": 2285.81
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            13.259
+          ],
+          "mean_rollback_ms": 13.259,
+          "total_ms": 2458.15
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            54,
+            7
+          ],
+          "zoom_ms": 1430.83,
+          "zoom_tokens": 3316,
+          "rollback_ms_list": [
+            13.157,
+            13.702
+          ],
+          "mean_rollback_ms": 13.43,
+          "total_ms": 11283.52
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "Ambient light sensor",
+          "zoom_units": [
+            25,
+            1
+          ],
+          "zoom_ms": 1415.71,
+          "zoom_tokens": 3304,
+          "rollback_ms_list": [
+            13.722
+          ],
+          "mean_rollback_ms": 13.722,
+          "total_ms": 3615.9
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            25,
+            72
+          ],
+          "zoom_ms": 1402.49,
+          "zoom_tokens": 3305,
+          "rollback_ms_list": [
+            14.299,
+            15.609
+          ],
+          "mean_rollback_ms": 14.954,
+          "total_ms": 11209.52
+        }
+      ]
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "pages": 77,
+      "prefix_tokens": 45433,
+      "prefix_s": 36.0,
+      "fast_decode_tps": 93.16,
+      "peak_vram_mb": 24446.8,
+      "host_rss_mb": 18480.84,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 45433,
+        "peak_vram_mb": 25872.04,
+        "decode_tps": 38.36,
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Thoracic esophagus",
+            "hit": true,
+            "score": 0.8
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "5",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "5",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10c_unified_v25": {
+        "status": "OK",
+        "prefix_tokens": 45433,
+        "prefix_s": 35.98,
+        "peak_vram_mb": 24710.34,
+        "host_rss_mb": 23277.54,
+        "decode_tps": 58.2,
+        "mean_routing_ttft_ms": 1776.84,
+        "mean_k_eff": 1536.0,
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 322.23,
+              "pass2_ms": 1356.48,
+              "peak_unit_z": 4.187,
+              "mean_unit_z": 2.534,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ]
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 334.58,
+              "pass2_ms": 1440.39,
+              "peak_unit_z": 5.058,
+              "mean_unit_z": 2.962,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                11,
+                4,
+                7,
+                64,
+                10
+              ]
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 330.34,
+              "pass2_ms": 1434.75,
+              "peak_unit_z": 5.458,
+              "mean_unit_z": 3.294,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                4,
+                7,
+                2,
+                6,
+                11
+              ]
+            }
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 331.64,
+              "pass2_ms": 1448.9,
+              "peak_unit_z": 4.544,
+              "mean_unit_z": 2.871,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                53,
+                64,
+                76,
+                55,
+                72
+              ]
+            }
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "bottom",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 331.35,
+              "pass2_ms": 1449.65,
+              "peak_unit_z": 4.381,
+              "mean_unit_z": 2.876,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                64,
+                53,
+                72,
+                76,
+                55
+              ]
+            }
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 330.69,
+              "pass2_ms": 1478.36,
+              "peak_unit_z": 5.661,
+              "mean_unit_z": 3.616,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                18,
+                16,
+                7,
+                14,
+                5
+              ]
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 331.5,
+              "pass2_ms": 1480.42,
+              "peak_unit_z": 5.268,
+              "mean_unit_z": 2.939,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ]
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 330.68,
+              "pass2_ms": 1482.78,
+              "peak_unit_z": 5.227,
+              "mean_unit_z": 3.071,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                72,
+                64,
+                47,
+                71,
+                44
+              ]
+            }
+          }
+        ]
+      },
+      "e1": {
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 321.85,
+              "pass2_ms": 1401.54,
+              "peak_unit_z": 4.187,
+              "mean_unit_z": 2.534,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ],
+              "top_vis_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.4642,
+              "mean_logprob": -0.2558,
+              "min_logprob": -0.7675,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 578.07,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9856,
+              "mean_logprob": -0.0048,
+              "min_logprob": -0.0145,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 515.89,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9989,
+              "mean_logprob": -0.0004,
+              "min_logprob": -0.0011,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 472.16,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 89.7,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 89.7,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9948,
+              "mean_logprob": -0.0053,
+              "min_logprob": -0.0053,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "bottom",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 474.33,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 87.1,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 87.1,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.6701,
+              "mean_logprob": -0.4003,
+              "min_logprob": -0.4003,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 539.6,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 552.3,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 552.3,
+              "top_units": [
+                26
+              ],
+              "top_vis_units": [
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.6371,
+              "mean_logprob": -0.1503,
+              "min_logprob": -0.4509,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 527.69,
+              "pass2_ms": 2739.59,
+              "peak_unit_z": 5.268,
+              "mean_unit_z": 2.939,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.03,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.2567,
+              "mean_logprob": -1.36,
+              "min_logprob": -1.36,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 474.13,
+              "pass2_ms": 3463.49,
+              "peak_unit_z": 5.227,
+              "mean_unit_z": 3.071,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                47,
+                71,
+                44
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                47,
+                71,
+                44
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.3689,
+              "mean_logprob": -0.9972,
+              "min_logprob": -0.9972,
+              "n_tokens": 1
+            }
+          }
+        ]
+      },
+      "e2": {
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 321.85,
+              "pass2_ms": 1401.54,
+              "peak_unit_z": 4.187,
+              "mean_unit_z": 2.534,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ],
+              "top_vis_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.4642,
+              "mean_logprob": -0.2558,
+              "min_logprob": -0.7675,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 578.07,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9856,
+              "mean_logprob": -0.0048,
+              "min_logprob": -0.0145,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 515.89,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9989,
+              "mean_logprob": -0.0004,
+              "min_logprob": -0.0011,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 472.16,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 89.7,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 89.7,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9948,
+              "mean_logprob": -0.0053,
+              "min_logprob": -0.0053,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "bottom",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 474.33,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 87.1,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 87.1,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.6701,
+              "mean_logprob": -0.4003,
+              "min_logprob": -0.4003,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 539.6,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 552.3,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 552.3,
+              "top_units": [
+                26
+              ],
+              "top_vis_units": [
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.6371,
+              "mean_logprob": -0.1503,
+              "min_logprob": -0.4509,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 527.69,
+              "pass2_ms": 2739.59,
+              "peak_unit_z": 5.268,
+              "mean_unit_z": 2.939,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.03,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.2567,
+              "mean_logprob": -1.36,
+              "min_logprob": -1.36,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 474.13,
+              "pass2_ms": 3463.49,
+              "peak_unit_z": 5.227,
+              "mean_unit_z": 3.071,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                47,
+                71,
+                44
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                47,
+                71,
+                44
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.3689,
+              "mean_logprob": -0.9972,
+              "min_logprob": -0.9972,
+              "n_tokens": 1
+            }
+          }
+        ]
+      },
+      "e3": {
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Thoracic esophagus",
+            "hit": true,
+            "score": 0.8,
+            "routing": {
+              "pass1_ms": 321.85,
+              "pass2_ms": 1401.54,
+              "peak_unit_z": 4.187,
+              "mean_unit_z": 2.534,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ],
+              "top_vis_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9961,
+              "mean_logprob": -0.0008,
+              "min_logprob": -0.0039,
+              "n_tokens": 5,
+              "zoom_tokens": 2508
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 578.07,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.4042,
+              "mean_logprob": -0.9058,
+              "min_logprob": -0.9058,
+              "n_tokens": 1,
+              "zoom_tokens": 1912
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 515.89,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9994,
+              "mean_logprob": -0.0002,
+              "min_logprob": -0.0006,
+              "n_tokens": 3,
+              "zoom_tokens": 1912
+            }
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 472.16,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 89.7,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 89.7,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 1,
+              "zoom_tokens": 1920
+            }
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "bottom",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 474.33,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 87.1,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 87.1,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9771,
+              "mean_logprob": -0.0232,
+              "min_logprob": -0.0232,
+              "n_tokens": 1,
+              "zoom_tokens": 1915
+            }
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 539.6,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 552.3,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 552.3,
+              "top_units": [
+                26
+              ],
+              "top_vis_units": [
+                26
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.976,
+              "mean_logprob": -0.0081,
+              "min_logprob": -0.0243,
+              "n_tokens": 3,
+              "zoom_tokens": 1909
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 527.69,
+              "pass2_ms": 2739.59,
+              "peak_unit_z": 5.268,
+              "mean_unit_z": 2.939,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.03,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 1,
+              "zoom_tokens": 2506
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 474.13,
+              "pass2_ms": 3463.49,
+              "peak_unit_z": 5.227,
+              "mean_unit_z": 3.071,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                47,
+                71,
+                44
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                47,
+                71,
+                44
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 1,
+              "zoom_tokens": 2504
+            }
+          }
+        ]
+      },
+      "telemetry": [
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "Thoracic esophagus",
+          "zoom_units": [
+            7,
+            14
+          ],
+          "zoom_ms": 1069.52,
+          "zoom_tokens": 2508,
+          "rollback_ms_list": [
+            13.318,
+            33.71
+          ],
+          "mean_rollback_ms": 23.514,
+          "total_ms": 8890.3
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": true,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "4",
+          "zoom_units": [
+            10
+          ],
+          "zoom_ms": 779.21,
+          "zoom_tokens": 1912,
+          "rollback_ms_list": [
+            13.217,
+            15.44
+          ],
+          "mean_rollback_ms": 14.329,
+          "total_ms": 7392.89
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": true,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            10
+          ],
+          "zoom_ms": 791.29,
+          "zoom_tokens": 1912,
+          "rollback_ms_list": [
+            12.543,
+            14.746
+          ],
+          "mean_rollback_ms": 13.645,
+          "total_ms": 7252.83
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": true,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "bottom",
+          "zoom_units": [
+            76
+          ],
+          "zoom_ms": 779.32,
+          "zoom_tokens": 1920,
+          "rollback_ms_list": [
+            13.441
+          ],
+          "mean_rollback_ms": 13.441,
+          "total_ms": 1297.63
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": true,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "bottom",
+          "zoom_units": [
+            76
+          ],
+          "zoom_ms": 779.41,
+          "zoom_tokens": 1915,
+          "rollback_ms_list": [
+            12.757
+          ],
+          "mean_rollback_ms": 12.757,
+          "total_ms": 1299.5
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": true,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            26
+          ],
+          "zoom_ms": 796.45,
+          "zoom_tokens": 1909,
+          "rollback_ms_list": [
+            13.468,
+            15.245
+          ],
+          "mean_rollback_ms": 14.357,
+          "total_ms": 7475.46
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "2",
+          "zoom_units": [
+            72,
+            64
+          ],
+          "zoom_ms": 1044.87,
+          "zoom_tokens": 2506,
+          "rollback_ms_list": [
+            13.026
+          ],
+          "mean_rollback_ms": 13.026,
+          "total_ms": 4362.33
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "2",
+          "zoom_units": [
+            72,
+            64
+          ],
+          "zoom_ms": 1017.03,
+          "zoom_tokens": 2504,
+          "rollback_ms_list": [
+            12.679
+          ],
+          "mean_rollback_ms": 12.679,
+          "total_ms": 5002.65
+        }
+      ]
+    },
+    {
+      "doc_id": "t480_ug_en.pdf",
+      "doc_type": "Guidebook",
+      "pages": 170,
+      "prefix_tokens": 105063,
+      "prefix_s": 85.98,
+      "fast_decode_tps": 93.17,
+      "peak_vram_mb": 24787.81,
+      "host_rss_mb": 18982.11,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 105063,
+        "peak_vram_mb": 37835.62,
+        "decode_tps": 22.69,
+        "qas": [
+          {
+            "question": "How many connectors are there on the right side view of the computer?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many trackpad gestures does this computer have?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which side of the camera indicator is on the infrared camera lens?",
+            "gold": "on the right",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many switches do you need to flip to remove the battery?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which country or region codes are needed to install Windows 10 in Mainland China?",
+            "gold": "SC",
+            "fmt": "Str",
+            "pred": "SC",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Pb",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which chemical element in the earphone exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many UltraConnect wireless antennas does this computer have?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10c_unified_v25": {
+        "status": "OK",
+        "prefix_tokens": 105063,
+        "prefix_s": 85.76,
+        "peak_vram_mb": 24986.45,
+        "host_rss_mb": 25386.02,
+        "decode_tps": 72.14,
+        "mean_routing_ttft_ms": 3735.99,
+        "mean_k_eff": 1536.0,
+        "qas": [
+          {
+            "question": "How many connectors are there on the right side view of the computer?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 489.07,
+              "pass2_ms": 3087.82,
+              "peak_unit_z": 4.508,
+              "mean_unit_z": 2.367,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                57,
+                56,
+                62,
+                58,
+                20
+              ]
+            }
+          },
+          {
+            "question": "How many trackpad gestures does this computer have?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 488.05,
+              "pass2_ms": 3204.53,
+              "peak_unit_z": 4.124,
+              "mean_unit_z": 2.31,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                39,
+                41,
+                20,
+                19,
+                103
+              ]
+            }
+          },
+          {
+            "question": "Which side of the camera indicator is on the infrared camera lens?",
+            "gold": "on the right",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 489.5,
+              "pass2_ms": 3198.54,
+              "peak_unit_z": 4.134,
+              "mean_unit_z": 2.261,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                50,
+                25,
+                19,
+                41,
+                56
+              ]
+            }
+          },
+          {
+            "question": "How many switches do you need to flip to remove the battery?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 493.12,
+              "pass2_ms": 3202.71,
+              "peak_unit_z": 3.651,
+              "mean_unit_z": 1.817,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                124,
+                121,
+                134,
+                118,
+                139
+              ]
+            }
+          },
+          {
+            "question": "Which country or region codes are needed to install Windows 10 in Mainland China?",
+            "gold": "SC",
+            "fmt": "Str",
+            "pred": "SC",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 517.98,
+              "pass2_ms": 3288.48,
+              "peak_unit_z": 5.725,
+              "mean_unit_z": 3.037,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                79,
+                28,
+                158,
+                4,
+                78
+              ]
+            }
+          },
+          {
+            "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "SC",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 488.29,
+              "pass2_ms": 3237.15,
+              "peak_unit_z": 4.401,
+              "mean_unit_z": 2.784,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                79,
+                28,
+                4,
+                30,
+                158
+              ]
+            }
+          },
+          {
+            "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Pb",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 511.62,
+              "pass2_ms": 3251.88,
+              "peak_unit_z": 4.304,
+              "mean_unit_z": 2.825,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                159,
+                160,
+                116,
+                152,
+                125
+              ]
+            }
+          },
+          {
+            "question": "Which chemical element in the earphone exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 520.06,
+              "pass2_ms": 3313.21,
+              "peak_unit_z": 4.49,
+              "mean_unit_z": 2.913,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                159,
+                160,
+                152,
+                16,
+                158
+              ]
+            }
+          },
+          {
+            "question": "How many UltraConnect wireless antennas does this computer have?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 515.02,
+              "pass2_ms": 3326.87,
+              "peak_unit_z": 5.469,
+              "mean_unit_z": 2.495,
+              "mean_k_eff": 1536.0,
+              "top_units": [
+                56,
+                149,
+                62,
+                133,
+                57
+              ]
+            }
+          }
+        ]
+      },
+      "e1": {
+        "qas": [
+          {
+            "question": "How many connectors are there on the right side view of the computer?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 537.08,
+              "pass2_ms": 2600.38,
+              "peak_unit_z": 8.954,
+              "mean_unit_z": 4.311,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                62,
+                56,
+                58,
+                23
+              ],
+              "top_vis_units": [
+                57,
+                62,
+                56,
+                58,
+                23
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9989,
+              "mean_logprob": -0.0011,
+              "min_logprob": -0.0011,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "How many trackpad gestures does this computer have?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 498.76,
+              "pass2_ms": 2754.08,
+              "peak_unit_z": 9.345,
+              "mean_unit_z": 4.03,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                41,
+                19,
+                20,
+                103
+              ],
+              "top_vis_units": [
+                39,
+                41,
+                19,
+                20,
+                103
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.5155,
+              "mean_logprob": -0.2209,
+              "min_logprob": -0.6627,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which side of the camera indicator is on the infrared camera lens?",
+            "gold": "on the right",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 511.42,
+              "pass2_ms": 2753.26,
+              "peak_unit_z": 7.015,
+              "mean_unit_z": 3.899,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                50,
+                25,
+                19,
+                41,
+                18
+              ],
+              "top_vis_units": [
+                50,
+                25,
+                19,
+                41,
+                18
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.4668,
+              "mean_logprob": -0.2539,
+              "min_logprob": -0.7618,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many switches do you need to flip to remove the battery?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 490.39,
+              "pass2_ms": 2653.29,
+              "peak_unit_z": 9.808,
+              "mean_unit_z": 3.201,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                121,
+                134,
+                23,
+                128
+              ],
+              "top_vis_units": [
+                124,
+                121,
+                134,
+                23,
+                128
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8257,
+              "mean_logprob": -0.0638,
+              "min_logprob": -0.1915,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which country or region codes are needed to install Windows 10 in Mainland China?",
+            "gold": "SC",
+            "fmt": "Str",
+            "pred": "SC",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 511.05,
+              "pass2_ms": 2836.4,
+              "peak_unit_z": 8.518,
+              "mean_unit_z": 4.82,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                28,
+                158,
+                4,
+                78
+              ],
+              "top_vis_units": [
+                79,
+                28,
+                158,
+                4,
+                78
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9994,
+              "mean_logprob": -0.0006,
+              "min_logprob": -0.0006,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "SC",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 516.18,
+              "pass2_ms": 2704.18,
+              "peak_unit_z": 8.308,
+              "mean_unit_z": 4.538,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 17.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                28,
+                4,
+                30,
+                158
+              ],
+              "top_vis_units": [
+                79,
+                28,
+                4,
+                30,
+                158
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9409,
+              "mean_logprob": -0.0609,
+              "min_logprob": -0.0609,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Pb",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 506.83,
+              "pass2_ms": 2763.75,
+              "peak_unit_z": 7.891,
+              "mean_unit_z": 4.669,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.64,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                159,
+                160,
+                116,
+                152,
+                111
+              ],
+              "top_vis_units": [
+                159,
+                160,
+                116,
+                152,
+                111
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.818,
+              "mean_logprob": -0.0669,
+              "min_logprob": -0.2008,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which chemical element in the earphone exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 494.5,
+              "pass2_ms": 2674.08,
+              "peak_unit_z": 7.934,
+              "mean_unit_z": 4.841,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 20.5,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                159,
+                160,
+                152,
+                16,
+                158
+              ],
+              "top_vis_units": [
+                159,
+                160,
+                152,
+                16,
+                158
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9946,
+              "mean_logprob": -0.0018,
+              "min_logprob": -0.0054,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many UltraConnect wireless antennas does this computer have?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 486.43,
+              "pass2_ms": 2588.5,
+              "peak_unit_z": 9.862,
+              "mean_unit_z": 4.526,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                56,
+                149,
+                62,
+                133,
+                57
+              ],
+              "top_vis_units": [
+                56,
+                149,
+                62,
+                133,
+                57
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9782,
+              "mean_logprob": -0.0221,
+              "min_logprob": -0.0221,
+              "n_tokens": 1
+            }
+          }
+        ]
+      },
+      "e2": {
+        "qas": [
+          {
+            "question": "How many connectors are there on the right side view of the computer?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 537.08,
+              "pass2_ms": 2600.38,
+              "peak_unit_z": 8.954,
+              "mean_unit_z": 4.311,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                62,
+                56,
+                58,
+                23
+              ],
+              "top_vis_units": [
+                57,
+                62,
+                56,
+                58,
+                23
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9989,
+              "mean_logprob": -0.0011,
+              "min_logprob": -0.0011,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "How many trackpad gestures does this computer have?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 498.76,
+              "pass2_ms": 2754.08,
+              "peak_unit_z": 9.345,
+              "mean_unit_z": 4.03,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                41,
+                19,
+                20,
+                103
+              ],
+              "top_vis_units": [
+                39,
+                41,
+                19,
+                20,
+                103
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.5155,
+              "mean_logprob": -0.2209,
+              "min_logprob": -0.6627,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which side of the camera indicator is on the infrared camera lens?",
+            "gold": "on the right",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 511.42,
+              "pass2_ms": 2753.26,
+              "peak_unit_z": 7.015,
+              "mean_unit_z": 3.899,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                50,
+                25,
+                19,
+                41,
+                18
+              ],
+              "top_vis_units": [
+                50,
+                25,
+                19,
+                41,
+                18
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.4668,
+              "mean_logprob": -0.2539,
+              "min_logprob": -0.7618,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many switches do you need to flip to remove the battery?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 490.39,
+              "pass2_ms": 2653.29,
+              "peak_unit_z": 9.808,
+              "mean_unit_z": 3.201,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                121,
+                134,
+                23,
+                128
+              ],
+              "top_vis_units": [
+                124,
+                121,
+                134,
+                23,
+                128
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8257,
+              "mean_logprob": -0.0638,
+              "min_logprob": -0.1915,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which country or region codes are needed to install Windows 10 in Mainland China?",
+            "gold": "SC",
+            "fmt": "Str",
+            "pred": "SC",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 511.05,
+              "pass2_ms": 2836.4,
+              "peak_unit_z": 8.518,
+              "mean_unit_z": 4.82,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                28,
+                158,
+                4,
+                78
+              ],
+              "top_vis_units": [
+                79,
+                28,
+                158,
+                4,
+                78
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9994,
+              "mean_logprob": -0.0006,
+              "min_logprob": -0.0006,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "SC",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 516.18,
+              "pass2_ms": 2704.18,
+              "peak_unit_z": 8.308,
+              "mean_unit_z": 4.538,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 17.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                28,
+                4,
+                30,
+                158
+              ],
+              "top_vis_units": [
+                79,
+                28,
+                4,
+                30,
+                158
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9409,
+              "mean_logprob": -0.0609,
+              "min_logprob": -0.0609,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Pb",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 506.83,
+              "pass2_ms": 2763.75,
+              "peak_unit_z": 7.891,
+              "mean_unit_z": 4.669,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.64,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                159,
+                160,
+                116,
+                152,
+                111
+              ],
+              "top_vis_units": [
+                159,
+                160,
+                116,
+                152,
+                111
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.818,
+              "mean_logprob": -0.0669,
+              "min_logprob": -0.2008,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which chemical element in the earphone exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 494.5,
+              "pass2_ms": 2674.08,
+              "peak_unit_z": 7.934,
+              "mean_unit_z": 4.841,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 20.5,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                159,
+                160,
+                152,
+                16,
+                158
+              ],
+              "top_vis_units": [
+                159,
+                160,
+                152,
+                16,
+                158
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9946,
+              "mean_logprob": -0.0018,
+              "min_logprob": -0.0054,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many UltraConnect wireless antennas does this computer have?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 486.43,
+              "pass2_ms": 2588.5,
+              "peak_unit_z": 9.862,
+              "mean_unit_z": 4.526,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                56,
+                149,
+                62,
+                133,
+                57
+              ],
+              "top_vis_units": [
+                56,
+                149,
+                62,
+                133,
+                57
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9782,
+              "mean_logprob": -0.0221,
+              "min_logprob": -0.0221,
+              "n_tokens": 1
+            }
+          }
+        ]
+      },
+      "e3": {
+        "qas": [
+          {
+            "question": "How many connectors are there on the right side view of the computer?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 537.08,
+              "pass2_ms": 2600.38,
+              "peak_unit_z": 8.954,
+              "mean_unit_z": 4.311,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                62,
+                56,
+                58,
+                23
+              ],
+              "top_vis_units": [
+                57,
+                62,
+                56,
+                58,
+                23
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9989,
+              "mean_logprob": -0.0011,
+              "min_logprob": -0.0011,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "How many trackpad gestures does this computer have?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 498.76,
+              "pass2_ms": 2754.08,
+              "peak_unit_z": 9.345,
+              "mean_unit_z": 4.03,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                41,
+                19,
+                20,
+                103
+              ],
+              "top_vis_units": [
+                39,
+                41,
+                19,
+                20,
+                103
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.5155,
+              "mean_logprob": -0.2209,
+              "min_logprob": -0.6627,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which side of the camera indicator is on the infrared camera lens?",
+            "gold": "on the right",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 511.42,
+              "pass2_ms": 2753.26,
+              "peak_unit_z": 7.015,
+              "mean_unit_z": 3.899,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 19.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                50,
+                25,
+                19,
+                41,
+                18
+              ],
+              "top_vis_units": [
+                50,
+                25,
+                19,
+                41,
+                18
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.4668,
+              "mean_logprob": -0.2539,
+              "min_logprob": -0.7618,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many switches do you need to flip to remove the battery?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 490.39,
+              "pass2_ms": 2653.29,
+              "peak_unit_z": 9.808,
+              "mean_unit_z": 3.201,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                124,
+                121,
+                134,
+                23,
+                128
+              ],
+              "top_vis_units": [
+                124,
+                121,
+                134,
+                23,
+                128
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.8257,
+              "mean_logprob": -0.0638,
+              "min_logprob": -0.1915,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which country or region codes are needed to install Windows 10 in Mainland China?",
+            "gold": "SC",
+            "fmt": "Str",
+            "pred": "SC",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 511.05,
+              "pass2_ms": 2836.4,
+              "peak_unit_z": 8.518,
+              "mean_unit_z": 4.82,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                28,
+                158,
+                4,
+                78
+              ],
+              "top_vis_units": [
+                79,
+                28,
+                158,
+                4,
+                78
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9994,
+              "mean_logprob": -0.0006,
+              "min_logprob": -0.0006,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "SC",
+            "hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 516.18,
+              "pass2_ms": 2704.18,
+              "peak_unit_z": 8.308,
+              "mean_unit_z": 4.538,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 17.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                28,
+                4,
+                30,
+                158
+              ],
+              "top_vis_units": [
+                79,
+                28,
+                4,
+                30,
+                158
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9409,
+              "mean_logprob": -0.0609,
+              "min_logprob": -0.0609,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Pb",
+            "fmt": "Str",
+            "pred": "Lead (Pb)",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 506.83,
+              "pass2_ms": 2763.75,
+              "peak_unit_z": 7.891,
+              "mean_unit_z": 4.669,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.64,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                159,
+                160,
+                116,
+                152,
+                111
+              ],
+              "top_vis_units": [
+                159,
+                160,
+                116,
+                152,
+                111
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9358,
+              "mean_logprob": -0.0133,
+              "min_logprob": -0.0663,
+              "n_tokens": 5,
+              "zoom_tokens": 2593
+            }
+          },
+          {
+            "question": "Which chemical element in the earphone exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 494.5,
+              "pass2_ms": 2674.08,
+              "peak_unit_z": 7.934,
+              "mean_unit_z": 4.841,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 20.5,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                159,
+                160,
+                152,
+                16,
+                158
+              ],
+              "top_vis_units": [
+                159,
+                160,
+                152,
+                16,
+                158
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9946,
+              "mean_logprob": -0.0018,
+              "min_logprob": -0.0054,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many UltraConnect wireless antennas does this computer have?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 486.43,
+              "pass2_ms": 2588.5,
+              "peak_unit_z": 9.862,
+              "mean_unit_z": 4.526,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 18.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                56,
+                149,
+                62,
+                133,
+                57
+              ],
+              "top_vis_units": [
+                56,
+                149,
+                62,
+                133,
+                57
+              ]
+            },
+            "gen_stats": {
+              "first_prob": 0.9782,
+              "mean_logprob": -0.0221,
+              "min_logprob": -0.0221,
+              "n_tokens": 1
+            }
+          }
+        ]
+      },
+      "telemetry": [
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            16.04
+          ],
+          "mean_rollback_ms": 16.04,
+          "total_ms": 3204.91
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            39,
+            103
+          ],
+          "zoom_ms": 1153.33,
+          "zoom_tokens": 2578,
+          "rollback_ms_list": [
+            21.091,
+            14.984
+          ],
+          "mean_rollback_ms": 18.038,
+          "total_ms": 18184.91
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            50,
+            41
+          ],
+          "zoom_ms": 1128.64,
+          "zoom_tokens": 2580,
+          "rollback_ms_list": [
+            15.885,
+            16.506
+          ],
+          "mean_rollback_ms": 16.195,
+          "total_ms": 18603.43
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            124,
+            23
+          ],
+          "zoom_ms": 1133.11,
+          "zoom_tokens": 2581,
+          "rollback_ms_list": [
+            14.393,
+            16.262
+          ],
+          "mean_rollback_ms": 15.328,
+          "total_ms": 17699.12
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            14.315
+          ],
+          "mean_rollback_ms": 14.315,
+          "total_ms": 3384.02
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            17.136
+          ],
+          "mean_rollback_ms": 17.136,
+          "total_ms": 3259.46
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "zoom_pred": "Lead (Pb)",
+          "zoom_units": [
+            159,
+            29
+          ],
+          "zoom_ms": 1144.23,
+          "zoom_tokens": 2593,
+          "rollback_ms_list": [
+            14.467,
+            14.192
+          ],
+          "mean_rollback_ms": 14.329,
+          "total_ms": 17996.33
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            159,
+            16
+          ],
+          "zoom_ms": 1122.6,
+          "zoom_tokens": 2593,
+          "rollback_ms_list": [
+            14.292,
+            14.691
+          ],
+          "mean_rollback_ms": 14.492,
+          "total_ms": 17686.07
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            13.975
+          ],
+          "mean_rollback_ms": 13.975,
+          "total_ms": 3110.74
+        }
+      ]
+    }
+  ]
+}

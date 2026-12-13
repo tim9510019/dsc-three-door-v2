@@ -179,3 +179,16 @@ Modality-agnostic Unit-Integrity adaptive `C3` extension (`c3_adaptive_budget`, 
   CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
     skills/dsc-llm-translate/scripts/run_dir10d_c3_capacity_ablation.py --phase all
   ```
+
+## Direction 10e (Zero-Training Dual-Gate Branching Memory Engine)
+
+Zero-copy branching orchestrator ([dual_gate_branching_engine.py](./scripts/dual_gate_branching_engine.py)) + core primitives in [st_c3_archive.py](./scripts/st_c3_archive.py), [three_door_qwen3_vl.py](./scripts/three_door_qwen3_vl.py), and [sm120_fast_decode.py](./scripts/sm120_fast_decode.py), combining: (1) Ghost-unit suppression (`min_u_cnt >= 4`), `O(1)` Door-3 structural direct index (`recall_by_units`), and contiguous multi-page extension (`E1`); (2) Module XII rollback (`18.53 ms` @ 256K, Rust `max_diff=0.0`) + Module V-B bipolar `Vac_-` centroid repulsion (`E2`); and (3) Door-1 Phase-A on-demand `1568px` high-res visual zoom-in + Fast/Slow arbiter (`E3`):
+
+- **`MMLongBench-Doc` (`17` PDFs, `139` QAs)**: `E0 (34.53%) -> E1 (35.25%) -> E2 (34.53%) ->` **`E3 41.01% (57/139)`**, **beating Native BF16 Full-KV (`36.69%`, `51/139`) by `+4.32%`** (ANLS **`42.87%`** vs `38.90%`, `<=32K = 52.94%`, `32K–64K = 41.67%`, **`>64K = 37.84%`** vs Native `33.78%`), solving **`+9` Both-Fail questions**, at **`93.15 tok/s` (`2.91×` Native)** and **`25.23 GB` VRAM (`-36.5%`)** (`None` trade-off: `75.00%` vs `83.33%`).
+- **`Video-MME Long` (`21` Vids @ `384f`, `6` @ `1024f/1900f`)**: **`91.92%` Fast-Path** (`93.17–93.19 tok/s`, `24.98–27.21 GB`), holding `65.08%` (`384f`), `61.11%` (`1024f`, `+5.55%` vs Native), and **`55.56%`** (`1900f / 250K`, `+5.56%` vs Native).
+- **Blackwell TPS & Micro-Ops**: `88.63 tok/s @ 4K -> 79.87 @ 128K -> 79.56 tok/s @ 256K` (Guard ON, `-1.75%` to `+0.15%` overhead); Module XII rollback `18.53–18.96 ms` (`max_diff=0.0`), `recall_by_units` **`2.68×–2.98×` faster** than Pass-1+2 scan, `1568px` 1-page zoom `1.12 s` / `20.53 GB`.
+- **Full Report, Figures & JSONs**: [dir10e_final_report.md](../../results/dir10e_dual_gate_branching/dir10e_final_report.md).
+  ```bash
+  CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
+    skills/dsc-llm-translate/scripts/run_dir10e_dual_gate_branching.py --phase all
+  ```

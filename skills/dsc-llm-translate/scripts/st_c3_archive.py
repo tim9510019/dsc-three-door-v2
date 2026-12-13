@@ -40,6 +40,7 @@ class SpatioTemporalC3Archive:
         self.yx_chunks: List[torch.Tensor] = []
         self.mod_chunks: List[torch.Tensor] = []
         self.total_tokens: int = 0
+        self._unit_centroids_cache: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
 
     def shallow_copy(self) -> "SpatioTemporalC3Archive":
         """Share immutable CPU chunk lists across multi-needle query branches (0 MB extra RAM)."""
@@ -53,6 +54,7 @@ class SpatioTemporalC3Archive:
         cp.yx_chunks = list(self.yx_chunks)
         cp.mod_chunks = list(self.mod_chunks)
         cp.total_tokens = self.total_tokens
+        cp._unit_centroids_cache = self._unit_centroids_cache
         return cp
 
     @staticmethod
@@ -106,6 +108,7 @@ class SpatioTemporalC3Archive:
         self.yx_chunks.append(yx_cpu)
         self.mod_chunks.append(mod_cpu)
         self.total_tokens += int(n_ev)
+        self._unit_centroids_cache = None
 
     @staticmethod
     def _compute_unit_ids(all_pos: torch.Tensor, all_frame: torch.Tensor) -> torch.Tensor:
@@ -182,6 +185,12 @@ class SpatioTemporalC3Archive:
             top_cnt_hu.scatter_add_(2, su_safe, top_mask.float())
 
         has_u = top_cnt_hu > 0
+        # Filter 1-3 token vision-boundary control fragments from hijacking unit salience
+        min_u_cnt = 4 if int(cnt_hu.max().item()) >= 16 else 1
+        if min_u_cnt > 1:
+            has_u_real = has_u & (cnt_hu >= min_u_cnt)
+            if has_u_real.any():
+                has_u = has_u_real
         e_hu = sum_hu / top_cnt_hu.clamp(min=1.0)
         mean_u = (e_hu * has_u.float()).sum(dim=1)[0] / has_u.float().sum(dim=1)[0].clamp(min=1.0)
         max_u = e_hu.masked_fill(~has_u, -1e9).amax(dim=1)[0]
@@ -379,6 +388,220 @@ class SpatioTemporalC3Archive:
         return rk, rv, rp
 
     @torch.no_grad()
+    def get_unit_centroids(self, device: Optional[torch.device] = None) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Return (uniq_units_cpu (U,), L2-normalized key centroids (U, n_kv, D) fp16) lazily cached."""
+        if self._unit_centroids_cache is not None:
+            return self._unit_centroids_cache
+        if self.total_tokens == 0 or not self.k_i8_chunks:
+            empty_u = torch.empty((0,), dtype=torch.int64)
+            empty_c = torch.empty((0, self.num_kv_heads, self.head_dim), dtype=torch.float16)
+            return empty_u, empty_c
+
+        dev = device if device is not None else (torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu"))
+        all_pos = torch.cat(self.pos_chunks, dim=2) if len(self.pos_chunks) > 1 else self.pos_chunks[0]
+        all_frm = torch.cat(self.frame_chunks, dim=2) if len(self.frame_chunks) > 1 else self.frame_chunks[0]
+        all_unit = self._compute_unit_ids(all_pos[0], all_frm[0])  # (n_kv, N)
+        val_m = all_pos[0] >= 0
+        uniq_u = torch.unique(all_unit[val_m], sorted=True)
+        num_u = int(uniq_u.numel())
+        if num_u == 0:
+            empty_u = torch.empty((0,), dtype=torch.int64)
+            empty_c = torch.empty((0, self.num_kv_heads, self.head_dim), dtype=torch.float16)
+            return empty_u, empty_c
+
+        uniq_dev = uniq_u.to(device=dev, dtype=torch.int64)
+        cen_acc = torch.zeros((num_u, self.num_kv_heads, self.head_dim), device=dev, dtype=torch.float32)
+
+        n_chunks = len(self.k_i8_chunks)
+        cur_off = 0
+        for ci in range(n_chunks):
+            c_n = int(self.pos_chunks[ci].shape[2])
+            k_f = (
+                self.k_i8_chunks[ci][0].to(device=dev, dtype=torch.float32)
+                * self.k_sc_chunks[ci][0].to(device=dev, dtype=torch.float32)
+            )
+            u_c = all_unit[:, cur_off : cur_off + c_n].to(device=dev)
+            vm_c = val_m[:, cur_off : cur_off + c_n].to(device=dev)
+            u_idx = torch.searchsorted(uniq_dev, u_c).clamp(0, num_u - 1)
+            for hi in range(self.num_kv_heads):
+                mh = vm_c[hi]
+                if mh.any():
+                    cen_acc[:, hi, :].index_add_(0, u_idx[hi, mh], k_f[hi, mh, :])
+            cur_off += c_n
+
+        cen_norm = F.normalize(cen_acc, dim=-1, eps=1e-6).to(torch.float16).cpu()
+        uniq_cpu = uniq_u.cpu().to(torch.int64)
+        self._unit_centroids_cache = (uniq_cpu, cen_norm)
+        return uniq_cpu, cen_norm
+
+    def _apply_bipolar_vacuum_and_exclusion(
+        self,
+        uniq_u: torch.Tensor,
+        e_scores: torch.Tensor,
+        exclude_units: Optional[Sequence[int]] = None,
+        neg_vac_units: Optional[Sequence[int]] = None,
+        pos_vac_units: Optional[Sequence[int]] = None,
+        lambda_neg: float = 2.0,
+        tau_neg: float = 0.70,
+        lambda_pos: float = 1.0,
+        tau_pos: float = 0.70,
+    ) -> torch.Tensor:
+        """Apply Module V-B bipolar Vac+/Vac- centroid affinity + hard unit exclusion on unit scores."""
+        if uniq_u.numel() == 0:
+            return e_scores
+        device = e_scores.device
+        out = e_scores.float().clone()
+        changed = False
+
+        need_vac = (neg_vac_units and len(neg_vac_units) > 0 and lambda_neg > 0.0) or (
+            pos_vac_units and len(pos_vac_units) > 0 and lambda_pos > 0.0
+        )
+        if need_vac:
+            cu_cpu, cen_cpu = self.get_unit_centroids(device=device)
+            if cu_cpu.numel() > 0:
+                cu_d = cu_cpu.to(device=device, dtype=torch.int64)
+                cen_d = cen_cpu.to(device=device, dtype=torch.float32)  # (U_all, H, D)
+                u_idx = torch.searchsorted(cu_d, uniq_u).clamp(0, cu_d.numel() - 1)
+                valid_c = cu_d[u_idx] == uniq_u
+                c_sub = cen_d[u_idx]  # (U, H, D)
+                n_kv_f = float(max(1, self.num_kv_heads))
+
+                if neg_vac_units and len(neg_vac_units) > 0 and lambda_neg > 0.0:
+                    neg_t = torch.tensor([int(x) for x in neg_vac_units], device=device, dtype=torch.int64)
+                    n_idx = torch.searchsorted(cu_d, neg_t).clamp(0, cu_d.numel() - 1)
+                    n_ok = cu_d[n_idx] == neg_t
+                    if n_ok.any():
+                        c_neg = cen_d[n_idx[n_ok]]
+                        sim_neg = torch.einsum("uhd,mhd->um", c_sub, c_neg).amax(dim=-1) / n_kv_f
+                        pen = float(lambda_neg) * F.relu(sim_neg - float(tau_neg)) / max(1e-3, 1.0 - float(tau_neg))
+                        out = torch.where(valid_c & (out > -1e8), out - pen, out)
+                        changed = True
+
+                if pos_vac_units and len(pos_vac_units) > 0 and lambda_pos > 0.0:
+                    pos_t = torch.tensor([int(x) for x in pos_vac_units], device=device, dtype=torch.int64)
+                    p_idx = torch.searchsorted(cu_d, pos_t).clamp(0, cu_d.numel() - 1)
+                    p_ok = cu_d[p_idx] == pos_t
+                    if p_ok.any():
+                        c_pos = cen_d[p_idx[p_ok]]
+                        sim_pos = torch.einsum("uhd,mhd->um", c_sub, c_pos).amax(dim=-1) / n_kv_f
+                        bon = float(lambda_pos) * F.relu(sim_pos - float(tau_pos)) / max(1e-3, 1.0 - float(tau_pos))
+                        out = torch.where(valid_c & (out > -1e8), out + bon, out)
+                        changed = True
+
+        if exclude_units and len(exclude_units) > 0:
+            ex_t = torch.tensor([int(x) for x in exclude_units], device=device, dtype=torch.int64)
+            ex_m = (uniq_u.unsqueeze(-1) == ex_t.view(1, -1)).any(dim=-1)
+            if ex_m.any():
+                out = out.masked_fill(ex_m, -1e9)
+        return out
+
+    @torch.no_grad()
+    def recall_by_units(
+        self,
+        target_units: Sequence[int],
+        top_k: int = 1536,
+        exclude_pos: Optional[torch.Tensor] = None,
+        device: Optional[torch.device] = None,
+        out_dtype: torch.dtype = torch.bfloat16,
+        diag_out: Optional[Dict[str, Any]] = None,
+    ) -> Tuple[Optional[torch.Tensor], Optional[torch.Tensor], Optional[torch.Tensor]]:
+        """O(1) Door-3 structural direct access fetching tokens belonging to explicit target unit IDs."""
+        if self.total_tokens == 0 or not self.k_i8_chunks or not target_units:
+            return None, None, None
+        dev = device if device is not None else (exclude_pos.device if exclude_pos is not None else torch.device("cpu"))
+        uniq_tgt: List[int] = []
+        seen_t = set()
+        for u in target_units:
+            iu = int(u)
+            if iu not in seen_t:
+                seen_t.add(iu)
+                uniq_tgt.append(iu)
+
+        all_pos = torch.cat(self.pos_chunks, dim=2) if len(self.pos_chunks) > 1 else self.pos_chunks[0]
+        all_frm = torch.cat(self.frame_chunks, dim=2) if len(self.frame_chunks) > 1 else self.frame_chunks[0]
+        all_unit = self._compute_unit_ids(all_pos, all_frm)  # (B, n_kv, N_cold) CPU
+        b, n_kv, _ = all_unit.shape
+
+        tgt_t = torch.tensor(uniq_tgt, dtype=torch.int64)
+        in_tgt = (all_pos >= 0) & (all_unit.unsqueeze(-1) == tgt_t.view(1, 1, 1, -1)).any(dim=-1)
+        if exclude_pos is not None and exclude_pos.numel() > 0:
+            ex_cpu = exclude_pos.to(device="cpu", dtype=torch.int32)
+        else:
+            ex_cpu = None
+
+        per_head_sel: List[List[torch.Tensor]] = [[] for _ in range(b)]
+        min_avail = int(top_k)
+        for bi in range(b):
+            for hi in range(n_kv):
+                raw_h = torch.nonzero(in_tgt[bi, hi], as_tuple=False).reshape(-1)
+                if raw_h.numel() == 0:
+                    per_head_sel[bi].append(raw_h)
+                    min_avail = 0
+                    continue
+                if ex_cpu is not None:
+                    p_h = all_pos[bi, hi, raw_h]
+                    is_dup = (p_h.unsqueeze(-1) == ex_cpu[bi, hi].unsqueeze(0)).any(dim=-1)
+                    raw_h = raw_h[~is_dup]
+                # Sort selected indices by true chronological pos_seq
+                p_ord = torch.argsort(all_pos[bi, hi, raw_h])
+                raw_h = raw_h[p_ord]
+                avail_h = int(raw_h.numel())
+                if avail_h > int(top_k) and len(uniq_tgt) > 1:
+                    u_h = all_unit[bi, hi, raw_h]
+                    # Cap tokens evenly across requested target units, preserving unit order
+                    counts = [int((u_h == tu).sum().item()) for tu in uniq_tgt]
+                    alloc = [0] * len(uniq_tgt)
+                    rem = int(top_k)
+                    for _ in range(len(uniq_tgt) + 2):
+                        active_idx = [ui for ui, c in enumerate(counts) if alloc[ui] < c]
+                        if not active_idx or rem <= 0:
+                            break
+                        share = max(1, rem // len(active_idx))
+                        step_used = 0
+                        for ui in active_idx:
+                            give = min(rem - step_used, share, counts[ui] - alloc[ui])
+                            alloc[ui] += give
+                            step_used += give
+                        rem -= step_used
+                    kept_parts: List[torch.Tensor] = []
+                    for ui, tu in enumerate(uniq_tgt):
+                        if alloc[ui] <= 0:
+                            continue
+                        sub = raw_h[u_h == tu]
+                        if sub.numel() > alloc[ui]:
+                            lin = torch.linspace(0, sub.numel() - 1, alloc[ui]).round().to(torch.int64)
+                            sub = sub[lin]
+                        kept_parts.append(sub)
+                    raw_h = torch.cat(kept_parts, dim=0)
+                    p_ord2 = torch.argsort(all_pos[bi, hi, raw_h])
+                    raw_h = raw_h[p_ord2]
+                elif avail_h > int(top_k):
+                    lin = torch.linspace(0, avail_h - 1, int(top_k)).round().to(torch.int64)
+                    raw_h = raw_h[lin]
+                min_avail = min(min_avail, int(raw_h.numel()))
+                per_head_sel[bi].append(raw_h)
+
+        k_take = min(int(top_k), min_avail)
+        if k_take <= 0:
+            return None, None, None
+
+        raw_idx = torch.empty((b, n_kv, k_take), dtype=torch.int64)
+        for bi in range(b):
+            for hi in range(n_kv):
+                raw_idx[bi, hi] = per_head_sel[bi][hi][:k_take]
+
+        if diag_out is not None:
+            diag_out["peak_unit_z"] = 10.0
+            diag_out["k_eff"] = int(k_take)
+            diag_out["sig_units"] = len(uniq_tgt)
+            diag_out["demand_tok"] = int(k_take)
+            diag_out["top3_units"] = uniq_tgt[:5]
+            diag_out["top3_scores"] = [10.0] * min(3, len(uniq_tgt))
+            diag_out["forced_units"] = uniq_tgt
+
+        return self._gather_from_raw_idx(raw_idx, dev, out_dtype)
+
+    @torch.no_grad()
     def score_unit_evidence(
         self,
         q_gpu: torch.Tensor,
@@ -387,6 +610,13 @@ class SpatioTemporalC3Archive:
         exclude_pos: Optional[torch.Tensor] = None,
         tile_size: int = 4096,
         out_dtype: torch.dtype = torch.bfloat16,
+        exclude_units: Optional[Sequence[int]] = None,
+        neg_vac_units: Optional[Sequence[int]] = None,
+        pos_vac_units: Optional[Sequence[int]] = None,
+        lambda_neg: float = 2.0,
+        tau_neg: float = 0.70,
+        lambda_pos: float = 1.0,
+        tau_pos: float = 0.70,
     ) -> Tuple[Optional[torch.Tensor], Optional[torch.Tensor]]:
         """Pass-1 semantic probe over CPU INT8 archive returning (uniq_units_cpu, unit_z_scores_cpu)."""
         if self.total_tokens == 0 or not self.k_i8_chunks:
@@ -400,12 +630,18 @@ class SpatioTemporalC3Archive:
             col_center_beta=0.80,
         )
         dup_mask = self._build_dup_mask(all_pos_s, exclude_pos)
-        inv_mask = pad_mask | dup_mask
-        z_norm = self._robust_z_per_head(all_sc, inv_mask)
         all_unit = self._compute_unit_ids(all_pos_s, all_frame_s)
+        inv_mask = pad_mask | dup_mask
+        if exclude_units:
+            ex_t = torch.tensor([int(x) for x in exclude_units], device=all_unit.device, dtype=torch.int64)
+            inv_mask = inv_mask | (all_unit.unsqueeze(-1) == ex_t.view(1, 1, 1, -1)).any(dim=-1)
+        z_norm = self._robust_z_per_head(all_sc, inv_mask)
         uniq_u, e_u_z, _ = self._aggregate_unit_scores(z_norm, all_unit, inv_mask, top_m=8)
         if uniq_u.numel() == 0:
             return None, None
+        e_u_z = self._apply_bipolar_vacuum_and_exclusion(
+            uniq_u, e_u_z, exclude_units, neg_vac_units, pos_vac_units, lambda_neg, tau_neg, lambda_pos, tau_pos
+        )
         return uniq_u.cpu(), e_u_z.cpu()
 
     @torch.no_grad()
@@ -430,6 +666,13 @@ class SpatioTemporalC3Archive:
         min_slots: int = 1536,
         demand_z_thresh: float = 1.5,
         demand_max_units: int = 6,
+        exclude_units: Optional[Sequence[int]] = None,
+        neg_vac_units: Optional[Sequence[int]] = None,
+        pos_vac_units: Optional[Sequence[int]] = None,
+        lambda_neg: float = 2.0,
+        tau_neg: float = 0.70,
+        lambda_pos: float = 1.0,
+        tau_pos: float = 0.70,
         diag_out: Optional[Dict[str, Any]] = None,
     ) -> Tuple[Optional[torch.Tensor], Optional[torch.Tensor], Optional[torch.Tensor]]:
         """GPU-tiled query scoring over CPU INT8 cold chunks with 1D/2D/3D or unified structural expansion."""
@@ -472,6 +715,13 @@ class SpatioTemporalC3Archive:
                 min_slots=min_slots,
                 demand_z_thresh=demand_z_thresh,
                 demand_max_units=demand_max_units,
+                exclude_units=exclude_units,
+                neg_vac_units=neg_vac_units,
+                pos_vac_units=pos_vac_units,
+                lambda_neg=lambda_neg,
+                tau_neg=tau_neg,
+                lambda_pos=lambda_pos,
+                tau_pos=tau_pos,
                 diag_out=diag_out,
             )
 
@@ -529,18 +779,28 @@ class SpatioTemporalC3Archive:
         min_slots: int,
         demand_z_thresh: float,
         demand_max_units: int,
+        exclude_units: Optional[Sequence[int]],
+        neg_vac_units: Optional[Sequence[int]],
+        pos_vac_units: Optional[Sequence[int]],
+        lambda_neg: float,
+        tau_neg: float,
+        lambda_pos: float,
+        tau_pos: float,
         diag_out: Optional[Dict[str, Any]],
     ) -> Tuple[Optional[torch.Tensor], Optional[torch.Tensor], Optional[torch.Tensor]]:
         """Modality-agnostic entropy-adaptive unit water-filling + axis/cross local expansion + conf gate."""
         device = all_sc.device
         b, n_kv, n_cold = all_sc.shape
+        all_unit = self._compute_unit_ids(all_pos, all_frame)
         inv_mask = pad_mask | dup_mask
+        if exclude_units:
+            ex_t = torch.tensor([int(x) for x in exclude_units], device=device, dtype=torch.int64)
+            inv_mask = inv_mask | (all_unit.unsqueeze(-1) == ex_t.view(1, 1, 1, -1)).any(dim=-1)
         valid_cnt = int((~inv_mask).float().sum(dim=-1).min().item())
         if valid_cnt <= 0 or top_k <= 0:
             return None, None, None
 
         z_norm = self._robust_z_per_head(all_sc, inv_mask)
-        all_unit = self._compute_unit_ids(all_pos, all_frame)
         uniq_u, e_local_z, cnt_hu = self._aggregate_unit_scores(z_norm, all_unit, inv_mask, top_m=8)
         num_u = int(uniq_u.numel())
         if num_u == 0:
@@ -566,6 +826,10 @@ class SpatioTemporalC3Archive:
                 e_fused = e_local_z
         else:
             e_fused = e_local_z
+
+        e_fused = self._apply_bipolar_vacuum_and_exclusion(
+            uniq_u, e_fused, exclude_units, neg_vac_units, pos_vac_units, lambda_neg, tau_neg, lambda_pos, tau_pos
+        )
 
         # Candidate units above floor (fallback to top-8 if empty)
         cand_mask = e_fused >= float(unit_z_floor)

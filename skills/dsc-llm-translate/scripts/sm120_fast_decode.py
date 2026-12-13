@@ -459,12 +459,21 @@ class ThreeDoorBlackwellFastSession:
         state: ThreeDoorVLMState,
         max_new_tokens: int = 24,
         guard_on: Optional[bool] = None,
-    ) -> Tuple[str, List[int]]:
+        return_stats: bool = False,
+    ) -> Any:
         """High-speed CUDA-Graph generation starting from prefill last logits."""
         self.load_from_state(state)
         eos_ids = {int(self.adapter.text_cfg.eos_token_id), 151645, 151643}
-        cur_tok = int(first_logits[0, -1].argmax(dim=-1).item())
+        last_lg = first_logits[0, -1].float()
+        cur_tok = int(last_lg.argmax(dim=-1).item())
         out_ids: List[int] = []
+        tok_lps: List[float] = []
+        first_prob = 1.0
+        if return_stats and cur_tok not in eos_ids:
+            lp0 = float((last_lg[cur_tok] - torch.logsumexp(last_lg, dim=-1)).item())
+            first_prob = math.exp(lp0)
+            tok_lps.append(lp0)
+
         use_guard = (state.guard is not None) if guard_on is None else (bool(guard_on) and state.guard is not None)
 
         for s_idx in range(max_new_tokens):
@@ -483,10 +492,22 @@ class ThreeDoorBlackwellFastSession:
                 self._verify_rust_guard_static()
 
             cur_tok = int(self.tok_id_buf.item())
+            if return_stats and cur_tok not in eos_ids and (s_idx + 1) < max_new_tokens:
+                lg_step = self.logits_buf[0].float()
+                lp_s = float((lg_step[cur_tok] - torch.logsumexp(lg_step, dim=-1)).item())
+                tok_lps.append(lp_s)
 
         state.pos_cursor = self._pos_seq_host
         txt = self.adapter.processor.tokenizer.decode(out_ids, skip_special_tokens=True)
-        return txt, out_ids
+        if not return_stats:
+            return txt, out_ids
+        stats = {
+            "first_prob": round(float(first_prob), 4),
+            "mean_logprob": round(float(sum(tok_lps) / max(1, len(tok_lps))) if tok_lps else -5.0, 4),
+            "min_logprob": round(float(min(tok_lps)) if tok_lps else -5.0, 4),
+            "n_tokens": len(out_ids),
+        }
+        return txt, out_ids, stats
 
     @torch.no_grad()
     def bench_decode_loop(self, seed_tok: int, state: ThreeDoorVLMState, warmup: int = 8, steps: int = 64, guard_on: bool = False) -> Tuple[float, float]:
