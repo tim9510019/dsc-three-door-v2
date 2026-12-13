@@ -1,0 +1,222 @@
+{
+  "pre_ppl": {
+    "wiki_ppl": 4.606185235793359,
+    "clean_ce": 2.907863348722458,
+    "clean_ppl": 18.317618362031354,
+    "long_clean_tail_ppl": 2166.9481976044053,
+    "spike_200x_ppl": 1544.9594352757256,
+    "door1_spike_triggers": 4
+  },
+  "pre_niah_4k_acc": 0.0,
+  "post_ppl": {
+    "wiki_ppl": 4.606185235793359,
+    "clean_ce": 2.907863348722458,
+    "clean_ppl": 18.317618362031354,
+    "long_clean_tail_ppl": 1170.9027367310266,
+    "spike_200x_ppl": 1544.9594352757256,
+    "door1_spike_triggers": 4
+  },
+  "post_niah_grid": [
+    {
+      "ctx_len": 4096,
+      "depth": 0.1,
+      "passcode": "904182",
+      "pred": "904182。\n和",
+      "exact_match": true,
+      "elapsed_s": 19.49990904610604,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 4096,
+      "depth": 0.5,
+      "passcode": "917365",
+      "pred": "917365。\n autumn",
+      "exact_match": true,
+      "elapsed_s": 19.74576345598325,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 4096,
+      "depth": 0.9,
+      "passcode": "928471",
+      "pred": "928471。\n lakes",
+      "exact_match": true,
+      "elapsed_s": 19.863950544968247,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 16384,
+      "depth": 0.1,
+      "passcode": "935619",
+      "pred": "935619。\n Rey",
+      "exact_match": true,
+      "elapsed_s": 71.53028750792146,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 16384,
+      "depth": 0.5,
+      "passcode": "941287",
+      "pred": "941287。\n terr",
+      "exact_match": true,
+      "elapsed_s": 71.13074756367132,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 16384,
+      "depth": 0.9,
+      "passcode": "956034",
+      "pred": "956034。\naw",
+      "exact_match": true,
+      "elapsed_s": 69.7232958059758,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 32768,
+      "depth": 0.1,
+      "passcode": "962841",
+      "pred": "962841。 京都",
+      "exact_match": true,
+      "elapsed_s": 138.06348145194352,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 32768,
+      "depth": 0.5,
+      "passcode": "974509",
+      "pred": "974509。\n觀",
+      "exact_match": true,
+      "elapsed_s": 136.70359025429934,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 32768,
+      "depth": 0.9,
+      "passcode": "981376",
+      "pred": "981376。\n foliage",
+      "exact_match": true,
+      "elapsed_s": 137.65126271685585,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 65536,
+      "depth": 0.1,
+      "passcode": "990215",
+      "pred": "990215。\nhab",
+      "exact_match": true,
+      "elapsed_s": 274.16252960730344,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 65536,
+      "depth": 0.5,
+      "passcode": "993482",
+      "pred": "993482。\nserve",
+      "exact_match": true,
+      "elapsed_s": 271.20332097588107,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 65536,
+      "depth": 0.9,
+      "passcode": "998104",
+      "pred": "998104。\n overlooking",
+      "exact_match": true,
+      "elapsed_s": 269.85867214389145,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 131072,
+      "depth": 0.1,
+      "passcode": "912547",
+      "pred": "912547912",
+      "exact_match": true,
+      "elapsed_s": 537.4550404408947,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 131072,
+      "depth": 0.5,
+      "passcode": "946820",
+      "pred": "946820。  Tai",
+      "exact_match": true,
+      "elapsed_s": 539.665710226167,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 131072,
+      "depth": 0.9,
+      "passcode": "987312",
+      "pred": "987312。\n quiet",
+      "exact_match": true,
+      "elapsed_s": 538.4462060160004,
+      "status": "OK"
+    }
+  ],
+  "dsc_kpis": [
+    {
+      "ctx_len": 512,
+      "status": "OK",
+      "prefill_tps": 276.1240273431208,
+      "decode_tps": 0.9449310866185983,
+      "peak_vram_mb": 5006.36865234375,
+      "prefill_s": 1.8542392160743475
+    },
+    {
+      "ctx_len": 2048,
+      "status": "OK",
+      "prefill_tps": 255.08920216134683,
+      "decode_tps": 0.933410449164773,
+      "peak_vram_mb": 5718.16748046875,
+      "prefill_s": 8.028564057778567
+    },
+    {
+      "ctx_len": 4096,
+      "status": "OK",
+      "prefill_tps": 249.12571951861224,
+      "decode_tps": 0.9320936899145253,
+      "peak_vram_mb": 5940.83935546875,
+      "prefill_s": 16.441497922874987
+    },
+    {
+      "ctx_len": 8192,
+      "status": "OK",
+      "prefill_tps": 246.66448686834983,
+      "decode_tps": 0.9144985921254575,
+      "peak_vram_mb": 5950.24560546875,
+      "prefill_s": 33.21110429801047
+    },
+    {
+      "ctx_len": 16384,
+      "status": "OK",
+      "prefill_tps": 246.48653769594898,
+      "decode_tps": 0.9826180177689479,
+      "peak_vram_mb": 5958.80810546875,
+      "prefill_s": 66.47016162890941
+    },
+    {
+      "ctx_len": 32768,
+      "status": "OK",
+      "prefill_tps": 244.68841759124643,
+      "decode_tps": 0.9436711775630674,
+      "peak_vram_mb": 5958.93310546875,
+      "prefill_s": 133.91725003812462
+    },
+    {
+      "ctx_len": 65536,
+      "status": "OK",
+      "prefill_tps": 245.04855646146484,
+      "decode_tps": 0.9466104537407124,
+      "peak_vram_mb": 5959.18310546875,
+      "prefill_s": 267.4408735409379
+    },
+    {
+      "ctx_len": 131072,
+      "status": "OK",
+      "prefill_tps": 244.40790012687594,
+      "decode_tps": 0.9354348261364015,
+      "peak_vram_mb": 5959.68310546875,
+      "prefill_s": 536.2838105149567
+    }
+  ]
+}

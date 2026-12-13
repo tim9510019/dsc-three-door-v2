@@ -1,0 +1,298 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "test_3a_rust_microbench": {
+    "iters": 1000,
+    "cayley_compactify_u128_us": 0.487,
+    "execute_step_us": 3.251,
+    "self_rollback_step_us": 2.926,
+    "bidirectional_self_heal_clean_us": 0.216,
+    "bidirectional_self_heal_3fault_us": 0.982,
+    "kernel_rollback_bit_exact": true,
+    "batch_32layer_verify_clean_us": 12.102,
+    "batch_32layer_heal_64words_us": 61.517,
+    "page_guard_healed_words": 64,
+    "page_guard_max_abs_diff": 0.0,
+    "page_guard_u16_bit_exact": true
+  },
+  "test_3b_tamper_heal_city_4k_k4": {
+    "prefix_len": 4040,
+    "clean": {
+      "hits": 4,
+      "recall": 1.0,
+      "details": [
+        {
+          "key": "ALPHA",
+          "code": "974897",
+          "pred": "974897。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "code": "993722",
+          "pred": "993722。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "code": "955444",
+          "pred": "955444。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "code": "913412",
+          "pred": "913412。\n問題",
+          "hit": true
+        }
+      ]
+    },
+    "tamper_65504": {
+      "corrupted_scalars": 192,
+      "unhealed": {
+        "hits": 0,
+        "recall": 0.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "!!znikutow",
+            "hit": false
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "znikutow",
+            "hit": false
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "ertino Teh",
+            "hit": false
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "znikutow",
+            "hit": false
+          }
+        ]
+      },
+      "healed_u64_words": 64,
+      "max_abs_diff": 0.0,
+      "u16_bit_exact": true,
+      "post_heal": {
+        "hits": 4,
+        "recall": 1.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "974897。\n問題",
+            "hit": true
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "993722。\n問題",
+            "hit": true
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "955444。\n問題",
+            "hit": true
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "913412。\n問題",
+            "hit": true
+          }
+        ]
+      }
+    },
+    "tamper_nan": {
+      "corrupted_scalars": 192,
+      "unhealed": {
+        "hits": 4,
+        "recall": 1.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "974897。\n問題",
+            "hit": true
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "993722。\n問題",
+            "hit": true
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "955444。\n問題",
+            "hit": true
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "913412。\n問題",
+            "hit": true
+          }
+        ]
+      },
+      "healed_u64_words": 64,
+      "heal_latency_us": 2622.11,
+      "max_abs_diff": 0.0,
+      "u16_bit_exact": true,
+      "post_heal": {
+        "hits": 4,
+        "recall": 1.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "974897。\n問題",
+            "hit": true
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "993722。\n問題",
+            "hit": true
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "955444。\n問題",
+            "hit": true
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "913412。\n問題",
+            "hit": true
+          }
+        ]
+      }
+    }
+  },
+  "test_3c_branching_rollback_16k": {
+    "prefix_len": 16328,
+    "branch_a": {
+      "key": "ALPHA",
+      "code": "981670",
+      "pred": "981670。\n問題",
+      "hit": true,
+      "rewound_steps": 35,
+      "rollback_us": 1376.87,
+      "pos_after_rb": 16328,
+      "kernel_step": 0
+    },
+    "branch_b": {
+      "key": "BRAVO",
+      "code": "909995",
+      "pred": "909995。\n問題",
+      "hit": true,
+      "rewound_steps": 37,
+      "rollback_us": 1615.47,
+      "pos_after_rb": 16328,
+      "kernel_step": 0
+    },
+    "replay_max_logits_diff": 0.0,
+    "replay_pred_exact": true
+  },
+  "test_3d_tps_overhead": {
+    "4096": {
+      "guard_off": {
+        "decode_tps": 41.418,
+        "ms_per_tok": 24.144,
+        "peak_vram_mb": 5446.8,
+        "guard_stats": {
+          "verify_calls": 0,
+          "healed_words_total": 0,
+          "seal_calls": 0,
+          "rollbacks": 0,
+          "last_verify_us": 0.0
+        },
+        "profile_means_ms": {
+          "gemv_ms": 17.5201,
+          "local_attn_ms": 1.7649,
+          "door3_c2_ms": 1.8685,
+          "fused_micro_ms": 1.2526,
+          "door2_flush_ms": 1.8836,
+          "holo_guard_ms": 0.0
+        }
+      },
+      "guard_on": {
+        "decode_tps": 40.629,
+        "ms_per_tok": 24.613,
+        "peak_vram_mb": 4974.6,
+        "guard_stats": {
+          "verify_calls": 203,
+          "healed_words_total": 0,
+          "seal_calls": 4,
+          "rollbacks": 0,
+          "last_verify_us": 638.0100001024402
+        },
+        "profile_means_ms": {
+          "gemv_ms": 17.5793,
+          "local_attn_ms": 1.7775,
+          "door3_c2_ms": 1.849,
+          "fused_micro_ms": 1.2758,
+          "door2_flush_ms": 1.9436,
+          "holo_guard_ms": 0.6246
+        }
+      },
+      "overhead_pct": 1.943,
+      "delta_ms_per_tok": 0.469
+    },
+    "131072": {
+      "guard_off": {
+        "decode_tps": 41.732,
+        "ms_per_tok": 23.963,
+        "peak_vram_mb": 5447.4,
+        "guard_stats": {
+          "verify_calls": 0,
+          "healed_words_total": 0,
+          "seal_calls": 0,
+          "rollbacks": 0,
+          "last_verify_us": 0.0
+        },
+        "profile_means_ms": {
+          "gemv_ms": 17.727,
+          "local_attn_ms": 1.8252,
+          "door3_c2_ms": 1.8517,
+          "fused_micro_ms": 1.23,
+          "door2_flush_ms": 1.8935,
+          "holo_guard_ms": 0.0
+        }
+      },
+      "guard_on": {
+        "decode_tps": 40.665,
+        "ms_per_tok": 24.591,
+        "peak_vram_mb": 4975.8,
+        "guard_stats": {
+          "verify_calls": 203,
+          "healed_words_total": 0,
+          "seal_calls": 4,
+          "rollbacks": 0,
+          "last_verify_us": 680.3510000281676
+        },
+        "profile_means_ms": {
+          "gemv_ms": 17.5997,
+          "local_attn_ms": 1.7794,
+          "door3_c2_ms": 1.8462,
+          "fused_micro_ms": 1.2458,
+          "door2_flush_ms": 1.9232,
+          "holo_guard_ms": 0.6307
+        }
+      },
+      "overhead_pct": 2.621,
+      "delta_ms_per_tok": 0.628
+    }
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "pg19_long_niah": [
+    {
+      "haystack": "pg19",
+      "ctx_len": 16384,
+      "prefix_tokens": 16328,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "prefix_s": 70.85357033900073,
+      "total_s": 84.88999091300138,
+      "peak_vram_mb": 6941.84375,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "947257",
+          "pred": "947257。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "962089",
+          "pred": "962089。\n\n\n\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "971077",
+          "pred": "971077。\n\n\n\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "973623",
+          "pred": "973623。\n\n\n\nChapter",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "pg19",
+      "ctx_len": 32768,
+      "prefix_tokens": 32712,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 3,
+      "per_needle_recall": 0.75,
+      "all_k_exact": false,
+      "prefix_s": 141.85132197799976,
+      "total_s": 158.48342544599655,
+      "peak_vram_mb": 6946.10107421875,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "966004",
+          "pred": "966004。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "933339",
+          "pred": "933339。\n系統",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "903301",
+          "pred": "996628。\n系統",
+          "hit": false
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "996628",
+          "pred": "996628。\n\n\n\nChapter",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    }
+  ],
+  "city_long_niah": [
+    {
+      "haystack": "city_guide",
+      "ctx_len": 16384,
+      "prefix_tokens": 16328,
+      "k_needles": 8,
+      "status": "OK",
+      "hits": 8,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "prefix_s": 72.89948327300226,
+      "total_s": 98.97040642200227,
+      "peak_vram_mb": 6952.50146484375,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "949969",
+          "pred": "949969。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.21,
+          "code": "961685",
+          "pred": "961685。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.33,
+          "code": "919354",
+          "pred": "919354。系統",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.44,
+          "code": "996620",
+          "pred": "996620。系統",
+          "hit": true
+        },
+        {
+          "key": "ECHO",
+          "depth": 0.56,
+          "code": "988743",
+          "pred": "988743。\n問題",
+          "hit": true
+        },
+        {
+          "key": "FOXTROT",
+          "depth": 0.67,
+          "code": "967418",
+          "pred": "967418。系統",
+          "hit": true
+        },
+        {
+          "key": "GOLF",
+          "depth": 0.79,
+          "code": "971032",
+          "pred": "971032。  Rey",
+          "hit": true
+        },
+        {
+          "key": "HOTEL",
+          "depth": 0.9,
+          "code": "979143",
+          "pred": "979143。系統",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "city_guide",
+      "ctx_len": 32768,
+      "prefix_tokens": 32712,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "prefix_s": 140.4699382809995,
+      "total_s": 159.24332032500024,
+      "peak_vram_mb": 6952.4765625,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "979783",
+          "pred": "979783。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "919580",
+          "pred": "919580。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "965758",
+          "pred": "965758。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "913639",
+          "pred": "913639。\n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "city_guide",
+      "ctx_len": 32768,
+      "prefix_tokens": 32712,
+      "k_needles": 8,
+      "status": "OK",
+      "hits": 8,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "prefix_s": 141.2126629580016,
+      "total_s": 175.302427472001,
+      "peak_vram_mb": 6952.4765625,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "963416",
+          "pred": "963416。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.21,
+          "code": "912508",
+          "pred": "912508。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.33,
+          "code": "927299",
+          "pred": "927299。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.44,
+          "code": "966942",
+          "pred": "966942。\n問題",
+          "hit": true
+        },
+        {
+          "key": "ECHO",
+          "depth": 0.56,
+          "code": "925736",
+          "pred": "925736。\n問題",
+          "hit": true
+        },
+        {
+          "key": "FOXTROT",
+          "depth": 0.67,
+          "code": "958082",
+          "pred": "958082。\n問題",
+          "hit": true
+        },
+        {
+          "key": "GOLF",
+          "depth": 0.79,
+          "code": "949563",
+          "pred": "949563。 \n問題",
+          "hit": true
+        },
+        {
+          "key": "HOTEL",
+          "depth": 0.9,
+          "code": "939529",
+          "pred": "939529。 \n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "city_guide",
+      "ctx_len": 65536,
+      "prefix_tokens": 65480,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 3,
+      "per_needle_recall": 0.75,
+      "all_k_exact": false,
+      "prefix_s": 289.21674674300084,
+      "total_s": 308.23561178599994,
+      "peak_vram_mb": 6952.50146484375,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "974302",
+          "pred": "915180。\n問題",
+          "hit": false
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "916386",
+          "pred": "916386。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "915180",
+          "pred": "915180。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "914364",
+          "pred": "914364。\n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "city_guide",
+      "ctx_len": 131072,
+      "prefix_tokens": 131016,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 3,
+      "per_needle_recall": 0.75,
+      "all_k_exact": false,
+      "prefix_s": 583.0930800559981,
+      "total_s": 620.2870387069997,
+      "peak_vram_mb": 6952.4765625,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "963734",
+          "pred": "963734。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "982319",
+          "pred": "957707。\n問題",
+          "hit": false
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "957707",
+          "pred": "957707。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "956329",
+          "pred": "956329。\n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    }
+  ],
+  "single_10pct": [
+    {
+      "ctx_len": 4096,
+      "depth": 0.1,
+      "passcode": "904182",
+      "pred": "904182。  Kyoto",
+      "exact_match": true,
+      "elapsed_s": 14.67541292000169,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 16384,
+      "depth": 0.1,
+      "passcode": "935619",
+      "pred": "935619。  Rey",
+      "exact_match": true,
+      "elapsed_s": 72.35488454599908,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 65536,
+      "depth": 0.1,
+      "passcode": "990215",
+      "pred": "990215。系統",
+      "exact_match": true,
+      "elapsed_s": 291.2386697689981,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 131072,
+      "depth": 0.1,
+      "passcode": "912547",
+      "pred": "912547。Tai",
+      "exact_match": true,
+      "elapsed_s": 582.0962122679994,
+      "status": "OK"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "standard": {
+    "wiki_ppl": 4.610230922698975,
+    "clean_ppl": 18.318432510276484,
+    "spikes": {
+      "200": {
+        "ppl": 3478.601300083068,
+        "finite": true,
+        "door1_triggers": 0
+      },
+      "10000": {
+        "ppl": 5414.85777245599,
+        "finite": true,
+        "door1_triggers": 0
+      },
+      "50000": {
+        "ppl": 5452.9985912634975,
+        "finite": true,
+        "door1_triggers": 0
+      }
+    }
+  },
+  "hard_clamp": {
+    "wiki_ppl": 4.615536212921143,
+    "clean_ppl": 18.313372603128606,
+    "spikes": {
+      "200": {
+        "ppl": 1938.4666585947418,
+        "finite": true,
+        "door1_triggers": 4
+      },
+      "10000": {
+        "ppl": 1945.533091879811,
+        "finite": true,
+        "door1_triggers": 4
+      },
+      "50000": {
+        "ppl": 1947.2649550629164,
+        "finite": true,
+        "door1_triggers": 4
+      }
+    }
+  },
+  "cayley_xi": {
+    "wiki_ppl": 4.615536212921143,
+    "clean_ppl": 18.313372603128606,
+    "spikes": {
+      "200": {
+        "ppl": 373.43689800095774,
+        "finite": true,
+        "door1_triggers": 4
+      },
+      "10000": {
+        "ppl": 423.68439181072165,
+        "finite": true,
+        "door1_triggers": 4
+      },
+      "50000": {
+        "ppl": 425.778524415362,
+        "finite": true,
+        "door1_triggers": 4
+      }
+    }
+  }
+}

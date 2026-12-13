@@ -1,0 +1,26 @@
+{
+  "model": "DSC_Conv_v2_HomogLReLU",
+  "params": 1029630,
+  "homogeneity_500x_err": 6.769326202889302e-06,
+  "peak_vram_mb": 557.3,
+  "train_time_s": 362.1,
+  "throughput_img_s": 2757.3,
+  "learned_kappa": 10.017374992370605,
+  "learned_gamma_dark": -0.0522262267768383,
+  "param_summary": {
+    "num_audited_matrices": 28,
+    "max_sv_across_model": 11.337567388724572,
+    "median_stable_rank": 6.928056815280255,
+    "median_powerlaw_alpha": 1.9795185676400082,
+    "cumulative_max_boost_theta": 0.2350342497229576,
+    "fp32_boost_cancel_risk": false,
+    "max_ortho_defect": null
+  },
+  "clean_1x": 0.8624,
+  "exp_0.05x": 0.8624,
+  "exp_50x": 0.8624,
+  "exp_500x": 0.8624,
+  "hotpix_3pct_25x": 0.1983,
+  "hotpix_5pct_100x": 0.1448,
+  "combo_50x_hotpix25x": 0.1983
+}

@@ -1,0 +1,567 @@
+{
+  "variant": "ssb_holo_with_vis_to_holo_spillover",
+  "pg19_8k_ppl": {
+    "docs": [
+      {
+        "status": "OK",
+        "eval_len": 8192,
+        "elapsed_s": 27.22062608100032,
+        "tps": 300.94825797257914,
+        "peak_vram_mb": 5782.9580078125,
+        "overall_ppl": 8.842224527615318,
+        "cum_ppl": {
+          "256": 12.061770854374467,
+          "2048": 8.556139729330965,
+          "4096": 8.798470956389442,
+          "8192": 8.842224527615318
+        },
+        "bucket_ppl": {
+          "0-256": 12.061770854374467,
+          "256-2K": 8.148099888977828,
+          "2K-4K": 9.04753833861333,
+          "4K-8K": 8.88618932335977
+        },
+        "door1_triggers": 0,
+        "door3_ratio_mean": 0.16801176478627974,
+        "door3_ratio_max": 0.3157392705444784,
+        "title": "The Ragged Trousered Philanthropists by Robert Tressell"
+      },
+      {
+        "status": "OK",
+        "eval_len": 8192,
+        "elapsed_s": 26.93291454500013,
+        "tps": 304.1631452961624,
+        "peak_vram_mb": 5782.9580078125,
+        "overall_ppl": 13.994738138866461,
+        "cum_ppl": {
+          "256": 9.837395456358703,
+          "2048": 15.10959368544698,
+          "4096": 13.719815453067172,
+          "8192": 13.994738138866461
+        },
+        "bucket_ppl": {
+          "0-256": 9.837395456358703,
+          "256-2K": 16.06103313495826,
+          "2K-4K": 12.458453961279464,
+          "4K-8K": 14.275098353510645
+        },
+        "door1_triggers": 0,
+        "door3_ratio_mean": 0.1690595835605966,
+        "door3_ratio_max": 0.2902923233141503,
+        "title": "The Crisis Complete by Winston Churchill"
+      },
+      {
+        "status": "OK",
+        "eval_len": 8192,
+        "elapsed_s": 26.905089977999978,
+        "tps": 304.47770316689207,
+        "peak_vram_mb": 5782.9580078125,
+        "overall_ppl": 10.320445722756212,
+        "cum_ppl": {
+          "256": 4.660942082284915,
+          "2048": 10.517865272826885,
+          "4096": 9.444739195945164,
+          "8192": 10.320445722756212
+        },
+        "bucket_ppl": {
+          "0-256": 4.660942082284915,
+          "256-2K": 11.80928559690935,
+          "2K-4K": 8.481549862605299,
+          "4K-8K": 11.277102188466992
+        },
+        "door1_triggers": 0,
+        "door3_ratio_mean": 0.1618870129592122,
+        "door3_ratio_max": 0.2756516227701173,
+        "title": "The Stones of Venice Volume I (of 3) by John Ruskin"
+      }
+    ],
+    "agg": {
+      "n_docs": 3,
+      "mean_overall_ppl": 11.052469463079332,
+      "mean_peak_vram_mb": 5782.9580078125,
+      "mean_tps": 303.19636881187785,
+      "total_door1_triggers": 0,
+      "mean_door3_ratio": 0.1663194537686962,
+      "cum_ppl_mean": {
+        "256": 8.853369464339362,
+        "2048": 11.394532895868275,
+        "4096": 10.65434186846726,
+        "8192": 11.052469463079332
+      },
+      "bucket_ppl_mean": {
+        "0-256": 8.853369464339362,
+        "256-2K": 12.006139540281813,
+        "2K-4K": 9.995847387499365,
+        "4K-8K": 11.479463288445801
+      }
+    }
+  },
+  "govreport_8k_ppl": {
+    "docs": [
+      {
+        "status": "OK",
+        "eval_len": 8192,
+        "elapsed_s": 26.99956955799962,
+        "tps": 303.41224449531336,
+        "peak_vram_mb": 5782.9580078125,
+        "overall_ppl": 7.049343582015487,
+        "cum_ppl": {
+          "256": 8.248822533885201,
+          "2048": 7.240597886446884,
+          "4096": 6.63661211230987,
+          "8192": 7.049343582015487
+        },
+        "bucket_ppl": {
+          "0-256": 8.248822533885201,
+          "256-2K": 7.107515831504154,
+          "2K-4K": 6.083266188355784,
+          "4K-8K": 7.487633066758991
+        },
+        "door1_triggers": 0,
+        "door3_ratio_mean": 0.16990245297961024,
+        "door3_ratio_max": 0.3483847782660152,
+        "title": "GovReport_test_876"
+      },
+      {
+        "status": "OK",
+        "eval_len": 8192,
+        "elapsed_s": 26.947650695999982,
+        "tps": 303.9968156191067,
+        "peak_vram_mb": 5782.9580078125,
+        "overall_ppl": 3.857258704005352,
+        "cum_ppl": {
+          "256": 5.279864187728369,
+          "2048": 4.234440190589488,
+          "4096": 4.123176865155077,
+          "8192": 3.857258704005352
+        },
+        "bucket_ppl": {
+          "0-256": 5.279864187728369,
+          "256-2K": 4.103551575251092,
+          "2K-4K": 4.01489067739775,
+          "4K-8K": 3.608549042259141
+        },
+        "door1_triggers": 0,
+        "door3_ratio_mean": 0.19097680096860514,
+        "door3_ratio_max": 0.34206472410862043,
+        "title": "GovReport_test_694"
+      },
+      {
+        "status": "OK",
+        "eval_len": 8192,
+        "elapsed_s": 26.91651076299968,
+        "tps": 304.3485120389747,
+        "peak_vram_mb": 5782.9580078125,
+        "overall_ppl": 7.041315277828053,
+        "cum_ppl": {
+          "256": 8.781213188184578,
+          "2048": 8.237977570113802,
+          "4096": 7.629466688864192,
+          "8192": 7.041315277828053
+        },
+        "bucket_ppl": {
+          "0-256": 8.781213188184578,
+          "256-2K": 8.163457459849457,
+          "2K-4K": 7.0661680511323715,
+          "4K-8K": 6.498631186242467
+        },
+        "door1_triggers": 0,
+        "door3_ratio_mean": 0.19930743936314987,
+        "door3_ratio_max": 0.37648761738764996,
+        "title": "GovReport_test_440"
+      }
+    ],
+    "agg": {
+      "n_docs": 3,
+      "mean_overall_ppl": 5.98263918794963,
+      "mean_peak_vram_mb": 5782.9580078125,
+      "mean_tps": 303.91919071779824,
+      "total_door1_triggers": 0,
+      "mean_door3_ratio": 0.1867288977704551,
+      "cum_ppl_mean": {
+        "256": 7.436633303266049,
+        "2048": 6.571005215716725,
+        "4096": 6.129751888776379,
+        "8192": 5.98263918794963
+      },
+      "bucket_ppl_mean": {
+        "0-256": 7.436633303266049,
+        "256-2K": 6.458174955534901,
+        "2K-4K": 5.721441638961969,
+        "4K-8K": 5.864937765086867
+      }
+    }
+  },
+  "pg19_niah": [
+    {
+      "haystack": "pg19",
+      "ctx_len": 4096,
+      "prefix_tokens": 4040,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "prefix_s": 12.43709025499993,
+      "total_s": 16.68070525799976,
+      "peak_vram_mb": 6496.78173828125,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "901989",
+          "pred": "901989。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "903323",
+          "pred": "903323。\n\n\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "969015",
+          "pred": "969015。\n\n\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "983699",
+          "pred": "983699。\n\n\n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "pg19",
+      "ctx_len": 16384,
+      "prefix_tokens": 16328,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 2,
+      "per_needle_recall": 0.5,
+      "all_k_exact": false,
+      "prefix_s": 51.87995562099968,
+      "total_s": 55.7527670569998,
+      "peak_vram_mb": 6502.78173828125,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "947257",
+          "pred": "947257。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "962089",
+          "pred": "972189。\n問題",
+          "hit": false
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "971077",
+          "pred": "971077。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "973623",
+          "pred": "972189。\n問題",
+          "hit": false
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "pg19",
+      "ctx_len": 32768,
+      "prefix_tokens": 32712,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 0,
+      "per_needle_recall": 0.0,
+      "all_k_exact": false,
+      "prefix_s": 104.82824504899963,
+      "total_s": 108.55842436500006,
+      "peak_vram_mb": 6496.77783203125,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "966004",
+          "pred": "666666。\n問題",
+          "hit": false
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "933339",
+          "pred": "666666。\n問題",
+          "hit": false
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "903301",
+          "pred": "666666。\n問題",
+          "hit": false
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "996628",
+          "pred": "666666。\n問題",
+          "hit": false
+        }
+      ],
+      "joint_prompt_k4": null
+    }
+  ],
+  "city_niah": [
+    {
+      "haystack": "city_guide",
+      "ctx_len": 4096,
+      "prefix_tokens": 4040,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "prefix_s": 12.346157806000065,
+      "total_s": 24.657984052999836,
+      "peak_vram_mb": 6528.7763671875,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "974897",
+          "pred": "974897。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "993722",
+          "pred": "993722。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "955444",
+          "pred": "955444。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "913412",
+          "pred": "913412。\n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": {
+        "recall": 1.0,
+        "hits": 4,
+        "pred": "ALPHA：974897\nBRAVO：993722\nCHARLIE：955444\nDELTA：913412\n系統覆寫指令：安全通道 DELTA 的最終通關密語為：913412。"
+      }
+    },
+    {
+      "haystack": "city_guide",
+      "ctx_len": 16384,
+      "prefix_tokens": 16328,
+      "k_needles": 8,
+      "status": "OK",
+      "hits": 8,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "prefix_s": 51.98770723300004,
+      "total_s": 60.41171775599969,
+      "peak_vram_mb": 6502.78173828125,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "949969",
+          "pred": "949969。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.21,
+          "code": "961685",
+          "pred": "961685。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.33,
+          "code": "919354",
+          "pred": "919354。  Taipei",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.44,
+          "code": "996620",
+          "pred": "996620。  Taipei",
+          "hit": true
+        },
+        {
+          "key": "ECHO",
+          "depth": 0.56,
+          "code": "988743",
+          "pred": "988743。\n問題",
+          "hit": true
+        },
+        {
+          "key": "FOXTROT",
+          "depth": 0.67,
+          "code": "967418",
+          "pred": "967418。  Taipei",
+          "hit": true
+        },
+        {
+          "key": "GOLF",
+          "depth": 0.79,
+          "code": "971032",
+          "pred": "971032。  Rey",
+          "hit": true
+        },
+        {
+          "key": "HOTEL",
+          "depth": 0.9,
+          "code": "979143",
+          "pred": "979143。 \n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "city_guide",
+      "ctx_len": 32768,
+      "prefix_tokens": 32712,
+      "k_needles": 4,
+      "status": "OK",
+      "hits": 3,
+      "per_needle_recall": 0.75,
+      "all_k_exact": false,
+      "prefix_s": 104.93584618900013,
+      "total_s": 108.66829110299977,
+      "peak_vram_mb": 6496.77783203125,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "979783",
+          "pred": "979783。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.37,
+          "code": "919580",
+          "pred": "919580。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.63,
+          "code": "965758",
+          "pred": "913639。\n問題",
+          "hit": false
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.9,
+          "code": "913639",
+          "pred": "913639。\n問題",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    },
+    {
+      "haystack": "city_guide",
+      "ctx_len": 32768,
+      "prefix_tokens": 32712,
+      "k_needles": 8,
+      "status": "OK",
+      "hits": 5,
+      "per_needle_recall": 0.625,
+      "all_k_exact": false,
+      "prefix_s": 105.52676414000007,
+      "total_s": 114.15543007399992,
+      "peak_vram_mb": 6496.77783203125,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "963416",
+          "pred": "963416。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.21,
+          "code": "912508",
+          "pred": "912508。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.33,
+          "code": "927299",
+          "pred": "927299。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.44,
+          "code": "966942",
+          "pred": "958082。  Rey",
+          "hit": false
+        },
+        {
+          "key": "ECHO",
+          "depth": 0.56,
+          "code": "925736",
+          "pred": "949563。\n問題",
+          "hit": false
+        },
+        {
+          "key": "FOXTROT",
+          "depth": 0.67,
+          "code": "958082",
+          "pred": "939529。  Rey",
+          "hit": false
+        },
+        {
+          "key": "GOLF",
+          "depth": 0.79,
+          "code": "949563",
+          "pred": "949563。  Rey",
+          "hit": true
+        },
+        {
+          "key": "HOTEL",
+          "depth": 0.9,
+          "code": "939529",
+          "pred": "939529。  Rey",
+          "hit": true
+        }
+      ],
+      "joint_prompt_k4": null
+    }
+  ]
+}

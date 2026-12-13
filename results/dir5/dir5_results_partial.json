@@ -1,0 +1,218 @@
+{
+  "pre_ppl": {
+    "clean_ce": 3.0066869457562766,
+    "clean_ppl": 20.220297886549346,
+    "spike_200x_ppl": 2404.886086926317,
+    "door1_spike_triggers": 4
+  },
+  "pre_niah_4k_acc": 0.0,
+  "post_ppl": {
+    "clean_ce": 3.0066869457562766,
+    "clean_ppl": 20.220297886549346,
+    "spike_200x_ppl": 2404.886086926317,
+    "door1_spike_triggers": 4
+  },
+  "post_niah_grid": [
+    {
+      "ctx_len": 4096,
+      "depth": 0.1,
+      "passcode": "904182",
+      "pred": "904182182",
+      "exact_match": true,
+      "elapsed_s": 16.774895559996367,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 4096,
+      "depth": 0.5,
+      "passcode": "917365",
+      "pred": "917365365",
+      "exact_match": true,
+      "elapsed_s": 16.837901106569916,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 4096,
+      "depth": 0.9,
+      "passcode": "928471",
+      "pred": "928471472",
+      "exact_match": true,
+      "elapsed_s": 16.535774302203208,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 16384,
+      "depth": 0.1,
+      "passcode": "935619",
+      "pred": "935619619",
+      "exact_match": true,
+      "elapsed_s": 60.71061620302498,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 16384,
+      "depth": 0.5,
+      "passcode": "941287",
+      "pred": "941287187",
+      "exact_match": true,
+      "elapsed_s": 61.4366369349882,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 16384,
+      "depth": 0.9,
+      "passcode": "956034",
+      "pred": "956034034",
+      "exact_match": true,
+      "elapsed_s": 61.02802030695602,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 32768,
+      "depth": 0.1,
+      "passcode": "962841",
+      "pred": "962141(963",
+      "exact_match": false,
+      "elapsed_s": 121.15418790187687,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 32768,
+      "depth": 0.5,
+      "passcode": "974509",
+      "pred": "974509509",
+      "exact_match": true,
+      "elapsed_s": 119.13549919892102,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 32768,
+      "depth": 0.9,
+      "passcode": "981376",
+      "pred": "981376。 foliage",
+      "exact_match": true,
+      "elapsed_s": 121.65265225665644,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 65536,
+      "depth": 0.1,
+      "passcode": "990215",
+      "pred": "379291752",
+      "exact_match": false,
+      "elapsed_s": 236.77407610416412,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 65536,
+      "depth": 0.5,
+      "passcode": "993482",
+      "pred": "993482。 (",
+      "exact_match": true,
+      "elapsed_s": 239.38198031065986,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 65536,
+      "depth": 0.9,
+      "passcode": "998104",
+      "pred": "998104。京都",
+      "exact_match": true,
+      "elapsed_s": 239.11925822403282,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 131072,
+      "depth": 0.1,
+      "passcode": "912547",
+      "pred": "642492991",
+      "exact_match": false,
+      "elapsed_s": 472.73679451225325,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 131072,
+      "depth": 0.5,
+      "passcode": "946820",
+      "pred": "946020。\n Line",
+      "exact_match": false,
+      "elapsed_s": 474.83956850506365,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 131072,
+      "depth": 0.9,
+      "passcode": "987312",
+      "pred": "987312.312",
+      "exact_match": true,
+      "elapsed_s": 473.98635427607223,
+      "status": "OK"
+    }
+  ],
+  "dsc_kpis": [
+    {
+      "ctx_len": 512,
+      "status": "OK",
+      "prefill_tps": 278.81739076892177,
+      "decode_tps": 0.9990667276393604,
+      "peak_vram_mb": 4938.20458984375,
+      "prefill_s": 1.8363273488357663
+    },
+    {
+      "ctx_len": 2048,
+      "status": "OK",
+      "prefill_tps": 281.1258629731562,
+      "decode_tps": 1.0032201169662602,
+      "peak_vram_mb": 5133.01025390625,
+      "prefill_s": 7.284993199631572
+    },
+    {
+      "ctx_len": 4096,
+      "status": "OK",
+      "prefill_tps": 276.3720088901162,
+      "decode_tps": 0.9393818378100712,
+      "peak_vram_mb": 5133.02587890625,
+      "prefill_s": 14.820603636559099
+    },
+    {
+      "ctx_len": 8192,
+      "status": "OK",
+      "prefill_tps": 277.62184354619717,
+      "decode_tps": 0.9220078982419091,
+      "peak_vram_mb": 5133.55712890625,
+      "prefill_s": 29.50776457414031
+    },
+    {
+      "ctx_len": 16384,
+      "status": "OK",
+      "prefill_tps": 276.41181540213273,
+      "decode_tps": 0.9550450119617805,
+      "peak_vram_mb": 5133.61962890625,
+      "prefill_s": 59.27387718996033
+    },
+    {
+      "ctx_len": 32768,
+      "status": "OK",
+      "prefill_tps": 278.96741674256225,
+      "decode_tps": 0.9233678095192566,
+      "peak_vram_mb": 5136.24462890625,
+      "prefill_s": 117.46174654597417
+    },
+    {
+      "ctx_len": 65536,
+      "status": "OK",
+      "prefill_tps": 279.0902937226575,
+      "decode_tps": 0.941438660601972,
+      "peak_vram_mb": 5136.49462890625,
+      "prefill_s": 234.8200617292896
+    },
+    {
+      "ctx_len": 131072,
+      "status": "OK",
+      "prefill_tps": 278.96335096137113,
+      "decode_tps": 1.0133074084883527,
+      "peak_vram_mb": 5136.99462890625,
+      "prefill_s": 469.85383401904255
+    }
+  ]
+}

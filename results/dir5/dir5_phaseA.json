@@ -1,0 +1,114 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce GTX 1080 Ti",
+    "compute_dtype": "torch.float16"
+  },
+  "sanity": {
+    "prompt": "The capital of France is",
+    "generated": " a city of romance, art, and history. Paris,",
+    "ppl": 4.6084530280553935,
+    "finite": true,
+    "max_abs_logit": 25.609375,
+    "passed": true
+  },
+  "ppl": {
+    "clean_ce": 2.9075397849082947,
+    "clean_ppl": 18.311692402332508,
+    "spike_200x_ppl": 2735.226472567268,
+    "door1_spike_triggers": 0
+  },
+  "niah_4k": [
+    {
+      "ctx_len": 4096,
+      "depth": 0.1,
+      "passcode": "914283",
+      "pred": "914283。  Taipei",
+      "exact_match": true,
+      "elapsed_s": 34.270768019836396,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 4096,
+      "depth": 0.5,
+      "passcode": "948102",
+      "pred": "948102。  Rey",
+      "exact_match": true,
+      "elapsed_s": 34.2475443999283,
+      "status": "OK"
+    },
+    {
+      "ctx_len": 4096,
+      "depth": 0.9,
+      "passcode": "973615",
+      "pred": "973615。  Singapore",
+      "exact_match": true,
+      "elapsed_s": 34.21950458036736,
+      "status": "OK"
+    }
+  ],
+  "niah_4k_acc": 1.0,
+  "gen_en": " \nDual-Sector neural memory is a type of artificial neural network that uses two separate sectors or layers to store and retrieve information. This approach allows for efficient storage and retrieval of data, while also enabling",
+  "gen_zh": "台北是台灣的首都，擁有豐富的歷史文化資產，同時也是亞洲最具活力和創造力的城市之一。台北的氣",
+  "kpis": [
+    {
+      "ctx_len": 512,
+      "status": "OK",
+      "prefill_tps": 270.55213249809685,
+      "decode_tps": 1.0500069731384039,
+      "peak_vram_mb": 4874.3828125,
+      "prefill_s": 1.8924264069646597
+    },
+    {
+      "ctx_len": 2048,
+      "status": "OK",
+      "prefill_tps": 209.59639707958263,
+      "decode_tps": 0.8932274462426858,
+      "peak_vram_mb": 5246.2265625,
+      "prefill_s": 9.77116032782942
+    },
+    {
+      "ctx_len": 4096,
+      "status": "OK",
+      "prefill_tps": 141.77519527885025,
+      "decode_tps": 0.7473989391573196,
+      "peak_vram_mb": 5758.2421875,
+      "prefill_s": 28.890808381140232
+    },
+    {
+      "ctx_len": 8192,
+      "status": "OK",
+      "prefill_tps": 88.57960590457174,
+      "decode_tps": 0.5602262652094723,
+      "peak_vram_mb": 6959.44970703125,
+      "prefill_s": 92.48178422497585
+    },
+    {
+      "ctx_len": 16384,
+      "status": "OOM_11GB",
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": 13138.88720703125
+    },
+    {
+      "ctx_len": 32768,
+      "status": "OOM_11GB",
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": 21330.88720703125
+    },
+    {
+      "ctx_len": 65536,
+      "status": "OOM_11GB",
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": 37714.88720703125
+    },
+    {
+      "ctx_len": 131072,
+      "status": "OOM_11GB",
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": 70482.88720703125
+    }
+  ]
+}

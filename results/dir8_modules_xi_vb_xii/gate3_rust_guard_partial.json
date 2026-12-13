@@ -1,0 +1,208 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "test_3a_rust_microbench": {
+    "iters": 1000,
+    "cayley_compactify_u128_us": 0.487,
+    "execute_step_us": 3.251,
+    "self_rollback_step_us": 2.926,
+    "bidirectional_self_heal_clean_us": 0.216,
+    "bidirectional_self_heal_3fault_us": 0.982,
+    "kernel_rollback_bit_exact": true,
+    "batch_32layer_verify_clean_us": 12.102,
+    "batch_32layer_heal_64words_us": 61.517,
+    "page_guard_healed_words": 64,
+    "page_guard_max_abs_diff": 0.0,
+    "page_guard_u16_bit_exact": true
+  },
+  "test_3b_tamper_heal_city_4k_k4": {
+    "prefix_len": 4040,
+    "clean": {
+      "hits": 4,
+      "recall": 1.0,
+      "details": [
+        {
+          "key": "ALPHA",
+          "code": "974897",
+          "pred": "974897。\n問題",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "code": "993722",
+          "pred": "993722。\n問題",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "code": "955444",
+          "pred": "955444。\n問題",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "code": "913412",
+          "pred": "913412。\n問題",
+          "hit": true
+        }
+      ]
+    },
+    "tamper_65504": {
+      "corrupted_scalars": 192,
+      "unhealed": {
+        "hits": 0,
+        "recall": 0.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "!!znikutow",
+            "hit": false
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "znikutow",
+            "hit": false
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "ertino Teh",
+            "hit": false
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "znikutow",
+            "hit": false
+          }
+        ]
+      },
+      "healed_u64_words": 64,
+      "max_abs_diff": 0.0,
+      "u16_bit_exact": true,
+      "post_heal": {
+        "hits": 4,
+        "recall": 1.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "974897。\n問題",
+            "hit": true
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "993722。\n問題",
+            "hit": true
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "955444。\n問題",
+            "hit": true
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "913412。\n問題",
+            "hit": true
+          }
+        ]
+      }
+    },
+    "tamper_nan": {
+      "corrupted_scalars": 192,
+      "unhealed": {
+        "hits": 4,
+        "recall": 1.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "974897。\n問題",
+            "hit": true
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "993722。\n問題",
+            "hit": true
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "955444。\n問題",
+            "hit": true
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "913412。\n問題",
+            "hit": true
+          }
+        ]
+      },
+      "healed_u64_words": 64,
+      "heal_latency_us": 2622.11,
+      "max_abs_diff": 0.0,
+      "u16_bit_exact": true,
+      "post_heal": {
+        "hits": 4,
+        "recall": 1.0,
+        "details": [
+          {
+            "key": "ALPHA",
+            "code": "974897",
+            "pred": "974897。\n問題",
+            "hit": true
+          },
+          {
+            "key": "BRAVO",
+            "code": "993722",
+            "pred": "993722。\n問題",
+            "hit": true
+          },
+          {
+            "key": "CHARLIE",
+            "code": "955444",
+            "pred": "955444。\n問題",
+            "hit": true
+          },
+          {
+            "key": "DELTA",
+            "code": "913412",
+            "pred": "913412。\n問題",
+            "hit": true
+          }
+        ]
+      }
+    }
+  },
+  "test_3c_branching_rollback_16k": {
+    "prefix_len": 16328,
+    "branch_a": {
+      "key": "ALPHA",
+      "code": "981670",
+      "pred": "981670。\n問題",
+      "hit": true,
+      "rewound_steps": 35,
+      "rollback_us": 1376.87,
+      "pos_after_rb": 16328,
+      "kernel_step": 0
+    },
+    "branch_b": {
+      "key": "BRAVO",
+      "code": "909995",
+      "pred": "909995。\n問題",
+      "hit": true,
+      "rewound_steps": 37,
+      "rollback_us": 1615.47,
+      "pos_after_rb": 16328,
+      "kernel_step": 0
+    },
+    "replay_max_logits_diff": 0.0,
+    "replay_pred_exact": true
+  }
+}

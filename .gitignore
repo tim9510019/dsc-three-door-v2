@@ -1,0 +1,30 @@
+# Model weights, checkpoints & dataset caches
+data/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.gguf
+*.ckpt
+
+# Compiled native, CUDA & Rust build artifacts (auto-rebuilt from source on first import)
+*.so
+*.dylib
+*.dll
+*.cubin
+*.o
+_build/
+target/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+colab-cli/
+*.egg-info/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
