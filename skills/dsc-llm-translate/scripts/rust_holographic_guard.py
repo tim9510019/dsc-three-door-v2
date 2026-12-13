@@ -32,15 +32,20 @@ _LIB_SINGLETON: Optional[ctypes.CDLL] = None
 
 
 def _find_rustc() -> str:
-    for candidate in (
+    repo_root = _SCRIPT_DIR.parents[2]
+    cargo_home = os.environ.get("CARGO_HOME", "")
+    candidates = [
         shutil.which("rustc"),
+        os.path.join(cargo_home, "bin", "rustc") if cargo_home else "",
+        str(repo_root / ".venv" / "rust" / "cargo" / "bin" / "rustc"),
         "/root/.cargo/bin/rustc",
         os.path.expanduser("~/.cargo/bin/rustc"),
         "/usr/bin/rustc",
-    ):
+    ]
+    for candidate in candidates:
         if candidate and os.path.isfile(candidate) and os.access(candidate, os.X_OK):
             return candidate
-    raise RuntimeError("rustc not found in PATH or ~/.cargo/bin")
+    raise RuntimeError("rustc not found in PATH, CARGO_HOME, .venv/rust, or ~/.cargo/bin")
 
 
 def compile_rust_library(force: bool = False) -> Path:
@@ -49,8 +54,13 @@ def compile_rust_library(force: bool = False) -> Path:
             return _SO_PATH
     rustc = _find_rustc()
     _RUST_DIR.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    repo_rust = _SCRIPT_DIR.parents[2] / ".venv" / "rust"
+    if str(repo_rust) in rustc:
+        env.setdefault("RUSTUP_HOME", str(repo_rust / "rustup"))
+        env.setdefault("CARGO_HOME", str(repo_rust / "cargo"))
     cmd = [rustc, "-O", "--crate-type", "cdylib", str(_RS_PATH), "-o", str(_SO_PATH)]
-    subprocess.check_call(cmd)
+    subprocess.check_call(cmd, env=env)
     return _SO_PATH
 
 
@@ -118,20 +128,30 @@ def load_rust_lib() -> ctypes.CDLL:
     return lib
 
 
-def pack_fp16_to_u64_48bit(arr_f16: np.ndarray) -> np.ndarray:
-    """Losslessly pack 3*K float16 values into K uint64 words (< 2^48 < 2^61-1)."""
-    u16 = np.ascontiguousarray(arr_f16, dtype=np.float16).view(np.uint16).reshape(-1, 3).astype(np.uint64)
+def pack_u16_to_u64_48bit(arr_u16: np.ndarray) -> np.ndarray:
+    """Losslessly pack 3*K raw uint16 words (FP16 or BF16 bit-patterns) into K uint64 words (< 2^48 < 2^61-1)."""
+    u16 = np.ascontiguousarray(arr_u16, dtype=np.uint16).reshape(-1, 3).astype(np.uint64)
     return u16[:, 0] | (u16[:, 1] << 16) | (u16[:, 2] << 32)
 
 
-def unpack_u64_48bit_to_fp16(words_u64: np.ndarray) -> np.ndarray:
-    """Losslessly unpack K uint64 48-bit words back into 3*K float16 values."""
+def unpack_u64_48bit_to_u16(words_u64: np.ndarray) -> np.ndarray:
+    """Losslessly unpack K uint64 48-bit words back into 3*K uint16 words."""
     w = np.ascontiguousarray(words_u64, dtype=np.uint64).reshape(-1)
     u16 = np.empty((w.shape[0], 3), dtype=np.uint16)
     u16[:, 0] = (w & 0xFFFF).astype(np.uint16)
     u16[:, 1] = ((w >> 16) & 0xFFFF).astype(np.uint16)
     u16[:, 2] = ((w >> 32) & 0xFFFF).astype(np.uint16)
-    return u16.reshape(-1).view(np.float16)
+    return u16.reshape(-1)
+
+
+def pack_fp16_to_u64_48bit(arr_f16: np.ndarray) -> np.ndarray:
+    """Losslessly pack 3*K float16 values into K uint64 words (< 2^48 < 2^61-1)."""
+    return pack_u16_to_u64_48bit(np.ascontiguousarray(arr_f16, dtype=np.float16).view(np.uint16))
+
+
+def unpack_u64_48bit_to_fp16(words_u64: np.ndarray) -> np.ndarray:
+    """Losslessly unpack K uint64 48-bit words back into 3*K float16 values."""
+    return unpack_u64_48bit_to_u16(words_u64).view(np.float16)
 
 
 class RustHolographicKernel:
@@ -239,10 +259,10 @@ class RustC2PageGuard:
                     lib.rust_page_guard_free(p)
             self._ptrs = []
 
-    def seal_fp16_pages(self, pages_f16: np.ndarray) -> None:
-        """pages_f16 shape: [num_layers, 3 * words_per_page] float16."""
-        assert pages_f16.shape == (self.num_layers, self.fp16_per_page), pages_f16.shape
-        u16 = np.ascontiguousarray(pages_f16, dtype=np.float16).view(np.uint16).reshape(
+    def seal_u16_pages(self, pages_u16: np.ndarray) -> None:
+        """pages_u16 shape: [num_layers, 3 * words_per_page] uint16 (FP16 or BF16 raw bits)."""
+        assert pages_u16.shape == (self.num_layers, self.fp16_per_page), pages_u16.shape
+        u16 = np.ascontiguousarray(pages_u16, dtype=np.uint16).reshape(
             self.num_layers, self.words_per_page, 3
         ).astype(np.uint64)
         np.bitwise_or(u16[:, :, 0], np.left_shift(u16[:, :, 1], 16), out=self._u64_buf)
@@ -257,15 +277,16 @@ class RustC2PageGuard:
             raise RuntimeError(f"rust_batch_page_guard_seal_u64 failed with {rc}")
         self.sealed = True
 
-    def verify_and_heal_fp16_pages(self, pages_f16: np.ndarray) -> Tuple[int, np.ndarray, np.ndarray]:
+    def verify_and_heal_u16_pages(self, pages_u16: np.ndarray) -> Tuple[int, np.ndarray, np.ndarray]:
         """
-        Verify and bit-exact heal pages_f16 in-place if <= 2 u64 words per page corrupted.
-        Returns: (total_healed_count, healed_pages_f16, per_page_status)
+        Verify and bit-exact heal pages_u16 in-place if <= 2 u64 words per page corrupted.
+        Works identically for FP16 and BF16 via raw uint16 bit-patterns.
+        Returns: (total_healed_count, healed_pages_u16, per_page_status)
         """
         if not self.sealed:
-            return 0, pages_f16, np.zeros(self.num_layers, dtype=np.int32)
-        assert pages_f16.shape == (self.num_layers, self.fp16_per_page), pages_f16.shape
-        u16 = np.ascontiguousarray(pages_f16, dtype=np.float16).view(np.uint16).reshape(
+            return 0, pages_u16, np.zeros(self.num_layers, dtype=np.int32)
+        assert pages_u16.shape == (self.num_layers, self.fp16_per_page), pages_u16.shape
+        u16 = np.ascontiguousarray(pages_u16, dtype=np.uint16).reshape(
             self.num_layers, self.words_per_page, 3
         ).astype(np.uint64)
         np.bitwise_or(u16[:, :, 0], np.left_shift(u16[:, :, 1], 16), out=self._u64_buf)
@@ -284,9 +305,25 @@ class RustC2PageGuard:
             out_u16[:, :, 0] = (self._u64_buf & 0xFFFF).astype(np.uint16)
             out_u16[:, :, 1] = ((self._u64_buf >> 16) & 0xFFFF).astype(np.uint16)
             out_u16[:, :, 2] = ((self._u64_buf >> 32) & 0xFFFF).astype(np.uint16)
-            healed = out_u16.reshape(self.num_layers, self.fp16_per_page).view(np.float16)
+            healed = out_u16.reshape(self.num_layers, self.fp16_per_page)
             return int(rc), healed, self._status_buf.copy()
-        return 0, pages_f16, self._status_buf.copy()
+        return 0, pages_u16, self._status_buf.copy()
+
+    def seal_fp16_pages(self, pages_f16: np.ndarray) -> None:
+        """pages_f16 shape: [num_layers, 3 * words_per_page] float16."""
+        self.seal_u16_pages(np.ascontiguousarray(pages_f16, dtype=np.float16).view(np.uint16))
+
+    def verify_and_heal_fp16_pages(self, pages_f16: np.ndarray) -> Tuple[int, np.ndarray, np.ndarray]:
+        """
+        Verify and bit-exact heal pages_f16 in-place if <= 2 u64 words per page corrupted.
+        Returns: (total_healed_count, healed_pages_f16, per_page_status)
+        """
+        rc, healed_u16, st = self.verify_and_heal_u16_pages(
+            np.ascontiguousarray(pages_f16, dtype=np.float16).view(np.uint16)
+        )
+        if rc > 0:
+            return rc, healed_u16.view(np.float16), st
+        return 0, pages_f16, st
 
 
 def run_standalone_microbenchmark(iters: int = 1000) -> dict:

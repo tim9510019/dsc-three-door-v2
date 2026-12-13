@@ -1,8 +1,9 @@
-# Dual-Sector Super-Conservation (DSC) & Ideal Three-Door V2
+# Dual-Sector Super-Conservation (DSC) & Ideal Three-Door V2 / V2.5
 
-本倉庫收錄 **對偶破缺超守恆（Dual-Sector Super-Conservation, DSC）** 與 **理想三門架構（Ideal Three-Door V2，Directions 1–9）** 之完整原始碼（Python / CUDA SM 6.1 / C++ Driver API / Native Rust C-ABI）、8 套模組化研究 Skills（含 `.agents/skills.json` 自動註冊設定），以及全部實驗報告、量化指標 JSON 與圖表。
+本倉庫收錄 **對偶破缺超守恆（Dual-Sector Super-Conservation, DSC）** 與 **理想三門架構（Ideal Three-Door V2 / V2.5，Directions 1–10d）** 之完整原始碼（Python / Triton SM 12.0 / CUDA SM 6.1 / C++ Driver API / Native Rust C-ABI）、8 套模組化研究 Skills（含 `.agents/skills.json` 自動註冊設定），以及全部實驗報告、量化指標 JSON 與圖表：
 
-所有 LLM 8B 實驗均在 **AMD Ryzen 9 9950X3D（WSL2 Linux, 111 GB RAM）+ NVIDIA GTX 1080 Ti（11,264 MiB VRAM, WDDM 安全上限 8,500 MB）** 硬體包絡下，以 `Meta-Llama-3.1-8B-Instruct-4bit` 免訓練零樣本（0-step Zero-Awakening）代數轉換完成驗證。
+- **LLM（Dir 1–9）**：在 **AMD Ryzen 9 9950X3D + NVIDIA GTX 1080 Ti（11,264 MiB VRAM, WDDM 安全上限 8,500 MB）** 下，將 `Meta-Llama-3.1-8B-Instruct-4bit` 以零訓練代數轉換驗證至 128K。
+- **VLM（Dir 10–10d）**：在單卡 **NVIDIA RTX PRO 6000 Blackwell Workstation Edition（96 GB VRAM, SM 12.0）** 下，將 **`Qwen/Qwen3-VL-8B-Instruct`（Native BF16）** 零訓練轉換為 **統一 2D/3D 時空三門 V2.5 + Blackwell Triton/CUDA-Graph 極速引擎**，於 `256K`（`1,900` 幀影片 / `198` 頁長 PDF）保持常數 VRAM 與高速解碼。
 
 ---
 
@@ -20,17 +21,22 @@
 │   ├── dsc-parameter-audit/         # SVD 頻譜、HTSR α、正交偏離與梯度健康度
 │   ├── dsc-benchmark-suite/         # Dir 1–3 極值壓力、CNN、Transformer 基準
 │   ├── dsc-deep-dive-report/        # 紅/黃/綠失敗模式診斷報告產生器
-│   ├── dsc-llm-translate/           # Dir 4–9 8B 零樣本轉換、CUDA GEMV、Rust Guard 與 V2 引擎
+│   ├── dsc-llm-translate/           # Dir 4–10d 8B LLM/VLM 零樣本轉換、CUDA/Triton、Rust Guard 與 V2/V2.5 引擎
 │   │   └── scripts/
-│   │       ├── three_door_dsc_engine.py          # Ideal Three-Door V2 核心引擎
-│   │       ├── c3_cold_archive.py                # 每 KV-head 100% 守恆 CPU INT8 冷記憶庫 C3
+│   │       ├── three_door_dsc_engine.py          # Ideal Three-Door V2 核心引擎 (LLM)
+│   │       ├── c3_cold_archive.py                # 每 KV-head 100% 守恆 CPU INT8 冷記憶庫 C3 (LLM)
+│   │       ├── three_door_qwen3_vl.py            # Qwen3-VL-8B 零訓練 2D/3D 時空三門 V2.5 核心適配器
+│   │       ├── st_c3_archive.py                  # 1D/2D/3D 統一結構化 CPU INT8 冷記憶庫 C3
+│   │       ├── sm120_triton_ops.py               # Blackwell SM 12.0 Triton 3.6.0 融合算子
+│   │       ├── sm120_fast_decode.py              # 單 36 層 CUDA-Graph T=1 極速解碼引擎
+│   │       ├── synthetic_vlm_bench_gen.py        # 2D 文件 / 3D 影片合成 Multi-NIAH 基準生成器
 │   │       ├── memory_guard.py                   # WSL2 WDDM 顯存與物理 RAM 防爆守衛
 │   │       ├── w4a16_cuda_ops.py                 # 批次 8-Stripe Rolling-ECC 與 C++ Decode Session
 │   │       ├── w4a16_cuda_kernels/               # SM 6.1 W4A16 Fused GEMV (.cu) & C++ Runner (.cpp)
 │   │       ├── rust_holographic_guard/           # GF(2^61-1) Mersenne 雙向自癒內核 (.rs)
-│   │       └── run_dir*_*.py                     # Dir 4–9 完整重現基準腳本
+│   │       └── run_dir*_*.py                     # Dir 4–10d 完整重現基準腳本
 │   └── colab-cli/                   # Google Colab CLI 操作指南 Skill
-├── results/                         # Dir 1–9 與多尺度尖峰研究全部報告、JSON 與 PNG 圖表
+├── results/                         # Dir 1–10d 與多尺度尖峰研究全部報告、JSON 與 PNG 圖表
 │   ├── extreme_multiscale_spike_study/
 │   ├── dir1_robust_gate_opt/
 │   ├── dir2_cifar10_cnn/
@@ -39,7 +45,11 @@
 │   ├── dir6_long_bench/ & dir6_zero_awaken/
 │   ├── dir7_cuda_w4a16_gemv/
 │   ├── dir8_modules_xi_vb_xii/
-│   └── dir9_v2_final/               # Direction 9 (Ideal Three-Door V2) 最終完整報告與圖表
+│   ├── dir9_v2_final/               # Direction 9 (Ideal Three-Door V2 LLM) 最終完整報告與圖表
+│   ├── dir10_vlm_qwen3_8b/          # Direction 10 (VLM Multi-NIAH 256K & BF16 Rust Guard)
+│   ├── dir10b_blackwell_real_vlm/   # Direction 10b (Blackwell SM 12.0 Triton/CUDA-Graph & 真實資料集)
+│   ├── dir10c_unified_v25/          # Direction 10c (統一無分支 Structural Three-Door V2.5)
+│   └── dir10d_c3_capacity_ablation/ # Direction 10d (Fixed C3=4096 vs Adaptive C3_max=4096 消融)
 └── pdf/                             # 早期全實驗深度研究報告 PDF (v6.10)
 ```
 
@@ -68,6 +78,25 @@
 
 ---
 
+## Direction 10–10d（Qwen3-VL-8B Blackwell SM 12.0 統一多模態三門 V2.5）核心成果
+
+單一統一零訓練 VLM 架構（`c2_exact_cap=8192`, `c2_slots=4096` 含 `15%` Stratified Index Skeleton、雙中心查詢對比評分 + Top-Down 跨層共識路由、統一結構化單元註水展開 `C3`、`36` 層融合 CUDA Graph + 6 個 Triton `3.6.0` 核心、BF16 8-Stripe Rolling-ECC Rust Guard）：
+
+| 基準軸 | 指標 / 情境 | Native BF16 | Dir 10c (`C3=1536`) | **Dir 10d (`Fixed C3=4096`)** | **Dir 10d (`Adapt C3_max=4096`)** |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **MMLongBench-Doc** | `17` 份 PDF (`139` 題) | `51/139 (36.69%)` | `48/139 (34.53%)` | **`49/139 (35.25%)`** | `48/139 (34.53%)` |
+| **MMLongBench-Doc** | `None` 防幻覺 / `32K–64K` | `87.50% / 39.58%` | `83.33% / 37.50%` | **`87.50% / 41.67%`** | **`87.50% / 41.67%`** |
+| **MMLongBench-Doc** | 平均 TPS / 峰值 VRAM | `32.05 tok/s` / `39.75 GB` | `69.06` / `25.31 GB` | `66.86` / `25.73 GB` | **`76.54 tok/s`** / `25.53 GB` |
+| **Video-MME Long** | `384f (~50K, 63 題)` | `66.67%` (`36.22 tok/s`) | `66.67%` (`94.57`) | **`68.25%`** (`91.25 tok/s`) | `65.08%` (`93.09 tok/s`) |
+| **Video-MME Long** | `1024f (~135K)` / `1900f (~250K)` | `55.56%` (`18.9`) / `50.00%` (`11.4`) | **`66.67%` / `55.56%`** (`94.6`) | **`66.67%` / `55.56%`** (`91.3`) | **`66.67%` / `55.56%`** (`92.8`) |
+| **合成 Multi-NIAH** | `Doc 2D 128K` / `Video 3D 256K` | `— / OOM` | `75% / 100%` | **`100% / 100%`** | **`100% / 100%`** |
+| **Blackwell TPS** | `4K -> 256K` (Guard ON) | `62.45 -> OOM @ 256K` | `88.54 -> 79.78 tok/s` | `88.62 -> 78.34 tok/s` (`27.1 GB`) | `88.41 -> 79.55 tok/s` (`26.6 GB`) |
+| **抗干擾 / 守衛** | `50,000x` Spike PPL & BF16 ECC | `41.89` | `40.60` (`6.674 ms` bit-exact heal, overhead `-1.79%` to `+0.31%`) | ← 同左 | ← 同左 |
+
+各階段詳細報告：[`dir10`](./results/dir10_vlm_qwen3_8b/dir10_vlm_final_report.md) · [`dir10b`](./results/dir10b_blackwell_real_vlm/dir10b_final_report.md) · [`dir10c`](./results/dir10c_unified_v25/dir10c_final_report.md) · [`dir10d`](./results/dir10d_c3_capacity_ablation/dir10d_ablation_summary.md)。
+
+---
+
 ## 重現與自動編譯說明
 
 1. **不含大檔權重與二進位產物**：為保持 Git 倉庫輕量（約 9 MB，可直接推送 GitHub），`.gitignore` 已排除 `data/`（`Meta-Llama-3.1-8B-Instruct-4bit` 與長文本快取）、`*.pt` 權重與編譯產物（`*.so` / `*.cubin` / `_build/`）。
@@ -84,9 +113,14 @@
      --cache-dir /path/to/long_bench_cache \
      --out-dir results/dir9_v2_final
    ```
-4. **推送至遠端 GitHub / GitLab**：
+4. **VLM (Dir 10–10d) 獨立環境執行（RTX PRO 6000 Blackwell）**：
    ```bash
-   cd /mnt/e/antiPlay/special/git
-   git remote add origin <YOUR_REPO_URL>
+   CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
+     skills/dsc-llm-translate/scripts/run_dir10c_unified_v25_bench.py --phase all
+   CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
+     skills/dsc-llm-translate/scripts/run_dir10d_c3_capacity_ablation.py --phase all
+   ```
+5. **推送至遠端 GitHub**：
+   ```bash
    git push -u origin main
    ```

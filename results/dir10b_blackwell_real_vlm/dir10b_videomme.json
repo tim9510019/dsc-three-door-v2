@@ -1,0 +1,2123 @@
+{
+  "summary": {
+    "std_384f_n_videos": 21,
+    "std_384f_n_qas": 63,
+    "std_384f_native_acc_pct": 66.67,
+    "std_384f_native_mean_tps": 36.22,
+    "std_384f_native_max_vram_mb": 26700.88,
+    "std_384f_native_oom_videos": 0,
+    "std_384f_dir10b_acc_pct": 65.08,
+    "std_384f_dir10b_max_vram_mb": 22693.74,
+    "std_384f_dir10b_mean_tps": 94.57,
+    "dense_1024f_dir10b_acc_pct": 55.56,
+    "dense_1024f_dir10b_mean_tps": 94.59,
+    "dense_1024f_dir10b_max_vram_mb": 22986.36,
+    "dense_1024f_native_acc_pct": 55.56,
+    "dense_1024f_native_mean_tps": 18.86,
+    "dense_1024f_native_max_vram_mb": 43736.56,
+    "dense_1024f_native_oom_videos": 0,
+    "dense_1900f_dir10b_acc_pct": 55.56,
+    "dense_1900f_dir10b_mean_tps": 94.59,
+    "dense_1900f_dir10b_max_vram_mb": 23482.11,
+    "dense_1900f_native_acc_pct": 50.0,
+    "dense_1900f_native_mean_tps": 11.43,
+    "dense_1900f_native_max_vram_mb": 66520.87,
+    "dense_1900f_native_oom_videos": 0
+  },
+  "std_384f": [
+    {
+      "videoID": "-yWE13LbFd4",
+      "domain": "Sports Competition",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.25,
+        "qas": [
+          {
+            "question_id": "751-1",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "751-2",
+            "gold": "B",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "751-3",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.75,
+        "peak_vram_mb": 22693.74,
+        "decode_tps": 94.58,
+        "qas": [
+          {
+            "question_id": "751-1",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "751-2",
+            "gold": "B",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "751-3",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "YEok4Ykw204",
+      "domain": "Life Record",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.2,
+        "qas": [
+          {
+            "question_id": "865-1",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "865-2",
+            "gold": "B",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "865-3",
+            "gold": "C",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.58,
+        "peak_vram_mb": 22639.14,
+        "decode_tps": 94.59,
+        "qas": [
+          {
+            "question_id": "865-1",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "865-2",
+            "gold": "B",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "865-3",
+            "gold": "C",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "YPzzGPXW8fs",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.22,
+        "qas": [
+          {
+            "question_id": "676-1",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "676-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "676-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.19,
+        "peak_vram_mb": 22644.57,
+        "decode_tps": 94.57,
+        "qas": [
+          {
+            "question_id": "676-1",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "676-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "676-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "YcU9d-RPEog",
+      "domain": "Sports Competition",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.22,
+        "qas": [
+          {
+            "question_id": "740-1",
+            "gold": "C",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "740-2",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "740-3",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.68,
+        "peak_vram_mb": 22645.98,
+        "decode_tps": 94.59,
+        "qas": [
+          {
+            "question_id": "740-1",
+            "gold": "C",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "740-2",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "740-3",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "YdMCL9_UTE4",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.17,
+        "qas": [
+          {
+            "question_id": "628-1",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "628-2",
+            "gold": "B",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "628-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.13,
+        "peak_vram_mb": 22651.48,
+        "decode_tps": 94.56,
+        "qas": [
+          {
+            "question_id": "628-1",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "628-2",
+            "gold": "B",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "628-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "YtAL8y2lACs",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.24,
+        "qas": [
+          {
+            "question_id": "653-1",
+            "gold": "C",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "653-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "653-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.18,
+        "peak_vram_mb": 22642.75,
+        "decode_tps": 94.58,
+        "qas": [
+          {
+            "question_id": "653-1",
+            "gold": "C",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "653-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "653-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "Z2G9bTvffAw",
+      "domain": "Artistic Performance",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.2,
+        "qas": [
+          {
+            "question_id": "816-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "816-2",
+            "gold": "B",
+            "pred": "A",
+            "choice": "A",
+            "hit": false
+          },
+          {
+            "question_id": "816-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.18,
+        "peak_vram_mb": 22644.52,
+        "decode_tps": 94.6,
+        "qas": [
+          {
+            "question_id": "816-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "816-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "816-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "Z4Ug2ONxgYw",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.24,
+        "qas": [
+          {
+            "question_id": "626-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "626-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "626-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.11,
+        "peak_vram_mb": 22667.46,
+        "decode_tps": 94.58,
+        "qas": [
+          {
+            "question_id": "626-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "626-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "626-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "Z9mOrNcX4j0",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.19,
+        "qas": [
+          {
+            "question_id": "629-1",
+            "gold": "B",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "629-2",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "629-3",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.17,
+        "peak_vram_mb": 22654.92,
+        "decode_tps": 94.52,
+        "qas": [
+          {
+            "question_id": "629-1",
+            "gold": "B",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "629-2",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "629-3",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "ZLRyTFIZOIs",
+      "domain": "Life Record",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.24,
+        "qas": [
+          {
+            "question_id": "867-1",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "867-2",
+            "gold": "D",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "867-3",
+            "gold": "B",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.2,
+        "peak_vram_mb": 22645.38,
+        "decode_tps": 94.57,
+        "qas": [
+          {
+            "question_id": "867-1",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "867-2",
+            "gold": "D",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "867-3",
+            "gold": "B",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "ZP-Y2S750KY",
+      "domain": "Life Record",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.23,
+        "qas": [
+          {
+            "question_id": "872-1",
+            "gold": "D",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "872-2",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "872-3",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.17,
+        "peak_vram_mb": 22635.25,
+        "decode_tps": 94.56,
+        "qas": [
+          {
+            "question_id": "872-1",
+            "gold": "D",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "872-2",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "872-3",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "ZkhAbUGoD18",
+      "domain": "Life Record",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.25,
+        "qas": [
+          {
+            "question_id": "871-1",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "871-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "871-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.16,
+        "peak_vram_mb": 22640.73,
+        "decode_tps": 94.56,
+        "qas": [
+          {
+            "question_id": "871-1",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "871-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "871-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "yG0W82PGAcQ",
+      "domain": "Life Record",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.25,
+        "qas": [
+          {
+            "question_id": "830-1",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "830-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "830-3",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.33,
+        "peak_vram_mb": 22664.47,
+        "decode_tps": 94.59,
+        "qas": [
+          {
+            "question_id": "830-1",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "830-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "830-3",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "yGiM3kD12cU",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.24,
+        "qas": [
+          {
+            "question_id": "687-1",
+            "gold": "A",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "687-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "687-3",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.23,
+        "peak_vram_mb": 22640.91,
+        "decode_tps": 94.57,
+        "qas": [
+          {
+            "question_id": "687-1",
+            "gold": "A",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "687-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "687-3",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "yQ6VOOd73MA",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.17,
+        "qas": [
+          {
+            "question_id": "627-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "627-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "627-3",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.28,
+        "peak_vram_mb": 22662.73,
+        "decode_tps": 94.58,
+        "qas": [
+          {
+            "question_id": "627-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "627-2",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "627-3",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "yh-EHgkFci4",
+      "domain": "Artistic Performance",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.26,
+        "qas": [
+          {
+            "question_id": "812-1",
+            "gold": "A",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "812-2",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "812-3",
+            "gold": "B",
+            "pred": "A",
+            "choice": "A",
+            "hit": false
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.16,
+        "peak_vram_mb": 22644.11,
+        "decode_tps": 94.56,
+        "qas": [
+          {
+            "question_id": "812-1",
+            "gold": "A",
+            "pred": "C",
+            "choice": "C",
+            "hit": false
+          },
+          {
+            "question_id": "812-2",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "812-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "yk4eWjYVNYg",
+      "domain": "Film & Television",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.16,
+        "qas": [
+          {
+            "question_id": "727-1",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "727-2",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          },
+          {
+            "question_id": "727-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.26,
+        "peak_vram_mb": 22641.83,
+        "decode_tps": 94.58,
+        "qas": [
+          {
+            "question_id": "727-1",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "727-2",
+            "gold": "D",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "727-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "z7SoAIq20lA",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.21,
+        "qas": [
+          {
+            "question_id": "679-1",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "679-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "679-3",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.2,
+        "peak_vram_mb": 22656.15,
+        "decode_tps": 94.58,
+        "qas": [
+          {
+            "question_id": "679-1",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          },
+          {
+            "question_id": "679-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "679-3",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "z9Wfy8rzwQ4",
+      "domain": "Sports Competition",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.23,
+        "qas": [
+          {
+            "question_id": "777-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "777-2",
+            "gold": "C",
+            "pred": "A",
+            "choice": "A",
+            "hit": false
+          },
+          {
+            "question_id": "777-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.37,
+        "peak_vram_mb": 22651.22,
+        "decode_tps": 94.58,
+        "qas": [
+          {
+            "question_id": "777-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "777-2",
+            "gold": "C",
+            "pred": "A",
+            "choice": "A",
+            "hit": false
+          },
+          {
+            "question_id": "777-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "zAXbdzvCeV8",
+      "domain": "Life Record",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.22,
+        "qas": [
+          {
+            "question_id": "879-1",
+            "gold": "A",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "879-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "879-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.24,
+        "peak_vram_mb": 22653.3,
+        "decode_tps": 94.57,
+        "qas": [
+          {
+            "question_id": "879-1",
+            "gold": "A",
+            "pred": "B",
+            "choice": "B",
+            "hit": false
+          },
+          {
+            "question_id": "879-2",
+            "gold": "C",
+            "pred": "C",
+            "choice": "C",
+            "hit": true
+          },
+          {
+            "question_id": "879-3",
+            "gold": "D",
+            "pred": "D",
+            "choice": "D",
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "videoID": "zxKPjD8urG4",
+      "domain": "Knowledge",
+      "prefix_tokens": 50763,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "peak_vram_mb": 26700.88,
+        "decode_tps": 36.22,
+        "qas": [
+          {
+            "question_id": "607-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "607-2",
+            "gold": "A",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "607-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 50763,
+        "prefix_s": 37.3,
+        "peak_vram_mb": 22659.18,
+        "decode_tps": 94.57,
+        "qas": [
+          {
+            "question_id": "607-1",
+            "gold": "A",
+            "pred": "A",
+            "choice": "A",
+            "hit": true
+          },
+          {
+            "question_id": "607-2",
+            "gold": "A",
+            "pred": "D",
+            "choice": "D",
+            "hit": false
+          },
+          {
+            "question_id": "607-3",
+            "gold": "B",
+            "pred": "B",
+            "choice": "B",
+            "hit": true
+          }
+        ]
+      }
+    }
+  ],
+  "dense": {
+    "1024f_135k": [
+      {
+        "videoID": "-yWE13LbFd4",
+        "prefix_tokens": 135563,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 135563,
+          "peak_vram_mb": 43736.56,
+          "decode_tps": 18.87,
+          "qas": [
+            {
+              "question_id": "751-1",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "751-2",
+              "gold": "B",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "751-3",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 22986.36,
+          "host_rss_mb": 24382.02,
+          "decode_tps": 94.58,
+          "qas": [
+            {
+              "question_id": "751-1",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "751-2",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "751-3",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YEok4Ykw204",
+        "prefix_tokens": 135563,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 135563,
+          "peak_vram_mb": 43736.56,
+          "decode_tps": 18.86,
+          "qas": [
+            {
+              "question_id": "865-1",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "865-2",
+              "gold": "B",
+              "pred": "D",
+              "choice": "D",
+              "hit": false
+            },
+            {
+              "question_id": "865-3",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 22985.72,
+          "host_rss_mb": 31293.3,
+          "decode_tps": 94.6,
+          "qas": [
+            {
+              "question_id": "865-1",
+              "gold": "D",
+              "pred": "A",
+              "choice": "A",
+              "hit": false
+            },
+            {
+              "question_id": "865-2",
+              "gold": "B",
+              "pred": "D",
+              "choice": "D",
+              "hit": false
+            },
+            {
+              "question_id": "865-3",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YPzzGPXW8fs",
+        "prefix_tokens": 135563,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 135563,
+          "peak_vram_mb": 43736.56,
+          "decode_tps": 18.86,
+          "qas": [
+            {
+              "question_id": "676-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "676-2",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "676-3",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 22985.13,
+          "host_rss_mb": 32780.45,
+          "decode_tps": 94.59,
+          "qas": [
+            {
+              "question_id": "676-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "676-2",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "676-3",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YcU9d-RPEog",
+        "prefix_tokens": 135563,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 135563,
+          "peak_vram_mb": 43736.56,
+          "decode_tps": 18.86,
+          "qas": [
+            {
+              "question_id": "740-1",
+              "gold": "C",
+              "pred": "D",
+              "choice": "D",
+              "hit": false
+            },
+            {
+              "question_id": "740-2",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "740-3",
+              "gold": "A",
+              "pred": "A",
+              "choice": "A",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 22970.57,
+          "host_rss_mb": 33468.74,
+          "decode_tps": 94.58,
+          "qas": [
+            {
+              "question_id": "740-1",
+              "gold": "C",
+              "pred": "D",
+              "choice": "D",
+              "hit": false
+            },
+            {
+              "question_id": "740-2",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "740-3",
+              "gold": "A",
+              "pred": "A",
+              "choice": "A",
+              "hit": true
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YdMCL9_UTE4",
+        "prefix_tokens": 135563,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 135563,
+          "peak_vram_mb": 43736.56,
+          "decode_tps": 18.86,
+          "qas": [
+            {
+              "question_id": "628-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "628-2",
+              "gold": "B",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "628-3",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 22976.05,
+          "host_rss_mb": 34096.73,
+          "decode_tps": 94.58,
+          "qas": [
+            {
+              "question_id": "628-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "628-2",
+              "gold": "B",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "628-3",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YtAL8y2lACs",
+        "prefix_tokens": 135563,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 135563,
+          "peak_vram_mb": 43736.56,
+          "decode_tps": 18.86,
+          "qas": [
+            {
+              "question_id": "653-1",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "653-2",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            },
+            {
+              "question_id": "653-3",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 22970.48,
+          "host_rss_mb": 34675.62,
+          "decode_tps": 94.59,
+          "qas": [
+            {
+              "question_id": "653-1",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "653-2",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            },
+            {
+              "question_id": "653-3",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            }
+          ]
+        }
+      }
+    ],
+    "1900f_250k": [
+      {
+        "videoID": "-yWE13LbFd4",
+        "prefix_tokens": 251633,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 251633,
+          "peak_vram_mb": 66520.87,
+          "decode_tps": 11.43,
+          "qas": [
+            {
+              "question_id": "751-1",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "751-2",
+              "gold": "B",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "751-3",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 23470.32,
+          "host_rss_mb": 47788.03,
+          "decode_tps": 94.6,
+          "qas": [
+            {
+              "question_id": "751-1",
+              "gold": "B",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "751-2",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "751-3",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YEok4Ykw204",
+        "prefix_tokens": 251633,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 251633,
+          "peak_vram_mb": 66520.87,
+          "decode_tps": 11.42,
+          "qas": [
+            {
+              "question_id": "865-1",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "865-2",
+              "gold": "B",
+              "pred": "D",
+              "choice": "D",
+              "hit": false
+            },
+            {
+              "question_id": "865-3",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 23482.11,
+          "host_rss_mb": 57150.61,
+          "decode_tps": 94.59,
+          "qas": [
+            {
+              "question_id": "865-1",
+              "gold": "D",
+              "pred": "A",
+              "choice": "A",
+              "hit": false
+            },
+            {
+              "question_id": "865-2",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "865-3",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YPzzGPXW8fs",
+        "prefix_tokens": 251633,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 251633,
+          "peak_vram_mb": 66520.87,
+          "decode_tps": 11.42,
+          "qas": [
+            {
+              "question_id": "676-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "676-2",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "676-3",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 23466.32,
+          "host_rss_mb": 59132.41,
+          "decode_tps": 94.59,
+          "qas": [
+            {
+              "question_id": "676-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "676-2",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            },
+            {
+              "question_id": "676-3",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YcU9d-RPEog",
+        "prefix_tokens": 251633,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 251633,
+          "peak_vram_mb": 66520.87,
+          "decode_tps": 11.43,
+          "qas": [
+            {
+              "question_id": "740-1",
+              "gold": "C",
+              "pred": "A",
+              "choice": "A",
+              "hit": false
+            },
+            {
+              "question_id": "740-2",
+              "gold": "D",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "740-3",
+              "gold": "A",
+              "pred": "A",
+              "choice": "A",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 23461.39,
+          "host_rss_mb": 60004.53,
+          "decode_tps": 94.59,
+          "qas": [
+            {
+              "question_id": "740-1",
+              "gold": "C",
+              "pred": "A",
+              "choice": "A",
+              "hit": false
+            },
+            {
+              "question_id": "740-2",
+              "gold": "D",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "740-3",
+              "gold": "A",
+              "pred": "A",
+              "choice": "A",
+              "hit": true
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YdMCL9_UTE4",
+        "prefix_tokens": 251633,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 251633,
+          "peak_vram_mb": 66520.87,
+          "decode_tps": 11.43,
+          "qas": [
+            {
+              "question_id": "628-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "628-2",
+              "gold": "B",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "628-3",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 23460.81,
+          "host_rss_mb": 60722.93,
+          "decode_tps": 94.58,
+          "qas": [
+            {
+              "question_id": "628-1",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            },
+            {
+              "question_id": "628-2",
+              "gold": "B",
+              "pred": "C",
+              "choice": "C",
+              "hit": false
+            },
+            {
+              "question_id": "628-3",
+              "gold": "B",
+              "pred": "B",
+              "choice": "B",
+              "hit": true
+            }
+          ]
+        }
+      },
+      {
+        "videoID": "YtAL8y2lACs",
+        "prefix_tokens": 251633,
+        "native": {
+          "status": "OK",
+          "prefix_tokens": 251633,
+          "peak_vram_mb": 66520.87,
+          "decode_tps": 11.43,
+          "qas": [
+            {
+              "question_id": "653-1",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "653-2",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            },
+            {
+              "question_id": "653-3",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            }
+          ]
+        },
+        "dir10b_three_door": {
+          "status": "OK",
+          "peak_vram_mb": 23462.25,
+          "host_rss_mb": 61505.71,
+          "decode_tps": 94.6,
+          "qas": [
+            {
+              "question_id": "653-1",
+              "gold": "C",
+              "pred": "B",
+              "choice": "B",
+              "hit": false
+            },
+            {
+              "question_id": "653-2",
+              "gold": "C",
+              "pred": "C",
+              "choice": "C",
+              "hit": true
+            },
+            {
+              "question_id": "653-3",
+              "gold": "D",
+              "pred": "D",
+              "choice": "D",
+              "hit": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

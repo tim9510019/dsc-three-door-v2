@@ -1,0 +1,507 @@
+{
+  "doc_4k_k4": {
+    "native": {
+      "modality": "doc",
+      "target_tokens": 4096,
+      "seq_tokens": 4148,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "total_s": 3.032,
+      "peak_vram_mb": 18053.06,
+      "host_rss_mb": 2252.31,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true
+        }
+      ],
+      "joint_prompt": {
+        "hits": 4,
+        "recall": 1.0,
+        "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572"
+      }
+    },
+    "three_door_v2": {
+      "modality": "doc",
+      "target_tokens": 4096,
+      "prefix_tokens": 4107,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "c2_or_recall_coverage": 1.0,
+      "c2_slots_used_l0": 3847,
+      "c3_tokens_l0": 0,
+      "prefix_s": 1.726,
+      "mean_query_recall_ms": 86.17,
+      "total_s": 6.507,
+      "peak_vram_mb": 18093.71,
+      "host_rss_mb": 2876.3,
+      "host_hwm_mb": 17618.23,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "location_idx": 0,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true,
+          "needle_tok_range": [
+            4,
+            1027
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "location_idx": 1,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true,
+          "needle_tok_range": [
+            1030,
+            2053
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "location_idx": 2,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true,
+          "needle_tok_range": [
+            2056,
+            3079
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "location_idx": 3,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true,
+          "needle_tok_range": [
+            3082,
+            4105
+          ],
+          "in_c2_or_recall": true
+        }
+      ],
+      "joint_prompt": {
+        "hits": 4,
+        "recall": 1.0,
+        "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572"
+      }
+    }
+  },
+  "doc_8k_k4": {
+    "native": {
+      "modality": "doc",
+      "target_tokens": 8192,
+      "seq_tokens": 7226,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "total_s": 3.309,
+      "peak_vram_mb": 19017.53,
+      "host_rss_mb": 2788.96,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true
+        }
+      ],
+      "joint_prompt": null
+    },
+    "three_door_v2": {
+      "modality": "doc",
+      "target_tokens": 8192,
+      "prefix_tokens": 7185,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "c2_or_recall_coverage": 1.0,
+      "c2_slots_used_l0": 6925,
+      "c3_tokens_l0": 0,
+      "prefix_s": 3.603,
+      "mean_query_recall_ms": 88.66,
+      "total_s": 6.051,
+      "peak_vram_mb": 19042.46,
+      "host_rss_mb": 3320.86,
+      "host_hwm_mb": 17618.23,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "location_idx": 1,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true,
+          "needle_tok_range": [
+            1030,
+            2053
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "location_idx": 2,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true,
+          "needle_tok_range": [
+            2056,
+            3079
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "location_idx": 4,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true,
+          "needle_tok_range": [
+            4108,
+            5131
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "location_idx": 5,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true,
+          "needle_tok_range": [
+            5134,
+            6157
+          ],
+          "in_c2_or_recall": true
+        }
+      ],
+      "joint_prompt": null
+    }
+  },
+  "video_4k_k4": {
+    "native": {
+      "modality": "video",
+      "target_tokens": 4096,
+      "seq_tokens": 3738,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "total_s": 2.65,
+      "peak_vram_mb": 17919.62,
+      "host_rss_mb": 3025.66,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true
+        }
+      ],
+      "joint_prompt": {
+        "hits": 4,
+        "recall": 1.0,
+        "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572"
+      }
+    },
+    "three_door_v2": {
+      "modality": "video",
+      "target_tokens": 4096,
+      "prefix_tokens": 3699,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "c2_or_recall_coverage": 1.0,
+      "c2_slots_used_l0": 3439,
+      "c3_tokens_l0": 0,
+      "prefix_s": 1.555,
+      "mean_query_recall_ms": 84.93,
+      "total_s": 6.229,
+      "peak_vram_mb": 17987.0,
+      "host_rss_mb": 3054.92,
+      "host_hwm_mb": 17618.23,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "location_idx": 1,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true,
+          "needle_tok_range": [
+            274,
+            529
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "location_idx": 5,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true,
+          "needle_tok_range": [
+            1330,
+            1585
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "location_idx": 8,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true,
+          "needle_tok_range": [
+            2122,
+            2377
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "location_idx": 11,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true,
+          "needle_tok_range": [
+            2914,
+            3169
+          ],
+          "in_c2_or_recall": true
+        }
+      ],
+      "joint_prompt": {
+        "hits": 4,
+        "recall": 1.0,
+        "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572"
+      }
+    }
+  },
+  "video_8k_k4": {
+    "native": {
+      "modality": "video",
+      "target_tokens": 8192,
+      "seq_tokens": 7434,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "total_s": 3.332,
+      "peak_vram_mb": 19067.36,
+      "host_rss_mb": 2860.51,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true
+        }
+      ],
+      "joint_prompt": null
+    },
+    "three_door_v2": {
+      "modality": "video",
+      "target_tokens": 8192,
+      "prefix_tokens": 7395,
+      "k_needles": 4,
+      "cross_frame_3d": false,
+      "status": "OK",
+      "hits": 4,
+      "per_needle_recall": 1.0,
+      "all_k_exact": true,
+      "c2_or_recall_coverage": 1.0,
+      "c2_slots_used_l0": 7135,
+      "c3_tokens_l0": 0,
+      "prefix_s": 3.967,
+      "mean_query_recall_ms": 88.76,
+      "total_s": 6.385,
+      "peak_vram_mb": 19142.34,
+      "host_rss_mb": 3418.23,
+      "host_hwm_mb": 17618.23,
+      "per_key": [
+        {
+          "key": "ALPHA",
+          "depth": 0.1,
+          "location_idx": 3,
+          "code": "770487",
+          "pred": "770487",
+          "hit": true,
+          "needle_tok_range": [
+            802,
+            1057
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "BRAVO",
+          "depth": 0.36,
+          "location_idx": 10,
+          "code": "216739",
+          "pred": "216739",
+          "hit": true,
+          "needle_tok_range": [
+            2650,
+            2905
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "CHARLIE",
+          "depth": 0.62,
+          "location_idx": 17,
+          "code": "126225",
+          "pred": "126225",
+          "hit": true,
+          "needle_tok_range": [
+            4498,
+            4753
+          ],
+          "in_c2_or_recall": true
+        },
+        {
+          "key": "DELTA",
+          "depth": 0.88,
+          "location_idx": 24,
+          "code": "877572",
+          "pred": "877572",
+          "hit": true,
+          "needle_tok_range": [
+            6346,
+            6601
+          ],
+          "in_c2_or_recall": true
+        }
+      ],
+      "joint_prompt": null
+    }
+  },
+  "door1_clean_triggers": 0
+}

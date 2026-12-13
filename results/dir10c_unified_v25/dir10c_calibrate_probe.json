@@ -1,0 +1,772 @@
+{
+  "conf_gate": [
+    0.0,
+    0.0
+  ],
+  "doc_probe": [
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "qas": [
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[60]",
+          "routing": {
+            "pass1_ms": 481.33,
+            "pass2_ms": 2856.0,
+            "peak_unit_z": 11.625,
+            "mean_unit_z": 2.991,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              125,
+              124,
+              126,
+              145,
+              158
+            ]
+          },
+          "pred": "1,420",
+          "gold": "$1577.00"
+        },
+        {
+          "fmt": "List",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[4, 5]",
+          "routing": {
+            "pass1_ms": 478.86,
+            "pass2_ms": 2893.84,
+            "peak_unit_z": 11.562,
+            "mean_unit_z": 3.357,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              124,
+              3,
+              4,
+              71,
+              75
+            ]
+          },
+          "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+          "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[104]",
+          "routing": {
+            "pass1_ms": 458.24,
+            "pass2_ms": 2975.17,
+            "peak_unit_z": 12.507,
+            "mean_unit_z": 3.061,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              145,
+              158,
+              103,
+              55,
+              107
+            ]
+          },
+          "pred": "146",
+          "gold": "93"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[64]",
+          "routing": {
+            "pass1_ms": 465.18,
+            "pass2_ms": 2981.98,
+            "peak_unit_z": 12.5,
+            "mean_unit_z": 3.212,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              124,
+              145,
+              26,
+              4,
+              3
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "-3.65%"
+        }
+      ]
+    },
+    {
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "qas": [
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[38, 40]",
+          "routing": {
+            "pass1_ms": 332.18,
+            "pass2_ms": 1674.06,
+            "peak_unit_z": 5.398,
+            "mean_unit_z": 3.154,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              79,
+              19,
+              2,
+              83,
+              17
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "97.75"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[38, 71]",
+          "routing": {
+            "pass1_ms": 345.11,
+            "pass2_ms": 1544.97,
+            "peak_unit_z": 4.439,
+            "mean_unit_z": 2.999,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              79,
+              37,
+              68,
+              25,
+              78
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "0.073"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[35, 38]",
+          "routing": {
+            "pass1_ms": 344.42,
+            "pass2_ms": 1573.91,
+            "peak_unit_z": 5.364,
+            "mean_unit_z": 3.289,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              79,
+              39,
+              2,
+              83,
+              17
+            ]
+          },
+          "pred": "0.037",
+          "gold": "0.023"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[38, 40]",
+          "routing": {
+            "pass1_ms": 345.15,
+            "pass2_ms": 1630.71,
+            "peak_unit_z": 5.383,
+            "mean_unit_z": 3.379,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              79,
+              2,
+              83,
+              68,
+              17
+            ]
+          },
+          "pred": "0.178",
+          "gold": "0.109"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[38, 64]",
+          "routing": {
+            "pass1_ms": 362.06,
+            "pass2_ms": 1613.97,
+            "peak_unit_z": 5.483,
+            "mean_unit_z": 3.239,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              79,
+              2,
+              64,
+              24,
+              68
+            ]
+          },
+          "pred": "21.000",
+          "gold": "0.202"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[38, 40]",
+          "routing": {
+            "pass1_ms": 343.14,
+            "pass2_ms": 1523.54,
+            "peak_unit_z": 4.526,
+            "mean_unit_z": 3.223,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              57,
+              39,
+              79,
+              37,
+              55
+            ]
+          },
+          "pred": "0.024",
+          "gold": "0.052 "
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[40, 50]",
+          "routing": {
+            "pass1_ms": 343.92,
+            "pass2_ms": 1552.17,
+            "peak_unit_z": 5.706,
+            "mean_unit_z": 3.377,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              39,
+              79,
+              2,
+              17,
+              15
+            ]
+          },
+          "pred": "0.147",
+          "gold": "0.198"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[38, 56, 71]",
+          "routing": {
+            "pass1_ms": 374.61,
+            "pass2_ms": 1628.15,
+            "peak_unit_z": 5.016,
+            "mean_unit_z": 2.929,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              79,
+              2,
+              78,
+              68,
+              83
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "1.93"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[43]",
+          "routing": {
+            "pass1_ms": 359.74,
+            "pass2_ms": 1684.39,
+            "peak_unit_z": 4.256,
+            "mean_unit_z": 2.895,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              25,
+              17,
+              24,
+              26,
+              37
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "60.3%"
+        },
+        {
+          "fmt": "List",
+          "is_none": false,
+          "hit": false,
+          "score": 0.2,
+          "ev_pages": "[44]",
+          "routing": {
+            "pass1_ms": 521.02,
+            "pass2_ms": 1562.59,
+            "peak_unit_z": 5.125,
+            "mean_unit_z": 3.301,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              26,
+              37,
+              25,
+              43,
+              24
+            ]
+          },
+          "pred": "The components of cost of sales for Amazon's FY2017 are: purchase price of consumer products, digital media content costs, shipping costs, and payment processing and related transaction costs.",
+          "gold": "['the purchase price of consumer products', 'digital media content costs', 'packaging supplies', 'sortation and delivery centers and related equipment costs', 'inbound and outbound shipping costs']"
+        },
+        {
+          "fmt": "Str",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[47]",
+          "routing": {
+            "pass1_ms": 338.83,
+            "pass2_ms": 1550.29,
+            "peak_unit_z": 4.548,
+            "mean_unit_z": 2.993,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              79,
+              18,
+              2,
+              4,
+              19
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "straight-line basis without regard to deferred payment terms"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": true,
+          "score": 1.0,
+          "ev_pages": "[48]",
+          "routing": {
+            "pass1_ms": 345.49,
+            "pass2_ms": 1559.16,
+            "peak_unit_z": 5.601,
+            "mean_unit_z": 3.097,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              57,
+              58,
+              39,
+              42,
+              24
+            ]
+          },
+          "pred": "3.0",
+          "gold": "3.0"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[52]",
+          "routing": {
+            "pass1_ms": 356.37,
+            "pass2_ms": 1659.83,
+            "peak_unit_z": 4.647,
+            "mean_unit_z": 3.135,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              51,
+              70,
+              36,
+              39,
+              15
+            ]
+          },
+          "pred": "3.53",
+          "gold": "8.8"
+        },
+        {
+          "fmt": "Float",
+          "is_none": false,
+          "hit": true,
+          "score": 1.0,
+          "ev_pages": "[55]",
+          "routing": {
+            "pass1_ms": 371.62,
+            "pass2_ms": 1685.3,
+            "peak_unit_z": 5.143,
+            "mean_unit_z": 3.354,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              54,
+              53,
+              51,
+              52,
+              55
+            ]
+          },
+          "pred": "3362",
+          "gold": "3362"
+        },
+        {
+          "fmt": "Int",
+          "is_none": false,
+          "hit": true,
+          "score": 1.0,
+          "ev_pages": "[58]",
+          "routing": {
+            "pass1_ms": 357.99,
+            "pass2_ms": 1571.64,
+            "peak_unit_z": 6.195,
+            "mean_unit_z": 4.324,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              57,
+              30,
+              51,
+              55,
+              39
+            ]
+          },
+          "pred": "8,438",
+          "gold": "8438"
+        }
+      ]
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "qas": [
+        {
+          "fmt": "Str",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[19]",
+          "routing": {
+            "pass1_ms": 321.27,
+            "pass2_ms": 1362.01,
+            "peak_unit_z": 4.187,
+            "mean_unit_z": 2.534,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              7,
+              64,
+              54,
+              14,
+              73
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "Lower thoracic esophagus"
+        },
+        {
+          "fmt": "Int",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[11]",
+          "routing": {
+            "pass1_ms": 326.13,
+            "pass2_ms": 1419.65,
+            "peak_unit_z": 5.058,
+            "mean_unit_z": 2.962,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              11,
+              4,
+              7,
+              64,
+              10
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "2"
+        },
+        {
+          "fmt": "None",
+          "is_none": true,
+          "hit": true,
+          "score": 1.0,
+          "ev_pages": "[]",
+          "routing": {
+            "pass1_ms": 321.46,
+            "pass2_ms": 1397.91,
+            "peak_unit_z": 5.458,
+            "mean_unit_z": 3.294,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              4,
+              7,
+              2,
+              6,
+              11
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "Not answerable"
+        },
+        {
+          "fmt": "Str",
+          "is_none": false,
+          "hit": true,
+          "score": 1.0,
+          "ev_pages": "[77]",
+          "routing": {
+            "pass1_ms": 326.74,
+            "pass2_ms": 1397.27,
+            "peak_unit_z": 4.544,
+            "mean_unit_z": 2.871,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              53,
+              64,
+              76,
+              55,
+              72
+            ]
+          },
+          "pred": "bottom",
+          "gold": "bottom"
+        },
+        {
+          "fmt": "None",
+          "is_none": true,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[]",
+          "routing": {
+            "pass1_ms": 330.51,
+            "pass2_ms": 1462.96,
+            "peak_unit_z": 4.381,
+            "mean_unit_z": 2.876,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              64,
+              53,
+              72,
+              76,
+              55
+            ]
+          },
+          "pred": "bottom",
+          "gold": "Not answerable"
+        },
+        {
+          "fmt": "Int",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[27, 29]",
+          "routing": {
+            "pass1_ms": 338.04,
+            "pass2_ms": 1502.1,
+            "peak_unit_z": 5.661,
+            "mean_unit_z": 3.616,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              18,
+              16,
+              7,
+              14,
+              5
+            ]
+          },
+          "pred": "Not answerable",
+          "gold": "5"
+        },
+        {
+          "fmt": "Int",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[37, 38, 56, 58, 59, 64, 65, 73]",
+          "routing": {
+            "pass1_ms": 329.33,
+            "pass2_ms": 1464.74,
+            "peak_unit_z": 5.268,
+            "mean_unit_z": 2.939,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              72,
+              64,
+              37,
+              47,
+              44
+            ]
+          },
+          "pred": "7",
+          "gold": "8"
+        },
+        {
+          "fmt": "Str",
+          "is_none": false,
+          "hit": false,
+          "score": 0.0,
+          "ev_pages": "[48]",
+          "routing": {
+            "pass1_ms": 333.62,
+            "pass2_ms": 1498.71,
+            "peak_unit_z": 5.227,
+            "mean_unit_z": 3.071,
+            "mean_k_eff": 1536.0,
+            "top_units": [
+              72,
+              64,
+              47,
+              71,
+              44
+            ]
+          },
+          "pred": "2",
+          "gold": "1"
+        }
+      ]
+    }
+  ],
+  "vid_probe": [
+    {
+      "videoID": "-yWE13LbFd4",
+      "hit": true,
+      "routing": {
+        "pass1_ms": 330.23,
+        "pass2_ms": 1439.03,
+        "peak_unit_z": 2.234,
+        "mean_unit_z": 1.18,
+        "mean_k_eff": 1536.0,
+        "top_units": [
+          189,
+          4,
+          3,
+          118,
+          0
+        ]
+      }
+    },
+    {
+      "videoID": "-yWE13LbFd4",
+      "hit": false,
+      "routing": {
+        "pass1_ms": 342.23,
+        "pass2_ms": 1518.93,
+        "peak_unit_z": 2.272,
+        "mean_unit_z": 1.306,
+        "mean_k_eff": 1536.0,
+        "top_units": [
+          104,
+          189,
+          133,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "videoID": "-yWE13LbFd4",
+      "hit": true,
+      "routing": {
+        "pass1_ms": 400.56,
+        "pass2_ms": 1777.55,
+        "peak_unit_z": 2.509,
+        "mean_unit_z": 1.67,
+        "mean_k_eff": 1536.0,
+        "top_units": [
+          189,
+          0,
+          -1,
+          -2,
+          50
+        ]
+      }
+    },
+    {
+      "videoID": "YEok4Ykw204",
+      "hit": true,
+      "routing": {
+        "pass1_ms": 378.2,
+        "pass2_ms": 1709.72,
+        "peak_unit_z": 2.617,
+        "mean_unit_z": 1.739,
+        "mean_k_eff": 1536.0,
+        "top_units": [
+          88,
+          87,
+          89,
+          10,
+          86
+        ]
+      }
+    },
+    {
+      "videoID": "YEok4Ykw204",
+      "hit": false,
+      "routing": {
+        "pass1_ms": 376.62,
+        "pass2_ms": 1663.85,
+        "peak_unit_z": 2.848,
+        "mean_unit_z": 1.829,
+        "mean_k_eff": 1536.0,
+        "top_units": [
+          190,
+          -1,
+          0,
+          158,
+          90
+        ]
+      }
+    },
+    {
+      "videoID": "YEok4Ykw204",
+      "hit": false,
+      "routing": {
+        "pass1_ms": 358.04,
+        "pass2_ms": 1552.06,
+        "peak_unit_z": 3.759,
+        "mean_unit_z": 1.558,
+        "mean_k_eff": 1536.0,
+        "top_units": [
+          190,
+          187,
+          182,
+          189,
+          184
+        ]
+      }
+    }
+  ],
+  "synth_doc_64k": {
+    "hits": 4,
+    "total": 4,
+    "routing": {
+      "pass1_ms": 391.7,
+      "pass2_ms": 1728.48,
+      "peak_unit_z": 7.398,
+      "mean_unit_z": 4.767,
+      "mean_k_eff": 1536.0,
+      "top_units": [
+        0,
+        6,
+        61,
+        22,
+        58
+      ]
+    }
+  }
+}

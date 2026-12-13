@@ -24,7 +24,8 @@ venv/
 colab-cli/
 *.egg-info/
 
-# Logs & OS files
+# Logs, checkpoints & OS files
 *.log
+*_partial.json
 .DS_Store
 Thumbs.db

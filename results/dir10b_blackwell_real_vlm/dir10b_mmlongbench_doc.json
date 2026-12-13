@@ -1,0 +1,2649 @@
+{
+  "summary": {
+    "n_docs": 17,
+    "n_qas": 139,
+    "native_acc_pct": 36.69,
+    "native_score_pct": 38.9,
+    "native_oom_docs": 0,
+    "native_mean_tps": 32.05,
+    "native_max_vram_mb": 39754.98,
+    "dir10b_acc_pct": 30.22,
+    "dir10b_score_pct": 31.96,
+    "dir10b_mean_tps": 69.4,
+    "dir10b_max_vram_mb": 22964.36
+  },
+  "docs": [
+    {
+      "doc_id": "2309.17421v2.pdf",
+      "doc_type": "Academic paper",
+      "pages": 166,
+      "prefix_tokens": 102591,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 102591,
+        "peak_vram_mb": 37294.75,
+        "decode_tps": 23.0,
+        "qas": [
+          {
+            "question": "In Figure 122, what's the colour of OSCARb in the prompt?",
+            "gold": "Blue",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 113, what's the name of the music app shown in the computer screen?",
+            "gold": "YouTube Music",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 111, what's the price of the keyboard shown in the screenshot?",
+            "gold": "$49.99",
+            "fmt": "Float",
+            "pred": "$49.99",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "In Figure 107, what's the battery percentage shown in the screenshot?",
+            "gold": "76%",
+            "fmt": "Float",
+            "pred": "85",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 101, which country is the person on the cover of the news on the politico website from?",
+            "gold": "Ukraine",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 89, what is the brand name of the coffee machine in the picture?",
+            "gold": "JoooDeee",
+            "fmt": "Str",
+            "pred": "Jooobee",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 102591,
+        "prefix_s": 74.71,
+        "peak_vram_mb": 22880.63,
+        "host_rss_mb": 14660.27,
+        "decode_tps": 52.44,
+        "qas": [
+          {
+            "question": "In Figure 122, what's the colour of OSCARb in the prompt?",
+            "gold": "Blue",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 113, what's the name of the music app shown in the computer screen?",
+            "gold": "YouTube Music",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 111, what's the price of the keyboard shown in the screenshot?",
+            "gold": "$49.99",
+            "fmt": "Float",
+            "pred": "$109.99",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 107, what's the battery percentage shown in the screenshot?",
+            "gold": "76%",
+            "fmt": "Float",
+            "pred": "80",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 101, which country is the person on the cover of the news on the politico website from?",
+            "gold": "Ukraine",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In Figure 89, what is the brand name of the coffee machine in the picture?",
+            "gold": "JoooDeee",
+            "fmt": "Str",
+            "pred": "The brand name of the coffee machine in Figure 89 is \"KITCHENAID\".",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "2311.16502v3.pdf",
+      "doc_type": "Academic paper",
+      "pages": 117,
+      "prefix_tokens": 72309,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 72309,
+        "peak_vram_mb": 31301.45,
+        "decode_tps": 29.25,
+        "qas": [
+          {
+            "question": "How many samples in MMMU belong to sociology subject?",
+            "gold": "287",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Among all samples belonging to 'Public Health' subject,  how many percentage samples showcased in this paper? Give me a ratio.",
+            "gold": "0.55%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many Economics-related error cases fall into the Error Category of Perceptual Error? ",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "3",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Tell me all the subfields in Energy & Power subject for this dataset.",
+            "gold": "['Thermodynamics', 'Heat Transfer', 'Fluid Mechanics']",
+            "fmt": "List",
+            "pred": "Thermodynamics, Fluid Mechanics",
+            "hit": false,
+            "score": 0.667
+          },
+          {
+            "question": "According to this paper,  What's the GPT-4V's performance difference between CS subject and math subject on MMMU datasets? ",
+            "gold": "12.1%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this paper,  What's the GPT-4V's performance difference between math subject and CS subject on MMLU datasets? ",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "According to this paper,  in which image type does gpt-4o demonstrate least proficiency compared with other image types? Choose one answer from this list: [\"Diagrams\", \"Tables\", \"Charts\", \"Chemical\", \"Photo\", \"Paintings\", \"Geometric\", \"Music\", \"Medical\"]",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many different icon are shown as different image types in Figure 1?",
+            "gold": "17",
+            "fmt": "Int",
+            "pred": "10",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many different icon are shown as different Disciplines in Figure 10 ? ",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many charts are included in Pages 5-10?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many tables are included in Pages 105-110?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "3",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this paper, among nice different datasets in Fig 4, which one can reflect the most breadth of knowledge?",
+            "gold": "\"MMMU\"",
+            "fmt": "Str",
+            "pred": "MMMU",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "According to this paper, among nice different datasets in Fig 4, which one can reflect the highest efficiency?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "List the top-3 error types over 150 annotated GPT-4V errors in Figure 6",
+            "gold": "['Perceptual Error', 'Lack of Knowledge', 'Reasoning Error']",
+            "fmt": "List",
+            "pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "List all the error types mentioned in the case studies in Pages 95-100",
+            "gold": "['Reasoning Error', 'Perceptual Error', 'Lack of Knowledge']",
+            "fmt": "List",
+            "pred": "Perceptual Error, Lack of Knowledge, Reasoning Error, Textual Understanding Error, Reject to Answer",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many cases are successful in Pages 65-70?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "3",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 72309,
+        "prefix_s": 52.42,
+        "peak_vram_mb": 22781.87,
+        "host_rss_mb": 19779.21,
+        "decode_tps": 78.09,
+        "qas": [
+          {
+            "question": "How many samples in MMMU belong to sociology subject?",
+            "gold": "287",
+            "fmt": "Int",
+            "pred": "192",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Among all samples belonging to 'Public Health' subject,  how many percentage samples showcased in this paper? Give me a ratio.",
+            "gold": "0.55%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many Economics-related error cases fall into the Error Category of Perceptual Error? ",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Tell me all the subfields in Energy & Power subject for this dataset.",
+            "gold": "['Thermodynamics', 'Heat Transfer', 'Fluid Mechanics']",
+            "fmt": "List",
+            "pred": "Thermodynamics",
+            "hit": false,
+            "score": 0.333
+          },
+          {
+            "question": "According to this paper,  What's the GPT-4V's performance difference between CS subject and math subject on MMMU datasets? ",
+            "gold": "12.1%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this paper,  What's the GPT-4V's performance difference between math subject and CS subject on MMLU datasets? ",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "According to this paper,  in which image type does gpt-4o demonstrate least proficiency compared with other image types? Choose one answer from this list: [\"Diagrams\", \"Tables\", \"Charts\", \"Chemical\", \"Photo\", \"Paintings\", \"Geometric\", \"Music\", \"Medical\"]",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many different icon are shown as different image types in Figure 1?",
+            "gold": "17",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many different icon are shown as different Disciplines in Figure 10 ? ",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many charts are included in Pages 5-10?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many tables are included in Pages 105-110?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "According to this paper, among nice different datasets in Fig 4, which one can reflect the most breadth of knowledge?",
+            "gold": "\"MMMU\"",
+            "fmt": "Str",
+            "pred": "MMMU",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "According to this paper, among nice different datasets in Fig 4, which one can reflect the highest efficiency?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "List the top-3 error types over 150 annotated GPT-4V errors in Figure 6",
+            "gold": "['Perceptual Error', 'Lack of Knowledge', 'Reasoning Error']",
+            "fmt": "List",
+            "pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "List all the error types mentioned in the case studies in Pages 95-100",
+            "gold": "['Reasoning Error', 'Perceptual Error', 'Lack of Knowledge']",
+            "fmt": "List",
+            "pred": "Perceptual Error, Reasoning Error, Lack of Knowledge, Textual Error, Textual Error, Textual Error, Textual Error, Textual Error, Textual Error, Textual Error, Textual Error, Textual Error",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many cases are successful in Pages 65-70?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "doc_type": "Financial report",
+      "pages": 160,
+      "prefix_tokens": 98883,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 98883,
+        "peak_vram_mb": 36499.59,
+        "decode_tps": 23.75,
+        "qas": [
+          {
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold": "$1577.00",
+            "fmt": "Float",
+            "pred": "$1,577",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "fmt": "List",
+            "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold": "93",
+            "fmt": "Float",
+            "pred": "146",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold": "-3.65%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 98883,
+        "prefix_s": 71.37,
+        "peak_vram_mb": 22889.61,
+        "host_rss_mb": 21227.43,
+        "decode_tps": 73.3,
+        "qas": [
+          {
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold": "$1577.00",
+            "fmt": "Float",
+            "pred": "$1,155",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "fmt": "List",
+            "pred": "Industrial, Safety and Graphics, Health Care, Electronics and Energy, Consumer",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold": "93",
+            "fmt": "Float",
+            "pred": "1,032",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold": "-3.65%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "pages": 112,
+      "prefix_tokens": 66083,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 66083,
+        "peak_vram_mb": 29969.31,
+        "decode_tps": 31.02,
+        "qas": [
+          {
+            "question": "What is the title of module 1?",
+            "gold": "Basic flat & layered maps",
+            "fmt": "Str",
+            "pred": "Basic flat & layered maps",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the web address in the orange box in page 47 that gives the Wiki Query Service code?",
+            "gold": "https://w.wiki/6gb",
+            "fmt": "Str",
+            "pred": "https://www.wikidata.org/wiki/Special:Ask",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sum of the files size of the 2 files with the smallest file size in the table on page 98?",
+            "gold": "9259",
+            "fmt": "Int",
+            "pred": "170 B",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the color of the zone Mali in the map used to demonstrate GeoShapes using SPARQL and OSM?",
+            "gold": "purple",
+            "fmt": "Str",
+            "pred": "#6A5ACD",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which example notebook does module 3 use to show how to create an interactive map?",
+            "gold": "WikidataMapMakingWorkshop.ipynb",
+            "fmt": "Str",
+            "pred": "WikidataMapMakingWorkshop.ipynb",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many distinct Netherlands location images does this slide use as examples?",
+            "gold": "3",
+            "fmt": "Int",
+            "pred": "3",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 66083,
+        "prefix_s": 47.18,
+        "peak_vram_mb": 22748.04,
+        "host_rss_mb": 20778.97,
+        "decode_tps": 71.51,
+        "qas": [
+          {
+            "question": "What is the title of module 1?",
+            "gold": "Basic flat & layered maps",
+            "fmt": "Str",
+            "pred": "Basic flat & layered maps",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the web address in the orange box in page 47 that gives the Wiki Query Service code?",
+            "gold": "https://w.wiki/6gb",
+            "fmt": "Str",
+            "pred": "https://bit.ly/2YBx7zV",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sum of the files size of the 2 files with the smallest file size in the table on page 98?",
+            "gold": "9259",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the color of the zone Mali in the map used to demonstrate GeoShapes using SPARQL and OSM?",
+            "gold": "purple",
+            "fmt": "Str",
+            "pred": "#FFB300",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which example notebook does module 3 use to show how to create an interactive map?",
+            "gold": "WikidataMapMakingWorkshop.ipynb",
+            "fmt": "Str",
+            "pred": "DutchPublicLibraries_OpenStreetMap.ipynb",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many distinct Netherlands location images does this slide use as examples?",
+            "gold": "3",
+            "fmt": "Int",
+            "pred": "3",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "doc_type": "Financial report",
+      "pages": 198,
+      "prefix_tokens": 111279,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 111279,
+        "peak_vram_mb": 38938.24,
+        "decode_tps": 21.8,
+        "qas": [
+          {
+            "question": "what is the FY2019 fixed asset turnover ratio for Activision Blizzard?",
+            "gold": "24.26",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the FY2017 - FY2019 3 year average of capex to revenue ratio for Activision Blizzard?Answer in units of percents and round to one decimal place. ",
+            "gold": "1.9%",
+            "fmt": "Float",
+            "pred": "12.3",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+            "gold": "5.03%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Interest Coverage Ratio for Activsion Blizzard In F2019?",
+            "gold": "17.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what value stock does Activsion Blizzard repurchase in FY2019?Answer in USD billion\n",
+            "gold": "0",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 111279,
+        "prefix_s": 80.67,
+        "peak_vram_mb": 22950.78,
+        "host_rss_mb": 22793.19,
+        "decode_tps": 59.77,
+        "qas": [
+          {
+            "question": "what is the FY2019 fixed asset turnover ratio for Activision Blizzard?",
+            "gold": "24.26",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the FY2017 - FY2019 3 year average of capex to revenue ratio for Activision Blizzard?Answer in units of percents and round to one decimal place. ",
+            "gold": "1.9%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is R&D to asset ratio for Activision Blizzard in FY 2019? ",
+            "gold": "5.03%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Interest Coverage Ratio for Activsion Blizzard In F2019?",
+            "gold": "17.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what value stock does Activsion Blizzard repurchase in FY2019?Answer in USD billion\n",
+            "gold": "0",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "doc_type": "Financial report",
+      "pages": 116,
+      "prefix_tokens": 71691,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 71691,
+        "peak_vram_mb": 30944.03,
+        "decode_tps": 29.35,
+        "qas": [
+          {
+            "question": "what is the FY2015 operating cash flow ratio for Adobe?",
+            "gold": "0.66",
+            "fmt": "List",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is roa for ADBE in FY2015?",
+            "gold": "0.053",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is Cash Flow to Total Debt Ratio for ADBE In FY2015?",
+            "gold": "0.77",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what channel  is the majority of ADBE product sold by in FY2015?",
+            "gold": "a software subscription model",
+            "fmt": "Str",
+            "pred": "Subscription",
+            "hit": false,
+            "score": 0.4
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 71691,
+        "prefix_s": 51.43,
+        "peak_vram_mb": 22723.78,
+        "host_rss_mb": 22436.28,
+        "decode_tps": 42.53,
+        "qas": [
+          {
+            "question": "what is the FY2015 operating cash flow ratio for Adobe?",
+            "gold": "0.66",
+            "fmt": "List",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is roa for ADBE in FY2015?",
+            "gold": "0.053",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is Cash Flow to Total Debt Ratio for ADBE In FY2015?",
+            "gold": "0.77",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what channel  is the majority of ADBE product sold by in FY2015?",
+            "gold": "a software subscription model",
+            "fmt": "Str",
+            "pred": "Subscription",
+            "hit": false,
+            "score": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "doc_type": "Financial report",
+      "pages": 85,
+      "prefix_tokens": 52533,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 52533,
+        "peak_vram_mb": 27534.95,
+        "decode_tps": 35.5,
+        "qas": [
+          {
+            "question": "What is Amazon's FY2017 days payable outstanding (DPO)?Round your answer to two decimal places. ",
+            "gold": "97.75",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 Operating Profit Margin Before Depreciation? round your answer to three decimal",
+            "gold": "0.073",
+            "fmt": "Float",
+            "pred": "0.223",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 return on asset ? round your answer to three decimal",
+            "gold": "0.023",
+            "fmt": "Float",
+            "pred": "0.233",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 return on equity? round your answer to three decimal",
+            "gold": "0.109",
+            "fmt": "Float",
+            "pred": "0.157",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 effective tax rate? round your answer to three decimal",
+            "gold": "0.202",
+            "fmt": "Float",
+            "pred": "0.210",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 Interest Expense to Average Long-Term Debt Ratio?  round your answer to three decimal",
+            "gold": "0.052 ",
+            "fmt": "Float",
+            "pred": "0.037",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal",
+            "gold": "0.198",
+            "fmt": "Float",
+            "pred": "0.133",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+            "gold": "1.93",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the percentage change of  return for allowance from 2016 to  2017? Round your answer to one decimal  ",
+            "gold": "60.3%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what are the components of cost of sales  for Amazon's FY2017?",
+            "gold": "['the purchase price of consumer products', 'digital media content costs', 'packaging supplies', 'sortation and delivery centers and related equipment costs', 'inbound and outbound shipping costs']",
+            "fmt": "List",
+            "pred": "The components of cost of sales for Amazon's FY2017 are: purchase price of consumer products, digital media content costs, shipping costs, and payment processing and related transaction costs.",
+            "hit": false,
+            "score": 0.2
+          },
+          {
+            "question": "How do Amazon recognize least cost?",
+            "gold": "straight-line basis without regard to deferred payment terms",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what amount is liabilities for unredeemed gift cards in FY2017 for Amazon? Answer in billion.",
+            "gold": "3.0",
+            "fmt": "Float",
+            "pred": "$1.0",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is depreciation expense on property and equipment in 2017 for Amazon? Answer in billion",
+            "gold": "8.8",
+            "fmt": "Float",
+            "pred": "3.6",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the total amount of  expected future amortization expense of acquired intangible assets as of December 31, 2017 for Amazon? Answer in million",
+            "gold": "3362",
+            "fmt": "Float",
+            "pred": "3,362",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "what is the total long-term capital lease obligation related to technology infrastructure, and buildings? Answer in million",
+            "gold": "8438",
+            "fmt": "Int",
+            "pred": "$ 8,438",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 52533,
+        "prefix_s": 37.26,
+        "peak_vram_mb": 22696.73,
+        "host_rss_mb": 22160.74,
+        "decode_tps": 74.12,
+        "qas": [
+          {
+            "question": "What is Amazon's FY2017 days payable outstanding (DPO)?Round your answer to two decimal places. ",
+            "gold": "97.75",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 Operating Profit Margin Before Depreciation? round your answer to three decimal",
+            "gold": "0.073",
+            "fmt": "Float",
+            "pred": "0.287",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 return on asset ? round your answer to three decimal",
+            "gold": "0.023",
+            "fmt": "Float",
+            "pred": "0.137",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 return on equity? round your answer to three decimal",
+            "gold": "0.109",
+            "fmt": "Float",
+            "pred": "0.187",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 effective tax rate? round your answer to three decimal",
+            "gold": "0.202",
+            "fmt": "Float",
+            "pred": "21.0",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 Interest Expense to Average Long-Term Debt Ratio?  round your answer to three decimal",
+            "gold": "0.052 ",
+            "fmt": "Float",
+            "pred": "0.037",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal",
+            "gold": "0.198",
+            "fmt": "Float",
+            "pred": "0.123",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+            "gold": "1.93",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the percentage change of  return for allowance from 2016 to  2017? Round your answer to one decimal  ",
+            "gold": "60.3%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what are the components of cost of sales  for Amazon's FY2017?",
+            "gold": "['the purchase price of consumer products', 'digital media content costs', 'packaging supplies', 'sortation and delivery centers and related equipment costs', 'inbound and outbound shipping costs']",
+            "fmt": "List",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How do Amazon recognize least cost?",
+            "gold": "straight-line basis without regard to deferred payment terms",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what amount is liabilities for unredeemed gift cards in FY2017 for Amazon? Answer in billion.",
+            "gold": "3.0",
+            "fmt": "Float",
+            "pred": "$3.0",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "what is depreciation expense on property and equipment in 2017 for Amazon? Answer in billion",
+            "gold": "8.8",
+            "fmt": "Float",
+            "pred": "1.3",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the total amount of  expected future amortization expense of acquired intangible assets as of December 31, 2017 for Amazon? Answer in million",
+            "gold": "3362",
+            "fmt": "Float",
+            "pred": "$1,040",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is the total long-term capital lease obligation related to technology infrastructure, and buildings? Answer in million",
+            "gold": "8438",
+            "fmt": "Int",
+            "pred": "13,281",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "Macbook_air.pdf",
+      "doc_type": "Guidebook",
+      "pages": 76,
+      "prefix_tokens": 59739,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 59739,
+        "peak_vram_mb": 28697.55,
+        "decode_tps": 33.01,
+        "qas": [
+          {
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold": "['Page 45', 'Page 49', 'Page 50']",
+            "fmt": "List",
+            "pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\", \"Page 49\", \"Page 50\"]",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold": "1",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "fmt": "List",
+            "pred": "Headphone jack, USB 2.0 port, Micro-DVI port",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "fmt": "List",
+            "pred": "Australia, Canada (English/French), Ireland, New Zealand, United Kingdom, Korea, Singapore, Taiwan, Russia, China",
+            "hit": false,
+            "score": 0.625
+          },
+          {
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold": "1-800-275-2273",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold": "Ambient light sensor",
+            "fmt": "Str",
+            "pred": "Microphone",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the Thinkpad's camera?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 59739,
+        "prefix_s": 42.33,
+        "peak_vram_mb": 22693.09,
+        "host_rss_mb": 22621.32,
+        "decode_tps": 82.54,
+        "qas": [
+          {
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold": "['Page 45', 'Page 49', 'Page 50']",
+            "fmt": "List",
+            "pred": "[\"Page 45\", \"Page 46\", \"Page 47\", \"Page 48\"]",
+            "hit": false,
+            "score": 0.333
+          },
+          {
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold": "1",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "fmt": "List",
+            "pred": "Headphone jack, USB 2.0 port, Micro-DVI port",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "fmt": "List",
+            "pred": "Australia, Canada, Ireland, New Zealand, United Kingdom",
+            "hit": false,
+            "score": 0.125
+          },
+          {
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold": "1-800-275-2273",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold": "Ambient light sensor",
+            "fmt": "Str",
+            "pred": "The built-in microphone",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "According to this guideline, what is on the left side of the Thinkpad's camera?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "doc_type": "Financial report",
+      "pages": 109,
+      "prefix_tokens": 67365,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 67365,
+        "peak_vram_mb": 30015.94,
+        "decode_tps": 30.64,
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "0.37",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "6,063",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Nike Basketball, Jordan Brand, Football (Soccer), Training and Sportswear",
+            "hit": false,
+            "score": 0.667
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 67365,
+        "prefix_s": 48.03,
+        "peak_vram_mb": 22713.19,
+        "host_rss_mb": 23105.93,
+        "decode_tps": 73.7,
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "1.23",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "0.12",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "$682",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Nike Basketball, and other athletic footwear and apparel.",
+            "hit": false,
+            "score": 0.333
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "PRE_2022.09.29_NSL-politics_REPORT.pdf",
+      "doc_type": "Research report / Introduction",
+      "pages": 108,
+      "prefix_tokens": 66747,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 66747,
+        "peak_vram_mb": 29974.07,
+        "decode_tps": 30.79,
+        "qas": [
+          {
+            "question": "Which Hispanic origin group in the United States is more likely to have a positive impression of capitalism and be dissatisfied with the nation's direction?",
+            "gold": "Cubans",
+            "fmt": "Str",
+            "pred": "Cuban",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which Hispanic origin group in the United States is most likely to vote for Republican candidate for the U.S. House of Representatives in their district and to say Trump should run for president in 2024?",
+            "gold": "Puerto Rican",
+            "fmt": "Str",
+            "pred": "Cuban",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What proportion of the Spanish dominant Latinos express a negative impression of socialism?",
+            "gold": "46%",
+            "fmt": "Float",
+            "pred": "47%",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What proportion of the Spanish dominant Latinos express a negative impression of socialism?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "47%",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which Hispanic origin groups with less than 60% holding the view that People NOT seeing racial discrimination where it really DOES exist? Return me a list please.",
+            "gold": "['Cubans', 'Central Americans']",
+            "fmt": "List",
+            "pred": "Puerto Rican, Cuban, Central American, South American, Other",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 66747,
+        "prefix_s": 47.62,
+        "peak_vram_mb": 22757.01,
+        "host_rss_mb": 23277.59,
+        "decode_tps": 59.35,
+        "qas": [
+          {
+            "question": "Which Hispanic origin group in the United States is more likely to have a positive impression of capitalism and be dissatisfied with the nation's direction?",
+            "gold": "Cubans",
+            "fmt": "Str",
+            "pred": "Cubans",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which Hispanic origin group in the United States is most likely to vote for Republican candidate for the U.S. House of Representatives in their district and to say Trump should run for president in 2024?",
+            "gold": "Puerto Rican",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What proportion of the Spanish dominant Latinos express a negative impression of socialism?",
+            "gold": "46%",
+            "fmt": "Float",
+            "pred": "42%",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What proportion of the Spanish dominant Latinos express a negative impression of socialism?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "42%",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which Hispanic origin groups with less than 60% holding the view that People NOT seeing racial discrimination where it really DOES exist? Return me a list please.",
+            "gold": "['Cubans', 'Central Americans']",
+            "fmt": "List",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "doc_type": "Research report / Introduction",
+      "pages": 105,
+      "prefix_tokens": 64893,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 64893,
+        "peak_vram_mb": 30055.17,
+        "decode_tps": 31.29,
+        "qas": [
+          {
+            "question": "What is the percentage difference between the sum of women who have received a STEM degree and are employed in their field, and the sum of men with the same status in the survey of Pew Research Center, January 2018?",
+            "gold": "15%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the percentage difference between the sum of older age group who have received a STEM degree and are employed in their field, and the sum of children with the same status in the survey of Pew Research Center, January 2018?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "A particular racial group was treated least fairly in opportunities for promotion and advancement, as well as in recruitment and hiring processes in the survey of Pew Research Center, January 2018. What is the percentage of this group been denied a promotion in STEM jobs?",
+            "gold": "14%",
+            "fmt": "Float",
+            "pred": "14",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What types of discrimination are most commonly reported by women in STEM jobs compared to men and experienced by women in workplaces with a higher proportion of women in the survey of Pew Research Center, January 2018?",
+            "gold": "Were treated as if they were not competent and they feel the need to prove themselves at work all/some of the time.",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What types of discrimination are most commonly reported by children in STEM jobs compared to men and experienced by teenagers in workplaces with a higher proportion of teenages in the survey of Pew Research Center, January 2018?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Among people in STEM jobs,  what is the type of STEP major with the largest gender gap consistent employment in the field that receive the highest pay in the survey of Pew Research Center, January 2018? ",
+            "gold": "computer science",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Among people in cleaning jobs,  what is the type of major with the largest gender gap consistent employment in the field that receive the highest pay in the survey of Pew Research Center, January 2018?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the percentage of workers employed in private, for-profit sectors in the field where the oldest woman advising on increasing diversity in STEM is employed? Please write the answer into float format.",
+            "gold": "58%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 64893,
+        "prefix_s": 46.2,
+        "peak_vram_mb": 22727.44,
+        "host_rss_mb": 23426.9,
+        "decode_tps": 63.13,
+        "qas": [
+          {
+            "question": "What is the percentage difference between the sum of women who have received a STEM degree and are employed in their field, and the sum of men with the same status in the survey of Pew Research Center, January 2018?",
+            "gold": "15%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the percentage difference between the sum of older age group who have received a STEM degree and are employed in their field, and the sum of children with the same status in the survey of Pew Research Center, January 2018?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "A particular racial group was treated least fairly in opportunities for promotion and advancement, as well as in recruitment and hiring processes in the survey of Pew Research Center, January 2018. What is the percentage of this group been denied a promotion in STEM jobs?",
+            "gold": "14%",
+            "fmt": "Float",
+            "pred": "20",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What types of discrimination are most commonly reported by women in STEM jobs compared to men and experienced by women in workplaces with a higher proportion of women in the survey of Pew Research Center, January 2018?",
+            "gold": "Were treated as if they were not competent and they feel the need to prove themselves at work all/some of the time.",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What types of discrimination are most commonly reported by children in STEM jobs compared to men and experienced by teenagers in workplaces with a higher proportion of teenages in the survey of Pew Research Center, January 2018?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Among people in STEM jobs,  what is the type of STEP major with the largest gender gap consistent employment in the field that receive the highest pay in the survey of Pew Research Center, January 2018? ",
+            "gold": "computer science",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Among people in cleaning jobs,  what is the type of major with the largest gender gap consistent employment in the field that receive the highest pay in the survey of Pew Research Center, January 2018?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the percentage of workers employed in private, for-profit sectors in the field where the oldest woman advising on increasing diversity in STEM is employed? Please write the answer into float format.",
+            "gold": "58%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "User_Manual_1500S_Classic_EN.pdf",
+      "doc_type": "Guidebook",
+      "pages": 108,
+      "prefix_tokens": 60699,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 60699,
+        "peak_vram_mb": 29179.39,
+        "decode_tps": 32.57,
+        "qas": [
+          {
+            "question": "What temperature does the green color of the coffee machine represent for the milk?",
+            "gold": "very cold milk (up to 8 degrees celsius)",
+            "fmt": "Str",
+            "pred": "very cold milk (up to 8 °C)",
+            "hit": true,
+            "score": 0.8
+          },
+          {
+            "question": "What temperature does the yellow color of the coffee machine represent for the milk?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many grams of coffee can be put in the manual insert? Return me an integer.",
+            "gold": "16",
+            "fmt": "Int",
+            "pred": "16",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many types of main menu functions are there?",
+            "gold": "11",
+            "fmt": "Int",
+            "pred": "8",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In the picture on page 50, what time does the blue bar start?",
+            "gold": "15:00",
+            "fmt": "Str",
+            "pred": "06:00",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In the picture on page 50, what time does the red bar start?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "21:00",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many steps are there for data exchange via USB?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "5",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many coffee quality levels can the coffee machine be set to?",
+            "gold": "7",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What are the error descriptions corresponding to error numbers 88 and 188?",
+            "gold": "['Boiler: over-temperature ', 'Heater error ']",
+            "fmt": "List",
+            "pred": "Boiler: over-temperature\nHeater error",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What are the error descriptions corresponding to error numbers 288 and 388?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 60699,
+        "prefix_s": 43.33,
+        "peak_vram_mb": 22679.3,
+        "host_rss_mb": 23436.78,
+        "decode_tps": 74.58,
+        "qas": [
+          {
+            "question": "What temperature does the green color of the coffee machine represent for the milk?",
+            "gold": "very cold milk (up to 8 degrees celsius)",
+            "fmt": "Str",
+            "pred": "very cold milk (up to 8 °C)",
+            "hit": true,
+            "score": 0.8
+          },
+          {
+            "question": "What temperature does the yellow color of the coffee machine represent for the milk?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many grams of coffee can be put in the manual insert? Return me an integer.",
+            "gold": "16",
+            "fmt": "Int",
+            "pred": "16",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many types of main menu functions are there?",
+            "gold": "11",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In the picture on page 50, what time does the blue bar start?",
+            "gold": "15:00",
+            "fmt": "Str",
+            "pred": "21:00",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "In the picture on page 50, what time does the red bar start?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "21:00",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many steps are there for data exchange via USB?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "5",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many coffee quality levels can the coffee machine be set to?",
+            "gold": "7",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What are the error descriptions corresponding to error numbers 88 and 188?",
+            "gold": "['Boiler: over-temperature ', 'Heater error ']",
+            "fmt": "List",
+            "pred": "Boiler: over-temperature; Heater error",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What are the error descriptions corresponding to error numbers 288 and 388?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "pages": 77,
+      "prefix_tokens": 45433,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 45433,
+        "peak_vram_mb": 25872.04,
+        "decode_tps": 38.36,
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Thoracic esophagus",
+            "hit": true,
+            "score": 0.8
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "5",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "5",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 45433,
+        "prefix_s": 32.05,
+        "peak_vram_mb": 22718.92,
+        "host_rss_mb": 23117.64,
+        "decode_tps": 66.47,
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Scleroderma esophagus",
+            "hit": false,
+            "score": 0.4
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "bottom",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "3",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "2",
+            "hit": false,
+            "score": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "doc_type": "Tutorial/Workshop",
+      "pages": 196,
+      "prefix_tokens": 115643,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 115643,
+        "peak_vram_mb": 39754.98,
+        "decode_tps": 21.2,
+        "qas": [
+          {
+            "question": "In 24 months after the date of the presentation, what is expected to happen to the value of data visualization?",
+            "gold": "Increased or sustained",
+            "fmt": "Str",
+            "pred": "Increased or sustained value",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "In 48 months after the date of the presentation, what is expected to happen to the value of data visualization?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Did more respondents say they are Product/Brand Focused or Customer Focused?",
+            "gold": "Customer Focused",
+            "fmt": "Str",
+            "pred": "Customer Focused",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many shapes and colors of the shapes in the Slide 9? Please write the answer in the list format, e.g., [1,2]",
+            "gold": "[2, 2]",
+            "fmt": "List",
+            "pred": "[2,2]",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many shapes and colors of the shapes in the Slide 5? Please write the answer in the list format, e.g., [\"1\",\"2\"]",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the subtraction result of ability to get the data's percentage and concerns with the data's percentage in slide 11?",
+            "gold": "3%",
+            "fmt": "Float",
+            "pred": "23",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sum of the total number of paid search's conversions in the year of 2007, 2008 and the number of green bars in the heroes happen here launch?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sum of the total number of paid search's conversions in the year of 2007, 2008, 2009 and the number of green bars in the heroes happen here launch?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "In the Slide that mentioned Qualitative vs Quantitative Measurement, what are the colors of the text \"Qualitative\" and the background color of it? Please list the colors in list with alphabetical order, e.g., [\"black\",\"red\"]",
+            "gold": "['black', 'white']",
+            "fmt": "List",
+            "pred": "[\"black\", \"white\"]",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 115643,
+        "prefix_s": 83.82,
+        "peak_vram_mb": 22964.36,
+        "host_rss_mb": 25433.98,
+        "decode_tps": 73.07,
+        "qas": [
+          {
+            "question": "In 24 months after the date of the presentation, what is expected to happen to the value of data visualization?",
+            "gold": "Increased or sustained",
+            "fmt": "Str",
+            "pred": "Increased or sustained value",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "In 48 months after the date of the presentation, what is expected to happen to the value of data visualization?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Did more respondents say they are Product/Brand Focused or Customer Focused?",
+            "gold": "Customer Focused",
+            "fmt": "Str",
+            "pred": "Customer Focused",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many shapes and colors of the shapes in the Slide 9? Please write the answer in the list format, e.g., [1,2]",
+            "gold": "[2, 2]",
+            "fmt": "List",
+            "pred": "[3, 3]",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many shapes and colors of the shapes in the Slide 5? Please write the answer in the list format, e.g., [\"1\",\"2\"]",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "[\"5\", \"3\"]",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the subtraction result of ability to get the data's percentage and concerns with the data's percentage in slide 11?",
+            "gold": "3%",
+            "fmt": "Float",
+            "pred": "24%",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sum of the total number of paid search's conversions in the year of 2007, 2008 and the number of green bars in the heroes happen here launch?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sum of the total number of paid search's conversions in the year of 2007, 2008, 2009 and the number of green bars in the heroes happen here launch?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "In the Slide that mentioned Qualitative vs Quantitative Measurement, what are the colors of the text \"Qualitative\" and the background color of it? Please list the colors in list with alphabetical order, e.g., [\"black\",\"red\"]",
+            "gold": "['black', 'white']",
+            "fmt": "List",
+            "pred": "[\"black\", \"white\"]",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "f1f5242528411b262be447e61e2eb10f.pdf",
+      "doc_type": "Academic paper",
+      "pages": 20,
+      "prefix_tokens": 11803,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 11803,
+        "peak_vram_mb": 19254.82,
+        "decode_tps": 57.12,
+        "qas": [
+          {
+            "question": "How many figures are available in the entire document?",
+            "gold": "12",
+            "fmt": "Int",
+            "pred": "12",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "what is the color of the stamp in the 6th page?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which transcript have been included in the translation process in Re-Sense mutation",
+            "gold": "part of the un-translated region of the mRNA transcript",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What does a point mutation of the codon TTT or thymine-thymine define?",
+            "gold": "phenylalanine",
+            "fmt": "Str",
+            "pred": "A different amino acid, specifically serine.",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What DNA repair mechanisms does Figure 11 demonstrate?",
+            "gold": "['Base Excision Repair (BER)', 'Nucleotide Excision Repair (NER)', 'Mismatch Repair (MMR)', 'Direct Reversal Repair', 'Recombinational Repair']",
+            "fmt": "List",
+            "pred": "BER, MMR, NER, and Recombinational repair",
+            "hit": false,
+            "score": 0.2
+          },
+          {
+            "question": "Which step in Figure 1 maps to the content of Figure 10?",
+            "gold": "Deletion/duplication/rearrangement of the genetic material and Genetic diseases.",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which figures depict mutation mechanisms with the double-chain DNA structure?",
+            "gold": "['Figure 3', 'Figure 4', 'Figure 11']",
+            "fmt": "List",
+            "pred": "Figure 4, Figure 5, and Figure 11",
+            "hit": false,
+            "score": 0.667
+          },
+          {
+            "question": "What is the web link to this paper?",
+            "gold": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "fmt": "Str",
+            "pred": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 11803,
+        "prefix_s": 7.48,
+        "peak_vram_mb": 22650.42,
+        "host_rss_mb": 22130.72,
+        "decode_tps": 76.4,
+        "qas": [
+          {
+            "question": "How many figures are available in the entire document?",
+            "gold": "12",
+            "fmt": "Int",
+            "pred": "12",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "what is the color of the stamp in the 6th page?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which transcript have been included in the translation process in Re-Sense mutation",
+            "gold": "part of the un-translated region of the mRNA transcript",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What does a point mutation of the codon TTT or thymine-thymine define?",
+            "gold": "phenylalanine",
+            "fmt": "Str",
+            "pred": "Phenylalanine",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What DNA repair mechanisms does Figure 11 demonstrate?",
+            "gold": "['Base Excision Repair (BER)', 'Nucleotide Excision Repair (NER)', 'Mismatch Repair (MMR)', 'Direct Reversal Repair', 'Recombinational Repair']",
+            "fmt": "List",
+            "pred": "BER, MAR, NER, and Recombination repair",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which step in Figure 1 maps to the content of Figure 10?",
+            "gold": "Deletion/duplication/rearrangement of the genetic material and Genetic diseases.",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which figures depict mutation mechanisms with the double-chain DNA structure?",
+            "gold": "['Figure 3', 'Figure 4', 'Figure 11']",
+            "fmt": "List",
+            "pred": "Figure 4 and Figure 5",
+            "hit": false,
+            "score": 0.333
+          },
+          {
+            "question": "What is the web link to this paper?",
+            "gold": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "fmt": "Str",
+            "pred": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "san-francisco-11-contents.pdf",
+      "doc_type": "Guidebook",
+      "pages": 40,
+      "prefix_tokens": 20243,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 20243,
+        "peak_vram_mb": 21026.9,
+        "decode_tps": 53.45,
+        "qas": [
+          {
+            "question": "How many days are recommended for the \"top itineraries\"?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the Pier with the longest coast line?",
+            "gold": "Pier 45",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which page of the guidebook refers to the most central part of San Francisco? Return me an integer.",
+            "gold": "178",
+            "fmt": "Int",
+            "pred": "294",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which page of the guidebook refers to the most central part of Oakland?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the region that occupies the largest area on the map of map index?",
+            "gold": "Golden Gate Park & the Avenues",
+            "fmt": "Str",
+            "pred": "The map index on page 287 (image 6) provides a visual overview of San Francisco's neighborhoods, with each area labeled and numbered. To determine which region occupies the largest area, one must visually compare the sizes of the",
+            "hit": false,
+            "score": 0.051
+          },
+          {
+            "question": "Name a restaurant between 36th Ave. and 37th Ave..",
+            "gold": "Cassava",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Name a restaurant between 45th Ave. and 44th Ave..",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the sight near Austin St?",
+            "gold": "Audium",
+            "fmt": "Str",
+            "pred": "The document does not provide enough information to determine a specific sight near Austin St. While Austin St is mentioned on several maps (e.g., p296, p308, p314), the corresponding index pages do",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sight on Taylor St?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 20243,
+        "prefix_s": 13.64,
+        "peak_vram_mb": 22628.66,
+        "host_rss_mb": 22577.73,
+        "decode_tps": 77.4,
+        "qas": [
+          {
+            "question": "How many days are recommended for the \"top itineraries\"?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the Pier with the longest coast line?",
+            "gold": "Pier 45",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which page of the guidebook refers to the most central part of San Francisco? Return me an integer.",
+            "gold": "178",
+            "fmt": "Int",
+            "pred": "14",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which page of the guidebook refers to the most central part of Oakland?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the region that occupies the largest area on the map of map index?",
+            "gold": "Golden Gate Park & the Avenues",
+            "fmt": "Str",
+            "pred": "The Mission & Potrero Hill",
+            "hit": false,
+            "score": 0.364
+          },
+          {
+            "question": "Name a restaurant between 36th Ave. and 37th Ave..",
+            "gold": "Cassava",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Name a restaurant between 45th Ave. and 44th Ave..",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "What is the sight near Austin St?",
+            "gold": "Audium",
+            "fmt": "Str",
+            "pred": "The Castro",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "What is the sight on Taylor St?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "t480_ug_en.pdf",
+      "doc_type": "Guidebook",
+      "pages": 170,
+      "prefix_tokens": 105063,
+      "native": {
+        "status": "OK",
+        "prefix_tokens": 105063,
+        "peak_vram_mb": 37835.62,
+        "decode_tps": 22.69,
+        "qas": [
+          {
+            "question": "How many connectors are there on the right side view of the computer?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many trackpad gestures does this computer have?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which side of the camera indicator is on the infrared camera lens?",
+            "gold": "on the right",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many switches do you need to flip to remove the battery?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "2",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which country or region codes are needed to install Windows 10 in Mainland China?",
+            "gold": "SC",
+            "fmt": "Str",
+            "pred": "SC",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Pb",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which chemical element in the earphone exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many UltraConnect wireless antennas does this computer have?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      },
+      "dir10b_three_door": {
+        "status": "OK",
+        "prefix_tokens": 105063,
+        "prefix_s": 75.75,
+        "peak_vram_mb": 22871.8,
+        "host_rss_mb": 25251.41,
+        "decode_tps": 81.39,
+        "qas": [
+          {
+            "question": "How many connectors are there on the right side view of the computer?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "7",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "How many trackpad gestures does this computer have?",
+            "gold": "9",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which side of the camera indicator is on the infrared camera lens?",
+            "gold": "on the right",
+            "fmt": "Str",
+            "pred": "The camera indicator is on the right side of the infrared camera lens.",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many switches do you need to flip to remove the battery?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which country or region codes are needed to install Windows 10 in Mainland China?",
+            "gold": "SC",
+            "fmt": "Str",
+            "pred": "SC",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "Which license codes are needed to install Windows 10 in Mainland China?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "SC",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which chemical element in the hard disk exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Pb",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "hit": false,
+            "score": 0.0
+          },
+          {
+            "question": "Which chemical element in the earphone exceeds the limit requirements stipulated in the GB/T 26572 standard?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "hit": true,
+            "score": 1.0
+          },
+          {
+            "question": "How many UltraConnect wireless antennas does this computer have?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "4",
+            "hit": true,
+            "score": 1.0
+          }
+        ]
+      }
+    }
+  ]
+}

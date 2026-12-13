@@ -1,0 +1,28 @@
+{
+  "door1_median_norm": 11.7311,
+  "door1_triggers_clean": 0,
+  "native_eager_vs_sdpa_floor": {
+    "max_abs_diff": 0.5,
+    "cosine_sim": 0.9997644,
+    "kl_div": -0.0,
+    "top1_match": true
+  },
+  "native_sdpa_vs_threedoor_phaseA": {
+    "max_abs_diff": 0.5,
+    "cosine_sim": 0.9997163,
+    "kl_div": -0.0,
+    "top1_match": true
+  },
+  "threedoor_full_vs_prefix_suffix": {
+    "max_abs_diff": 0.5,
+    "cosine_sim": 0.9997904,
+    "kl_div": -0.0,
+    "top1_match": true
+  },
+  "threedoor_silu_vs_j_parity_hyp": {
+    "max_abs_diff": 0.40625,
+    "cosine_sim": 0.9997953,
+    "kl_div": -0.0,
+    "top1_match": true
+  }
+}

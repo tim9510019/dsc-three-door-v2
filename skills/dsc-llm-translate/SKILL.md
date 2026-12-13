@@ -123,3 +123,59 @@ PYTHONUNBUFFERED=1 python3 /mnt/e/antiPlay/special/skills/dsc-llm-translate/scri
     python3 /mnt/e/antiPlay/special/skills/dsc-llm-translate/scripts/run_dir9_v2_final_bench.py --phase gate9b_long_niah --chunk-size 256 && \
   python3 /mnt/e/antiPlay/special/skills/dsc-llm-translate/scripts/run_dir9_v2_final_bench.py --phase plot
   ```
+
+## Direction 10 (Unified 2D/3D Spatio-Temporal Three-Door VLM — `Qwen3-VL-8B-Instruct` Native BF16)
+
+Non-invasive zero-training adapter ([three_door_qwen3_vl.py](./scripts/three_door_qwen3_vl.py)) + 1D/2D/3D Spatio-Temporal CPU INT8 Cold Archive ([st_c3_archive.py](./scripts/st_c3_archive.py)) + BF16 (`uint16x3`) 8-Stripe Rust Guard ([rust_holographic_guard.py](./scripts/rust_holographic_guard.py)) evaluated on single **NVIDIA RTX PRO 6000 Blackwell (96 GB, `CUDA_VISIBLE_DEVICES=0`)** with `c2_exact_cap=8192, c2_slots=4096, c3_recall_slots=512, window_size=256, sink_size=4`:
+
+- **Key VLM Adaptations**: Bounded streaming ViT micro-batching (`< 5 GB` scratch), DeepStack-aligned Door 1 Cayley quarantine (`layers 0–2`), Modality-Split Door 2 Z-score (Text vs Vision), QK-Norm-aware directional key + value + balanced holographic syndrome, 2D spatial patch smoothing, Per-Query Z-score salience (`query_valid_mask`), and 1D/2D (`3×7`)/3D (`3×5×±1`) Spatio-Temporal `C3` span expansion.
+- **Verified Results (`Qwen3-VL-8B-Instruct` BF16)**:
+  - **Smoke & Gate 10A (`<= 8K`)**: Phase A vs Native SDPA `cosine_sim=0.9997163`, `Top-1=True`; `Doc 4K/8K K=4` & `Video 4K/8K K=4` all **4/4 (100%)** (`d1_trig=0`).
+  - **Gate 10B Ablation & Scaling**: `Doc 64K K=4` climbs from `25%` (`No C3`) and `75%` (`1D+RawQ`) to **`100% (4/4)`** (`2D/3D Full V2` at `19.7 GB` VRAM vs Native `36.7 GB`); **2D Doc** achieves `16K/32K K=8/64K/128K = 100%` (`32K K=4 = 75%`); **3D Video** achieves **`16K–256K` (`1,900` crisp `512×512` frames) all `100%`** in **`19.66–20.07 GB` VRAM** (`33.16 GB` RAM @ `256K`), while Native BF16 balloons to `77.31 GB @ 128K` and **OOMs @ `256K` (`84.38 GB`)**.
+  - **Gate 10C & 10D**: `50,000x` visual burst PPL `40.60` vs Native `41.89` (`trig=4`); `1,728`-scalar (`576` u64 words) multi-head BF16 tamper healed in **`6.674 ms` (`diff=0.0`, `u16_bit_exact=True`, `0/4 -> 4/4`)**; `64K` video branching rollback `10.73–21.64 ms` (`replay_max_logits_diff=0.0`); `4K–256K` Decode TPS stays flat (`15.98 tok/s @ 4K`, `10.23–10.34 tok/s @ 16K–256K`) with Rust Guard overhead **`-0.68%` to `+0.825%`** in pure PyTorch eager.
+- **Full Report & Figures**: [dir10_vlm_final_report.md](../../results/dir10_vlm_qwen3_8b/dir10_vlm_final_report.md) and [dir10_results.json](../../results/dir10_vlm_qwen3_8b/dir10_results.json).
+  ```bash
+  CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
+    skills/dsc-llm-translate/scripts/run_dir10_vlm_bench.py --phase all
+  ```
+
+## Direction 10b (Blackwell SM 12.0 Triton + CUDA-Graph Fast `step_t1` & Real Public VLM Benchmarks)
+
+Zero-overhead Blackwell SM 12.0 inference engine ([sm120_triton_ops.py](./scripts/sm120_triton_ops.py) + [sm120_fast_decode.py](./scripts/sm120_fast_decode.py)) combining in-place `[q,k,v]`/`[gate,up]` BF16 weight fusion, 6 CUDA-Graph-safe Triton `3.6.0` kernels (`triton_three_door_flash_decode_t1` @ `14.74 us/layer`, `triton_qknorm_mrope_scatter_t1`, `triton_rmsnorm_door1_bf16`, `triton_residual_add_rmsnorm_bf16`, `triton_swiglu_bf16`, `triton_advance_state_t1`), a single 36-layer CUDA Graph, `flush_slack=60` amortized Door 2 flush (preserving active `C3` recalls), and static 8-Stripe BF16 Rust Guard verification:
+
+- **Synthetic TPS & VRAM Roofline (`4K -> 256K`, `CUDA_VISIBLE_DEVICES=0`)**: Flat **`88.50 tok/s @ 4K`** -> **`84.23 tok/s @ 16K`** -> **`83.76 tok/s @ 256K`** with Guard ON (`-2.09%` to `+0.11%` overhead, **`18.98–21.81 GB`** VRAM; `81.9%–86.5%` of RTX PRO 6000 `102.3 tok/s` BF16 GEMV ceiling), strictly beating Native BF16 (`62.45 @ 4K -> 19.32 @ 128K -> OOM @ 256K`) and Dir 10 Eager (`10.2–10.3 tok/s`, `8.16×` speedup).
+- **Real `MMLongBench-Doc` (`17` PDFs up to `198` pages / `115.6K` tok, `139` QAs)**: **`0` OOMs**, `30.22%` exact accuracy (`31.96%` ANLS score) vs chunked Native BF16 `36.69%` (`38.90%`), while running **`2.17×` faster** (`69.40` vs `32.05 tok/s`) in **`22.96 GB`** vs `39.75 GB` (`42.2%` lower VRAM).
+- **Real `Video-MME Long` (`21` MP4s / `63` QAs @ `384f`/`50K` + `6` dense @ `1024f`/`135K` & `1900f`/`250K`)**: `65.08%` vs `66.67%` @ `50K` (`2.61×` faster: `94.57` vs `36.22 tok/s`), **exact tie `55.56%`** @ `135K` (`5.02×` faster: `94.59` vs `18.86 tok/s`, `22.99` vs `43.74 GB`), and **`+5.56%` higher (`55.56%` vs `50.00%`)** @ `250K` (**`8.28×` faster**: `94.59` vs `11.43 tok/s`, `23.48` vs `66.52 GB` VRAM).
+- **Full Report & Figures**: [dir10b_final_report.md](../../results/dir10b_blackwell_real_vlm/dir10b_final_report.md) and [dir10b_results.json](../../results/dir10b_blackwell_real_vlm/dir10b_results.json).
+  ```bash
+  CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
+    skills/dsc-llm-translate/scripts/run_dir10b_fast_and_real_bench.py --phase all
+  ```
+
+## Direction 10c (Unified Modality-Agnostic Structural Three-Door V2.5)
+
+Single unified VLM configuration (zero per-dataset/modality rules) integrating **Double-Centered Query-Contrastive Scoring** (`t_probe=192, dim=2, beta=0.80`), **2-Pass Top-Down Cross-Layer Consensus** (`probe_layers=(8,12,16,20,24,28,32)`), **Stratified `C2` Index Skeleton** (`15% = 614` uniformly distributed slots with 100% conservation across all `36×8` heads), **Entropy-Adaptive Unit Water-Filling + Cross/Axis Local Expansion** (`c3_recall_slots=1536`, `65%` shared / `35%` private), and per-layer dynamic `c2_lens_buf` inside `ThreeDoorBlackwellFastSession`:
+
+- **Real `MMLongBench-Doc` (`17` PDFs, `139` QAs)**: Jumps **`+4.31%`** over Dir 10b (`30.22% -> 34.53%`, closing **67%** of the gap to Native BF16 `36.69%`; ANLS `31.96% -> 36.17%`; `None` `79.17% -> 83.33%`; `32K–64K` bucket `29.17% -> 37.50%`), at **`69.06 tok/s`** (`2.15×` Native `32.05`) and **`24.72 GB`** peak VRAM (`-36.3%` vs Native `38.82 GB`).
+- **Real `Video-MME Long`**: **`384f` (`~50K`) = `66.67%`** (exact tie with Native BF16 `66.67%`, up from Dir 10b `65.08%`), **`1024f` (`~135K`) = `66.67%`** (**beats BOTH Native & Dir 10b `55.56%` by `+11.11%`**), **`1900f` (`~250K`) = `55.56%`** (**beats Native `50.00%` by `+5.56%`**), all at **`94.56–94.57 tok/s` (`2.61×–8.27×` faster)** and `24.59–26.75 GB` VRAM.
+- **Synthetic Multi-NIAH & Blackwell TPS**: Video 3D **`16K–256K` = `100% (4/4)`**; Doc 2D `4K/16K/32K/64K = 100%`, `128K = 75%` (`95%` avg); Blackwell SM 12.0 Decode TPS holds flat at **`88.54 tok/s @ 4K`** and **`79.78–80.49 tok/s @ 16K–256K`** with 8-Stripe Rust Guard ON (`-1.14%` to `+0.31%` overhead, `19.4–24.9 GB` VRAM).
+- **Full Report & Figures**: [dir10c_final_report.md](../../results/dir10c_unified_v25/dir10c_final_report.md) and [dir10c_results.json](../../results/dir10c_unified_v25/dir10c_results.json).
+  ```bash
+  CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
+    skills/dsc-llm-translate/scripts/run_dir10c_unified_v25_bench.py --phase all
+  ```
+
+## Direction 10d (Paired C3 Capacity Ablation: Fixed 4096 vs Adaptive max 4096)
+
+Modality-agnostic Unit-Integrity adaptive `C3` extension (`c3_adaptive_budget`, `c3_min_slots=1536`, `c3_demand_z_thresh=1.5`, `c3_demand_max_units=6`, 16-iter water-filling convergence, and tightened `max_c2_eff = max(c2_exact_cap, c2_slots + c3_recall_slots) + 256` in [sm120_fast_decode.py](./scripts/sm120_fast_decode.py)), paired over shared visual prefix prefill in [run_dir10d_c3_capacity_ablation.py](./scripts/run_dir10d_c3_capacity_ablation.py):
+
+- **Arm A (`Fixed C3=4096`)**:
+  - `MMLongBench-Doc` (`17` PDFs, `139` QAs): **`49/139 (35.25%)`**, ANLS **`37.44%`**, `None` **`87.50%`** (`21/24`, exact tie with Native), **`32K–64K` = `41.67%`** (beats Native `39.58%`), **`66.86 tok/s`**, `25,729.02 MB` peak VRAM.
+  - `Video-MME Long`: **`384f = 68.25%`** (`43/63`, beats Native & Dir 10c `66.67%`), **`1024f = 66.67%`** (`+11.11%` vs Native), **`1900f = 55.56%`** (`+5.56%` vs Native), all at **`91.25–91.26 tok/s`** (`25,607–27,907 MB`).
+  - `Multi-NIAH` (`K=4`): **`Doc 2D 128K = 4/4 (100%)`** & **`Video 3D 256K = 4/4 (100%)`**; Blackwell `256K` Guard ON = **`78.34 tok/s`** (`27,110 MB`).
+- **Arm B (`Adaptive C3_max=4096`)**: `MMLongBench-Doc` `48/139 (34.53%)` (`mean_k_eff=3591.8`, **`76.54 tok/s`**, `25,529 MB`), `Video-MME` `65.08% / 66.67% / 55.56%` (`mean_k_eff=1570 / 1740 / 1962`, **`92.75–93.09 tok/s`**), `Doc 128K / Video 256K` NIAH = `4/4 / 4/4`, Blackwell `256K` Guard ON = **`79.55 tok/s`** (`26,586 MB`).
+- **Ablation Summary & JSONs**: [dir10d_ablation_summary.md](../../results/dir10d_c3_capacity_ablation/dir10d_ablation_summary.md).
+  ```bash
+  CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 .venv/bin/python \
+    skills/dsc-llm-translate/scripts/run_dir10d_c3_capacity_ablation.py --phase all
+  ```

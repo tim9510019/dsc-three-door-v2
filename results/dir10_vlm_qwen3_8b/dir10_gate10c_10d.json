@@ -1,0 +1,319 @@
+{
+  "gate10c_spikes": {
+    "clean": {
+      "native": {
+        "ppl": 43.2152,
+        "finite": true
+      },
+      "three_door_v2": {
+        "ppl": 41.3187,
+        "finite": true,
+        "door1_triggers": 0
+      }
+    },
+    "vis_burst_spikes": {
+      "200": {
+        "native": {
+          "ppl": 41.0754,
+          "finite": true
+        },
+        "three_door_v2": {
+          "ppl": 41.0729,
+          "finite": true,
+          "door1_triggers": 4
+        }
+      },
+      "10000": {
+        "native": {
+          "ppl": 42.0723,
+          "finite": true
+        },
+        "three_door_v2": {
+          "ppl": 40.9222,
+          "finite": true,
+          "door1_triggers": 4
+        }
+      },
+      "50000": {
+        "native": {
+          "ppl": 41.891,
+          "finite": true
+        },
+        "three_door_v2": {
+          "ppl": 40.6024,
+          "finite": true,
+          "door1_triggers": 4
+        }
+      }
+    },
+    "txt_burst_spikes": {
+      "200": {
+        "native": {
+          "ppl": 72.8716,
+          "finite": true
+        },
+        "three_door_v2": {
+          "ppl": 87.1886,
+          "finite": true,
+          "door1_triggers": 4
+        }
+      },
+      "10000": {
+        "native": {
+          "ppl": 90.2291,
+          "finite": true
+        },
+        "three_door_v2": {
+          "ppl": 112.299,
+          "finite": true,
+          "door1_triggers": 4
+        }
+      },
+      "50000": {
+        "native": {
+          "ppl": 88.723,
+          "finite": true
+        },
+        "three_door_v2": {
+          "ppl": 111.2169,
+          "finite": true,
+          "door1_triggers": 4
+        }
+      }
+    }
+  },
+  "gate10d_tamper_heal": {
+    "protected_pages": 288,
+    "corrupted_bf16_scalars": 1728,
+    "clean_hits": 4,
+    "unhealed_hits": 0,
+    "healed_u64_words": 576,
+    "heal_latency_ms": 6.674,
+    "max_abs_diff": 0.0,
+    "u16_bit_exact": true,
+    "post_heal_hits": 4
+  },
+  "gate10d_rollback_64k": {
+    "ctx_tokens": 65603,
+    "branch_a": {
+      "key": "ALPHA",
+      "code": "140424",
+      "pred": "140424",
+      "hit": true,
+      "rollback_ms": 21.635
+    },
+    "branch_b": {
+      "key": "BRAVO",
+      "code": "399981",
+      "pred": "399981",
+      "hit": true,
+      "rollback_ms": 10.727
+    },
+    "replay_max_logits_diff": 0.0,
+    "replay_pred_exact": true
+  },
+  "gate10d_tps_vram_scaling": {
+    "4k": {
+      "native_bf16": {
+        "status": "OK",
+        "seq_len": 3713,
+        "decode_tps": 61.8,
+        "ms_per_tok": 16.18,
+        "peak_vram_mb": 18487.32
+      },
+      "threedoor_guard_off": {
+        "status": "OK",
+        "seq_len": 3713,
+        "decode_tps": 15.89,
+        "ms_per_tok": 62.93,
+        "peak_vram_mb": 17683.27,
+        "host_rss_mb": 8512.8,
+        "guard_stats": {}
+      },
+      "threedoor_guard_on": {
+        "status": "OK",
+        "seq_len": 3713,
+        "decode_tps": 15.98,
+        "ms_per_tok": 62.59,
+        "peak_vram_mb": 17683.27,
+        "host_rss_mb": 8512.8,
+        "guard_stats": {
+          "seal_calls": 1,
+          "verify_calls": 16,
+          "healed_words_total": 0,
+          "rollbacks": 0,
+          "last_verify_us": 645.9269789047539
+        }
+      },
+      "guard_overhead_pct": -0.54
+    },
+    "16k": {
+      "native_bf16": {
+        "status": "OK",
+        "seq_len": 15857,
+        "decode_tps": 55.56,
+        "ms_per_tok": 18.0,
+        "peak_vram_mb": 24086.33
+      },
+      "threedoor_guard_off": {
+        "status": "OK",
+        "seq_len": 15857,
+        "decode_tps": 10.31,
+        "ms_per_tok": 97.0,
+        "peak_vram_mb": 18839.52,
+        "host_rss_mb": 8522.3,
+        "guard_stats": {}
+      },
+      "threedoor_guard_on": {
+        "status": "OK",
+        "seq_len": 15857,
+        "decode_tps": 10.32,
+        "ms_per_tok": 96.87,
+        "peak_vram_mb": 18839.52,
+        "host_rss_mb": 8523.52,
+        "guard_stats": {
+          "seal_calls": 1,
+          "verify_calls": 16,
+          "healed_words_total": 0,
+          "rollbacks": 0,
+          "last_verify_us": 641.409948002547
+        }
+      },
+      "guard_overhead_pct": -0.134
+    },
+    "32k": {
+      "native_bf16": {
+        "status": "OK",
+        "seq_len": 31697,
+        "decode_tps": 46.06,
+        "ms_per_tok": 21.71,
+        "peak_vram_mb": 31388.19
+      },
+      "threedoor_guard_off": {
+        "status": "OK",
+        "seq_len": 31697,
+        "decode_tps": 10.26,
+        "ms_per_tok": 97.47,
+        "peak_vram_mb": 18777.61,
+        "host_rss_mb": 8529.07,
+        "guard_stats": {}
+      },
+      "threedoor_guard_on": {
+        "status": "OK",
+        "seq_len": 31697,
+        "decode_tps": 10.28,
+        "ms_per_tok": 97.31,
+        "peak_vram_mb": 18777.61,
+        "host_rss_mb": 8530.04,
+        "guard_stats": {
+          "seal_calls": 1,
+          "verify_calls": 16,
+          "healed_words_total": 0,
+          "rollbacks": 0,
+          "last_verify_us": 635.9830149449408
+        }
+      },
+      "guard_overhead_pct": -0.164
+    },
+    "64k": {
+      "native_bf16": {
+        "status": "OK",
+        "seq_len": 65617,
+        "decode_tps": 31.17,
+        "ms_per_tok": 32.08,
+        "peak_vram_mb": 47021.6
+      },
+      "threedoor_guard_off": {
+        "status": "OK",
+        "seq_len": 65617,
+        "decode_tps": 10.27,
+        "ms_per_tok": 97.41,
+        "peak_vram_mb": 18774.95,
+        "host_rss_mb": 11171.02,
+        "guard_stats": {}
+      },
+      "threedoor_guard_on": {
+        "status": "OK",
+        "seq_len": 65617,
+        "decode_tps": 10.34,
+        "ms_per_tok": 96.75,
+        "peak_vram_mb": 18775.27,
+        "host_rss_mb": 11440.36,
+        "guard_stats": {
+          "seal_calls": 1,
+          "verify_calls": 16,
+          "healed_words_total": 0,
+          "rollbacks": 0,
+          "last_verify_us": 637.5099765136838
+        }
+      },
+      "guard_overhead_pct": -0.678
+    },
+    "128k": {
+      "native_bf16": {
+        "status": "OK",
+        "seq_len": 131337,
+        "decode_tps": 19.35,
+        "ms_per_tok": 51.67,
+        "peak_vram_mb": 77312.72
+      },
+      "threedoor_guard_off": {
+        "status": "OK",
+        "seq_len": 131337,
+        "decode_tps": 10.22,
+        "ms_per_tok": 97.87,
+        "peak_vram_mb": 18774.47,
+        "host_rss_mb": 19142.78,
+        "guard_stats": {}
+      },
+      "threedoor_guard_on": {
+        "status": "OK",
+        "seq_len": 131337,
+        "decode_tps": 10.2,
+        "ms_per_tok": 98.03,
+        "peak_vram_mb": 18775.59,
+        "host_rss_mb": 19599.84,
+        "guard_stats": {
+          "seal_calls": 1,
+          "verify_calls": 16,
+          "healed_words_total": 0,
+          "rollbacks": 0,
+          "last_verify_us": 663.3559823967516
+        }
+      },
+      "guard_overhead_pct": 0.163
+    },
+    "256k": {
+      "native_bf16": {
+        "status": "OOM",
+        "error": "CUDA out of memory. Tried to allocate 5.76 GiB. GPU 0 has a total capacity of 94.97 GiB of which 4.28 GiB is free. Inclu",
+        "peak_vram_mb": 84382.21
+      },
+      "threedoor_guard_off": {
+        "status": "OK",
+        "seq_len": 251647,
+        "decode_tps": 10.31,
+        "ms_per_tok": 96.96,
+        "peak_vram_mb": 18869.78,
+        "host_rss_mb": 33757.22,
+        "guard_stats": {}
+      },
+      "threedoor_guard_on": {
+        "status": "OK",
+        "seq_len": 251647,
+        "decode_tps": 10.23,
+        "ms_per_tok": 97.76,
+        "peak_vram_mb": 18868.59,
+        "host_rss_mb": 34514.0,
+        "guard_stats": {
+          "seal_calls": 1,
+          "verify_calls": 16,
+          "healed_words_total": 0,
+          "rollbacks": 0,
+          "last_verify_us": 640.7490000128746
+        }
+      },
+      "guard_overhead_pct": 0.825
+    }
+  }
+}
