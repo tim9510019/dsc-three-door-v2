@@ -29,6 +29,13 @@ _ABSTAIN_PHRASES = (
     "not mentioned",
     "no information",
 )
+_FINE_VIS_RE = re.compile(
+    r"(?i)(?:%|\b(?:how many|percentage|percent|amount|number of|what time|what color|colour|exact|cost|price|figure|chart|url|web address|phone|name of)\b)"
+)
+
+
+def _norm_consensus(s: str) -> str:
+    return re.sub(r"[\s\$,%\"'`]+", "", str(s or "").strip().lower()).strip(".")
 
 
 def is_abstain_pred(pred: str) -> bool:
@@ -156,11 +163,15 @@ class DualGateBranchingEngine:
         fast: ThreeDoorBlackwellFastSession,
         lambda_neg: float = 2.0,
         tau_neg: float = 0.70,
+        arbiter_mode: str = "dir10e",
     ) -> None:
+        if arbiter_mode not in ("dir10e", "p1_lock"):
+            raise ValueError(f"Unsupported arbiter_mode: {arbiter_mode}")
         self.adapter = adapter
         self.fast = fast
         self.lambda_neg = float(lambda_neg)
         self.tau_neg = float(tau_neg)
+        self.arbiter_mode = str(arbiter_mode)
 
     def _run_branch(
         self,
@@ -256,13 +267,23 @@ class DualGateBranchingEngine:
         b2_pred = ""
         b2_rs: Dict[str, Any] = {}
         b2_gs: Dict[str, Any] = {}
+        p1_true_none_locked = False
+        p1_consensus_locked = False
+
+        if self.arbiter_mode == "p1_lock" and (not is_mc) and is_abstain_pred(e1_pred) and (not used_direct_anchor):
+            fp1_abs = float(e1_gs.get("first_prob", 0.0))
+            lp1_abs = float(e1_gs.get("mean_logprob", -5.0))
+            pz1_abs = float(e1_rs.get("peak_unit_z", 0.0))
+            if (fp1_abs >= 0.85 and lp1_abs >= -0.06) or (pz1_abs < 3.0):
+                p1_true_none_locked = True
 
         if not is_mc:
             slide_uncertain = used_direct_anchor and anchors["is_slide_ref"] and (float(e1_gs.get("mean_logprob", 0.0)) < -0.35)
             low_sig_uncertain = (not used_direct_anchor) and (float(e1_rs.get("peak_unit_z", 0.0)) < 2.6) and (float(e1_gs.get("mean_logprob", 0.0)) < -0.30)
-            need_b2 = is_abstain_pred(e1_pred) or slide_uncertain or low_sig_uncertain
+            need_b2 = (not p1_true_none_locked) and (is_abstain_pred(e1_pred) or slide_uncertain or low_sig_uncertain)
         else:
-            need_b2 = float(e1_gs.get("first_prob", 1.0)) < 0.55
+            mc_fp_thresh = 0.45 if self.arbiter_mode == "p1_lock" else 0.55
+            need_b2 = float(e1_gs.get("first_prob", 1.0)) < mc_fp_thresh
 
         if need_b2 and (not e1_extended):
             excl_u = list(explicit_single) if used_direct_anchor else _pick_vis_units(e1_rs, limit=3)
@@ -280,9 +301,11 @@ class DualGateBranchingEngine:
             if not is_mc:
                 pz2 = float(b2_rs.get("peak_unit_z", 0.0))
                 lp2 = float(b2_gs.get("mean_logprob", -5.0))
+                fp2 = float(b2_gs.get("first_prob", 0.0))
                 lp1 = float(e1_gs.get("mean_logprob", -5.0))
                 if is_abstain_pred(e1_pred):
-                    if (not is_abstain_pred(b2_pred)) and pz2 >= 3.0 and lp2 >= -0.35:
+                    fp_ok = True if self.arbiter_mode != "p1_lock" else (fp2 >= 0.70)
+                    if (not is_abstain_pred(b2_pred)) and pz2 >= 3.0 and lp2 >= -0.35 and fp_ok:
                         e2_pred, e2_rs, e2_gs = b2_pred, b2_rs, b2_gs
                         b2_committed = True
                 else:
@@ -298,6 +321,15 @@ class DualGateBranchingEngine:
                     e2_pred, e2_rs, e2_gs = b2_pred, b2_rs, b2_gs
                     b2_committed = True
 
+            if (
+                self.arbiter_mode == "p1_lock"
+                and (not is_abstain_pred(e1_pred))
+                and (not is_abstain_pred(b2_pred))
+                and _norm_consensus(e1_pred) == _norm_consensus(b2_pred)
+                and _norm_consensus(e1_pred) != ""
+            ):
+                p1_consensus_locked = True
+
         # ------------------------------------------------------------------
         # Stage E3: Door 1 On-Demand High-Res Phase-A Visual Zoom-in
         # ------------------------------------------------------------------
@@ -309,7 +341,12 @@ class DualGateBranchingEngine:
         zoom_pred = ""
         zoom_gs: Dict[str, Any] = {}
 
-        if render_zoom_fn is not None and (not anchors["is_exhaustive_list"]):
+        if (
+            render_zoom_fn is not None
+            and (not anchors["is_exhaustive_list"])
+            and (not p1_true_none_locked)
+            and (not p1_consensus_locked)
+        ):
             if not is_mc:
                 pz_best = max(float(e1_rs.get("peak_unit_z", 0.0)), float(b2_rs.get("peak_unit_z", 0.0)))
                 case_a = is_explicit_small
@@ -317,10 +354,18 @@ class DualGateBranchingEngine:
                 case_c = (not is_abstain_pred(e2_pred)) and (
                     float(e2_gs.get("mean_logprob", 0.0)) < -0.22 or float(e2_gs.get("first_prob", 1.0)) < 0.72
                 )
-                need_zoom = case_a or case_b or case_c
+                case_d = (
+                    self.arbiter_mode == "p1_lock"
+                    and (not is_abstain_pred(e2_pred))
+                    and (pz_best >= 5.0)
+                    and (float(e2_gs.get("mean_logprob", 0.0)) < -0.05)
+                    and bool(_FINE_VIS_RE.search(raw_query))
+                )
+                need_zoom = case_a or case_b or case_c or case_d
             else:
-                case_a = case_b = case_c = False
-                need_zoom = float(e2_gs.get("first_prob", 1.0)) < 0.55
+                case_a = case_b = case_c = case_d = False
+                mc_zoom_thresh = 0.45 if self.arbiter_mode == "p1_lock" else 0.55
+                need_zoom = float(e2_gs.get("first_prob", 1.0)) < mc_zoom_thresh
 
             if need_zoom:
                 if not is_mc and case_a:
@@ -347,29 +392,47 @@ class DualGateBranchingEngine:
 
                         if not is_mc:
                             z_lp = float(zoom_gs.get("mean_logprob", -5.0))
+                            z_fp = float(zoom_gs.get("first_prob", 0.0))
                             e2_lp = float(e2_gs.get("mean_logprob", -5.0))
                             if case_a:
-                                if not anchors["is_slide_ref"]:
+                                if is_abstain_pred(e2_pred) and (not is_abstain_pred(zoom_pred)) and self.arbiter_mode == "p1_lock" and (z_fp < 0.70 or z_lp < -0.35):
+                                    pass  # Rule 2 energy-conserving commit lock blocks weak non-abstain override
+                                elif not anchors["is_slide_ref"]:
                                     e3_pred, e3_gs = zoom_pred, zoom_gs
                                     zoom_committed = True
                                 elif (not is_abstain_pred(zoom_pred)) or is_abstain_pred(e2_pred):
                                     e3_pred, e3_gs = zoom_pred, zoom_gs
                                     zoom_committed = True
                             elif case_b:
-                                if (not is_abstain_pred(zoom_pred)) and z_lp >= -0.35:
+                                fp_req = 0.70 if self.arbiter_mode == "p1_lock" else 0.0
+                                if (not is_abstain_pred(zoom_pred)) and z_lp >= -0.35 and z_fp >= fp_req:
                                     e3_pred, e3_gs = zoom_pred, zoom_gs
                                     zoom_committed = True
                             elif case_c:
                                 if (not is_abstain_pred(zoom_pred)) and (z_lp > e2_lp):
                                     e3_pred, e3_gs = zoom_pred, zoom_gs
                                     zoom_committed = True
+                            elif case_d:
+                                if (not is_abstain_pred(zoom_pred)) and (z_lp > e2_lp) and (z_fp >= 0.75):
+                                    e3_pred, e3_gs = zoom_pred, zoom_gs
+                                    zoom_committed = True
                         else:
-                            if float(zoom_gs.get("first_prob", 0.0)) > float(e2_gs.get("first_prob", 0.0)) + 0.12:
-                                e3_pred, e3_gs = zoom_pred, zoom_gs
-                                zoom_committed = True
+                            if self.arbiter_mode == "p1_lock":
+                                best_prev_fp = max(float(e1_gs.get("first_prob", 0.0)), float(b2_gs.get("first_prob", 0.0)) if b2_ran else 0.0)
+                                if float(zoom_gs.get("first_prob", 0.0)) > best_prev_fp + 0.15:
+                                    e3_pred, e3_gs = zoom_pred, zoom_gs
+                                    zoom_committed = True
+                            else:
+                                if float(zoom_gs.get("first_prob", 0.0)) > float(e2_gs.get("first_prob", 0.0)) + 0.12:
+                                    e3_pred, e3_gs = zoom_pred, zoom_gs
+                                    zoom_committed = True
 
         total_ms = round((time.perf_counter() - t_total0) * 1000.0, 2)
-        if not zoom_ran and not b2_ran and not e1_extended:
+        if p1_true_none_locked:
+            path_tag = "fast_true_none_lock"
+        elif p1_consensus_locked:
+            path_tag = "slow_b2_consensus"
+        elif not zoom_ran and not b2_ran and not e1_extended:
             path_tag = "fast_anchor" if used_direct_anchor else "fast_semantic"
         elif zoom_ran:
             path_tag = "slow_zoom"

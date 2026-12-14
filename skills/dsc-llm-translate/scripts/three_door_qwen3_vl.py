@@ -114,6 +114,7 @@ class ThreeDoorVLMConfig:
     c3_min_slots: int = 1536
     c3_demand_z_thresh: float = 1.5
     c3_demand_max_units: int = 6
+    c3_involution_mode: str = "off"  # "off" | "phase_a_int8" | "phase_b_int4"
 
     door1_mode: str = "cayley_xi"  # "cayley_xi" | "clamp"
     door1_sigma_mult: float = 100.0
@@ -885,7 +886,9 @@ class ThreeDoorQwen3VLAdapter:
             return
 
         if self.tcfg.enable_c3_archive and st["c3_archive"] is None:
-            st["c3_archive"] = SpatioTemporalC3Archive(self.num_kv_heads, d)
+            st["c3_archive"] = SpatioTemporalC3Archive(
+                self.num_kv_heads, d, involution_mode=self.tcfg.c3_involution_mode
+            )
 
         # Transition Phase A -> Phase B (O(1) Dual-Vacuum SSB + SpatioTemporal C3)
         if st.get("c2_exact_mode", True):
@@ -1380,6 +1383,7 @@ class ThreeDoorQwen3VLAdapter:
             and routing_collect is not None
         ):
             ov = routing_overrides or {}
+            t_c3 = time.perf_counter()
             u_p, s_p = st["c3_archive"].score_unit_evidence(
                 q,
                 query_salience_mode=self.tcfg.c3_query_salience_mode,
@@ -1395,6 +1399,7 @@ class ThreeDoorQwen3VLAdapter:
                 lambda_pos=float(ov.get("lambda_pos", 1.0)),
                 tau_pos=float(ov.get("tau_pos", 0.70)),
             )
+            routing_collect["c3_p1_ms"] = routing_collect.get("c3_p1_ms", 0.0) + (time.perf_counter() - t_c3) * 1000.0
             if u_p is not None and s_p is not None:
                 routing_collect.setdefault("c3_probes", []).append((u_p, s_p))
         elif (
@@ -1409,6 +1414,7 @@ class ThreeDoorQwen3VLAdapter:
             ov = routing_overrides or {}
             diag_layer: Dict[str, Any] = {}
             force_u = ov.get("force_units")
+            t_c3 = time.perf_counter()
             if force_u:
                 rk, rv, rp = st["c3_archive"].recall_by_units(
                     force_u,
@@ -1454,8 +1460,10 @@ class ThreeDoorQwen3VLAdapter:
                     tau_pos=float(ov.get("tau_pos", 0.70)),
                     diag_out=diag_layer,
                 )
-            if routing_collect is not None and diag_layer:
-                routing_collect.setdefault("layer_diags", []).append(diag_layer)
+            if routing_collect is not None:
+                routing_collect["c3_p2_ms"] = routing_collect.get("c3_p2_ms", 0.0) + (time.perf_counter() - t_c3) * 1000.0
+                if diag_layer:
+                    routing_collect.setdefault("layer_diags", []).append(diag_layer)
             st["c2_recall_k"], st["c2_recall_v"], st["c2_recall_pos"] = rk, rv, rp
             if rk is not None:
                 st["c2_k_eff"] = torch.cat([st["c2_k"], rk], dim=2)
@@ -1548,6 +1556,7 @@ class ThreeDoorQwen3VLAdapter:
             t0 = time.perf_counter()
             state_p1 = state.shallow_copy(keep_guard=False)
             xp1, _ = self._door1_anomaly_quarantine(x_in)
+            max_probe_l = max(self.tcfg.c3_probe_layers) if self.tcfg.c3_probe_layers else (self.num_layers - 1)
             for li in range(self.num_layers):
                 xp1 = self._layer_forward_three_door(
                     li,
@@ -1570,6 +1579,8 @@ class ThreeDoorQwen3VLAdapter:
                     xp1 = xp1.clone()
                     xp1[0, vm_c_gpu, :] = xp1[0, vm_c_gpu, :] + ds_slice
                     xp1, _ = self._door1_anomaly_quarantine(xp1)
+                if li >= max_probe_l:
+                    break
             del state_p1, xp1
             if torch.cuda.is_available():
                 torch.cuda.synchronize(self.device)
@@ -1623,9 +1634,14 @@ class ThreeDoorQwen3VLAdapter:
             top3_u = diags[len(diags) // 2].get("top3_units", [])
             top_vis_u = [int(u) for u in top3_u if int(u) >= 0]
 
+        c3_p1_ms = float(routing_collect.get("c3_p1_ms", 0.0))
+        c3_p2_ms = float(routing_collect.get("c3_p2_ms", 0.0))
         state.last_routing_stats = {
             "pass1_ms": round(t_p1_ms, 2),
             "pass2_ms": round(t_p2_ms, 2),
+            "c3_p1_ms": round(c3_p1_ms, 2),
+            "c3_p2_ms": round(c3_p2_ms, 2),
+            "c3_scan_ms": round(c3_p1_ms + c3_p2_ms, 2),
             "peak_unit_z": round(float(max((d.get("peak_unit_z", 0.0) for d in diags), default=0.0)), 3),
             "mean_unit_z": round(float(np.mean([d.get("peak_unit_z", 0.0) for d in diags])) if diags else 0.0, 3),
             "mean_k_eff": round(float(np.mean([d.get("k_eff", 0) for d in diags])) if diags else 0.0, 1),
