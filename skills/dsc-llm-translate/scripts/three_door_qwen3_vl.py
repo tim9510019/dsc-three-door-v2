@@ -115,6 +115,8 @@ class ThreeDoorVLMConfig:
     c3_demand_z_thresh: float = 1.5
     c3_demand_max_units: int = 6
     c3_involution_mode: str = "off"  # "off" | "phase_a_int8" | "phase_b_int4"
+    c3_int4_k_group_size: int = 128
+    c3_int4_v_group_size: int = 128
 
     door1_mode: str = "cayley_xi"  # "cayley_xi" | "clamp"
     door1_sigma_mult: float = 100.0
@@ -887,7 +889,11 @@ class ThreeDoorQwen3VLAdapter:
 
         if self.tcfg.enable_c3_archive and st["c3_archive"] is None:
             st["c3_archive"] = SpatioTemporalC3Archive(
-                self.num_kv_heads, d, involution_mode=self.tcfg.c3_involution_mode
+                self.num_kv_heads,
+                d,
+                involution_mode=self.tcfg.c3_involution_mode,
+                int4_k_group_size=self.tcfg.c3_int4_k_group_size,
+                int4_v_group_size=self.tcfg.c3_int4_v_group_size,
             )
 
         # Transition Phase A -> Phase B (O(1) Dual-Vacuum SSB + SpatioTemporal C3)
@@ -1384,6 +1390,7 @@ class ThreeDoorQwen3VLAdapter:
         ):
             ov = routing_overrides or {}
             t_c3 = time.perf_counter()
+            p1_diag: Dict[str, Any] = {}
             u_p, s_p = st["c3_archive"].score_unit_evidence(
                 q,
                 query_salience_mode=self.tcfg.c3_query_salience_mode,
@@ -1398,10 +1405,20 @@ class ThreeDoorQwen3VLAdapter:
                 tau_neg=float(ov.get("tau_neg", 0.70)),
                 lambda_pos=float(ov.get("lambda_pos", 1.0)),
                 tau_pos=float(ov.get("tau_pos", 0.70)),
+                locked_units=ov.get("locked_units"),
+                ortho_split=bool(ov.get("ortho_split", False)),
+                ortho_tau_neg=float(ov.get("ortho_tau_neg", 0.0)),
+                query_agg_mode=str(ov.get("query_agg_mode", "amax")),
+                diag_out=p1_diag,
             )
             routing_collect["c3_p1_ms"] = routing_collect.get("c3_p1_ms", 0.0) + (time.perf_counter() - t_c3) * 1000.0
             if u_p is not None and s_p is not None:
                 routing_collect.setdefault("c3_probes", []).append((u_p, s_p))
+                routing_collect.setdefault("c3_probes_by_layer", []).append((int(layer_idx), u_p, s_p))
+            if "top1_monopoly_ratio" in p1_diag:
+                routing_collect.setdefault("monopoly_ratios", []).append(p1_diag["top1_monopoly_ratio"])
+            if p1_diag.get("ortho_units"):
+                routing_collect.setdefault("ortho_units_p1", []).extend(p1_diag["ortho_units"])
         elif (
             (not pass1_probe)
             and self.tcfg.enable_c3_archive
@@ -1458,6 +1475,11 @@ class ThreeDoorQwen3VLAdapter:
                     tau_neg=float(ov.get("tau_neg", 0.70)),
                     lambda_pos=float(ov.get("lambda_pos", 1.0)),
                     tau_pos=float(ov.get("tau_pos", 0.70)),
+                    locked_units=ov.get("locked_units"),
+                    locked_budget_ratio=float(ov.get("locked_budget_ratio", 0.50)),
+                    ortho_split=bool(ov.get("ortho_split", False)),
+                    ortho_tau_neg=float(ov.get("ortho_tau_neg", 0.0)),
+                    query_agg_mode=str(ov.get("query_agg_mode", "amax")),
                     diag_out=diag_layer,
                 )
             if routing_collect is not None:
@@ -1515,11 +1537,14 @@ class ThreeDoorQwen3VLAdapter:
             return None
         fused = torch.where(m_c3, sum_p / cnt_p.clamp(min=1.0), torch.zeros_like(sum_p))
 
-        if num_u >= 4:
-            med = torch.median(fused)
-            mad = torch.median((fused - med).abs()) * 1.4826
-            sd = fused.std(unbiased=False) * 0.5
-            fused = (fused - med) / torch.maximum(mad, sd).clamp(min=0.25)
+        valid_m = m_c3 & (fused > -1e8)
+        if int(valid_m.sum().item()) >= 4:
+            fv = fused[valid_m]
+            med = torch.median(fv)
+            mad = torch.median((fv - med).abs()) * 1.4826
+            sd = fv.std(unbiased=False) * 0.5
+            denom = torch.maximum(mad, sd).clamp(min=0.25)
+            fused = torch.where(valid_m, (fused - med) / denom, torch.full_like(fused, -1e9))
         return uniq_all, fused
 
     @torch.no_grad()
@@ -1550,7 +1575,16 @@ class ThreeDoorQwen3VLAdapter:
         routing_collect: Dict[str, Any] = {}
         t_p1_ms = 0.0
 
-        if self.tcfg.c3_two_pass_routing and has_c3 and not force_u:
+        pre_prior = ov.get("precomputed_global_prior")
+        pre_p1_collect = ov.get("precomputed_p1_collect")
+        if pre_prior is not None:
+            global_prior = pre_prior
+            if pre_p1_collect:
+                t_p1_ms = float(pre_p1_collect.get("t_p1_ms", 0.0))
+                routing_collect["c3_p1_ms"] = float(pre_p1_collect.get("c3_p1_ms", 0.0))
+                routing_collect["monopoly_ratios"] = list(pre_p1_collect.get("monopoly_ratios", []))
+                routing_collect["ortho_units_p1"] = list(pre_p1_collect.get("ortho_units_p1", []))
+        elif self.tcfg.c3_two_pass_routing and has_c3 and not force_u:
             if torch.cuda.is_available():
                 torch.cuda.synchronize(self.device)
             t0 = time.perf_counter()
@@ -1586,6 +1620,11 @@ class ThreeDoorQwen3VLAdapter:
                 torch.cuda.synchronize(self.device)
             t_p1_ms = (time.perf_counter() - t0) * 1000.0
             global_prior = self._fuse_pass1_unit_prior(routing_collect)
+            if ov.get("return_pass1_only", False):
+                routing_collect["t_p1_ms"] = t_p1_ms
+                routing_collect["global_prior"] = global_prior
+                ov["_pass1_result"] = routing_collect
+                return x_in
 
         if torch.cuda.is_available():
             torch.cuda.synchronize(self.device)
@@ -1636,21 +1675,120 @@ class ThreeDoorQwen3VLAdapter:
 
         c3_p1_ms = float(routing_collect.get("c3_p1_ms", 0.0))
         c3_p2_ms = float(routing_collect.get("c3_p2_ms", 0.0))
+        mid_d = diags[len(diags) // 2] if diags else {}
+        monopoly_ratios = routing_collect.get("monopoly_ratios", [])
+        mono_med = round(float(np.median(monopoly_ratios)), 4) if monopoly_ratios else 1.0
+        eff_peak_z = (
+            round(float(ov["override_peak_unit_z"]), 3)
+            if ov.get("override_peak_unit_z") is not None
+            else round(float(max((d.get("peak_unit_z", 0.0) for d in diags), default=0.0)), 3)
+        )
+        eff_ortho_u = (
+            [int(x) for x in ov["ortho_units_override"]]
+            if ov.get("ortho_units_override")
+            else mid_d.get("ortho_units", [])
+        )
+        eff_locked_u = (
+            mid_d.get("locked_units", [])
+            if mid_d.get("locked_units")
+            else ([int(x) for x in ov["locked_units"]] if ov.get("locked_units") else [])
+        )
         state.last_routing_stats = {
             "pass1_ms": round(t_p1_ms, 2),
             "pass2_ms": round(t_p2_ms, 2),
             "c3_p1_ms": round(c3_p1_ms, 2),
             "c3_p2_ms": round(c3_p2_ms, 2),
             "c3_scan_ms": round(c3_p1_ms + c3_p2_ms, 2),
-            "peak_unit_z": round(float(max((d.get("peak_unit_z", 0.0) for d in diags), default=0.0)), 3),
+            "peak_unit_z": eff_peak_z,
             "mean_unit_z": round(float(np.mean([d.get("peak_unit_z", 0.0) for d in diags])) if diags else 0.0, 3),
             "mean_k_eff": round(float(np.mean([d.get("k_eff", 0) for d in diags])) if diags else 0.0, 1),
             "mean_sig_units": round(float(np.mean([d.get("sig_units", 0) for d in diags])) if diags else 0.0, 2),
             "mean_demand_tok": round(float(np.mean([d.get("demand_tok", 0) for d in diags])) if diags else 0.0, 1),
             "top_units": top3_u,
             "top_vis_units": top_vis_u,
+            "ortho_units": eff_ortho_u,
+            "locked_units": eff_locked_u,
+            "top1_monopoly_ratio": mono_med,
         }
         return x
+
+    @torch.no_grad()
+    def compute_unit_ortho_overlap(self, state: ThreeDoorVLMState, u1: int, u2: int) -> Optional[float]:
+        """Compute mean per-layer L2-normalized centroid cosine similarity between units (u1, u2)."""
+        sims: List[float] = []
+        for li in self.tcfg.c3_probe_layers:
+            if 0 <= li < len(state.layer_states):
+                ar = state.layer_states[li].get("c3_archive")
+                if ar is not None:
+                    s = ar.unit_pair_cosine(int(u1), int(u2), device=self.device)
+                    if s is not None:
+                        sims.append(float(s))
+        return round(float(np.mean(sims)), 4) if sims else None
+
+    @torch.no_grad()
+    def select_ortho_partner_from_pass1(
+        self,
+        state: ThreeDoorVLMState,
+        p1_res: Dict[str, Any],
+        u_1: int,
+        lambda_neg_ortho: float = 0.35,
+        ortho_tau_neg: float = 0.82,
+    ) -> Tuple[Optional[Tuple[torch.Tensor, torch.Tensor]], List[int], float]:
+        """Select orthogonal second-peak unit from existing Pass-1 probes with zero extra archive scan."""
+        peak_z_clean = 0.0
+        gp = p1_res.get("global_prior")
+        if gp is not None and gp[0].numel() > 0:
+            vis_m = gp[0] >= 0
+            if vis_m.any():
+                peak_z_clean = float(gp[1][vis_m].max().item())
+
+        ortho_probes: List[Tuple[torch.Tensor, torch.Tensor]] = []
+        for li, u_p, s_p in p1_res.get("c3_probes_by_layer", []):
+            if not (0 <= int(li) < len(state.layer_states)) or u_p.numel() == 0:
+                continue
+            ar = state.layer_states[int(li)].get("c3_archive")
+            if ar is None:
+                continue
+            s_adj = ar._apply_bipolar_vacuum_and_exclusion(
+                u_p.to(self.device),
+                s_p.to(self.device),
+                exclude_units=None,
+                neg_vac_units=[int(u_1)],
+                pos_vac_units=None,
+                lambda_neg=float(lambda_neg_ortho),
+                tau_neg=float(ortho_tau_neg),
+                lambda_pos=0.0,
+                normalize_tau_denom=False,
+            ).cpu()
+            ortho_probes.append((u_p, s_adj))
+
+        fused_ortho = self._fuse_pass1_unit_prior({"c3_probes": ortho_probes}) if ortho_probes else gp
+        ortho_vis_units: List[int] = []
+        if fused_ortho is not None and fused_ortho[0].numel() > 0:
+            gu, gs = fused_ortho
+            mask = (gu >= 0) & (gu != int(u_1)) & (gs > -1e8)
+            if mask.any():
+                gu_m, gs_m = gu[mask], gs[mask]
+                _, top_idx = torch.topk(gs_m, k=min(3, int(gu_m.numel())))
+                ortho_vis_units = [int(gu_m[i].item()) for i in top_idx]
+        return fused_ortho, ortho_vis_units, peak_z_clean
+
+    @torch.no_grad()
+    def generate_residual_hint(self, fast, raw_query: str, hop1_pred: str = "", max_new_tokens: int = 16) -> str:
+        """Zero-training residual keyword synthesizer for cross-page / multi-evidence C3 Pass-1 probing."""
+        st_h = self.init_state(with_guard=False)
+        extra = f" Partial note: {hop1_pred[:80]}." if hop1_pred else ""
+        prompt = (
+            f"<|im_start|>user\nList 4 to 6 short document section titles, table headers, or accounting line items "
+            f"needed to find the answer to: {raw_query}{extra}\nOutput only comma-separated keywords."
+        )
+        st_h, lg_h = self.prefill_text_query_suffix(prompt, st_h, chunk_size=256, trigger_c3_recall=False, return_last_logits=True)
+        if fast is not None:
+            hint, _ = fast.generate_from_logits(lg_h, st_h, max_new_tokens=max_new_tokens, guard_on=False)
+        else:
+            hint, _ = self.generate_from_logits(lg_h, st_h, max_new_tokens=max_new_tokens)
+        del st_h
+        return hint.strip()
 
     @torch.no_grad()
     def prepare_multimodal_inputs(
@@ -1992,6 +2130,28 @@ class ThreeDoorQwen3VLAdapter:
         routing_overrides: Optional[Dict[str, Any]] = None,
     ) -> Tuple[ThreeDoorVLMState, Optional[torch.Tensor]]:
         """Prefill a text question + assistant header onto a branched visual prefix state."""
+        ov = routing_overrides or {}
+        if trigger_c3_recall and self.tcfg.c3_two_pass_routing and ov.get("c3_probe_query_text") and not ov.get("force_units"):
+            probe_ov = dict(ov)
+            probe_q = str(probe_ov.pop("c3_probe_query_text"))
+            probe_ov["return_pass1_only"] = True
+            probe_state = state.shallow_copy(keep_guard=False)
+            self.prefill_text_query_suffix(
+                probe_q,
+                probe_state,
+                chunk_size=chunk_size,
+                trigger_c3_recall=True,
+                return_last_logits=False,
+                routing_overrides=probe_ov,
+            )
+            del probe_state
+            p1_res = probe_ov.get("_pass1_result")
+            if p1_res is not None:
+                ov_eff = dict(ov)
+                ov_eff["precomputed_global_prior"] = p1_res.get("global_prior")
+                ov_eff["precomputed_p1_collect"] = p1_res
+                routing_overrides = ov_eff
+
         suffix_str = f"{query_text}<|im_end|>\n<|im_start|>assistant\n"
         q_ids = self.processor.tokenizer(
             suffix_str, add_special_tokens=False, return_tensors="pt"

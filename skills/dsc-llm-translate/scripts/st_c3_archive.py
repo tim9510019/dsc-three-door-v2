@@ -73,12 +73,24 @@ class SpatioTemporalC3Archive:
 
     SLAB_SIZE: int = 16384
 
-    def __init__(self, num_kv_heads: int, head_dim: int, involution_mode: str = "off") -> None:
+    def __init__(
+        self,
+        num_kv_heads: int,
+        head_dim: int,
+        involution_mode: str = "off",
+        int4_k_group_size: int = 128,
+        int4_v_group_size: int = 128,
+    ) -> None:
         if involution_mode not in ("off", "phase_a_int8", "phase_b_int4"):
             raise ValueError(f"Unsupported involution_mode: {involution_mode}")
         self.num_kv_heads = int(num_kv_heads)
         self.head_dim = int(head_dim)
         self.involution_mode = str(involution_mode)
+        self.int4_k_group_size = int(int4_k_group_size)
+        self.int4_v_group_size = int(int4_v_group_size)
+        for gs_name, gs_val in (("int4_k_group_size", self.int4_k_group_size), ("int4_v_group_size", self.int4_v_group_size)):
+            if self.head_dim > 0 and (gs_val <= 0 or (self.head_dim % gs_val) != 0 or (gs_val % 2) != 0):
+                raise ValueError(f"{gs_name}={gs_val} must evenly divide head_dim={self.head_dim} and be even")
 
         # Unified staging buffers (quantized to INT8 first, coalesced & compressed at SLAB_SIZE)
         self._stg_k_i8: List[torch.Tensor] = []
@@ -118,6 +130,8 @@ class SpatioTemporalC3Archive:
         self.total_tokens: int = 0
         self.total_pairs: int = 0
         self._unit_centroids_cache: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
+        self._active_int4_kg: Optional[int] = None
+        self._active_int4_vg: Optional[int] = None
 
     @torch.no_grad()
     def _compress_slab_involution(
@@ -187,8 +201,12 @@ class SpatioTemporalC3Archive:
             km_q, km_sc = self._quantize_int8_per_vec(km)
             vm_q, vm_sc = self._quantize_int8_per_vec(vm)
         else:
-            km_q, km_sc = self._quantize_int4_packed(km)
-            vm_q, vm_sc = self._quantize_int4_packed(vm)
+            if self._active_int4_kg is None:
+                is_video_slab = bool((mod_s == 2).any().item())
+                self._active_int4_kg = 128 if is_video_slab else self.int4_k_group_size
+                self._active_int4_vg = 128 if is_video_slab else self.int4_v_group_size
+            km_q, km_sc = self._quantize_int4_packed(km, group_size=self._active_int4_kg)
+            vm_q, vm_sc = self._quantize_int4_packed(vm, group_size=self._active_int4_vg)
 
         self.kp_i8_chunks.append(kp_q.detach().cpu().contiguous())
         self.kp_sc_chunks.append(kp_sc.detach().cpu().contiguous())
@@ -243,7 +261,13 @@ class SpatioTemporalC3Archive:
     def shallow_copy(self) -> "SpatioTemporalC3Archive":
         """Share immutable CPU slab lists across multi-needle query branches (0 MB extra RAM)."""
         self._flush_staging()
-        cp = SpatioTemporalC3Archive(self.num_kv_heads, self.head_dim, involution_mode=self.involution_mode)
+        cp = SpatioTemporalC3Archive(
+            self.num_kv_heads,
+            self.head_dim,
+            involution_mode=self.involution_mode,
+            int4_k_group_size=self.int4_k_group_size,
+            int4_v_group_size=self.int4_v_group_size,
+        )
         cp.k_i8_chunks = list(self.k_i8_chunks)
         cp.k_sc_chunks = list(self.k_sc_chunks)
         cp.v_i8_chunks = list(self.v_i8_chunks)
@@ -269,6 +293,8 @@ class SpatioTemporalC3Archive:
         cp.total_tokens = self.total_tokens
         cp.total_pairs = self.total_pairs
         cp._unit_centroids_cache = self._unit_centroids_cache
+        cp._active_int4_kg = self._active_int4_kg
+        cp._active_int4_vg = self._active_int4_vg
         return cp
 
     @staticmethod
@@ -279,22 +305,35 @@ class SpatioTemporalC3Archive:
         return q, sc.bfloat16()
 
     @staticmethod
-    def _quantize_int4_packed(x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        """Quantize last dim to symmetric INT4 [-7..7] packed two nibbles per uint8."""
+    def _quantize_int4_packed(x: torch.Tensor, group_size: int = 128) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Quantize last dim to symmetric INT4 [-7..7] per-group (packed two nibbles per uint8)."""
         xf = x.float()
-        sc = xf.abs().amax(dim=-1, keepdim=True).clamp(min=1e-6) / 7.0
-        q = torch.round(xf / sc).clamp(-7, 7).to(torch.int16)
+        d = int(xf.shape[-1])
+        g = max(2, min(int(group_size), d))
+        if (d % g) != 0:
+            raise ValueError(f"group_size={g} must divide last dim {d}")
+        n_g = d // g
+        xf_g = xf.reshape(xf.shape[:-1] + (n_g, g))
+        sc = xf_g.abs().amax(dim=-1, keepdim=True).clamp(min=1e-6) / 7.0
+        q = torch.round(xf_g / sc).clamp(-7, 7).to(torch.int16).reshape(xf.shape)
         u4 = (q + 8).to(torch.uint8)
         packed = ((u4[..., 0::2] & 0x0F) << 4) | (u4[..., 1::2] & 0x0F)
-        return packed.contiguous(), sc.bfloat16()
+        return packed.contiguous(), sc.squeeze(-1).bfloat16().contiguous()
 
     @staticmethod
     def _unpack_int4(packed: torch.Tensor, scale: torch.Tensor, out_dtype: torch.dtype) -> torch.Tensor:
-        """Unpack uint8 nibble pairs back to centered float/bf16 scaled values."""
+        """Unpack uint8 nibble pairs back to centered float/bf16 per-group scaled values."""
         hi = ((packed >> 4) & 0x0F).to(torch.int16) - 8
         lo = (packed & 0x0F).to(torch.int16) - 8
         unpacked = torch.stack([hi, lo], dim=-1).reshape(packed.shape[:-1] + (packed.shape[-1] * 2,))
-        return unpacked.to(dtype=out_dtype) * scale.to(dtype=out_dtype)
+        sc_d = scale.to(dtype=out_dtype)
+        n_g = int(sc_d.shape[-1])
+        if n_g == 1:
+            return unpacked.to(dtype=out_dtype) * sc_d
+        d = int(unpacked.shape[-1])
+        return (unpacked.to(dtype=out_dtype).reshape(unpacked.shape[:-1] + (n_g, d // n_g)) * sc_d.unsqueeze(-1)).reshape(
+            unpacked.shape
+        )
 
     def _has_data(self) -> bool:
         return self.total_tokens > 0
@@ -324,15 +363,32 @@ class SpatioTemporalC3Archive:
         }
 
     @torch.no_grad()
-    def clone_with_involution_mode(self, target_mode: str) -> "SpatioTemporalC3Archive":
+    def clone_with_involution_mode(
+        self,
+        target_mode: str,
+        int4_k_group_size: Optional[int] = None,
+        int4_v_group_size: Optional[int] = None,
+    ) -> "SpatioTemporalC3Archive":
         """Convert archive between modes on CPU for shared-prefix multi-arm evaluation."""
         self._flush_staging()
-        if target_mode == self.involution_mode:
+        eff_kg = self.int4_k_group_size if int4_k_group_size is None else int(int4_k_group_size)
+        eff_vg = self.int4_v_group_size if int4_v_group_size is None else int(int4_v_group_size)
+        if (
+            target_mode == self.involution_mode
+            and eff_kg == self.int4_k_group_size
+            and eff_vg == self.int4_v_group_size
+        ):
             return self.shallow_copy()
         if target_mode not in ("off", "phase_a_int8", "phase_b_int4"):
             raise ValueError(f"Unsupported target_mode: {target_mode}")
 
-        out = SpatioTemporalC3Archive(self.num_kv_heads, self.head_dim, involution_mode=target_mode)
+        out = SpatioTemporalC3Archive(
+            self.num_kv_heads,
+            self.head_dim,
+            involution_mode=target_mode,
+            int4_k_group_size=eff_kg,
+            int4_v_group_size=eff_vg,
+        )
         if self.involution_mode == "phase_a_int8" and target_mode == "phase_b_int4":
             out.kp_i8_chunks = list(self.kp_i8_chunks)
             out.kp_sc_chunks = list(self.kp_sc_chunks)
@@ -346,12 +402,18 @@ class SpatioTemporalC3Archive:
             out.total_pairs = self.total_pairs
             out._unit_centroids_cache = self._unit_centroids_cache
 
+            has_vid = any(bool((mp == 2).any()) for mp in self.mod_pair_chunks)
+            slab_kg = 128 if has_vid else eff_kg
+            slab_vg = 128 if has_vid else eff_vg
+            out._active_int4_kg = slab_kg
+            out._active_int4_vg = slab_vg
+
             dev = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
             for km_i8, km_sc, vm_i8, vm_sc in zip(self.km_chunks, self.km_sc_chunks, self.vm_chunks, self.vm_sc_chunks):
                 km_f = km_i8.to(device=dev).float() * km_sc.to(device=dev).float()
                 vm_f = vm_i8.to(device=dev).float() * vm_sc.to(device=dev).float()
-                km4, kms4 = self._quantize_int4_packed(km_f)
-                vm4, vms4 = self._quantize_int4_packed(vm_f)
+                km4, kms4 = self._quantize_int4_packed(km_f, group_size=slab_kg)
+                vm4, vms4 = self._quantize_int4_packed(vm_f, group_size=slab_vg)
                 out.km_chunks.append(km4.detach().cpu().contiguous())
                 out.km_sc_chunks.append(kms4.detach().cpu().contiguous())
                 out.vm_chunks.append(vm4.detach().cpu().contiguous())
@@ -531,8 +593,17 @@ class SpatioTemporalC3Archive:
         tile_size: int = 4096,
         out_dtype: torch.dtype = torch.bfloat16,
         col_center_beta: float = 0.0,
+        query_agg_mode: str = "amax",
+        compute_cov_scores: bool = False,
     ) -> Tuple[
-        torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, Optional[torch.Tensor]
+        torch.Tensor,
+        torch.Tensor,
+        torch.Tensor,
+        torch.Tensor,
+        torch.Tensor,
+        torch.Tensor,
+        torch.Tensor,
+        Optional[torch.Tensor],
     ]:
         """Compute exact single-token chronological scores & metadata via GPU J-linear bilinear identity sp +/- sm."""
         device = q_gpu.device
@@ -552,9 +623,7 @@ class SpatioTemporalC3Archive:
         t_eff = int(q_slice.shape[2])
 
         q_probe_5d = q_slice.to(out_dtype).reshape(b, n_kv, n_rep, t_eff, d)
-        q_probe = q_probe_5d.reshape(b, n_kv, n_rep * t_eff, d)
         scale = 1.0 / math.sqrt(float(d))
-
         if query_salience_mode == "zscore_salience" and t_eff >= 4:
             q_unit = F.normalize(q_probe_5d.float(), dim=-1, eps=1e-6)
             q_mean = F.normalize(q_unit.mean(dim=3, keepdim=True), dim=-1, eps=1e-6)
@@ -563,6 +632,8 @@ class SpatioTemporalC3Archive:
             )
         else:
             w_q = None
+        # Keep q_probe unscaled to match exact FP32 score scale bit-for-bit
+        q_probe = q_probe_5d.reshape(b, n_kv, n_rep * t_eff, d)
 
         self._flush_staging()
         is_inv = self.involution_mode != "off"
@@ -578,17 +649,20 @@ class SpatioTemporalC3Archive:
         frame_tiles: List[torch.Tensor] = []
         yx_tiles: List[torch.Tensor] = []
         mod_tiles: List[torch.Tensor] = []
+        has_pads: List[bool] = []
 
         raw_score_tiles: List[torch.Tensor] = []
-        sum_s = torch.zeros((b, n_kv, n_rep * t_eff, 1), device=device, dtype=torch.float32)
-        sum_s2 = torch.zeros((b, n_kv, n_rep * t_eff, 1), device=device, dtype=torch.float32)
-        valid_tot = torch.zeros((b, n_kv, 1, 1), device=device, dtype=torch.float32)
+        sum_s = torch.zeros((b, n_kv, n_rep * t_eff, 1), device=device, dtype=torch.float64)
+        sum_s2 = torch.zeros((b, n_kv, n_rep * t_eff, 1), device=device, dtype=torch.float64)
+        valid_tot = torch.zeros((b, n_kv, 1, 1), device=device, dtype=torch.float64)
 
         for ci in range(n_chunks):
-            pos_raw = p_chunks[ci].to(device=device)
-            frm_raw = f_chunks[ci].to(device=device)
-            yx_raw = y_chunks[ci].to(device=device)
-            mod_raw = m_chunks[ci].to(device=device)
+            hp = bool((p_chunks[ci] < 0).any())
+            has_pads.append(hp)
+            pos_raw = p_chunks[ci].to(device=device, non_blocking=True)
+            frm_raw = f_chunks[ci].to(device=device, non_blocking=True)
+            yx_raw = y_chunks[ci].to(device=device, non_blocking=True)
+            mod_raw = m_chunks[ci].to(device=device, non_blocking=True)
 
             if is_inv:
                 n_p = int(pos_raw.shape[2])
@@ -596,11 +670,12 @@ class SpatioTemporalC3Archive:
                 frm_t = frm_raw.reshape(b, n_kv, 2 * n_p)
                 yx_t = yx_raw.reshape(b, n_kv, 2 * n_p, 2)
                 mod_t = mod_raw.reshape(b, n_kv, 2 * n_p)
-                val_flat = pos_t >= 0
 
-                kp = k_chunks[ci].to(device=device).to(dtype=out_dtype) * s_chunks[ci].to(device=device).to(dtype=out_dtype)
-                km_q = self.km_chunks[ci].to(device=device)
-                km_sc = self.km_sc_chunks[ci].to(device=device).to(dtype=out_dtype)
+                kp = k_chunks[ci].to(device=device, non_blocking=True).to(dtype=out_dtype) * s_chunks[ci].to(
+                    device=device, non_blocking=True
+                ).to(dtype=out_dtype)
+                km_q = self.km_chunks[ci].to(device=device, non_blocking=True)
+                km_sc = self.km_sc_chunks[ci].to(device=device, non_blocking=True).to(dtype=out_dtype)
                 km = (
                     km_q.to(dtype=out_dtype) * km_sc
                     if self.involution_mode == "phase_a_int8"
@@ -608,70 +683,139 @@ class SpatioTemporalC3Archive:
                 )
                 sp = torch.matmul(q_probe, kp.transpose(-2, -1))
                 sm = torch.matmul(q_probe, km.transpose(-2, -1))
-                sc = torch.stack([sp + sm, sp - sm], dim=-1).reshape(b, n_kv, n_rep * t_eff, 2 * n_p).float() * scale
+                if query_salience_mode == "zscore_salience":
+                    sc_tile = torch.empty((b, n_kv, n_rep * t_eff, 2 * n_p), device=device, dtype=out_dtype)
+                    sub_p = 2048
+                    for p0 in range(0, n_p, sub_p):
+                        p1 = min(n_p, p0 + sub_p)
+                        sp_c = sp[..., p0:p1]
+                        sm_c = sm[..., p0:p1]
+                        sc_f = (
+                            torch.stack([sp_c + sm_c, sp_c - sm_c], dim=-1)
+                            .reshape(b, n_kv, n_rep * t_eff, 2 * (p1 - p0))
+                            .float()
+                            .mul_(scale)
+                        )
+                        sc_tile[..., 2 * p0 : 2 * p1] = sc_f.to(out_dtype)
+                        if hp:
+                            vm = (pos_t[..., 2 * p0 : 2 * p1] >= 0).unsqueeze(2)
+                            sc_v = sc_f.masked_fill(~vm, 0.0)
+                            valid_tot.add_(vm.sum(dim=-1, keepdim=True, dtype=torch.float32).double())
+                        else:
+                            sc_v = sc_f
+                            valid_tot.add_(float(2 * (p1 - p0)))
+                        sum_s.add_(sc_v.sum(dim=-1, keepdim=True).double())
+                        sum_s2.add_(sc_v.square_().sum(dim=-1, keepdim=True).double())
+                    raw_score_tiles.append(sc_tile)
+                else:
+                    sc_f = torch.stack([sp + sm, sp - sm], dim=-1).reshape(b, n_kv, n_rep * t_eff, 2 * n_p).float().mul_(scale)
+                    raw_score_tiles.append(sc_f.amax(dim=2))
             else:
                 pos_t = pos_raw
                 frm_t = frm_raw
                 yx_t = yx_raw
                 mod_t = mod_raw
-                val_flat = pos_t >= 0
 
                 # Transfer 1-byte INT8 over PCIe first, then cast on GPU
-                k_dt = k_chunks[ci].to(device=device).to(dtype=out_dtype) * s_chunks[ci].to(device=device).to(dtype=out_dtype)
-                sc = torch.matmul(q_probe, k_dt.transpose(-2, -1)).float() * scale
+                k_dt = k_chunks[ci].to(device=device, non_blocking=True).to(dtype=out_dtype) * s_chunks[ci].to(
+                    device=device, non_blocking=True
+                ).to(dtype=out_dtype)
+                sc_raw = torch.matmul(q_probe, k_dt.transpose(-2, -1))
+                if query_salience_mode == "zscore_salience":
+                    nt_c = int(sc_raw.shape[-1])
+                    sc_tile = torch.empty_like(sc_raw)
+                    sub_w0 = 4096
+                    for s0 in range(0, nt_c, sub_w0):
+                        s1 = min(nt_c, s0 + sub_w0)
+                        sc_c = sc_raw[..., s0:s1].float().mul_(scale)
+                        sc_tile[..., s0:s1] = sc_c.to(out_dtype)
+                        if hp:
+                            vm = (pos_t[..., s0:s1] >= 0).unsqueeze(2)
+                            sc_v = sc_c.masked_fill(~vm, 0.0)
+                            valid_tot.add_(vm.sum(dim=-1, keepdim=True, dtype=torch.float32).double())
+                        else:
+                            sc_v = sc_c
+                            valid_tot.add_(float(s1 - s0))
+                        sum_s.add_(sc_v.sum(dim=-1, keepdim=True).double())
+                        sum_s2.add_(sc_v.square_().sum(dim=-1, keepdim=True).double())
+                    raw_score_tiles.append(sc_tile)
+                else:
+                    raw_score_tiles.append(sc_raw.float().mul_(scale).amax(dim=2))
 
             pos_tiles.append(pos_t)
             frame_tiles.append(frm_t)
             yx_tiles.append(yx_t)
             mod_tiles.append(mod_t)
 
-            if query_salience_mode == "zscore_salience":
-                val_m = val_flat.unsqueeze(2)
-                sc_v = sc.masked_fill(~val_m, 0.0)
-                sum_s.add_(sc_v.sum(dim=-1, keepdim=True))
-                sum_s2.add_((sc_v * sc_v).sum(dim=-1, keepdim=True))
-                valid_tot.add_(val_m.float().sum(dim=-1, keepdim=True))
-                raw_score_tiles.append(sc.to(out_dtype))
-            else:
-                raw_score_tiles.append(sc.amax(dim=2))
-
         all_pos = torch.cat(pos_tiles, dim=2) if len(pos_tiles) > 1 else pos_tiles[0]
         all_frame = torch.cat(frame_tiles, dim=2) if len(frame_tiles) > 1 else frame_tiles[0]
         all_yx = torch.cat(yx_tiles, dim=2) if len(yx_tiles) > 1 else yx_tiles[0]
         all_mod = torch.cat(mod_tiles, dim=2) if len(mod_tiles) > 1 else mod_tiles[0]
 
+        cov_score_out: Optional[torch.Tensor] = None
         if query_salience_mode == "zscore_salience":
             denom = valid_tot.clamp(min=1.0)
-            mu = sum_s / denom
-            var = (sum_s2 / denom) - (mu * mu)
-            std = torch.sqrt(var.clamp(min=1e-6)).clamp(min=1e-3)
+            mu64 = sum_s / denom
+            var64 = (sum_s2 / denom) - (mu64 * mu64)
+            mu = mu64.float()
+            std = torch.sqrt(var64.clamp(min=1e-6)).clamp(min=1e-3).float()
             z_tiles: List[torch.Tensor] = []
-            for sc_tile, p_tile in zip(raw_score_tiles, pos_tiles):
-                z = (sc_tile.float() - mu) / std
-                if col_center_beta > 0.0 and t_eff >= 4:
-                    z = z - float(col_center_beta) * z.mean(dim=2, keepdim=True)
-                elif w_q is not None:
-                    z = z * w_q
-                pad_m = (p_tile < 0).unsqueeze(2)
-                if pad_m.any():
-                    z = z.masked_fill(pad_m, -1e4)
-                z_tiles.append(z.amax(dim=2))
+            cov_tiles: List[torch.Tensor] = []
+            k_cov = min(3, t_eff)
+            want_cov = bool(compute_cov_scores and t_eff >= 6)
+            need_tok = bool(query_agg_mode == "multi_token" or want_cov)
+            sub_w = 4096
+            for sc_tile, p_tile, hp in zip(raw_score_tiles, pos_tiles, has_pads):
+                nt = int(sc_tile.shape[-1])
+                out_t = torch.empty((b, n_kv, nt), device=device, dtype=torch.float32)
+                cov_t = torch.empty((b, n_kv, nt), device=device, dtype=torch.float32) if want_cov else None
+                for s0 in range(0, nt, sub_w):
+                    s1 = min(nt, s0 + sub_w)
+                    z = sc_tile[..., s0:s1].float()
+                    z.sub_(mu).div_(std)
+                    if col_center_beta > 0.0 and t_eff >= 4:
+                        z.sub_(z.mean(dim=2, keepdim=True).mul_(float(col_center_beta)))
+                    elif w_q is not None:
+                        z.mul_(w_q)
+                    if hp:
+                        z.masked_fill_((p_tile[..., s0:s1] < 0).unsqueeze(2), -1e4)
+                    if need_tok:
+                        z_tok = z.reshape(b, n_kv, n_rep, t_eff, s1 - s0).amax(dim=2)
+                        z_max1 = z_tok.amax(dim=2)
+                        z_cov = z_tok.topk(k=k_cov, dim=2).values.mean(dim=2) if k_cov > 1 else z_max1
+                        if query_agg_mode == "multi_token":
+                            out_t[..., s0:s1] = 0.45 * z_max1 + 0.55 * z_cov
+                        else:
+                            out_t[..., s0:s1] = z_max1
+                        if cov_t is not None:
+                            cov_t[..., s0:s1] = z_cov
+                    else:
+                        out_t[..., s0:s1] = z.amax(dim=2)
+                z_tiles.append(out_t)
+                if cov_t is not None:
+                    cov_tiles.append(cov_t)
             all_sc = torch.cat(z_tiles, dim=2) if len(z_tiles) > 1 else z_tiles[0]
-            del raw_score_tiles, z_tiles
+            if cov_tiles:
+                cov_score_out = torch.cat(cov_tiles, dim=2) if len(cov_tiles) > 1 else cov_tiles[0]
+            del raw_score_tiles, z_tiles, cov_tiles
         else:
             all_sc = torch.cat(raw_score_tiles, dim=2) if len(raw_score_tiles) > 1 else raw_score_tiles[0]
             del raw_score_tiles
 
         order = torch.argsort(all_pos, dim=2)
         all_sc = torch.gather(all_sc, 2, order)
+        if cov_score_out is not None:
+            cov_score_out = torch.gather(cov_score_out, 2, order)
         all_pos_sorted = torch.gather(all_pos, 2, order)
         all_frame_sorted = torch.gather(all_frame, 2, order)
         all_mod_sorted = torch.gather(all_mod, 2, order)
         all_yx_sorted = torch.gather(all_yx, 2, order.unsqueeze(-1).expand(-1, -1, -1, 2))
         pad_mask = all_pos_sorted < 0
-        if pad_mask.any():
+        if any(has_pads):
             all_sc = all_sc.masked_fill(pad_mask, -1e9)
-        return all_sc, order, all_pos_sorted, all_frame_sorted, all_yx_sorted, all_mod_sorted, pad_mask, None
+            if cov_score_out is not None:
+                cov_score_out = cov_score_out.masked_fill(pad_mask, -1e9)
+        return all_sc, order, all_pos_sorted, all_frame_sorted, all_yx_sorted, all_mod_sorted, pad_mask, cov_score_out
 
     @staticmethod
     def _build_dup_mask(
@@ -805,6 +949,20 @@ class SpatioTemporalC3Archive:
         self._unit_centroids_cache = (uniq_cpu, cen_norm)
         return uniq_cpu, cen_norm
 
+    @torch.no_grad()
+    def unit_pair_cosine(self, u1: int, u2: int, device: Optional[torch.device] = None) -> Optional[float]:
+        """Return mean per-head L2-normalized centroid cosine similarity between two unit IDs."""
+        cu_cpu, cen_cpu = self.get_unit_centroids(device=device)
+        if cu_cpu.numel() == 0:
+            return None
+        tgt = torch.tensor([int(u1), int(u2)], dtype=torch.int64)
+        idx = torch.searchsorted(cu_cpu, tgt).clamp(0, cu_cpu.numel() - 1)
+        if not bool((cu_cpu[idx] == tgt).all().item()):
+            return None
+        c1 = cen_cpu[int(idx[0].item())].float()
+        c2 = cen_cpu[int(idx[1].item())].float()
+        return round(float((c1 * c2).sum(dim=-1).mean().item()), 4)
+
     def _apply_bipolar_vacuum_and_exclusion(
         self,
         uniq_u: torch.Tensor,
@@ -816,6 +974,7 @@ class SpatioTemporalC3Archive:
         tau_neg: float = 0.70,
         lambda_pos: float = 1.0,
         tau_pos: float = 0.70,
+        normalize_tau_denom: bool = True,
     ) -> torch.Tensor:
         """Apply Module V-B bipolar Vac+/Vac- centroid affinity + hard unit exclusion on unit scores."""
         if uniq_u.numel() == 0:
@@ -843,7 +1002,13 @@ class SpatioTemporalC3Archive:
                     if n_ok.any():
                         c_neg = cen_d[n_idx[n_ok]]
                         sim_neg = torch.einsum("uhd,mhd->um", c_sub, c_neg).amax(dim=-1) / n_kv_f
-                        pen = float(lambda_neg) * F.relu(sim_neg - float(tau_neg)) / max(1e-3, 1.0 - float(tau_neg))
+                        if float(tau_neg) < 0.0:
+                            ok_vals = sim_neg[valid_c & (out > -1e8)]
+                            eff_tau_neg = float(torch.median(ok_vals).item()) if ok_vals.numel() > 0 else 0.0
+                        else:
+                            eff_tau_neg = float(tau_neg)
+                        denom_neg = max(1e-3, 1.0 - eff_tau_neg) if normalize_tau_denom else 1.0
+                        pen = float(lambda_neg) * F.relu(sim_neg - eff_tau_neg) / denom_neg
                         out = torch.where(valid_c & (out > -1e8), out - pen, out)
 
                 if pos_vac_units and len(pos_vac_units) > 0 and lambda_pos > 0.0:
@@ -853,7 +1018,9 @@ class SpatioTemporalC3Archive:
                     if p_ok.any():
                         c_pos = cen_d[p_idx[p_ok]]
                         sim_pos = torch.einsum("uhd,mhd->um", c_sub, c_pos).amax(dim=-1) / n_kv_f
-                        bon = float(lambda_pos) * F.relu(sim_pos - float(tau_pos)) / max(1e-3, 1.0 - float(tau_pos))
+                        eff_tau_pos = float(tau_pos)
+                        denom_pos = max(1e-3, 1.0 - eff_tau_pos) if normalize_tau_denom else 1.0
+                        bon = float(lambda_pos) * F.relu(sim_pos - eff_tau_pos) / denom_pos
                         out = torch.where(valid_c & (out > -1e8), out + bon, out)
 
         if exclude_units and len(exclude_units) > 0:
@@ -862,6 +1029,42 @@ class SpatioTemporalC3Archive:
             if ex_m.any():
                 out = out.masked_fill(ex_m, -1e9)
         return out
+
+    def _apply_ortho_dual_vacuum(
+        self,
+        uniq_u: torch.Tensor,
+        e_scores: torch.Tensor,
+        exclude_units: Optional[Sequence[int]],
+        trap_neg_units: Optional[Sequence[int]],
+        locked_units: Sequence[int],
+        lambda_neg_ortho: float,
+        ortho_tau_neg: float,
+    ) -> torch.Tensor:
+        """Suppress traps at tau=0.70 while repelling only near-duplicate continuations of u_1 (tau=0.82)."""
+        lock_s = {int(x) for x in locked_units}
+        trap_only = [int(x) for x in (trap_neg_units or []) if int(x) not in lock_s]
+        e_out = self._apply_bipolar_vacuum_and_exclusion(
+            uniq_u,
+            e_scores,
+            exclude_units=exclude_units,
+            neg_vac_units=trap_only if trap_only else None,
+            pos_vac_units=None,
+            lambda_neg=2.0,
+            tau_neg=0.70,
+            lambda_pos=0.0,
+            normalize_tau_denom=True,
+        )
+        return self._apply_bipolar_vacuum_and_exclusion(
+            uniq_u,
+            e_out,
+            exclude_units=None,
+            neg_vac_units=list(locked_units),
+            pos_vac_units=None,
+            lambda_neg=lambda_neg_ortho,
+            tau_neg=ortho_tau_neg,
+            lambda_pos=0.0,
+            normalize_tau_denom=False,
+        )
 
     @torch.no_grad()
     def recall_by_units(
@@ -979,6 +1182,39 @@ class SpatioTemporalC3Archive:
 
         return self._gather_from_raw_idx(raw_idx, dev, out_dtype)
 
+    @staticmethod
+    def _waterfill_unit_budgets(cand_scores: torch.Tensor, cand_cap: torch.Tensor, budget: int, unit_temp: float) -> torch.Tensor:
+        """Allocate integer slot budgets across candidate units proportional to softmax scores."""
+        alloc = torch.zeros_like(cand_cap, dtype=torch.int64)
+        if cand_scores.numel() == 0 or budget <= 0:
+            return alloc
+        probs = F.softmax(cand_scores / max(0.1, float(unit_temp)), dim=0)
+        rem = int(budget)
+        active = torch.ones_like(cand_cap, dtype=torch.bool)
+        for _ in range(16):
+            if rem <= 0 or not active.any():
+                break
+            p_act = probs * active.float()
+            p_sum = float(p_act.sum().item())
+            if p_sum <= 1e-12:
+                break
+            p_act = p_act / p_sum
+            add = torch.round(p_act * float(rem)).to(torch.int64)
+            room = cand_cap.to(torch.int64) - alloc
+            if int(add.sum().item()) == 0 and rem > 0:
+                _, ord_p = torch.sort(p_act, descending=True)
+                for idx_i in ord_p[: min(rem, ord_p.numel())]:
+                    if room[idx_i] > 0:
+                        add[idx_i] = 1
+            step_add = torch.minimum(add, room)
+            used = int(step_add.sum().item())
+            if used == 0:
+                break
+            alloc += step_add
+            rem -= used
+            active = alloc < cand_cap.to(torch.int64)
+        return alloc
+
     @torch.no_grad()
     def score_unit_evidence(
         self,
@@ -995,31 +1231,71 @@ class SpatioTemporalC3Archive:
         tau_neg: float = 0.70,
         lambda_pos: float = 1.0,
         tau_pos: float = 0.70,
+        locked_units: Optional[Sequence[int]] = None,
+        ortho_split: bool = False,
+        ortho_tau_neg: float = 0.0,
+        query_agg_mode: str = "amax",
+        compute_monopoly: bool = False,
+        diag_out: Optional[Dict[str, Any]] = None,
     ) -> Tuple[Optional[torch.Tensor], Optional[torch.Tensor]]:
         """Pass-1 semantic probe over CPU archive returning (uniq_units_cpu, unit_z_scores_cpu)."""
         if not self._has_data():
             return None, None
-        all_sc, _, all_pos_s, all_frame_s, _, _, pad_mask, all_pos1_s = self._score_cold_tokens(
+        want_monopoly = bool(compute_monopoly and (diag_out is not None))
+        all_sc, _, all_pos_s, all_frame_s, _, _, pad_mask, all_cov_s = self._score_cold_tokens(
             q_gpu,
             query_salience_mode=query_salience_mode,
             query_valid_mask=query_valid_mask,
             tile_size=tile_size,
             out_dtype=out_dtype,
             col_center_beta=0.80,
+            query_agg_mode=query_agg_mode,
+            compute_cov_scores=want_monopoly,
         )
-        dup_mask = self._build_dup_mask(all_pos_s, exclude_pos, all_pos1_s)
+        dup_mask = self._build_dup_mask(all_pos_s, exclude_pos, None)
         all_unit = self._compute_unit_ids(all_pos_s, all_frame_s)
         inv_mask = pad_mask | dup_mask
-        if exclude_units:
-            ex_t = torch.tensor([int(x) for x in exclude_units], device=all_unit.device, dtype=torch.int64)
+        eff_excl = exclude_units
+        if exclude_units and ortho_split and locked_units:
+            lock_s = {int(x) for x in locked_units}
+            eff_excl = [int(x) for x in exclude_units if int(x) not in lock_s]
+        if eff_excl:
+            ex_t = torch.tensor([int(x) for x in eff_excl], device=all_unit.device, dtype=torch.int64)
             inv_mask = inv_mask | (all_unit.unsqueeze(-1) == ex_t.view(1, 1, 1, -1)).any(dim=-1)
         z_norm = self._robust_z_per_head(all_sc, inv_mask)
         uniq_u, e_u_z, _ = self._aggregate_unit_scores(z_norm, all_unit, inv_mask, top_m=8, min_u_cnt=4)
         if uniq_u.numel() == 0:
             return None, None
-        e_u_z = self._apply_bipolar_vacuum_and_exclusion(
-            uniq_u, e_u_z, exclude_units, neg_vac_units, pos_vac_units, lambda_neg, tau_neg, lambda_pos, tau_pos
-        )
+
+        if want_monopoly and all_cov_s is not None and uniq_u.numel() >= 4:
+            z_cov_norm = self._robust_z_per_head(all_cov_s, inv_mask)
+            uniq_cov, e_cov_z, _ = self._aggregate_unit_scores(z_cov_norm, all_unit, inv_mask, top_m=8, min_u_cnt=4)
+            if uniq_cov.numel() == uniq_u.numel():
+                top1_idx = int(torch.argmax(e_u_z).item())
+                m_ratio = float(e_cov_z[top1_idx].item()) / max(0.5, float(e_u_z[top1_idx].item()))
+                diag_out["top1_monopoly_ratio"] = round(m_ratio, 4)
+
+        if ortho_split and locked_units:
+            e_u_z = self._apply_ortho_dual_vacuum(
+                uniq_u,
+                e_u_z,
+                exclude_units=eff_excl,
+                trap_neg_units=neg_vac_units,
+                locked_units=locked_units,
+                lambda_neg_ortho=lambda_neg,
+                ortho_tau_neg=ortho_tau_neg,
+            )
+            # Keep locked_units scores cleanly ranked on top after computing S_ortho for non-locked units
+            lock_t = torch.tensor([int(x) for x in locked_units], device=uniq_u.device, dtype=torch.int64)
+            lock_m = (uniq_u.unsqueeze(-1) == lock_t.view(1, -1)).any(dim=-1)
+            non_lock_scores = e_u_z.masked_fill(lock_m, -1e9)
+            _, o_idx = torch.topk(non_lock_scores, k=min(3, int(uniq_u.numel())))
+            if diag_out is not None:
+                diag_out["ortho_units"] = [int(uniq_u[i].item()) for i in o_idx if float(non_lock_scores[i].item()) > -1e8]
+        else:
+            e_u_z = self._apply_bipolar_vacuum_and_exclusion(
+                uniq_u, e_u_z, eff_excl, neg_vac_units, pos_vac_units, lambda_neg, tau_neg, lambda_pos, tau_pos
+            )
         return uniq_u.cpu(), e_u_z.cpu()
 
     @torch.no_grad()
@@ -1051,6 +1327,11 @@ class SpatioTemporalC3Archive:
         tau_neg: float = 0.70,
         lambda_pos: float = 1.0,
         tau_pos: float = 0.70,
+        locked_units: Optional[Sequence[int]] = None,
+        locked_budget_ratio: float = 0.50,
+        ortho_split: bool = False,
+        ortho_tau_neg: float = 0.0,
+        query_agg_mode: str = "amax",
         diag_out: Optional[Dict[str, Any]] = None,
     ) -> Tuple[Optional[torch.Tensor], Optional[torch.Tensor], Optional[torch.Tensor]]:
         """GPU-tiled query scoring over CPU cold chunks with 1D/2D/3D or unified structural expansion."""
@@ -1058,7 +1339,7 @@ class SpatioTemporalC3Archive:
             return None, None, None
 
         beta_col = 0.80 if span_mode == "unified_structural" else 0.0
-        all_sc, order, all_pos_sorted, all_frame_sorted, all_yx_sorted, all_mod_sorted, pad_mask, all_pos1_sorted = (
+        all_sc, order, all_pos_sorted, all_frame_sorted, all_yx_sorted, all_mod_sorted, pad_mask, _ = (
             self._score_cold_tokens(
                 q_gpu,
                 query_salience_mode=query_salience_mode,
@@ -1066,9 +1347,11 @@ class SpatioTemporalC3Archive:
                 tile_size=tile_size,
                 out_dtype=out_dtype,
                 col_center_beta=beta_col,
+                query_agg_mode=query_agg_mode,
+                compute_cov_scores=False,
             )
         )
-        dup_mask = self._build_dup_mask(all_pos_sorted, exclude_pos, all_pos1_sorted)
+        dup_mask = self._build_dup_mask(all_pos_sorted, exclude_pos, None)
 
         if span_mode == "unified_structural":
             return self._recall_unified_structural(
@@ -1100,6 +1383,10 @@ class SpatioTemporalC3Archive:
                 tau_neg=tau_neg,
                 lambda_pos=lambda_pos,
                 tau_pos=tau_pos,
+                locked_units=locked_units,
+                locked_budget_ratio=locked_budget_ratio,
+                ortho_split=ortho_split,
+                ortho_tau_neg=ortho_tau_neg,
                 diag_out=diag_out,
             )
 
@@ -1164,7 +1451,11 @@ class SpatioTemporalC3Archive:
         tau_neg: float,
         lambda_pos: float,
         tau_pos: float,
-        diag_out: Optional[Dict[str, Any]],
+        locked_units: Optional[Sequence[int]] = None,
+        locked_budget_ratio: float = 0.50,
+        ortho_split: bool = False,
+        ortho_tau_neg: float = 0.0,
+        diag_out: Optional[Dict[str, Any]] = None,
     ) -> Tuple[Optional[torch.Tensor], Optional[torch.Tensor], Optional[torch.Tensor]]:
         """Modality-agnostic entropy-adaptive unit water-filling + axis/cross local expansion + conf gate."""
         device = all_sc.device
@@ -1173,10 +1464,16 @@ class SpatioTemporalC3Archive:
         top_k_items = max(1, int(top_k))
         min_slots_items = max(1, int(min_slots))
 
+        eff_excl = exclude_units
+        use_ortho = bool(ortho_split and locked_units and len(locked_units) > 0)
+        if exclude_units and use_ortho:
+            lock_s = {int(x) for x in locked_units}
+            eff_excl = [int(x) for x in exclude_units if int(x) not in lock_s]
+
         all_unit = self._compute_unit_ids(all_pos, all_frame)
         inv_mask = pad_mask | dup_mask
-        if exclude_units:
-            ex_t = torch.tensor([int(x) for x in exclude_units], device=device, dtype=torch.int64)
+        if eff_excl:
+            ex_t = torch.tensor([int(x) for x in eff_excl], device=device, dtype=torch.int64)
             inv_mask = inv_mask | (all_unit.unsqueeze(-1) == ex_t.view(1, 1, 1, -1)).any(dim=-1)
         valid_cnt = int((~inv_mask).float().sum(dim=-1).min().item())
         if valid_cnt <= 0 or top_k_items <= 0:
@@ -1209,101 +1506,139 @@ class SpatioTemporalC3Archive:
         else:
             e_fused = e_local_z
 
-        e_fused = self._apply_bipolar_vacuum_and_exclusion(
-            uniq_u, e_fused, exclude_units, neg_vac_units, pos_vac_units, lambda_neg, tau_neg, lambda_pos, tau_pos
-        )
-
-        cand_mask = e_fused >= float(unit_z_floor)
-        if int(cand_mask.sum().item()) == 0:
-            _, fb_idx = torch.topk(e_fused, k=min(8, num_u))
-        else:
-            cand_indices = torch.nonzero(cand_mask, as_tuple=False).reshape(-1)
-            if cand_indices.numel() > 32:
-                _, top32 = torch.topk(e_fused[cand_indices], k=32)
-                fb_idx = cand_indices[top32]
-            else:
-                fb_idx = cand_indices
-
         cap_u = cnt_hu.amin(dim=1)[0]
-        cand_cap = cap_u[fb_idx]
-        pos_cap = cand_cap > 0
-        fb_idx = fb_idx[pos_cap]
-        cand_cap = cand_cap[pos_cap]
+        if use_ortho:
+            lock_t = torch.tensor([int(x) for x in locked_units], device=device, dtype=torch.int64)
+            locked_mask = (uniq_u.unsqueeze(-1) == lock_t.view(1, -1)).any(dim=-1) & (cap_u > 0)
+            if not locked_mask.any():
+                use_ortho = False
 
-        peak_unit_z = float(e_fused.max().item())
-        if adaptive_budget:
-            sig_mask = e_fused >= float(demand_z_thresh)
-            sig_idx = torch.nonzero(sig_mask, as_tuple=False).reshape(-1)
-            if sig_idx.numel() > 0:
-                sig_idx = sig_idx[cap_u[sig_idx] > 0]
-            if sig_idx.numel() > int(demand_max_units):
-                _, top_sig = torch.topk(e_fused[sig_idx], k=int(demand_max_units))
-                sig_idx = sig_idx[top_sig]
-            elif sig_idx.numel() == 0 and fb_idx.numel() > 0:
-                k_fb = min(4, int(fb_idx.numel()))
-                _, top_fb = torch.topk(e_fused[fb_idx], k=k_fb)
-                sig_idx = fb_idx[top_fb]
-            n_sig_units = int(sig_idx.numel())
-            demand_shared = int(cap_u[sig_idx].sum().item()) if n_sig_units > 0 else 0
-            demand_items = int(round(demand_shared / max(0.25, float(shared_ratio))))
-            k_floor = min(min_slots_items, top_k_items)
-            k_target = max(k_floor, min(top_k_items, demand_items))
+        if use_ortho:
+            e_ortho = self._apply_ortho_dual_vacuum(
+                uniq_u,
+                e_fused,
+                exclude_units=eff_excl,
+                trap_neg_units=neg_vac_units,
+                locked_units=locked_units,
+                lambda_neg_ortho=lambda_neg,
+                ortho_tau_neg=ortho_tau_neg,
+            )
+            e_ortho_avail = e_ortho.masked_fill(locked_mask | (cap_u <= 0), -1e9)
+            neg_cand_mask = (e_ortho_avail >= float(unit_z_floor))
+            if int(neg_cand_mask.sum().item()) == 0:
+                _, neg_fb_idx = torch.topk(e_ortho_avail, k=min(8, num_u))
+            else:
+                nc_idx = torch.nonzero(neg_cand_mask, as_tuple=False).reshape(-1)
+                if nc_idx.numel() > 32:
+                    _, top32 = torch.topk(e_ortho_avail[nc_idx], k=32)
+                    neg_fb_idx = nc_idx[top32]
+                else:
+                    neg_fb_idx = nc_idx
+            neg_fb_idx = neg_fb_idx[(cap_u[neg_fb_idx] > 0) & (e_ortho_avail[neg_fb_idx] > -1e8)]
+            lock_idx = torch.nonzero(locked_mask, as_tuple=False).reshape(-1)
+            k_eff = min(top_k_items, valid_cnt)
+
+            if diag_out is not None:
+                o_vals, o_top = torch.topk(e_ortho_avail, k=min(3, num_u))
+                diag_out["peak_unit_z"] = round(float(e_ortho_avail.max().item()), 3)
+                diag_out["k_eff"] = int(k_eff * item_mult)
+                diag_out["sig_units"] = int(((e_ortho_avail >= float(demand_z_thresh)) & (cap_u > 0)).sum().item())
+                diag_out["demand_tok"] = int(k_eff * item_mult)
+                diag_out["locked_units"] = [int(x) for x in locked_units]
+                diag_out["ortho_units"] = [int(uniq_u[i].item()) for i, v in zip(o_top, o_vals) if float(v.item()) > -1e8]
+                diag_out["top3_units"] = [int(locked_units[0])] + diag_out["ortho_units"][:2]
+                diag_out["top3_scores"] = [round(float(v.item()), 2) for v in o_vals]
+
+            if k_eff < max(1, 32 // item_mult):
+                return None, None, None
+
+            lock_cap = cap_u[lock_idx].to(torch.int64)
+            k_pos_target = int(round(float(k_eff) * float(locked_budget_ratio)))
+            k_pos = min(k_pos_target, int(lock_cap.sum().item()))
+            k_neg = max(0, k_eff - k_pos)
+            alloc_pos = self._waterfill_unit_budgets(e_fused[lock_idx], lock_cap, k_pos, unit_temp)
+            alloc_neg = (
+                self._waterfill_unit_budgets(e_ortho_avail[neg_fb_idx], cap_u[neg_fb_idx].to(torch.int64), k_neg, unit_temp)
+                if (k_neg > 0 and neg_fb_idx.numel() > 0)
+                else torch.empty((0,), device=device, dtype=torch.int64)
+            )
+            fb_idx = torch.cat([lock_idx, neg_fb_idx], dim=0)
+            cand_cap = torch.cat([lock_cap, cap_u[neg_fb_idx].to(torch.int64)], dim=0) if neg_fb_idx.numel() > 0 else lock_cap
+            alloc_override = torch.cat([alloc_pos, alloc_neg], dim=0) if neg_fb_idx.numel() > 0 else alloc_pos
+            k_shared = int(alloc_override.sum().item())
         else:
-            n_sig_units = int(((e_fused >= float(demand_z_thresh)) & (cap_u > 0)).sum().item())
-            demand_items = top_k_items
-            k_target = top_k_items
+            alloc_override = None
+            e_fused = self._apply_bipolar_vacuum_and_exclusion(
+                uniq_u, e_fused, eff_excl, neg_vac_units, pos_vac_units, lambda_neg, tau_neg, lambda_pos, tau_pos
+            )
 
-        if num_u >= 4 and conf_gate_high > conf_gate_low:
-            ramp = max(0.0, min(1.0, (peak_unit_z - float(conf_gate_low)) / float(conf_gate_high - conf_gate_low)))
-            k_eff = min(int(round(k_target * ramp)), valid_cnt)
-        else:
-            k_eff = min(k_target, valid_cnt)
+            cand_mask = e_fused >= float(unit_z_floor)
+            if int(cand_mask.sum().item()) == 0:
+                _, fb_idx = torch.topk(e_fused, k=min(8, num_u))
+            else:
+                cand_indices = torch.nonzero(cand_mask, as_tuple=False).reshape(-1)
+                if cand_indices.numel() > 32:
+                    _, top32 = torch.topk(e_fused[cand_indices], k=32)
+                    fb_idx = cand_indices[top32]
+                else:
+                    fb_idx = cand_indices
 
-        if diag_out is not None:
-            top3_vals, top3_idx = torch.topk(e_fused, k=min(3, num_u))
-            diag_out["peak_unit_z"] = round(peak_unit_z, 3)
-            diag_out["k_eff"] = int(k_eff * item_mult)
-            diag_out["sig_units"] = int(n_sig_units)
-            diag_out["demand_tok"] = int(demand_items * item_mult)
-            diag_out["top3_units"] = [int(uniq_u[i].item()) for i in top3_idx]
-            diag_out["top3_scores"] = [round(float(v.item()), 2) for v in top3_vals]
+            cand_cap = cap_u[fb_idx]
+            pos_cap = cand_cap > 0
+            fb_idx = fb_idx[pos_cap]
+            cand_cap = cand_cap[pos_cap]
 
-        if k_eff < max(1, 32 // item_mult):
-            return None, None, None
+            peak_unit_z = float(e_fused.max().item())
+            if adaptive_budget:
+                sig_mask = e_fused >= float(demand_z_thresh)
+                sig_idx = torch.nonzero(sig_mask, as_tuple=False).reshape(-1)
+                if sig_idx.numel() > 0:
+                    sig_idx = sig_idx[cap_u[sig_idx] > 0]
+                if sig_idx.numel() > int(demand_max_units):
+                    _, top_sig = torch.topk(e_fused[sig_idx], k=int(demand_max_units))
+                    sig_idx = sig_idx[top_sig]
+                elif sig_idx.numel() == 0 and fb_idx.numel() > 0:
+                    k_fb = min(4, int(fb_idx.numel()))
+                    _, top_fb = torch.topk(e_fused[fb_idx], k=k_fb)
+                    sig_idx = fb_idx[top_fb]
+                n_sig_units = int(sig_idx.numel())
+                demand_shared = int(cap_u[sig_idx].sum().item()) if n_sig_units > 0 else 0
+                demand_items = int(round(demand_shared / max(0.25, float(shared_ratio))))
+                k_floor = min(min_slots_items, top_k_items)
+                k_target = max(k_floor, min(top_k_items, demand_items))
+            else:
+                n_sig_units = int(((e_fused >= float(demand_z_thresh)) & (cap_u > 0)).sum().item())
+                demand_items = top_k_items
+                k_target = top_k_items
 
-        k_shared = min(int(round(k_eff * float(shared_ratio))), k_eff)
+            if num_u >= 4 and conf_gate_high > conf_gate_low:
+                ramp = max(0.0, min(1.0, (peak_unit_z - float(conf_gate_low)) / float(conf_gate_high - conf_gate_low)))
+                k_eff = min(int(round(k_target * ramp)), valid_cnt)
+            else:
+                k_eff = min(k_target, valid_cnt)
+
+            if diag_out is not None:
+                top3_vals, top3_idx = torch.topk(e_fused, k=min(3, num_u))
+                diag_out["peak_unit_z"] = round(peak_unit_z, 3)
+                diag_out["k_eff"] = int(k_eff * item_mult)
+                diag_out["sig_units"] = int(n_sig_units)
+                diag_out["demand_tok"] = int(demand_items * item_mult)
+                diag_out["top3_units"] = [int(uniq_u[i].item()) for i in top3_idx]
+                diag_out["top3_scores"] = [round(float(v.item()), 2) for v in top3_vals]
+
+            if k_eff < max(1, 32 // item_mult):
+                return None, None, None
+
+            k_shared = min(int(round(k_eff * float(shared_ratio))), k_eff)
 
         sel_mask = torch.zeros_like(z_norm, dtype=torch.bool)
         intra_pri = z_norm.clone()
 
         if fb_idx.numel() > 0 and k_shared > 0:
-            cand_sc = e_fused[fb_idx]
-            probs = F.softmax(cand_sc / max(0.1, float(unit_temp)), dim=0)
-            alloc = torch.zeros_like(cand_cap, dtype=torch.int64)
-            rem = int(k_shared)
-            active = torch.ones_like(cand_cap, dtype=torch.bool)
-            for _ in range(16):
-                if rem <= 0 or not active.any():
-                    break
-                p_act = probs * active.float()
-                p_sum = float(p_act.sum().item())
-                if p_sum <= 1e-12:
-                    break
-                p_act = p_act / p_sum
-                add = torch.round(p_act * float(rem)).to(torch.int64)
-                room = cand_cap.to(torch.int64) - alloc
-                if int(add.sum().item()) == 0 and rem > 0:
-                    _, ord_p = torch.sort(p_act, descending=True)
-                    for idx_i in ord_p[: min(rem, ord_p.numel())]:
-                        if room[idx_i] > 0:
-                            add[idx_i] = 1
-                step_add = torch.minimum(add, room)
-                used = int(step_add.sum().item())
-                if used == 0:
-                    break
-                alloc += step_add
-                rem -= used
-                active = alloc < cand_cap.to(torch.int64)
+            if alloc_override is not None:
+                alloc = alloc_override
+            else:
+                alloc = self._waterfill_unit_budgets(e_fused[fb_idx], cand_cap, k_shared, unit_temp)
 
             budget_per_u = torch.zeros((num_u,), device=device, dtype=torch.int64)
             budget_per_u[fb_idx] = alloc

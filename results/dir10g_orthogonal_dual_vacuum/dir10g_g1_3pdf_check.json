@@ -1,0 +1,3375 @@
+{
+  "docs": [
+    {
+      "doc_id": "2311.16502v3.pdf",
+      "g1": {
+        "decode_tps": 0.0,
+        "peak_vram_mb": 26192.8,
+        "c3_bytes": {
+          "common_kv_bytes": 2544197760,
+          "diff_kv_bytes": 1291669632,
+          "total_kv_bytes": 3835867392,
+          "meta_bytes": 254419776,
+          "total_bytes": 4090287168
+        },
+        "mean_e1_scan_ms": 1615.3,
+        "qas": [
+          {
+            "question": "How many samples in MMMU belong to sociology subject?",
+            "gold": "287",
+            "fmt": "Int",
+            "pred": "287",
+            "e1_pred": "120",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 467.17,
+              "pass2_ms": 1218.05,
+              "c3_p1_ms": 146.55,
+              "c3_p2_ms": 1034.44,
+              "c3_scan_ms": 1180.99,
+              "peak_unit_z": 6.205,
+              "mean_unit_z": 3.933,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.69,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                2,
+                20,
+                3,
+                19,
+                110
+              ],
+              "top_vis_units": [
+                2,
+                20,
+                3,
+                19,
+                110
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.6872
+            },
+            "e1_routing": {
+              "pass1_ms": 467.17,
+              "pass2_ms": 1218.05,
+              "c3_p1_ms": 146.55,
+              "c3_p2_ms": 1034.44,
+              "c3_scan_ms": 1180.99,
+              "peak_unit_z": 6.205,
+              "mean_unit_z": 3.933,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.69,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                2,
+                20,
+                3,
+                19,
+                110
+              ],
+              "top_vis_units": [
+                2,
+                20,
+                3,
+                19,
+                110
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.6872
+            },
+            "gen_stats": {
+              "first_prob": 0.9941,
+              "mean_logprob": -0.002,
+              "min_logprob": -0.0059,
+              "n_tokens": 3,
+              "zoom_tokens": 2577
+            }
+          },
+          {
+            "question": "Among all samples belonging to 'Public Health' subject,  how many percentage samples showcased in this paper? Give me a ratio.",
+            "gold": "0.55%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 321.92,
+              "pass2_ms": 1336.6,
+              "c3_p1_ms": 160.74,
+              "c3_p2_ms": 1147.5,
+              "c3_scan_ms": 1308.24,
+              "peak_unit_z": 4.245,
+              "mean_unit_z": 3.338,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 14.42,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                109,
+                77,
+                3,
+                111
+              ],
+              "top_vis_units": [
+                0,
+                109,
+                77,
+                3,
+                111
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.7534
+            },
+            "e1_routing": {
+              "pass1_ms": 321.92,
+              "pass2_ms": 1336.6,
+              "c3_p1_ms": 160.74,
+              "c3_p2_ms": 1147.5,
+              "c3_scan_ms": 1308.24,
+              "peak_unit_z": 4.245,
+              "mean_unit_z": 3.338,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 14.42,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                109,
+                77,
+                3,
+                111
+              ],
+              "top_vis_units": [
+                0,
+                109,
+                77,
+                3,
+                111
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.7534
+            },
+            "gen_stats": {
+              "first_prob": 0.9843,
+              "mean_logprob": -0.0053,
+              "min_logprob": -0.0158,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many Economics-related error cases fall into the Error Category of Perceptual Error? ",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "2",
+            "e1_pred": "2",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 304.85,
+              "pass2_ms": 1250.04,
+              "c3_p1_ms": 144.75,
+              "c3_p2_ms": 1064.66,
+              "c3_scan_ms": 1209.41,
+              "peak_unit_z": 4.298,
+              "mean_unit_z": 2.711,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                2,
+                0,
+                28,
+                55,
+                23
+              ],
+              "top_vis_units": [
+                2,
+                0,
+                28,
+                55,
+                23
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.9217
+            },
+            "e1_routing": {
+              "pass1_ms": 304.85,
+              "pass2_ms": 1250.04,
+              "c3_p1_ms": 144.75,
+              "c3_p2_ms": 1064.66,
+              "c3_scan_ms": 1209.41,
+              "peak_unit_z": 4.298,
+              "mean_unit_z": 2.711,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                2,
+                0,
+                28,
+                55,
+                23
+              ],
+              "top_vis_units": [
+                2,
+                0,
+                28,
+                55,
+                23
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.9217
+            },
+            "gen_stats": {
+              "first_prob": 0.2656,
+              "mean_logprob": -1.3258,
+              "min_logprob": -1.3258,
+              "n_tokens": 1
+            }
+          },
+          {
+            "question": "Tell me all the subfields in Energy & Power subject for this dataset.",
+            "gold": "['Thermodynamics', 'Heat Transfer', 'Fluid Mechanics']",
+            "fmt": "List",
+            "pred": "Thermodynamics, Heat Transfer, Fluid Mechanics",
+            "e1_pred": "Thermodynamics, Heat Transfer, Fluid Mechanics",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 293.43,
+              "pass2_ms": 1254.77,
+              "c3_p1_ms": 139.45,
+              "c3_p2_ms": 1067.17,
+              "c3_scan_ms": 1206.62,
+              "peak_unit_z": 8.907,
+              "mean_unit_z": 6.192,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 15.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                110,
+                103,
+                18,
+                0,
+                2
+              ],
+              "top_vis_units": [
+                110,
+                103,
+                18,
+                0,
+                2
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0551
+            },
+            "e1_routing": {
+              "pass1_ms": 293.43,
+              "pass2_ms": 1254.77,
+              "c3_p1_ms": 139.45,
+              "c3_p2_ms": 1067.17,
+              "c3_scan_ms": 1206.62,
+              "peak_unit_z": 8.907,
+              "mean_unit_z": 6.192,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 15.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                110,
+                103,
+                18,
+                0,
+                2
+              ],
+              "top_vis_units": [
+                110,
+                103,
+                18,
+                0,
+                2
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0551
+            },
+            "gen_stats": {
+              "first_prob": 0.9621,
+              "mean_logprob": -0.0188,
+              "min_logprob": -0.1238,
+              "n_tokens": 9
+            }
+          },
+          {
+            "question": "According to this paper,  What's the GPT-4V's performance difference between CS subject and math subject on MMMU datasets? ",
+            "gold": "12.1%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 326.18,
+              "pass2_ms": 1365.25,
+              "c3_p1_ms": 165.66,
+              "c3_p2_ms": 1172.82,
+              "c3_scan_ms": 1338.48,
+              "peak_unit_z": 5.226,
+              "mean_unit_z": 3.619,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                5,
+                15,
+                6,
+                16,
+                14
+              ],
+              "top_vis_units": [
+                5,
+                15,
+                6,
+                16,
+                14
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0243
+            },
+            "e1_routing": {
+              "pass1_ms": 326.18,
+              "pass2_ms": 1365.25,
+              "c3_p1_ms": 165.66,
+              "c3_p2_ms": 1172.82,
+              "c3_scan_ms": 1338.48,
+              "peak_unit_z": 5.226,
+              "mean_unit_z": 3.619,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.67,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                5,
+                15,
+                6,
+                16,
+                14
+              ],
+              "top_vis_units": [
+                5,
+                15,
+                6,
+                16,
+                14
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0243
+            },
+            "gen_stats": {
+              "first_prob": 0.6185,
+              "mean_logprob": -0.1602,
+              "min_logprob": -0.4805,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "According to this paper,  What's the GPT-4V's performance difference between math subject and CS subject on MMLU datasets? ",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 321.54,
+              "pass2_ms": 1313.23,
+              "c3_p1_ms": 163.63,
+              "c3_p2_ms": 1132.52,
+              "c3_scan_ms": 1296.15,
+              "peak_unit_z": 5.827,
+              "mean_unit_z": 3.707,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.33,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                5,
+                6,
+                15,
+                0,
+                16
+              ],
+              "top_vis_units": [
+                5,
+                6,
+                15,
+                0,
+                16
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.9719
+            },
+            "e1_routing": {
+              "pass1_ms": 321.54,
+              "pass2_ms": 1313.23,
+              "c3_p1_ms": 163.63,
+              "c3_p2_ms": 1132.52,
+              "c3_scan_ms": 1296.15,
+              "peak_unit_z": 5.827,
+              "mean_unit_z": 3.707,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 16.33,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                5,
+                6,
+                15,
+                0,
+                16
+              ],
+              "top_vis_units": [
+                5,
+                6,
+                15,
+                0,
+                16
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.9719
+            },
+            "gen_stats": {
+              "first_prob": 0.9862,
+              "mean_logprob": -0.0046,
+              "min_logprob": -0.0139,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "According to this paper,  in which image type does gpt-4o demonstrate least proficiency compared with other image types? Choose one answer from this list: [\"Diagrams\", \"Tables\", \"Charts\", \"Chemical\", \"Photo\", \"Paintings\", \"Geometric\", \"Music\", \"Medical\"]",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 407.1,
+              "pass2_ms": 1531.8,
+              "c3_p1_ms": 225.73,
+              "c3_p2_ms": 1347.39,
+              "c3_scan_ms": 1573.12,
+              "peak_unit_z": 5.523,
+              "mean_unit_z": 4.19,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 12.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                109,
+                111,
+                6,
+                91,
+                0
+              ],
+              "top_vis_units": [
+                109,
+                111,
+                6,
+                91,
+                0
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.1187
+            },
+            "e1_routing": {
+              "pass1_ms": 407.1,
+              "pass2_ms": 1531.8,
+              "c3_p1_ms": 225.73,
+              "c3_p2_ms": 1347.39,
+              "c3_scan_ms": 1573.12,
+              "peak_unit_z": 5.523,
+              "mean_unit_z": 4.19,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 12.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                109,
+                111,
+                6,
+                91,
+                0
+              ],
+              "top_vis_units": [
+                109,
+                111,
+                6,
+                91,
+                0
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.1187
+            },
+            "gen_stats": {
+              "first_prob": 0.7758,
+              "mean_logprob": -0.0846,
+              "min_logprob": -0.2538,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many different icon are shown as different image types in Figure 1?",
+            "gold": "17",
+            "fmt": "Int",
+            "pred": "30",
+            "e1_pred": "10",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 300.29,
+              "pass2_ms": 1220.58,
+              "c3_p1_ms": 142.76,
+              "c3_p2_ms": 1039.17,
+              "c3_scan_ms": 1181.93,
+              "peak_unit_z": 6.026,
+              "mean_unit_z": 4.44,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 15.33,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                109,
+                0,
+                111,
+                91,
+                46
+              ],
+              "top_vis_units": [
+                109,
+                0,
+                111,
+                91,
+                46
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0271
+            },
+            "e1_routing": {
+              "pass1_ms": 300.29,
+              "pass2_ms": 1220.58,
+              "c3_p1_ms": 142.76,
+              "c3_p2_ms": 1039.17,
+              "c3_scan_ms": 1181.93,
+              "peak_unit_z": 6.026,
+              "mean_unit_z": 4.44,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 15.33,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                109,
+                0,
+                111,
+                91,
+                46
+              ],
+              "top_vis_units": [
+                109,
+                0,
+                111,
+                91,
+                46
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0271
+            },
+            "gen_stats": {
+              "first_prob": 0.9614,
+              "mean_logprob": -0.0197,
+              "min_logprob": -0.0394,
+              "n_tokens": 2,
+              "zoom_tokens": 2582
+            }
+          },
+          {
+            "question": "How many different icon are shown as different Disciplines in Figure 10 ? ",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 295.54,
+              "pass2_ms": 1197.48,
+              "c3_p1_ms": 141.65,
+              "c3_p2_ms": 1024.59,
+              "c3_scan_ms": 1166.23,
+              "peak_unit_z": 6.733,
+              "mean_unit_z": 4.729,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 13.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                109,
+                1,
+                3,
+                44
+              ],
+              "top_vis_units": [
+                0,
+                109,
+                1,
+                3,
+                44
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.8731
+            },
+            "e1_routing": {
+              "pass1_ms": 295.54,
+              "pass2_ms": 1197.48,
+              "c3_p1_ms": 141.65,
+              "c3_p2_ms": 1024.59,
+              "c3_scan_ms": 1166.23,
+              "peak_unit_z": 6.733,
+              "mean_unit_z": 4.729,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 13.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                109,
+                1,
+                3,
+                44
+              ],
+              "top_vis_units": [
+                0,
+                109,
+                1,
+                3,
+                44
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.8731
+            },
+            "gen_stats": {
+              "first_prob": 0.9443,
+              "mean_logprob": -0.0191,
+              "min_logprob": -0.0573,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many charts are included in Pages 5-10?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 617.67,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 438.27,
+              "c3_scan_ms": 438.27,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3526.8,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3526.8,
+              "top_units": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top_vis_units": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 617.67,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 438.27,
+              "c3_scan_ms": 438.27,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3526.8,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3526.8,
+              "top_units": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "top_vis_units": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.4244,
+              "mean_logprob": -0.2857,
+              "min_logprob": -0.8571,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many tables are included in Pages 105-110?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 548.03,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 366.59,
+              "c3_scan_ms": 366.59,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3115.8,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3115.8,
+              "top_units": [
+                104,
+                105,
+                106,
+                107,
+                108
+              ],
+              "top_vis_units": [
+                104,
+                105,
+                106,
+                107,
+                108
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 548.03,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 366.59,
+              "c3_scan_ms": 366.59,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3115.8,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3115.8,
+              "top_units": [
+                104,
+                105,
+                106,
+                107,
+                108
+              ],
+              "top_vis_units": [
+                104,
+                105,
+                106,
+                107,
+                108
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.3529,
+              "mean_logprob": -0.3472,
+              "min_logprob": -1.0416,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "According to this paper, among nice different datasets in Fig 4, which one can reflect the most breadth of knowledge?",
+            "gold": "\"MMMU\"",
+            "fmt": "Str",
+            "pred": "MMMU",
+            "e1_pred": "MMMU",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 307.79,
+              "pass2_ms": 1255.32,
+              "c3_p1_ms": 151.9,
+              "c3_p2_ms": 1079.28,
+              "c3_scan_ms": 1231.19,
+              "peak_unit_z": 6.217,
+              "mean_unit_z": 4.361,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 14.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              "top_vis_units": [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.1439
+            },
+            "e1_routing": {
+              "pass1_ms": 307.79,
+              "pass2_ms": 1255.32,
+              "c3_p1_ms": 151.9,
+              "c3_p2_ms": 1079.28,
+              "c3_scan_ms": 1231.19,
+              "peak_unit_z": 6.217,
+              "mean_unit_z": 4.361,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 14.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              "top_vis_units": [
+                3,
+                0,
+                4,
+                1,
+                2
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.1439
+            },
+            "gen_stats": {
+              "first_prob": 0.9352,
+              "mean_logprob": -0.0335,
+              "min_logprob": -0.067,
+              "n_tokens": 2
+            }
+          },
+          {
+            "question": "According to this paper, among nice different datasets in Fig 4, which one can reflect the highest efficiency?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 306.94,
+              "pass2_ms": 1239.17,
+              "c3_p1_ms": 149.59,
+              "c3_p2_ms": 1062.61,
+              "c3_scan_ms": 1212.2,
+              "peak_unit_z": 6.099,
+              "mean_unit_z": 3.577,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 13.5,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                3,
+                4,
+                89,
+                111
+              ],
+              "top_vis_units": [
+                0,
+                3,
+                4,
+                89,
+                111
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.6747
+            },
+            "e1_routing": {
+              "pass1_ms": 306.94,
+              "pass2_ms": 1239.17,
+              "c3_p1_ms": 149.59,
+              "c3_p2_ms": 1062.61,
+              "c3_scan_ms": 1212.2,
+              "peak_unit_z": 6.099,
+              "mean_unit_z": 3.577,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 13.5,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                3,
+                4,
+                89,
+                111
+              ],
+              "top_vis_units": [
+                0,
+                3,
+                4,
+                89,
+                111
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.6747
+            },
+            "gen_stats": {
+              "first_prob": 0.8667,
+              "mean_logprob": -0.0477,
+              "min_logprob": -0.143,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "List the top-3 error types over 150 annotated GPT-4V errors in Figure 6",
+            "gold": "['Perceptual Error', 'Lack of Knowledge', 'Reasoning Error']",
+            "fmt": "List",
+            "pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "e1_pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 307.18,
+              "pass2_ms": 1241.44,
+              "c3_p1_ms": 150.92,
+              "c3_p2_ms": 1066.39,
+              "c3_scan_ms": 1217.31,
+              "peak_unit_z": 5.359,
+              "mean_unit_z": 3.478,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 13.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                6,
+                0,
+                55,
+                4,
+                5
+              ],
+              "top_vis_units": [
+                6,
+                0,
+                55,
+                4,
+                5
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0452
+            },
+            "e1_routing": {
+              "pass1_ms": 307.18,
+              "pass2_ms": 1241.44,
+              "c3_p1_ms": 150.92,
+              "c3_p2_ms": 1066.39,
+              "c3_scan_ms": 1217.31,
+              "peak_unit_z": 5.359,
+              "mean_unit_z": 3.478,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 13.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                6,
+                0,
+                55,
+                4,
+                5
+              ],
+              "top_vis_units": [
+                6,
+                0,
+                55,
+                4,
+                5
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0452
+            },
+            "gen_stats": {
+              "first_prob": 0.9996,
+              "mean_logprob": -0.0003,
+              "min_logprob": -0.0025,
+              "n_tokens": 12
+            }
+          },
+          {
+            "question": "List all the error types mentioned in the case studies in Pages 95-100",
+            "gold": "['Reasoning Error', 'Perceptual Error', 'Lack of Knowledge']",
+            "fmt": "List",
+            "pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "e1_pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 568.23,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 382.1,
+              "c3_scan_ms": 382.1,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3381.6,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3381.6,
+              "top_units": [
+                94,
+                95,
+                96,
+                97,
+                98
+              ],
+              "top_vis_units": [
+                94,
+                95,
+                96,
+                97,
+                98
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 568.23,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 382.1,
+              "c3_scan_ms": 382.1,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3381.6,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3381.6,
+              "top_units": [
+                94,
+                95,
+                96,
+                97,
+                98
+              ],
+              "top_vis_units": [
+                94,
+                95,
+                96,
+                97,
+                98
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9419,
+              "mean_logprob": -0.0446,
+              "min_logprob": -0.4741,
+              "n_tokens": 12
+            }
+          },
+          {
+            "question": "How many cases are successful in Pages 65-70?",
+            "gold": "4",
+            "fmt": "Int",
+            "pred": "10",
+            "e1_pred": "10",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 599.89,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 412.45,
+              "c3_scan_ms": 412.45,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3436.9,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3436.9,
+              "top_units": [
+                64,
+                65,
+                66,
+                67,
+                68
+              ],
+              "top_vis_units": [
+                64,
+                65,
+                66,
+                67,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 599.89,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 412.45,
+              "c3_scan_ms": 412.45,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 3436.9,
+              "mean_sig_units": 6.0,
+              "mean_demand_tok": 3436.9,
+              "top_units": [
+                64,
+                65,
+                66,
+                67,
+                68
+              ],
+              "top_vis_units": [
+                64,
+                65,
+                66,
+                67,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.2869,
+              "mean_logprob": -1.3674,
+              "min_logprob": -1.486,
+              "n_tokens": 2
+            }
+          }
+        ],
+        "telemetry": [
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "120",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "287",
+            "zoom_units": [
+              2,
+              20
+            ],
+            "zoom_ms": 1131.31,
+            "zoom_tokens": 2577,
+            "rollback_ms_list": [
+              14.48
+            ],
+            "mean_rollback_ms": 14.48,
+            "total_ms": 3229.87,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_true_none_lock",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              11.633
+            ],
+            "mean_rollback_ms": 11.633,
+            "total_ms": 1712.13,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_b2_consensus",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "2",
+            "hit_trap": false,
+            "b2_mode": "g1_repulse",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "2",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.5584,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              13.755,
+              13.003
+            ],
+            "mean_rollback_ms": 13.379,
+            "total_ms": 3534.72,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Thermodynamics, Heat Transfer, Fluid Mechanics",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              13.664
+            ],
+            "mean_rollback_ms": 13.664,
+            "total_ms": 1669.42,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 1691.43,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              5
+            ],
+            "zoom_ms": 800.65,
+            "zoom_tokens": 1968,
+            "rollback_ms_list": [
+              13.374
+            ],
+            "mean_rollback_ms": 13.374,
+            "total_ms": 2555.53,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_true_none_lock",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.071
+            ],
+            "mean_rollback_ms": 12.071,
+            "total_ms": 1688.74,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 1938.9,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              109
+            ],
+            "zoom_ms": 800.77,
+            "zoom_tokens": 2004,
+            "rollback_ms_list": [
+              11.71
+            ],
+            "mean_rollback_ms": 11.71,
+            "total_ms": 2801.94,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "10",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "30",
+            "zoom_units": [
+              109,
+              0
+            ],
+            "zoom_ms": 1109.53,
+            "zoom_tokens": 2582,
+            "rollback_ms_list": [
+              12.022
+            ],
+            "mean_rollback_ms": 12.022,
+            "total_ms": 2697.14,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_true_none_lock",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.785
+            ],
+            "mean_rollback_ms": 12.785,
+            "total_ms": 1547.31,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 617.67,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              4
+            ],
+            "zoom_ms": 796.91,
+            "zoom_tokens": 1952,
+            "rollback_ms_list": [
+              12.771
+            ],
+            "mean_rollback_ms": 12.771,
+            "total_ms": 1479.16,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 548.03,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              104
+            ],
+            "zoom_ms": 798.19,
+            "zoom_tokens": 1957,
+            "rollback_ms_list": [
+              12.096
+            ],
+            "mean_rollback_ms": 12.096,
+            "total_ms": 1409.48,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "MMMU",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              11.684
+            ],
+            "mean_rollback_ms": 11.684,
+            "total_ms": 1605.91,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_true_none_lock",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.151
+            ],
+            "mean_rollback_ms": 12.151,
+            "total_ms": 1600.0,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.134
+            ],
+            "mean_rollback_ms": 12.134,
+            "total_ms": 1700.32,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_anchor",
+            "n_hops": 1,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "Perceptual Error, Lack of Knowledge, Reasoning Error",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              11.802
+            ],
+            "mean_rollback_ms": 11.802,
+            "total_ms": 721.13,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "10",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              64,
+              65
+            ],
+            "zoom_ms": 1100.48,
+            "zoom_tokens": 2581,
+            "rollback_ms_list": [
+              172.344
+            ],
+            "mean_rollback_ms": 172.344,
+            "total_ms": 1918.32,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "g1": {
+        "decode_tps": 0.0,
+        "peak_vram_mb": 25597.97,
+        "c3_bytes": {
+          "common_kv_bytes": 1537960320,
+          "diff_kv_bytes": 780810624,
+          "total_kv_bytes": 2318770944,
+          "meta_bytes": 153796032,
+          "total_bytes": 2472566976
+        },
+        "mean_e1_scan_ms": 1252.9,
+        "qas": [
+          {
+            "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+            "gold": "Lower thoracic esophagus",
+            "fmt": "Str",
+            "pred": "Thoracic esophagus",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": false,
+            "score": 0.8,
+            "routing": {
+              "pass1_ms": 268.96,
+              "pass2_ms": 964.89,
+              "c3_p1_ms": 107.38,
+              "c3_p2_ms": 799.74,
+              "c3_scan_ms": 907.11,
+              "peak_unit_z": 4.299,
+              "mean_unit_z": 2.545,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ],
+              "top_vis_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0001
+            },
+            "e1_routing": {
+              "pass1_ms": 268.96,
+              "pass2_ms": 964.89,
+              "c3_p1_ms": 107.38,
+              "c3_p2_ms": 799.74,
+              "c3_scan_ms": 907.11,
+              "peak_unit_z": 4.299,
+              "mean_unit_z": 2.545,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ],
+              "top_vis_units": [
+                7,
+                64,
+                54,
+                14,
+                73
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0001
+            },
+            "gen_stats": {
+              "first_prob": 0.9961,
+              "mean_logprob": -0.0008,
+              "min_logprob": -0.0039,
+              "n_tokens": 5,
+              "zoom_tokens": 2508
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'A' are in the figure on slide 11?",
+            "gold": "2",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 356.44,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 194.39,
+              "c3_scan_ms": 194.39,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 356.44,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 194.39,
+              "c3_scan_ms": 194.39,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9769,
+              "mean_logprob": -0.0078,
+              "min_logprob": -0.0233,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "How many words for parts that start with 'X' are in the figure on slide 11?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 357.32,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 195.95,
+              "c3_scan_ms": 195.95,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 357.32,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 195.95,
+              "c3_scan_ms": 195.95,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 566.4,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 566.4,
+              "top_units": [
+                10
+              ],
+              "top_vis_units": [
+                10
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9994,
+              "mean_logprob": -0.0002,
+              "min_logprob": -0.0006,
+              "n_tokens": 3,
+              "zoom_tokens": 1912
+            }
+          },
+          {
+            "question": "What position is the man with the red shirt in the figure on the last page, directly answer 'bottom', 'middle' or 'top'?",
+            "gold": "bottom",
+            "fmt": "Str",
+            "pred": "bottom",
+            "e1_pred": "bottom",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 282.93,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 121.73,
+              "c3_scan_ms": 121.73,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 89.7,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 89.7,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 282.93,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 121.73,
+              "c3_scan_ms": 121.73,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 89.7,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 89.7,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 1,
+              "zoom_tokens": 1920
+            }
+          },
+          {
+            "question": "What position is the woman with the red shirt in the figure on the last page—bottom, middle, or top?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "bottom",
+            "e1_pred": "bottom",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 277.46,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 117.73,
+              "c3_scan_ms": 117.73,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 87.1,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 87.1,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 277.46,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 117.73,
+              "c3_scan_ms": 117.73,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 87.1,
+              "mean_sig_units": 1.0,
+              "mean_demand_tok": 87.1,
+              "top_units": [
+                76
+              ],
+              "top_vis_units": [
+                76
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9771,
+              "mean_logprob": -0.0232,
+              "min_logprob": -0.0232,
+              "n_tokens": 1,
+              "zoom_tokens": 1915
+            }
+          },
+          {
+            "question": "How many numbers are mentioned on Slide 27 and the slide two positions after it?",
+            "gold": "5",
+            "fmt": "Int",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 415.62,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 248.5,
+              "c3_scan_ms": 248.5,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 1084.6,
+              "mean_sig_units": 2.0,
+              "mean_demand_tok": 1084.6,
+              "top_units": [
+                26,
+                28
+              ],
+              "top_vis_units": [
+                26,
+                28
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 0.0,
+              "pass2_ms": 415.62,
+              "c3_p1_ms": 0.0,
+              "c3_p2_ms": 248.5,
+              "c3_scan_ms": 248.5,
+              "peak_unit_z": 10.0,
+              "mean_unit_z": 10.0,
+              "mean_k_eff": 1084.6,
+              "mean_sig_units": 2.0,
+              "mean_demand_tok": 1084.6,
+              "top_units": [
+                26,
+                28
+              ],
+              "top_vis_units": [
+                26,
+                28
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.5182,
+              "mean_logprob": -0.2191,
+              "min_logprob": -0.6573,
+              "n_tokens": 3,
+              "zoom_tokens": 2505
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed side by side?",
+            "gold": "8",
+            "fmt": "Int",
+            "pred": "2",
+            "e1_pred": "6",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 460.07,
+              "pass2_ms": 1201.91,
+              "c3_p1_ms": 148.16,
+              "c3_p2_ms": 1022.15,
+              "c3_scan_ms": 1170.31,
+              "peak_unit_z": 4.343,
+              "mean_unit_z": 2.042,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                47,
+                0,
+                57,
+                55,
+                6
+              ],
+              "top_vis_units": [
+                47,
+                0,
+                57,
+                55,
+                6
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.8303
+            },
+            "e1_routing": {
+              "pass1_ms": 260.66,
+              "pass2_ms": 984.6,
+              "c3_p1_ms": 105.34,
+              "c3_p2_ms": 811.95,
+              "c3_scan_ms": 917.28,
+              "peak_unit_z": 4.975,
+              "mean_unit_z": 2.93,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.0,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                37,
+                47,
+                44
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.9638
+            },
+            "gen_stats": {
+              "first_prob": 1.0,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0,
+              "n_tokens": 1,
+              "zoom_tokens": 2506
+            }
+          },
+          {
+            "question": "How many slides contain the type of pictures that are two X-ray film distributed vertically?",
+            "gold": "1",
+            "fmt": "Str",
+            "pred": "2",
+            "e1_pred": "2",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 259.19,
+              "pass2_ms": 1020.51,
+              "c3_p1_ms": 104.55,
+              "c3_p2_ms": 835.42,
+              "c3_scan_ms": 939.98,
+              "peak_unit_z": 4.913,
+              "mean_unit_z": 3.083,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                47,
+                71,
+                73
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                47,
+                71,
+                73
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0769
+            },
+            "e1_routing": {
+              "pass1_ms": 259.19,
+              "pass2_ms": 1020.51,
+              "c3_p1_ms": 104.55,
+              "c3_p2_ms": 835.42,
+              "c3_scan_ms": 939.98,
+              "peak_unit_z": 4.913,
+              "mean_unit_z": 3.083,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                72,
+                64,
+                47,
+                71,
+                73
+              ],
+              "top_vis_units": [
+                72,
+                64,
+                47,
+                71,
+                73
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0769
+            },
+            "gen_stats": {
+              "first_prob": 0.3711,
+              "mean_logprob": -0.9913,
+              "min_logprob": -0.9913,
+              "n_tokens": 1
+            }
+          }
+        ],
+        "telemetry": [
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "g1_repulse",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.7807,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "Thoracic esophagus",
+            "zoom_units": [
+              7,
+              14
+            ],
+            "zoom_ms": 1040.27,
+            "zoom_tokens": 2508,
+            "rollback_ms_list": [
+              13.969,
+              12.103
+            ],
+            "mean_rollback_ms": 13.036,
+            "total_ms": 3923.34,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 356.44,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "4",
+            "zoom_units": [
+              10
+            ],
+            "zoom_ms": 766.76,
+            "zoom_tokens": 1912,
+            "rollback_ms_list": [
+              11.563
+            ],
+            "mean_rollback_ms": 11.563,
+            "total_ms": 1183.66,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 357.32,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              10
+            ],
+            "zoom_ms": 786.08,
+            "zoom_tokens": 1912,
+            "rollback_ms_list": [
+              11.847
+            ],
+            "mean_rollback_ms": 11.847,
+            "total_ms": 1204.35,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "bottom",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "bottom",
+            "zoom_units": [
+              76
+            ],
+            "zoom_ms": 765.98,
+            "zoom_tokens": 1920,
+            "rollback_ms_list": [
+              11.57
+            ],
+            "mean_rollback_ms": 11.57,
+            "total_ms": 1089.19,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "bottom",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "bottom",
+            "zoom_units": [
+              76
+            ],
+            "zoom_ms": 759.52,
+            "zoom_tokens": 1915,
+            "rollback_ms_list": [
+              11.59
+            ],
+            "mean_rollback_ms": 11.59,
+            "total_ms": 1077.21,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": true,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 415.62,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              26,
+              28
+            ],
+            "zoom_ms": 1026.58,
+            "zoom_tokens": 2505,
+            "rollback_ms_list": [
+              11.23
+            ],
+            "mean_rollback_ms": 11.23,
+            "total_ms": 1509.32,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "6",
+            "hit_trap": false,
+            "b2_mode": "g1_repulse",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "10",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.7344,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "2",
+            "zoom_units": [
+              72,
+              64
+            ],
+            "zoom_ms": 995.08,
+            "zoom_tokens": 2506,
+            "rollback_ms_list": [
+              11.733,
+              12.218
+            ],
+            "mean_rollback_ms": 11.976,
+            "total_ms": 3992.32,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_b2_consensus",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "2",
+            "hit_trap": false,
+            "b2_mode": "g1_repulse",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "2",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6394,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.005,
+              13.138
+            ],
+            "mean_rollback_ms": 12.572,
+            "total_ms": 2906.78,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "f1f5242528411b262be447e61e2eb10f.pdf",
+      "g1": {
+        "decode_tps": 0.0,
+        "peak_vram_mb": 25157.69,
+        "c3_bytes": {
+          "common_kv_bytes": 278853120,
+          "diff_kv_bytes": 141571584,
+          "total_kv_bytes": 420424704,
+          "meta_bytes": 27885312,
+          "total_bytes": 448310016
+        },
+        "mean_e1_scan_ms": 813.8,
+        "qas": [
+          {
+            "question": "How many figures are available in the entire document?",
+            "gold": "12",
+            "fmt": "Int",
+            "pred": "2",
+            "e1_pred": "12",
+            "hit": false,
+            "e1_hit": true,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 205.26,
+              "pass2_ms": 580.98,
+              "c3_p1_ms": 46.62,
+              "c3_p2_ms": 417.99,
+              "c3_scan_ms": 464.61,
+              "peak_unit_z": 5.683,
+              "mean_unit_z": 3.772,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.03,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                8,
+                0,
+                6,
+                18,
+                9
+              ],
+              "top_vis_units": [
+                8,
+                0,
+                6,
+                18,
+                9
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0448
+            },
+            "e1_routing": {
+              "pass1_ms": 205.26,
+              "pass2_ms": 580.98,
+              "c3_p1_ms": 46.62,
+              "c3_p2_ms": 417.99,
+              "c3_scan_ms": 464.61,
+              "peak_unit_z": 5.683,
+              "mean_unit_z": 3.772,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.03,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                8,
+                0,
+                6,
+                18,
+                9
+              ],
+              "top_vis_units": [
+                8,
+                0,
+                6,
+                18,
+                9
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0448
+            },
+            "gen_stats": {
+              "first_prob": 0.9761,
+              "mean_logprob": -0.0242,
+              "min_logprob": -0.0242,
+              "n_tokens": 1,
+              "zoom_tokens": 2495
+            }
+          },
+          {
+            "question": "what is the color of the stamp in the 6th page?",
+            "gold": "Not answerable",
+            "fmt": "None",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 202.29,
+              "pass2_ms": 572.01,
+              "c3_p1_ms": 46.83,
+              "c3_p2_ms": 409.81,
+              "c3_scan_ms": 456.64,
+              "peak_unit_z": 5.005,
+              "mean_unit_z": 2.963,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                8,
+                0,
+                16,
+                6,
+                7
+              ],
+              "top_vis_units": [
+                8,
+                0,
+                16,
+                6,
+                7
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.2859
+            },
+            "e1_routing": {
+              "pass1_ms": 202.29,
+              "pass2_ms": 572.01,
+              "c3_p1_ms": 46.83,
+              "c3_p2_ms": 409.81,
+              "c3_scan_ms": 456.64,
+              "peak_unit_z": 5.005,
+              "mean_unit_z": 2.963,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                8,
+                0,
+                16,
+                6,
+                7
+              ],
+              "top_vis_units": [
+                8,
+                0,
+                16,
+                6,
+                7
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.2859
+            },
+            "gen_stats": {
+              "first_prob": 0.9998,
+              "mean_logprob": -0.0001,
+              "min_logprob": -0.0002,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which transcript have been included in the translation process in Re-Sense mutation",
+            "gold": "part of the un-translated region of the mRNA transcript",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 201.51,
+              "pass2_ms": 586.42,
+              "c3_p1_ms": 47.07,
+              "c3_p2_ms": 424.21,
+              "c3_scan_ms": 471.29,
+              "peak_unit_z": 6.371,
+              "mean_unit_z": 4.236,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                7,
+                6,
+                17,
+                0,
+                8
+              ],
+              "top_vis_units": [
+                7,
+                6,
+                17,
+                0,
+                8
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.2329
+            },
+            "e1_routing": {
+              "pass1_ms": 201.51,
+              "pass2_ms": 586.42,
+              "c3_p1_ms": 47.07,
+              "c3_p2_ms": 424.21,
+              "c3_scan_ms": 471.29,
+              "peak_unit_z": 6.371,
+              "mean_unit_z": 4.236,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                7,
+                6,
+                17,
+                0,
+                8
+              ],
+              "top_vis_units": [
+                7,
+                6,
+                17,
+                0,
+                8
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.2329
+            },
+            "gen_stats": {
+              "first_prob": 0.6402,
+              "mean_logprob": -0.1487,
+              "min_logprob": -0.446,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What does a point mutation of the codon TTT or thymine-thymine define?",
+            "gold": "phenylalanine",
+            "fmt": "Str",
+            "pred": "Phenylalanine",
+            "e1_pred": "Phenylalanine",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 204.32,
+              "pass2_ms": 609.44,
+              "c3_p1_ms": 48.2,
+              "c3_p2_ms": 444.0,
+              "c3_scan_ms": 492.19,
+              "peak_unit_z": 7.963,
+              "mean_unit_z": 5.201,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.72,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                6,
+                7,
+                0,
+                16,
+                8
+              ],
+              "top_vis_units": [
+                6,
+                7,
+                0,
+                16,
+                8
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.1353
+            },
+            "e1_routing": {
+              "pass1_ms": 204.32,
+              "pass2_ms": 609.44,
+              "c3_p1_ms": 48.2,
+              "c3_p2_ms": 444.0,
+              "c3_scan_ms": 492.19,
+              "peak_unit_z": 7.963,
+              "mean_unit_z": 5.201,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.72,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                6,
+                7,
+                0,
+                16,
+                8
+              ],
+              "top_vis_units": [
+                6,
+                7,
+                0,
+                16,
+                8
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.1353
+            },
+            "gen_stats": {
+              "first_prob": 0.4999,
+              "mean_logprob": -0.1388,
+              "min_logprob": -0.6933,
+              "n_tokens": 5,
+              "zoom_tokens": 2505
+            }
+          },
+          {
+            "question": "What DNA repair mechanisms does Figure 11 demonstrate?",
+            "gold": "['Base Excision Repair (BER)', 'Nucleotide Excision Repair (NER)', 'Mismatch Repair (MMR)', 'Direct Reversal Repair', 'Recombinational Repair']",
+            "fmt": "List",
+            "pred": "BER, MMR, NER, Recombinational repair",
+            "e1_pred": "BER, MAR, NER, Recombinational repair",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.2,
+            "routing": {
+              "pass1_ms": 200.2,
+              "pass2_ms": 641.96,
+              "c3_p1_ms": 46.98,
+              "c3_p2_ms": 466.98,
+              "c3_scan_ms": 513.96,
+              "peak_unit_z": 5.604,
+              "mean_unit_z": 3.914,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.97,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                17,
+                16,
+                18,
+                8,
+                0
+              ],
+              "top_vis_units": [
+                17,
+                16,
+                18,
+                8,
+                0
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0995
+            },
+            "e1_routing": {
+              "pass1_ms": 200.2,
+              "pass2_ms": 641.96,
+              "c3_p1_ms": 46.98,
+              "c3_p2_ms": 466.98,
+              "c3_scan_ms": 513.96,
+              "peak_unit_z": 5.604,
+              "mean_unit_z": 3.914,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.97,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                17,
+                16,
+                18,
+                8,
+                0
+              ],
+              "top_vis_units": [
+                17,
+                16,
+                18,
+                8,
+                0
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0995
+            },
+            "gen_stats": {
+              "first_prob": 0.9044,
+              "mean_logprob": -0.0531,
+              "min_logprob": -0.5885,
+              "n_tokens": 13,
+              "zoom_tokens": 2498
+            }
+          },
+          {
+            "question": "Which step in Figure 1 maps to the content of Figure 10?",
+            "gold": "Deletion/duplication/rearrangement of the genetic material and Genetic diseases.",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 207.31,
+              "pass2_ms": 646.93,
+              "c3_p1_ms": 51.66,
+              "c3_p2_ms": 470.1,
+              "c3_scan_ms": 521.76,
+              "peak_unit_z": 5.09,
+              "mean_unit_z": 3.543,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                17,
+                8,
+                0,
+                2,
+                7
+              ],
+              "top_vis_units": [
+                17,
+                8,
+                0,
+                2,
+                7
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.9304
+            },
+            "e1_routing": {
+              "pass1_ms": 207.31,
+              "pass2_ms": 646.93,
+              "c3_p1_ms": 51.66,
+              "c3_p2_ms": 470.1,
+              "c3_scan_ms": 521.76,
+              "peak_unit_z": 5.09,
+              "mean_unit_z": 3.543,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                17,
+                8,
+                0,
+                2,
+                7
+              ],
+              "top_vis_units": [
+                17,
+                8,
+                0,
+                2,
+                7
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 0.9304
+            },
+            "gen_stats": {
+              "first_prob": 0.4793,
+              "mean_logprob": -0.2452,
+              "min_logprob": -0.7354,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "Which figures depict mutation mechanisms with the double-chain DNA structure?",
+            "gold": "['Figure 3', 'Figure 4', 'Figure 11']",
+            "fmt": "List",
+            "pred": "Figure 4, Figure 5, and Figure 11",
+            "e1_pred": "Figure 4, Figure 5, and Figure 11",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.667,
+            "routing": {
+              "pass1_ms": 209.47,
+              "pass2_ms": 633.54,
+              "c3_p1_ms": 51.19,
+              "c3_p2_ms": 460.52,
+              "c3_scan_ms": 511.71,
+              "peak_unit_z": 5.603,
+              "mean_unit_z": 2.576,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                17,
+                7,
+                8,
+                16,
+                15
+              ],
+              "top_vis_units": [
+                17,
+                7,
+                8,
+                16,
+                15
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.181
+            },
+            "e1_routing": {
+              "pass1_ms": 209.47,
+              "pass2_ms": 633.54,
+              "c3_p1_ms": 51.19,
+              "c3_p2_ms": 460.52,
+              "c3_scan_ms": 511.71,
+              "peak_unit_z": 5.603,
+              "mean_unit_z": 2.576,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                17,
+                7,
+                8,
+                16,
+                15
+              ],
+              "top_vis_units": [
+                17,
+                7,
+                8,
+                16,
+                15
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.181
+            },
+            "gen_stats": {
+              "first_prob": 0.9538,
+              "mean_logprob": -0.1168,
+              "min_logprob": -0.6944,
+              "n_tokens": 13
+            }
+          },
+          {
+            "question": "What is the web link to this paper?",
+            "gold": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "fmt": "Str",
+            "pred": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "e1_pred": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 204.58,
+              "pass2_ms": 604.45,
+              "c3_p1_ms": 48.03,
+              "c3_p2_ms": 439.77,
+              "c3_scan_ms": 487.8,
+              "peak_unit_z": 8.213,
+              "mean_unit_z": 4.744,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.89,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                8,
+                6,
+                5,
+                18
+              ],
+              "top_vis_units": [
+                0,
+                8,
+                6,
+                5,
+                18
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0083
+            },
+            "e1_routing": {
+              "pass1_ms": 204.58,
+              "pass2_ms": 604.45,
+              "c3_p1_ms": 48.03,
+              "c3_p2_ms": 439.77,
+              "c3_scan_ms": 487.8,
+              "peak_unit_z": 8.213,
+              "mean_unit_z": 4.744,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.89,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                0,
+                8,
+                6,
+                5,
+                18
+              ],
+              "top_vis_units": [
+                0,
+                8,
+                6,
+                5,
+                18
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0083
+            },
+            "gen_stats": {
+              "first_prob": 0.9601,
+              "mean_logprob": -0.0063,
+              "min_logprob": -0.1289,
+              "n_tokens": 31
+            }
+          }
+        ],
+        "telemetry": [
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "12",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "2",
+            "zoom_units": [
+              8,
+              0
+            ],
+            "zoom_ms": 993.06,
+            "zoom_tokens": 2495,
+            "rollback_ms_list": [
+              13.292
+            ],
+            "mean_rollback_ms": 13.292,
+            "total_ms": 1851.12,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_true_none_lock",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              11.621
+            ],
+            "mean_rollback_ms": 11.621,
+            "total_ms": 827.63,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 787.93,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Untranslated region of the mRNA transcript",
+            "zoom_units": [
+              7
+            ],
+            "zoom_ms": 825.4,
+            "zoom_tokens": 1904,
+            "rollback_ms_list": [
+              12.209
+            ],
+            "mean_rollback_ms": 12.209,
+            "total_ms": 1678.98,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Phenylalanine",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "Phenylalanine",
+            "zoom_units": [
+              6,
+              7
+            ],
+            "zoom_ms": 1064.88,
+            "zoom_tokens": 2505,
+            "rollback_ms_list": [
+              11.563
+            ],
+            "mean_rollback_ms": 11.563,
+            "total_ms": 1971.9,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "BER, MAR, NER, Recombinational repair",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "BER, MMR, NER, Recombinational repair",
+            "zoom_units": [
+              17,
+              16
+            ],
+            "zoom_ms": 1119.87,
+            "zoom_tokens": 2498,
+            "rollback_ms_list": [
+              11.825
+            ],
+            "mean_rollback_ms": 11.825,
+            "total_ms": 2127.28,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 854.24,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              17
+            ],
+            "zoom_ms": 792.58,
+            "zoom_tokens": 1907,
+            "rollback_ms_list": [
+              11.659
+            ],
+            "mean_rollback_ms": 11.659,
+            "total_ms": 1712.64,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Figure 4, Figure 5, and Figure 11",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              11.936
+            ],
+            "mean_rollback_ms": 11.936,
+            "total_ms": 1005.78,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "http://dx.doi.org/10.1016/j.ejmhg.2015.07.002",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.739
+            ],
+            "mean_rollback_ms": 12.739,
+            "total_ms": 1166.76,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          }
+        ]
+      }
+    }
+  ]
+}

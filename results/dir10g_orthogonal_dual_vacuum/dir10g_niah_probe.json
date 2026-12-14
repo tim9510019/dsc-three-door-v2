@@ -1,0 +1,72 @@
+{
+  "candidates": {
+    "doc_2d_128k": {
+      "k64_v64": {
+        "hits": 4,
+        "total": 4,
+        "acc_pct": 100.0,
+        "c3_kv_mb": 6682.06,
+        "projected_17pdf_kv_mb": 60852.1,
+        "kv_vs_phase_a_pct": 23.85,
+        "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572"
+      },
+      "k64_v32": {
+        "hits": 4,
+        "total": 4,
+        "acc_pct": 100.0,
+        "c3_kv_mb": 6749.56,
+        "projected_17pdf_kv_mb": 61466.8,
+        "kv_vs_phase_a_pct": 23.08,
+        "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572"
+      },
+      "k32_v32": {
+        "hits": 4,
+        "total": 4,
+        "acc_pct": 100.0,
+        "c3_kv_mb": 6817.06,
+        "projected_17pdf_kv_mb": 62081.4,
+        "kv_vs_phase_a_pct": 22.31,
+        "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572"
+      }
+    },
+    "video_3d_256k": {
+      "k64_v64": {
+        "hits": 4,
+        "total": 4,
+        "acc_pct": 100.0,
+        "c3_kv_mb": 13311.72,
+        "projected_17pdf_kv_mb": 60852.1,
+        "kv_vs_phase_a_pct": 24.62,
+        "pred": "GATEWAY ALPHA: 770487\nGATEWAY BRAVO: 216739\nGATEWAY CHARLIE: 126225\nGATEWAY DELTA: 877572"
+      },
+      "k64_v32": {
+        "hits": 4,
+        "total": 4,
+        "acc_pct": 100.0,
+        "c3_kv_mb": 13311.72,
+        "projected_17pdf_kv_mb": 61466.8,
+        "kv_vs_phase_a_pct": 24.62,
+        "pred": "GATEWAY ALPHA: 770487\nGATEWAY BRAVO: 216739\nGATEWAY CHARLIE: 126225\nGATEWAY DELTA: 877572"
+      },
+      "k32_v32": {
+        "hits": 4,
+        "total": 4,
+        "acc_pct": 100.0,
+        "c3_kv_mb": 13311.72,
+        "projected_17pdf_kv_mb": 62081.4,
+        "kv_vs_phase_a_pct": 24.62,
+        "pred": "GATEWAY ALPHA: 770487\nGATEWAY BRAVO: 216739\nGATEWAY CHARLIE: 126225\nGATEWAY DELTA: 877572"
+      }
+    }
+  },
+  "rollback_audit": {
+    "rollback_max_diff": 0.0,
+    "guard_sealed": true,
+    "bit_exact": true
+  },
+  "locked_group_sizes": {
+    "int4_k_group_size": 64,
+    "int4_v_group_size": 64,
+    "projected_17pdf_kv_mb": 60852.1
+  }
+}
