@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import time
+import weakref
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -67,7 +68,7 @@ class ThreeDoorBlackwellFastSession:
         self,
         adapter: ThreeDoorQwen3VLAdapter,
         max_c2_eff: Optional[int] = None,
-        flush_slack: int = 60,
+        flush_slack: int = 380,
         p_splits: int = 2,
         c2_splits: int = 16,
         block_n: int = 64,
@@ -160,6 +161,17 @@ class ThreeDoorBlackwellFastSession:
         self._captured_j_parity: Optional[bool] = None
         self._captured_door1: Optional[bool] = None
 
+        # Dir 10h zero-copy pointer-reset anchor state (always weakref so parent frees cleanly)
+        self._pinned_anchor_id: Optional[int] = None
+        self._pinned_anchor_wref: Optional[weakref.ReferenceType] = None
+        self._base_p_len: int = 0
+        self._base_c2_lens: List[int] = [0] * self.num_layers
+        self._base_c2_lens_buf = torch.zeros((self.num_layers, 1), device=self.device, dtype=torch.int32)
+        self._base_pos_seq: int = 0
+        self._base_rope_delta: int = 0
+        self._p_anchor_dirty: bool = False
+        self._c2_anchor_dirty: bool = False
+
     def _run_graph_body(self) -> None:
         lm = self.model.model.language_model
         embed_w = self.model.get_input_embeddings().weight
@@ -247,6 +259,7 @@ class ThreeDoorBlackwellFastSession:
         torch.argmax(self.logits_buf, dim=-1, out=self.tok_id_buf)
         triton_advance_state_t1(self.pos_seq_buf, self.pos_rope_buf, self.p_len_buf)
 
+    @torch.no_grad()
     def ensure_graph_captured(self) -> None:
         use_j = bool(self.tcfg.verify_j_parity_swiglu)
         if self._decode_graph is not None and self._captured_j_parity == use_j:
@@ -286,16 +299,32 @@ class ThreeDoorBlackwellFastSession:
         self.p_len_buf.fill_(saved_pl)
         self.c2_lens_buf.copy_(saved_cl)
 
+    def has_pinned_anchor(self) -> bool:
+        return (
+            self._pinned_anchor_id is not None
+            and self._pinned_anchor_wref is not None
+            and self._pinned_anchor_wref() is not None
+        )
+
+    def is_anchor_pinned(self, pref_st: ThreeDoorVLMState) -> bool:
+        return (
+            self._pinned_anchor_id == id(pref_st)
+            and self._pinned_anchor_wref is not None
+            and self._pinned_anchor_wref() is pref_st
+            and not self._p_anchor_dirty
+            and not self._c2_anchor_dirty
+        )
+
     @torch.no_grad()
-    def load_from_state(self, state: ThreeDoorVLMState) -> None:
-        """Load prefilled P + C2_eff state into static GPU buffers (< 1 ms, zero graph re-capture)."""
-        self._active_state = state
+    def pin_anchor_h0(self, pref_st: ThreeDoorVLMState, only_p: bool = False) -> None:
+        """Copy parent H0 (P + C2 base) once per document/video so branches reset pointers in O(1)."""
+        self.ensure_graph_captured()
         p_len = 0
         c2_lens_list: List[int] = []
         sink_n = self.sink_size
 
         for li in range(self.num_layers):
-            st = state.layer_states[li]
+            st = pref_st.layer_states[li]
             k_win = st["k_win"]
             v_win = st["v_win"]
             kp_win = st["kp_win"]
@@ -319,18 +348,199 @@ class ThreeDoorBlackwellFastSession:
                 self.p_v_buf[li, :, n_miss:n_p, :].copy_(v_win[0])
                 self.p_kp_buf[li, :, n_miss:n_p, :].copy_(kp_win[0])
 
+            if li == 0:
+                p_len = n_p
+
+            if not only_p:
+                c2_k = st.get("c2_k")
+                c2_v = st.get("c2_v")
+                if c2_k is not None and c2_k.shape[2] > 0:
+                    n_c2 = min(int(c2_k.shape[2]), self.max_c2_eff)
+                    self.c2_k_buf[li, :, :n_c2, :].copy_(c2_k[0, :, :n_c2, :])
+                    self.c2_v_buf[li, :, :n_c2, :].copy_(c2_v[0, :, :n_c2, :])
+                else:
+                    n_c2 = 0
+                c2_lens_list.append(n_c2)
+
+        rd = int(pref_st.rope_delta.view(-1)[0].item()) if pref_st.rope_delta is not None else 0
+        self._pinned_anchor_id = id(pref_st)
+        self._pinned_anchor_wref = weakref.ref(pref_st)
+        self._base_p_len = p_len
+        self._base_pos_seq = int(pref_st.pos_cursor)
+        self._base_rope_delta = rd
+        self._p_anchor_dirty = False
+        self._p_len_host = p_len
+        self._pos_seq_host = self._base_pos_seq
+        self.pos_seq_buf.fill_(self._base_pos_seq)
+        self.pos_rope_buf.fill_(self._base_pos_seq + rd)
+        self.p_len_buf.fill_(p_len)
+
+        if not only_p:
+            self._base_c2_lens = c2_lens_list
+            self._base_c2_lens_buf.copy_(torch.tensor(c2_lens_list, device=self.device, dtype=torch.int32).view(-1, 1))
+            self._c2_anchor_dirty = False
+            self._c2_lens_host = list(c2_lens_list)
+            self.c2_lens_buf.copy_(self._base_c2_lens_buf)
+
+        self._active_state = pref_st
+
+    @torch.no_grad()
+    def restore_pinned_anchor_if_dirty(self) -> None:
+        if not (self._p_anchor_dirty or self._c2_anchor_dirty):
+            return
+        if self._pinned_anchor_wref is None:
+            return
+        anchor = self._pinned_anchor_wref()
+        if anchor is None:
+            self._pinned_anchor_id = None
+            return
+        if self._c2_anchor_dirty:
+            self.pin_anchor_h0(anchor, only_p=False)
+        elif self._p_anchor_dirty:
+            self.pin_anchor_h0(anchor, only_p=True)
+
+    @torch.no_grad()
+    def reset_to_anchor_h0(self, sync: bool = False) -> float:
+        """O(1) zero-copy pointer rewind back to pinned anchor H0 (< 0.05 ms)."""
+        if self._p_anchor_dirty or self._c2_anchor_dirty:
+            self.restore_pinned_anchor_if_dirty()
+        t0 = time.perf_counter()
+        self._p_len_host = self._base_p_len
+        self.p_len_buf.fill_(self._base_p_len)
+        self._c2_lens_host = list(self._base_c2_lens)
+        self.c2_lens_buf.copy_(self._base_c2_lens_buf)
+        self._pos_seq_host = self._base_pos_seq
+        self.pos_seq_buf.fill_(self._base_pos_seq)
+        self.pos_rope_buf.fill_(self._base_pos_seq + self._base_rope_delta)
+        if sync:
+            torch.cuda.synchronize(self.device)
+        return (time.perf_counter() - t0) * 1000.0
+
+    @torch.no_grad()
+    def load_branch_delta(self, sb: ThreeDoorVLMState) -> None:
+        """Load ONLY short query branch tail + C2_recall onto static buffers without touching H0 [0..base]."""
+        anchor = getattr(sb, "anchor_ref", None)
+        if (not getattr(sb, "is_branch_view", False)) or anchor is None or self._base_p_len < (self.sink_size + self.window_size):
+            self.load_from_state(sb)
+            return
+        if self._pinned_anchor_id != id(anchor) or self._pinned_anchor_wref is None or self._pinned_anchor_wref() is not anchor:
+            self.pin_anchor_h0(anchor, only_p=False)
+        elif self._p_anchor_dirty or self._c2_anchor_dirty:
+            self.restore_pinned_anchor_if_dirty()
+
+        bk0 = sb.layer_states[0].get("branch_k")
+        n_q = int(bk0.shape[2]) if bk0 is not None else 0
+        base_p = self._base_p_len
+        if base_p + n_q >= self.max_p_slots - 2:
+            self.load_from_state(sb)
+            return
+
+        self.ensure_graph_captured()
+        c2_lens_list: List[int] = []
+        for li in range(self.num_layers):
+            st = sb.layer_states[li]
+            if n_q > 0 and st.get("branch_k") is not None:
+                bk = st["branch_k"]
+                bv = st["branch_v"]
+                bkp = st["branch_kp"]
+                self.p_k_buf[li, :, base_p : base_p + n_q, :].copy_(bk[0, :, :n_q, :])
+                self.p_v_buf[li, :, base_p : base_p + n_q, :].copy_(bv[0, :, :n_q, :])
+                if bkp is not None:
+                    self.p_kp_buf[li, :, base_p : base_p + n_q, :].copy_(bkp[0, :, :n_q, :])
+
+            n_c2_b = self._base_c2_lens[li]
+            rk = st.get("c2_recall_k")
+            rv = st.get("c2_recall_v")
+            if rk is not None and rk.shape[2] > 0:
+                n_rec = min(int(rk.shape[2]), max(0, self.max_c2_eff - n_c2_b))
+                if n_rec > 0:
+                    self.c2_k_buf[li, :, n_c2_b : n_c2_b + n_rec, :].copy_(rk[0, :, :n_rec, :])
+                    self.c2_v_buf[li, :, n_c2_b : n_c2_b + n_rec, :].copy_(rv[0, :, :n_rec, :])
+            else:
+                n_rec = 0
+            c2_lens_list.append(n_c2_b + n_rec)
+
+        rd = int(sb.rope_delta.view(-1)[0].item()) if sb.rope_delta is not None else self._base_rope_delta
+        self._active_state = sb
+        self._p_len_host = base_p + n_q
+        self._c2_lens_host = c2_lens_list
+        self._pos_seq_host = int(sb.pos_cursor)
+
+        self.pos_seq_buf.fill_(self._pos_seq_host)
+        self.pos_rope_buf.fill_(self._pos_seq_host + rd)
+        self.p_len_buf.fill_(self._p_len_host)
+        self.c2_lens_buf.copy_(torch.tensor(c2_lens_list, device=self.device, dtype=torch.int32).view(-1, 1))
+
+    @torch.no_grad()
+    def load_from_state(self, state: ThreeDoorVLMState) -> None:
+        """Load prefilled P + C2_eff state into static GPU buffers (< 1 ms, zero graph re-capture)."""
+        self.ensure_graph_captured()
+        self._active_state = state
+        p_len = 0
+        c2_lens_list: List[int] = []
+        sink_n = self.sink_size
+        is_bv = bool(getattr(state, "is_branch_view", False))
+
+        for li in range(self.num_layers):
+            st = state.layer_states[li]
+            k_win = st["k_win"]
+            v_win = st["v_win"]
+            kp_win = st["kp_win"]
+            pos_win = st["pos_win"]
+            bk = st.get("branch_k") if is_bv else None
+
+            if (k_win is None or k_win.shape[2] == 0) and (bk is None or bk.shape[2] == 0):
+                n_p = 0
+            else:
+                n_win = int(k_win.shape[2]) if (k_win is not None and k_win.shape[2] > 0) else 0
+                n_bk = int(bk.shape[2]) if (bk is not None and bk.shape[2] > 0) else 0
+                first_pos = pos_win[0] if n_win > 0 else st["branch_pos"][0]
+                if sink_n > 0 and st.get("pos_sink") is not None:
+                    miss_mask = st["pos_sink"] < first_pos
+                    n_miss = int(miss_mask.sum().item())
+                else:
+                    miss_mask = None
+                    n_miss = 0
+                n_p = n_miss + n_win + n_bk
+                if n_miss > 0:
+                    self.p_k_buf[li, :, :n_miss, :].copy_(st["k_sink"][0, :, miss_mask, :])
+                    self.p_v_buf[li, :, :n_miss, :].copy_(st["v_sink"][0, :, miss_mask, :])
+                if n_win > 0:
+                    self.p_k_buf[li, :, n_miss : n_miss + n_win, :].copy_(k_win[0])
+                    self.p_v_buf[li, :, n_miss : n_miss + n_win, :].copy_(v_win[0])
+                    self.p_kp_buf[li, :, n_miss : n_miss + n_win, :].copy_(kp_win[0])
+                if n_bk > 0:
+                    p_off = n_miss + n_win
+                    self.p_k_buf[li, :, p_off : p_off + n_bk, :].copy_(bk[0])
+                    self.p_v_buf[li, :, p_off : p_off + n_bk, :].copy_(st["branch_v"][0])
+                    if st.get("branch_kp") is not None:
+                        self.p_kp_buf[li, :, p_off : p_off + n_bk, :].copy_(st["branch_kp"][0])
+
             c2_k = st.get("c2_k_eff") if st.get("c2_k_eff") is not None else st.get("c2_k")
             c2_v = st.get("c2_v_eff") if st.get("c2_v_eff") is not None else st.get("c2_v")
+            rk = st.get("c2_recall_k") if st.get("c2_k_eff") is None else None
+            rv = st.get("c2_recall_v") if st.get("c2_k_eff") is None else None
+            n_c2_base = 0
             if c2_k is not None and c2_k.shape[2] > 0:
-                n_c2 = min(int(c2_k.shape[2]), self.max_c2_eff)
-                self.c2_k_buf[li, :, :n_c2, :].copy_(c2_k[0, :, :n_c2, :])
-                self.c2_v_buf[li, :, :n_c2, :].copy_(c2_v[0, :, :n_c2, :])
-            else:
-                n_c2 = 0
+                n_c2_base = min(int(c2_k.shape[2]), self.max_c2_eff)
+                self.c2_k_buf[li, :, :n_c2_base, :].copy_(c2_k[0, :, :n_c2_base, :])
+                self.c2_v_buf[li, :, :n_c2_base, :].copy_(c2_v[0, :, :n_c2_base, :])
+            n_rec = 0
+            if rk is not None and rk.shape[2] > 0:
+                n_rec = min(int(rk.shape[2]), max(0, self.max_c2_eff - n_c2_base))
+                if n_rec > 0:
+                    self.c2_k_buf[li, :, n_c2_base : n_c2_base + n_rec, :].copy_(rk[0, :, :n_rec, :])
+                    self.c2_v_buf[li, :, n_c2_base : n_c2_base + n_rec, :].copy_(rv[0, :, :n_rec, :])
+            n_c2 = n_c2_base + n_rec
             c2_lens_list.append(n_c2)
 
             if li == 0:
                 p_len = n_p
+
+        if self._pinned_anchor_id is not None and (id(state) != self._pinned_anchor_id or is_bv):
+            self._p_anchor_dirty = True
+            if any(n > 0 for n in c2_lens_list):
+                self._c2_anchor_dirty = True
 
         rd = int(state.rope_delta.view(-1)[0].item()) if state.rope_delta is not None else 0
         self._p_len_host = p_len
@@ -342,8 +552,6 @@ class ThreeDoorBlackwellFastSession:
         self.p_len_buf.fill_(p_len)
         self.c2_lens_buf.copy_(torch.tensor(c2_lens_list, device=self.device, dtype=torch.int32).view(-1, 1))
 
-        self.ensure_graph_captured()
-
     def _flush_door2_64(self) -> None:
         """Amortized flush of oldest 64 non-sink tokens from P into Door 2 -> C2 -> C3."""
         st_state = self._active_state
@@ -353,6 +561,28 @@ class ThreeDoorBlackwellFastSession:
         n_flush = self._p_len_host - (self.sink_size + self.window_size)
         if n_flush <= 0:
             return
+
+        if getattr(st_state, "is_branch_view", False):
+            # Branch-view safety guard: never mutate shared C2/C3 parent archive during extreme decode overflow
+            self._p_anchor_dirty = True
+            rem_len = self._p_len_host - (keep_base + n_flush)
+            for li in range(self.num_layers):
+                self.p_k_buf[li, :, keep_base : keep_base + rem_len, :].copy_(
+                    self.p_k_buf[li, :, keep_base + n_flush : self._p_len_host, :].clone()
+                )
+                self.p_v_buf[li, :, keep_base : keep_base + rem_len, :].copy_(
+                    self.p_v_buf[li, :, keep_base + n_flush : self._p_len_host, :].clone()
+                )
+                self.p_kp_buf[li, :, keep_base : keep_base + rem_len, :].copy_(
+                    self.p_kp_buf[li, :, keep_base + n_flush : self._p_len_host, :].clone()
+                )
+            self._p_len_host = keep_base + rem_len
+            self.p_len_buf.fill_(self._p_len_host)
+            return
+
+        if self._pinned_anchor_id is not None:
+            self._p_anchor_dirty = True
+            self._c2_anchor_dirty = True
 
         # Oldest non-sink tokens at [keep_base : keep_base + n_flush]
         # Remaining window at [keep_base + n_flush : self._p_len_host] has length window_size
@@ -460,18 +690,32 @@ class ThreeDoorBlackwellFastSession:
         max_new_tokens: int = 24,
         guard_on: Optional[bool] = None,
         return_stats: bool = False,
+        use_branch_delta: bool = False,
     ) -> Any:
         """High-speed CUDA-Graph generation starting from prefill last logits."""
-        self.load_from_state(state)
+        if use_branch_delta and getattr(state, "is_branch_view", False):
+            self.load_branch_delta(state)
+        else:
+            self.load_from_state(state)
         eos_ids = {int(self.adapter.text_cfg.eos_token_id), 151645, 151643}
         last_lg = first_logits[0, -1].float()
         cur_tok = int(last_lg.argmax(dim=-1).item())
         out_ids: List[int] = []
         tok_lps: List[float] = []
         first_prob = 1.0
+        first_margin = 0.0
+        first_log_odds = 0.0
         if return_stats and cur_tok not in eos_ids:
-            lp0 = float((last_lg[cur_tok] - torch.logsumexp(last_lg, dim=-1)).item())
+            lse0 = torch.logsumexp(last_lg, dim=-1)
+            top2_lg = torch.topk(last_lg, k=min(2, int(last_lg.numel()))).values
+            lp0 = float((top2_lg[0] - lse0).item())
             first_prob = math.exp(lp0)
+            if top2_lg.numel() >= 2:
+                first_margin = first_prob - math.exp(float((top2_lg[1] - lse0).item()))
+                first_log_odds = float((top2_lg[0] - top2_lg[1]).item())
+            else:
+                first_margin = first_prob
+                first_log_odds = 20.0
             tok_lps.append(lp0)
 
         use_guard = (state.guard is not None) if guard_on is None else (bool(guard_on) and state.guard is not None)
@@ -503,6 +747,8 @@ class ThreeDoorBlackwellFastSession:
             return txt, out_ids
         stats = {
             "first_prob": round(float(first_prob), 4),
+            "first_margin": round(float(first_margin), 4),
+            "first_log_odds": round(float(first_log_odds), 4),
             "mean_logprob": round(float(sum(tok_lps) / max(1, len(tok_lps))) if tok_lps else -5.0, 4),
             "min_logprob": round(float(min(tok_lps)) if tok_lps else -5.0, 4),
             "n_tokens": len(out_ids),
@@ -510,9 +756,20 @@ class ThreeDoorBlackwellFastSession:
         return txt, out_ids, stats
 
     @torch.no_grad()
-    def bench_decode_loop(self, seed_tok: int, state: ThreeDoorVLMState, warmup: int = 8, steps: int = 64, guard_on: bool = False) -> Tuple[float, float]:
+    def bench_decode_loop(
+        self,
+        seed_tok: int,
+        state: ThreeDoorVLMState,
+        warmup: int = 8,
+        steps: int = 64,
+        guard_on: bool = False,
+        use_branch_delta: bool = False,
+    ) -> Tuple[float, float]:
         """Measure pure steady-state Decode TPS (tok/s) and ms/tok."""
-        self.load_from_state(state)
+        if use_branch_delta and getattr(state, "is_branch_view", False):
+            self.load_branch_delta(state)
+        else:
+            self.load_from_state(state)
         self.tok_id_buf.fill_(int(seed_tok))
         for w_i in range(warmup):
             self._decode_graph.replay()

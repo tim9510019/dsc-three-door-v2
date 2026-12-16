@@ -13,6 +13,7 @@ Orchestrates all native primitives without modifying pre-trained weights:
 from __future__ import annotations
 
 import inspect
+import math
 import re
 import time
 from pathlib import Path
@@ -34,7 +35,7 @@ _ABSTAIN_PHRASES = (
     "no information",
 )
 _FINE_VIS_RE = re.compile(
-    r"(?i)(?:[%$]|\b(?:how many|how much|percentage|percent|amount|number of|what time|what color|colour|exact|cost|price|figure|chart|url|web address|phone|name of|millions?|thousands?|billions?|total|value|rate)\b)"
+    r"(?i)(?:[%$]|\b(?:how many|how much|percentage|percent|proportion|amount|number of|what time|what color|colour|exact|cost|price|figure|chart|url|web address|phone|name of|millions?|thousands?|billions?|total|value|rate)\b)"
 )
 _TRAP_EXEMPT_RE = re.compile(
     r"(?i)(?:\b(?:table of contents|contents page|map index|subsidiaries|subsidiary|exhibit\s*\d+|trademark|cover page|first page|title page|published|author|publication date)\b|\bwhich page\b.*\brefers to\b)"
@@ -50,6 +51,13 @@ _OFFSET_WORD_MAP = {"one": 1, "two": 2, "three": 3, "four": 4, "1": 1, "2": 2, "
 
 def _norm_consensus(s: str) -> str:
     return re.sub(r"[\s\$,%\"'`]+", "", str(s or "").strip().lower()).strip(".")
+
+
+def _continuous_conf_energy(gs: Dict[str, Any]) -> float:
+    """Smooth P1 joint log-energy combining full-sequence logprob and token-1 certainty."""
+    lp = float(gs.get("mean_logprob", -5.0))
+    fp = max(float(gs.get("first_prob", 1e-6)), 1e-6)
+    return lp + 0.5 * math.log(fp)
 
 
 def is_calculation_query(raw_query: str) -> bool:
@@ -273,6 +281,8 @@ def zoom_in_phase_a_answer(
     pred_z, _, stats_z = fast.generate_from_logits(
         lg_z, st_z, max_new_tokens=max_new_tokens, guard_on=False, return_stats=True
     )
+    if hasattr(fast, "restore_pinned_anchor_if_dirty"):
+        fast.restore_pinned_anchor_if_dirty()
     stats_z["zoom_tokens"] = int(prep["input_ids"].shape[1])
     dt_ms = (time.perf_counter() - t0) * 1000.0
     del st_z, prep
@@ -292,8 +302,10 @@ class DualGateBranchingEngine:
         lambda_neg_ortho: float = 0.50,
         ortho_tau_neg: float = 0.82,
         ortho_commit_mode: str = "pass2_shared_p1",
+        use_zero_copy: bool = False,
+        threshold_scale: float = 1.0,
     ) -> None:
-        if arbiter_mode not in ("dir10e", "p1_lock", "dir10g_g1", "dir10g_g2", "dir10g_g3"):
+        if arbiter_mode not in ("dir10e", "p1_lock", "dir10g_g1", "dir10g_g2", "dir10g_g3", "dir10h"):
             raise ValueError(f"Unsupported arbiter_mode: {arbiter_mode}")
         if ortho_commit_mode not in ("o1_direct", "pass2_shared_p1"):
             raise ValueError(f"Unsupported ortho_commit_mode: {ortho_commit_mode}")
@@ -305,6 +317,10 @@ class DualGateBranchingEngine:
         self.lambda_neg_ortho = float(lambda_neg_ortho)
         self.ortho_tau_neg = float(ortho_tau_neg)
         self.ortho_commit_mode = str(ortho_commit_mode)
+        self.use_zero_copy = bool(use_zero_copy)
+        self.threshold_scale = float(threshold_scale)
+        self.zero_copy_branch_count = 0
+        self.fallback_count = 0
 
     def _probe_clean_unit(
         self,
@@ -323,7 +339,7 @@ class DualGateBranchingEngine:
             "tau_neg": self.tau_neg,
             "query_agg_mode": str(query_agg_mode),
         }
-        sb = pref_st.shallow_copy(keep_guard=False)
+        sb = pref_st.branch_view(keep_guard=False) if self.use_zero_copy else pref_st.shallow_copy(keep_guard=False)
         self.adapter.prefill_text_query_suffix(
             probe_query, sb, chunk_size=256, trigger_c3_recall=True, return_last_logits=False, routing_overrides=ov
         )
@@ -357,6 +373,36 @@ class DualGateBranchingEngine:
         max_new_tokens: int,
         routing_overrides: Optional[Dict[str, Any]] = None,
     ) -> Tuple[str, Dict[str, Any], Dict[str, Any], float]:
+        if self.use_zero_copy:
+            q_len_est = len(self.adapter.processor.tokenizer.encode(query_text, add_special_tokens=False)) + 16
+            if (q_len_est + int(max_new_tokens)) <= (self.fast.flush_slack - 4):
+                if not self.fast.is_anchor_pinned(pref_st):
+                    if self.fast.has_pinned_anchor() and self.fast._pinned_anchor_id == id(pref_st):
+                        self.fast.restore_pinned_anchor_if_dirty()
+                    else:
+                        self.fast.pin_anchor_h0(pref_st)
+                t0 = time.perf_counter()
+                self.fast.reset_to_anchor_h0(sync=False)
+                sb = pref_st.branch_view(keep_guard=False)
+                torch.cuda.synchronize(self.fast.device)
+                t_rb = (time.perf_counter() - t0) * 1000.0
+                sb, lg = self.adapter.prefill_text_query_suffix(
+                    query_text,
+                    sb,
+                    chunk_size=256,
+                    trigger_c3_recall=True,
+                    return_last_logits=True,
+                    routing_overrides=routing_overrides,
+                )
+                rs = sb.last_routing_stats or {}
+                pred, _, gen_st = self.fast.generate_from_logits(
+                    lg, sb, max_new_tokens=max_new_tokens, guard_on=False, return_stats=True, use_branch_delta=True
+                )
+                del sb
+                self.zero_copy_branch_count += 1
+                return pred.strip(), rs, gen_st, round(t_rb, 3)
+            self.fallback_count += 1
+
         t0 = time.perf_counter()
         sb = pref_st.shallow_copy(keep_guard=False)
         t_rb = (time.perf_counter() - t0) * 1000.0
@@ -372,6 +418,8 @@ class DualGateBranchingEngine:
         pred, _, gen_st = self.fast.generate_from_logits(
             lg, sb, max_new_tokens=max_new_tokens, guard_on=False, return_stats=True
         )
+        if self.use_zero_copy and hasattr(self.fast, "restore_pinned_anchor_if_dirty"):
+            self.fast.restore_pinned_anchor_if_dirty()
         del sb
         return pred.strip(), rs, gen_st, round(t_rb, 3)
 
@@ -389,6 +437,11 @@ class DualGateBranchingEngine:
     ) -> Dict[str, Any]:
         """Execute shared E1 -> E2 -> E3 progression with strict fast/slow gating."""
         t_total0 = time.perf_counter()
+        if self.use_zero_copy and not self.fast.is_anchor_pinned(pref_st):
+            if self.fast.has_pinned_anchor() and self.fast._pinned_anchor_id == id(pref_st):
+                self.fast.restore_pinned_anchor_if_dirty()
+            else:
+                self.fast.pin_anchor_h0(pref_st)
         anchors = parse_structural_unit_anchors(raw_query, total_visual_units)
         explicit_single = (anchors["single_units"] + [u for u in anchors["ordinal_units"] if u not in anchors["single_units"]])[:2]
         explicit_range = anchors["range_units"]
@@ -456,9 +509,11 @@ class DualGateBranchingEngine:
         p1_true_none_locked = False
         double_none_locked = False
         p1_consensus_locked = False
-        is_dir10g = self.arbiter_mode.startswith("dir10g_")
-        is_g2 = self.arbiter_mode in ("dir10g_g2", "dir10g_g3")
-        is_g3 = self.arbiter_mode == "dir10g_g3"
+        is_dir10g = self.arbiter_mode.startswith("dir10g_") or self.arbiter_mode == "dir10h"
+        is_g2 = self.arbiter_mode in ("dir10g_g2", "dir10g_g3", "dir10h")
+        is_g3 = self.arbiter_mode in ("dir10g_g3", "dir10h")
+        is_10h = self.arbiter_mode == "dir10h"
+        s = float(self.threshold_scale)
 
         if not is_dir10g:
             if self.arbiter_mode == "p1_lock" and (not is_mc) and is_abstain_pred(e1_pred) and (not used_direct_anchor):
@@ -523,7 +578,30 @@ class DualGateBranchingEngine:
                     p1_consensus_locked = True
         elif is_mc:
             # Video / Multi-Choice: preserve exact P1 Fast-Path (>= 96%) and zero-regression accuracy
-            if float(e1_gs.get("first_prob", 1.0)) < 0.45 and (not e1_extended):
+            fp1 = float(e1_gs.get("first_prob", 1.0))
+            pz1 = float(e1_rs.get("peak_unit_z", 0.0))
+            if is_10h:
+                e_mc_trig = math.log(max(fp1, 1e-6)) + 1.6 * pz1
+                if (not e1_extended) and fp1 < 0.78 and e_mc_trig < (3.65 * s):
+                    b2_ov = {"top_k_override": 3072, "min_slots": 3072}
+                    b2_pred, b2_rs, b2_gs, rb2_ms = self._run_branch(pref_st, query_text, max_new_tokens, b2_ov)
+                    rollback_ms_list.append(rb2_ms)
+                    b2_ran = True
+                    b2_mode = "mc_temporal_expand"
+                    n_hops += 1
+                    fp2 = max(float(b2_gs.get("first_prob", 1e-6)), 1e-6)
+                    log_gain = math.log(fp2 / max(fp1, 1e-6))
+                    if log_gain > (0.12 * s) and math.log(fp2) >= (-0.43 * s):
+                        e2_pred, e2_rs, e2_gs = b2_pred, b2_rs, b2_gs
+                        b2_committed = True
+                    if (
+                        (not is_abstain_pred(e1_pred))
+                        and (not is_abstain_pred(b2_pred))
+                        and _norm_consensus(e1_pred) == _norm_consensus(b2_pred)
+                        and _norm_consensus(e1_pred) != ""
+                    ):
+                        p1_consensus_locked = True
+            elif (not is_10h) and fp1 < 0.45 and (not e1_extended):
                 excl_u = list(explicit_single) if used_direct_anchor else _pick_vis_units(e1_rs, limit=3)
                 b2_ov = {
                     "exclude_units": excl_u,
@@ -536,9 +614,7 @@ class DualGateBranchingEngine:
                 b2_ran = True
                 b2_mode = "mc_bipolar"
                 n_hops += 1
-                fp1 = float(e1_gs.get("first_prob", 0.0))
                 fp2 = float(b2_gs.get("first_prob", 0.0))
-                pz1 = float(e1_rs.get("peak_unit_z", 0.0))
                 pz2 = float(b2_rs.get("peak_unit_z", 0.0))
                 if fp2 > fp1 + 0.15 and pz2 >= pz1 * 0.85:
                     e2_pred, e2_rs, e2_gs = b2_pred, b2_rs, b2_gs
@@ -602,8 +678,12 @@ class DualGateBranchingEngine:
             e1_scan_est_ms = float(e1_rs.get("pass1_ms", 0.0)) + float(e1_rs.get("pass2_ms", 0.0))
 
             if (not hit_trap) and (not used_direct_anchor) and is_abstain_pred(e1_pred):
-                if (fp1 >= 0.85 and lp1 >= -0.06) or (pz1 < 3.0):
-                    p1_true_none_locked = True
+                if is_10h:
+                    if (pz1 < 3.0 * s) or (_continuous_conf_energy(e1_gs) >= -0.080 * s):
+                        p1_true_none_locked = True
+                else:
+                    if (fp1 >= 0.85 and lp1 >= -0.06) or (pz1 < 3.0):
+                        p1_true_none_locked = True
 
             want_ortho = bool(is_g2 and (not used_direct_anchor) and (not e1_extended) and g2_trap)
             want_repulse = bool(
@@ -613,7 +693,7 @@ class DualGateBranchingEngine:
                 and (
                     hit_trap
                     or (is_abstain_pred(e1_pred) and pz1 < 3.5)
-                    or ((not is_abstain_pred(e1_pred)) and pz1 < 2.6 and lp1 < -0.30)
+                    or ((not is_abstain_pred(e1_pred)) and pz1 < 2.6 and lp1 < -0.30 and ((not is_10h) or float(e1_gs.get("first_log_odds", 0.0)) < (1.5 * s)))
                 )
             )
 
@@ -787,6 +867,7 @@ class DualGateBranchingEngine:
         e3_pred, e3_rs, e3_gs = e2_pred, e2_rs, e2_gs
         zoom_ran = False
         zoom_committed = False
+        hysteresis_escalated = False
         zoom_ms = 0.0
         zoom_units: List[int] = []
         zoom_pred = ""
@@ -802,17 +883,26 @@ class DualGateBranchingEngine:
             if not is_mc:
                 pz_best = max(float(e1_rs.get("peak_unit_z", 0.0)), float(b2_rs.get("peak_unit_z", 0.0)))
                 case_a = is_explicit_small
-                case_b = is_abstain_pred(e2_pred) and (pz_best >= 3.5)
+                case_b = is_abstain_pred(e2_pred) and (pz_best >= (3.0 * s if is_10h else 3.5))
                 case_c = (not is_abstain_pred(e2_pred)) and (
                     float(e2_gs.get("mean_logprob", 0.0)) < -0.22 or float(e2_gs.get("first_prob", 1.0)) < 0.72
                 )
-                case_d = (
-                    (self.arbiter_mode == "p1_lock")
-                    and (not is_abstain_pred(e2_pred))
-                    and (pz_best >= 5.0)
-                    and (float(e2_gs.get("mean_logprob", 0.0)) < -0.05)
-                    and bool(_FINE_VIS_RE.search(raw_query))
-                )
+                e2_lp_d = float(e2_gs.get("mean_logprob", 0.0))
+                if is_10h:
+                    e_fine = e2_lp_d - 0.08 * max(0.0, pz_best - 3.0 * s)
+                    case_d = (
+                        (pz_best >= 3.0 * s)
+                        and (e2_lp_d < -0.10 * s)
+                        and (e_fine < -0.15 * s)
+                        and (not is_abstain_pred(e2_pred))
+                        and bool(_FINE_VIS_RE.search(raw_query))
+                    )
+                else:
+                    case_d = (
+                        (self.arbiter_mode == "p1_lock" and pz_best >= 5.0 and e2_lp_d < -0.05)
+                        and (not is_abstain_pred(e2_pred))
+                        and bool(_FINE_VIS_RE.search(raw_query))
+                    )
                 b2_settled_clean = (
                     is_dir10g
                     and (b2_mode == "g2_ortho_dual_vacuum")
@@ -849,7 +939,9 @@ class DualGateBranchingEngine:
                 elif not is_mc and is_dir10g and hit_trap and b2_ran:
                     zoom_units = _pick_vis_units(b2_rs, limit=2)
                 elif not is_mc and case_b:
-                    if is_dir10g and (not b2_ran) and float(e1_rs.get("peak_unit_z", 0.0)) >= 6.5:
+                    dom_ok = (not is_10h) or (float(e1_rs.get("top_vis_z_gap", 0.0)) >= 1.2 * s)
+                    pz_single_thr = (5.5 * s) if is_10h else 6.5
+                    if is_dir10g and (not b2_ran) and (float(e1_rs.get("peak_unit_z", 0.0)) >= pz_single_thr) and dom_ok:
                         zoom_units = _pick_vis_units(e1_rs, limit=1)
                     else:
                         u1 = _pick_vis_units(e1_rs, limit=1)
@@ -903,18 +995,60 @@ class DualGateBranchingEngine:
                                     e3_pred, e3_gs = zoom_pred, zoom_gs
                                     zoom_committed = True
                             elif case_b:
-                                fp_req = 0.70 if (self.arbiter_mode == "p1_lock" or is_dir10g) else 0.0
-                                if (not is_abstain_pred(zoom_pred)) and z_lp >= -0.35 and z_fp >= fp_req:
-                                    e3_pred, e3_gs = zoom_pred, zoom_gs
-                                    zoom_committed = True
+                                if is_10h:
+                                    if (not is_abstain_pred(zoom_pred)) and (_continuous_conf_energy(zoom_gs) >= -0.38 * s):
+                                        e3_pred, e3_gs = zoom_pred, zoom_gs
+                                        zoom_committed = True
+                                    elif (
+                                        (not zoom_committed)
+                                        and (len(zoom_units) == 1)
+                                        and (not is_abstain_pred(zoom_pred))
+                                        and (_continuous_conf_energy(zoom_gs) >= -0.75 * s)
+                                    ):
+                                        rep_cands = list(case_b_repulse_u2)
+                                        if not rep_cands:
+                                            rep_cands, _ = self._probe_clean_unit(
+                                                pref_st, query_text, vis1[:3], vis1[:3], query_agg_mode="amax"
+                                            )
+                                        esc_units: List[int] = []
+                                        for u in zoom_units + rep_cands + _pick_vis_units(e1_rs, limit=3):
+                                            if u not in esc_units and len(esc_units) < 2:
+                                                esc_units.append(u)
+                                        if len(esc_units) >= 2:
+                                            z2_imgs, z2_lbls = self._call_render_zoom(render_zoom_fn, esc_units, max_side=1288)
+                                            if z2_imgs:
+                                                z2_raw, z2_gs, z2_ms = zoom_in_phase_a_answer(
+                                                    self.adapter, self.fast, z2_imgs, z2_lbls, z_q, max_new_tokens=z_tok
+                                                )
+                                                is_calc_z2 = use_calc_zoom or ("=" in z2_raw and is_calculation_query(raw_query))
+                                                z2_pred = _extract_final_calc_answer(z2_raw) if is_calc_z2 else z2_raw
+                                                zoom_ms = round(float(zoom_ms) + float(z2_ms), 2)
+                                                zoom_units = esc_units
+                                                zoom_pred = z2_pred
+                                                zoom_gs = z2_gs
+                                                hysteresis_escalated = True
+                                                n_hops += 1
+                                                if (not is_abstain_pred(z2_pred)) and (_continuous_conf_energy(z2_gs) >= -0.38 * s):
+                                                    e3_pred, e3_gs = z2_pred, z2_gs
+                                                    zoom_committed = True
+                                else:
+                                    fp_req = 0.70 if (self.arbiter_mode == "p1_lock" or is_dir10g) else 0.0
+                                    if (not is_abstain_pred(zoom_pred)) and z_lp >= -0.35 and z_fp >= fp_req:
+                                        e3_pred, e3_gs = zoom_pred, zoom_gs
+                                        zoom_committed = True
                             elif case_c:
                                 if (not is_abstain_pred(zoom_pred)) and (z_lp > e2_lp):
                                     e3_pred, e3_gs = zoom_pred, zoom_gs
                                     zoom_committed = True
                             elif case_d:
-                                if (not is_abstain_pred(zoom_pred)) and (z_lp > e2_lp) and (z_fp >= 0.75):
-                                    e3_pred, e3_gs = zoom_pred, zoom_gs
-                                    zoom_committed = True
+                                if is_10h:
+                                    if (not is_abstain_pred(zoom_pred)) and (z_lp > e2_lp) and (_continuous_conf_energy(zoom_gs) >= -0.30 * s):
+                                        e3_pred, e3_gs = zoom_pred, zoom_gs
+                                        zoom_committed = True
+                                else:
+                                    if (not is_abstain_pred(zoom_pred)) and (z_lp > e2_lp) and (z_fp >= 0.75):
+                                        e3_pred, e3_gs = zoom_pred, zoom_gs
+                                        zoom_committed = True
                         else:
                             if self.arbiter_mode == "p1_lock" or is_dir10g:
                                 best_prev_fp = max(float(e1_gs.get("first_prob", 0.0)), float(b2_gs.get("first_prob", 0.0)) if b2_ran else 0.0)
@@ -936,7 +1070,12 @@ class DualGateBranchingEngine:
         elif zoom_ran:
             path_tag = "slow_zoom"
         elif b2_ran:
-            path_tag = "slow_ortho" if b2_mode == "g2_ortho_dual_vacuum" else "slow_bipolar"
+            if b2_mode == "g2_ortho_dual_vacuum":
+                path_tag = "slow_ortho"
+            elif b2_mode == "mc_temporal_expand":
+                path_tag = "slow_temporal_expand"
+            else:
+                path_tag = "slow_bipolar"
         else:
             path_tag = "slow_contiguous"
 
@@ -961,6 +1100,7 @@ class DualGateBranchingEngine:
                 "b2_ortho_units": b2_ortho_units,
                 "zoom_ran": zoom_ran,
                 "zoom_committed": zoom_committed,
+                "hysteresis_escalated": hysteresis_escalated,
                 "zoom_pred": zoom_pred,
                 "zoom_units": zoom_units,
                 "zoom_ms": zoom_ms,

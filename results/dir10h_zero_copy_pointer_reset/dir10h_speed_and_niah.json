@@ -1,0 +1,94 @@
+{
+  "config": {
+    "int4_k_group_size": 64,
+    "int4_v_group_size": 32
+  },
+  "speed": {
+    "64k": {
+      "seq_len": 65603,
+      "host_rss_mb": 8837.32,
+      "g3": {
+        "mean_rollback_ms": 10.461,
+        "p99_rollback_ms": 15.453,
+        "peak_vram_mb": 22456.12,
+        "branch_peak_vram_delta_mb": 3466.62,
+        "semantic_scan_total_ms": 1153.8
+      },
+      "h1": {
+        "mean_rollback_ms": 0.0283,
+        "p99_rollback_ms": 0.0589,
+        "peak_vram_mb": 19371.47,
+        "branch_peak_vram_delta_mb": 381.97,
+        "semantic_scan_total_ms": 854.87,
+        "pass1_ms": 82.85,
+        "pass2_ms": 769.94,
+        "c3_scan_ms": 778.5,
+        "direct_index_ms": 182.73,
+        "guard_off_tps": 91.89,
+        "guard_on_tps": 91.77,
+        "h0_max_diff": 0.0,
+        "pos_cursor_unchanged": true,
+        "c3_ram_delta_mb": 0.0,
+        "anchor_guard_verified": true,
+        "bit_exact": true
+      }
+    },
+    "256k": {
+      "seq_len": 251633,
+      "host_rss_mb": 24131.28,
+      "g3": {
+        "mean_rollback_ms": 10.695,
+        "p99_rollback_ms": 13.456,
+        "peak_vram_mb": 22488.54,
+        "branch_peak_vram_delta_mb": 3460.71,
+        "semantic_scan_total_ms": 2243.36
+      },
+      "h1": {
+        "mean_rollback_ms": 0.0287,
+        "p99_rollback_ms": 0.0649,
+        "peak_vram_mb": 19624.1,
+        "branch_peak_vram_delta_mb": 596.26,
+        "semantic_scan_total_ms": 1919.46,
+        "pass1_ms": 184.39,
+        "pass2_ms": 1732.48,
+        "c3_scan_ms": 1835.95,
+        "direct_index_ms": 278.99,
+        "guard_off_tps": 93.15,
+        "guard_on_tps": 92.96,
+        "h0_max_diff": 0.0,
+        "pos_cursor_unchanged": true,
+        "c3_ram_delta_mb": 0.0,
+        "anchor_guard_verified": true,
+        "bit_exact": true
+      }
+    }
+  },
+  "multi_niah_h1": {
+    "doc_2d_128k": {
+      "hits": 4,
+      "total": 4,
+      "acc_pct": 100.0,
+      "c3_kv_mb": 6749.56,
+      "rollback_ms": 0.0469,
+      "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572",
+      "h0_max_diff": 0.0,
+      "pos_cursor_unchanged": true,
+      "c3_ram_delta_mb": 0.0,
+      "anchor_guard_verified": true,
+      "bit_exact": true
+    },
+    "video_3d_256k": {
+      "hits": 4,
+      "total": 4,
+      "acc_pct": 100.0,
+      "c3_kv_mb": 13311.72,
+      "rollback_ms": 0.0713,
+      "pred": "GATEWAY ALPHA: 770487\nGATEWAY BRAVO: 216739\nGATEWAY CHARLIE: 126225\nGATEWAY DELTA: 877572",
+      "h0_max_diff": 0.0,
+      "pos_cursor_unchanged": true,
+      "c3_ram_delta_mb": 0.0,
+      "anchor_guard_verified": true,
+      "bit_exact": true
+    }
+  }
+}

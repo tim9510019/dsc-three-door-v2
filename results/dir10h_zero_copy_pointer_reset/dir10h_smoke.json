@@ -1,0 +1,5853 @@
+{
+  "video_64k_parity": {
+    "logits_cosine": 0.999883,
+    "hits_shallow_copy": 4,
+    "hits_branch_view": 4,
+    "pred_shallow_copy": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572",
+    "pred_branch_view": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572",
+    "rollback_sc_ms": 17.144,
+    "rollback_bv_ms": 0.0911,
+    "vram_delta_sc_mb": 3500.2,
+    "vram_delta_bv_mb": 547.11,
+    "tps_h1_64k": 93.15,
+    "hint_len": 44,
+    "h0_max_diff": 0.0,
+    "pos_cursor_unchanged": true,
+    "c3_ram_delta_mb": 0.0,
+    "anchor_guard_verified": true,
+    "bit_exact": true
+  },
+  "two_pdf_recs": [
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "g3": {
+        "decode_tps": 93.17,
+        "peak_vram_mb": 25460.99,
+        "base_alloc_mb": 19790.29,
+        "branch_peak_vram_delta_mb": 5670.69,
+        "c3_bytes": {
+          "common_kv_bytes": 2359094400,
+          "diff_kv_bytes": 1233987840,
+          "total_kv_bytes": 3593082240,
+          "meta_bytes": 235909440,
+          "total_bytes": 3828991680
+        },
+        "mean_e1_scan_ms": 1285.2,
+        "rollback_ms_all": [
+          12.693,
+          13.652,
+          168.41,
+          12.066,
+          12.578,
+          12.046,
+          12.846,
+          11.812,
+          14.402,
+          12.874,
+          13.98,
+          12.614,
+          13.206,
+          11.915,
+          14.197,
+          11.851,
+          13.342,
+          162.627,
+          11.635
+        ],
+        "mean_rollback_ms": 28.8814,
+        "p99_rollback_ms": 167.3691,
+        "c3_ram_delta_mb": 0.0,
+        "h0_max_diff": 0.0,
+        "anchor_guard_verified": true,
+        "fallback_count": 0,
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "3.46",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 305.66,
+              "pass2_ms": 1453.51,
+              "c3_p1_ms": 144.48,
+              "c3_p2_ms": 1261.82,
+              "c3_scan_ms": 1406.31,
+              "peak_unit_z": 2.995,
+              "mean_unit_z": 1.851,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                94,
+                9,
+                108,
+                101,
+                58
+              ],
+              "top_vis_units": [
+                94,
+                9,
+                108,
+                101,
+                58
+              ],
+              "ortho_units": [
+                32,
+                58,
+                89
+              ],
+              "locked_units": [
+                94
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 246.57,
+              "pass2_ms": 1083.93,
+              "c3_p1_ms": 80.66,
+              "c3_p2_ms": 895.84,
+              "c3_scan_ms": 976.51,
+              "peak_unit_z": 4.593,
+              "mean_unit_z": 2.993,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.33,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.7122,
+              "mean_logprob": -0.0629,
+              "min_logprob": -0.5856,
+              "n_tokens": 81
+            }
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "5343.00",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 244.91,
+              "pass2_ms": 1038.36,
+              "c3_p1_ms": 82.31,
+              "c3_p2_ms": 857.69,
+              "c3_scan_ms": 940.0,
+              "peak_unit_z": 5.979,
+              "mean_unit_z": 3.329,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.61,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 244.91,
+              "pass2_ms": 1038.36,
+              "c3_p1_ms": 82.31,
+              "c3_p2_ms": 857.69,
+              "c3_scan_ms": 940.0,
+              "peak_unit_z": 5.979,
+              "mean_unit_z": 3.329,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.61,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.7314,
+              "mean_logprob": -0.0756,
+              "min_logprob": -0.6931,
+              "n_tokens": 16,
+              "zoom_tokens": 2592
+            }
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "9.67",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 296.81,
+              "pass2_ms": 1413.3,
+              "c3_p1_ms": 137.81,
+              "c3_p2_ms": 1232.41,
+              "c3_scan_ms": 1370.22,
+              "peak_unit_z": 3.069,
+              "mean_unit_z": 2.026,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.19,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                94,
+                9,
+                104,
+                108
+              ],
+              "top_vis_units": [
+                60,
+                94,
+                9,
+                104,
+                108
+              ],
+              "ortho_units": [
+                61,
+                58,
+                94
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 235.28,
+              "pass2_ms": 1028.8,
+              "c3_p1_ms": 77.71,
+              "c3_p2_ms": 849.63,
+              "c3_scan_ms": 927.34,
+              "peak_unit_z": 5.281,
+              "mean_unit_z": 3.278,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.4026,
+              "mean_logprob": -0.059,
+              "min_logprob": -0.9098,
+              "n_tokens": 110
+            }
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "2.71",
+            "e1_pred": "1.23",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 291.57,
+              "pass2_ms": 1451.33,
+              "c3_p1_ms": 135.32,
+              "c3_p2_ms": 1265.61,
+              "c3_scan_ms": 1400.93,
+              "peak_unit_z": 3.945,
+              "mean_unit_z": 2.089,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.03,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                61,
+                79,
+                94,
+                108
+              ],
+              "top_vis_units": [
+                60,
+                61,
+                79,
+                94,
+                108
+              ],
+              "ortho_units": [
+                61,
+                66,
+                31
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 239.43,
+              "pass2_ms": 1028.39,
+              "c3_p1_ms": 78.63,
+              "c3_p2_ms": 847.66,
+              "c3_scan_ms": 926.29,
+              "peak_unit_z": 4.493,
+              "mean_unit_z": 3.126,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                61
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.5294,
+              "mean_logprob": -0.0524,
+              "min_logprob": -1.1931,
+              "n_tokens": 78
+            }
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 239.28,
+              "pass2_ms": 1066.82,
+              "c3_p1_ms": 79.58,
+              "c3_p2_ms": 879.67,
+              "c3_scan_ms": 959.24,
+              "peak_unit_z": 5.011,
+              "mean_unit_z": 3.193,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 239.28,
+              "pass2_ms": 1066.82,
+              "c3_p1_ms": 79.58,
+              "c3_p2_ms": 879.67,
+              "c3_scan_ms": 959.24,
+              "peak_unit_z": 5.011,
+              "mean_unit_z": 3.193,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9999,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0001,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "2.71",
+            "e1_pred": "1.57",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 317.29,
+              "pass2_ms": 1494.79,
+              "c3_p1_ms": 149.25,
+              "c3_p2_ms": 1299.37,
+              "c3_scan_ms": 1448.61,
+              "peak_unit_z": 3.0,
+              "mean_unit_z": 1.958,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.72,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                108,
+                94,
+                79,
+                72
+              ],
+              "top_vis_units": [
+                60,
+                108,
+                94,
+                79,
+                72
+              ],
+              "ortho_units": [
+                31,
+                61,
+                32
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 234.16,
+              "pass2_ms": 1029.77,
+              "c3_p1_ms": 76.66,
+              "c3_p2_ms": 851.21,
+              "c3_scan_ms": 927.87,
+              "peak_unit_z": 5.715,
+              "mean_unit_z": 3.457,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.6622,
+              "mean_logprob": -0.0758,
+              "min_logprob": -1.1055,
+              "n_tokens": 53
+            }
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.02",
+            "e1_pred": "0.73",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 291.6,
+              "pass2_ms": 1384.97,
+              "c3_p1_ms": 135.22,
+              "c3_p2_ms": 1206.6,
+              "c3_scan_ms": 1341.82,
+              "peak_unit_z": 3.728,
+              "mean_unit_z": 2.156,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                61,
+                79,
+                108,
+                94
+              ],
+              "top_vis_units": [
+                60,
+                61,
+                79,
+                108,
+                94
+              ],
+              "ortho_units": [
+                61,
+                66,
+                31
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 241.82,
+              "pass2_ms": 1044.17,
+              "c3_p1_ms": 79.81,
+              "c3_p2_ms": 864.22,
+              "c3_scan_ms": 944.03,
+              "peak_unit_z": 4.561,
+              "mean_unit_z": 3.167,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.0,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9617,
+              "mean_logprob": -0.077,
+              "min_logprob": -0.5134,
+              "n_tokens": 42
+            }
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "2.57",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 291.18,
+              "pass2_ms": 1465.96,
+              "c3_p1_ms": 135.34,
+              "c3_p2_ms": 1273.67,
+              "c3_scan_ms": 1409.01,
+              "peak_unit_z": 3.199,
+              "mean_unit_z": 2.033,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                108,
+                94,
+                61,
+                79
+              ],
+              "top_vis_units": [
+                60,
+                108,
+                94,
+                61,
+                79
+              ],
+              "ortho_units": [
+                61,
+                31,
+                32
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 229.5,
+              "pass2_ms": 998.88,
+              "c3_p1_ms": 75.16,
+              "c3_p2_ms": 827.59,
+              "c3_scan_ms": 902.75,
+              "peak_unit_z": 6.043,
+              "mean_unit_z": 3.435,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                89
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.951,
+              "mean_logprob": -0.0418,
+              "min_logprob": -0.6217,
+              "n_tokens": 89
+            }
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "6,063",
+            "e1_pred": "1,603",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 296.98,
+              "pass2_ms": 1424.93,
+              "c3_p1_ms": 136.98,
+              "c3_p2_ms": 1236.19,
+              "c3_scan_ms": 1373.17,
+              "peak_unit_z": 4.99,
+              "mean_unit_z": 2.57,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                94,
+                108,
+                9,
+                92,
+                76
+              ],
+              "top_vis_units": [
+                94,
+                108,
+                9,
+                92,
+                76
+              ],
+              "ortho_units": [
+                60,
+                93,
+                82
+              ],
+              "locked_units": [
+                94
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 242.02,
+              "pass2_ms": 1056.18,
+              "c3_p1_ms": 79.22,
+              "c3_p2_ms": 868.07,
+              "c3_scan_ms": 947.29,
+              "peak_unit_z": 5.932,
+              "mean_unit_z": 3.116,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.11,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9993,
+              "mean_logprob": -0.0005,
+              "min_logprob": -0.0019,
+              "n_tokens": 5,
+              "zoom_tokens": 2585
+            }
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Basketball, Football, Training, Sportswear, and Accessories.",
+            "e1_pred": "Running, Basketball, Football, Training, Sportswear, and Accessories.",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.333,
+            "routing": {
+              "pass1_ms": 241.44,
+              "pass2_ms": 1082.67,
+              "c3_p1_ms": 80.52,
+              "c3_p2_ms": 889.31,
+              "c3_scan_ms": 969.82,
+              "peak_unit_z": 5.164,
+              "mean_unit_z": 3.513,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 241.44,
+              "pass2_ms": 1082.67,
+              "c3_p1_ms": 80.52,
+              "c3_p2_ms": 889.31,
+              "c3_scan_ms": 969.82,
+              "peak_unit_z": 5.164,
+              "mean_unit_z": 3.513,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9962,
+              "mean_logprob": -0.1494,
+              "min_logprob": -0.5761,
+              "n_tokens": 15
+            }
+          }
+        ],
+        "telemetry": [
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "3.46",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.549,
+            "b2_locked_units": [
+              94
+            ],
+            "b2_ortho_units": [
+              32,
+              58,
+              89
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.693,
+              13.652
+            ],
+            "mean_rollback_ms": 13.172,
+            "total_ms": 4311.39,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.444,
+            "b2_locked_units": [
+              108
+            ],
+            "b2_ortho_units": [
+              41,
+              89,
+              40
+            ],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "5343.00",
+            "zoom_units": [
+              108,
+              41
+            ],
+            "zoom_ms": 1286.2,
+            "zoom_tokens": 2592,
+            "rollback_ms_list": [
+              168.41,
+              12.066
+            ],
+            "mean_rollback_ms": 90.238,
+            "total_ms": 4886.15,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "9.67",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              58,
+              94
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.578,
+              12.046
+            ],
+            "mean_rollback_ms": 12.312,
+            "total_ms": 4454.0,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "1.23",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "2.71",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              66,
+              31
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.846,
+              11.812
+            ],
+            "mean_rollback_ms": 12.329,
+            "total_ms": 4154.12,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              89,
+              66
+            ],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              60,
+              61
+            ],
+            "zoom_ms": 2066.48,
+            "zoom_tokens": 2593,
+            "rollback_ms_list": [
+              14.402,
+              12.874
+            ],
+            "mean_rollback_ms": 13.638,
+            "total_ms": 5435.36,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "1.57",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "2.71",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6912,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              31,
+              61,
+              32
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              13.98,
+              12.614
+            ],
+            "mean_rollback_ms": 13.297,
+            "total_ms": 3956.86,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.73",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "1.02",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              66,
+              31
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              13.206,
+              11.915
+            ],
+            "mean_rollback_ms": 12.56,
+            "total_ms": 3717.35,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "2.57",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              31,
+              32
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              14.197,
+              11.851
+            ],
+            "mean_rollback_ms": 13.024,
+            "total_ms": 4238.95,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "1,603",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "268",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.572,
+            "b2_locked_units": [
+              94
+            ],
+            "b2_ortho_units": [
+              60,
+              93,
+              82
+            ],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "6,063",
+            "zoom_units": [
+              94,
+              60
+            ],
+            "zoom_ms": 1130.13,
+            "zoom_tokens": 2585,
+            "rollback_ms_list": [
+              13.342,
+              162.627
+            ],
+            "mean_rollback_ms": 87.985,
+            "total_ms": 4658.87,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Running, Basketball, Football, Training, Sportswear, and Accessories.",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              11.635
+            ],
+            "mean_rollback_ms": 11.635,
+            "total_ms": 1507.7,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          }
+        ]
+      },
+      "h1": {
+        "decode_tps": 93.17,
+        "peak_vram_mb": 20761.13,
+        "base_alloc_mb": 19790.29,
+        "branch_peak_vram_delta_mb": 970.84,
+        "c3_bytes": {
+          "common_kv_bytes": 2359094400,
+          "diff_kv_bytes": 1233987840,
+          "total_kv_bytes": 3593082240,
+          "meta_bytes": 235909440,
+          "total_bytes": 3828991680
+        },
+        "mean_e1_scan_ms": 966.0,
+        "rollback_ms_all": [
+          0.085,
+          0.088,
+          0.167,
+          0.107,
+          0.097,
+          0.102,
+          0.158,
+          0.112,
+          0.164,
+          0.106,
+          0.122,
+          0.098,
+          0.151,
+          0.107,
+          0.142,
+          0.1,
+          0.161,
+          0.083,
+          0.097
+        ],
+        "mean_rollback_ms": 0.1183,
+        "p99_rollback_ms": 0.1665,
+        "c3_ram_delta_mb": 0.0,
+        "h0_max_diff": 0.0,
+        "anchor_guard_verified": true,
+        "fallback_count": 0,
+        "qas": [
+          {
+            "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+            "gold": "3.46",
+            "fmt": "Float",
+            "pred": "3.46",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 111.15,
+              "pass2_ms": 1205.05,
+              "c3_p1_ms": 78.05,
+              "c3_p2_ms": 1153.58,
+              "c3_scan_ms": 1231.64,
+              "peak_unit_z": 2.857,
+              "mean_unit_z": 1.791,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.64,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                94,
+                9,
+                101,
+                58,
+                93
+              ],
+              "top_vis_units": [
+                94,
+                9,
+                101,
+                58,
+                93
+              ],
+              "ortho_units": [
+                32,
+                58,
+                89
+              ],
+              "locked_units": [
+                94
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 109.66,
+              "pass2_ms": 898.82,
+              "c3_p1_ms": 74.16,
+              "c3_p2_ms": 849.29,
+              "c3_scan_ms": 923.46,
+              "peak_unit_z": 4.018,
+              "mean_unit_z": 3.027,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.75,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                34
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.6466,
+              "mean_logprob": -0.0726,
+              "min_logprob": -0.587,
+              "n_tokens": 81
+            }
+          },
+          {
+            "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": " 12.35",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 105.03,
+              "pass2_ms": 850.8,
+              "c3_p1_ms": 71.37,
+              "c3_p2_ms": 804.87,
+              "c3_scan_ms": 876.25,
+              "peak_unit_z": 5.764,
+              "mean_unit_z": 3.361,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 105.03,
+              "pass2_ms": 850.8,
+              "c3_p1_ms": 71.37,
+              "c3_p2_ms": 804.87,
+              "c3_scan_ms": 876.25,
+              "peak_unit_z": 5.764,
+              "mean_unit_z": 3.361,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.81,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                33,
+                87
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9939,
+              "mean_logprob": -0.002,
+              "min_logprob": -0.0061,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "9.67",
+            "fmt": "Float",
+            "pred": "9.67",
+            "e1_pred": "Not answerable",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 107.1,
+              "pass2_ms": 940.5,
+              "c3_p1_ms": 75.44,
+              "c3_p2_ms": 894.09,
+              "c3_scan_ms": 969.52,
+              "peak_unit_z": 3.007,
+              "mean_unit_z": 2.005,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                94,
+                9,
+                104,
+                79
+              ],
+              "top_vis_units": [
+                60,
+                94,
+                9,
+                104,
+                79
+              ],
+              "ortho_units": [
+                61,
+                58,
+                94
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 104.05,
+              "pass2_ms": 851.07,
+              "c3_p1_ms": 70.51,
+              "c3_p2_ms": 804.96,
+              "c3_scan_ms": 875.47,
+              "peak_unit_z": 5.067,
+              "mean_unit_z": 3.239,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.4147,
+              "mean_logprob": -0.0571,
+              "min_logprob": -0.8802,
+              "n_tokens": 110
+            }
+          },
+          {
+            "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "2.71",
+            "e1_pred": "1.23",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 106.28,
+              "pass2_ms": 949.14,
+              "c3_p1_ms": 75.16,
+              "c3_p2_ms": 902.27,
+              "c3_scan_ms": 977.43,
+              "peak_unit_z": 3.877,
+              "mean_unit_z": 2.039,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.97,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                61,
+                94,
+                79,
+                31
+              ],
+              "top_vis_units": [
+                60,
+                61,
+                94,
+                79,
+                31
+              ],
+              "ortho_units": [
+                66,
+                61,
+                31
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 104.71,
+              "pass2_ms": 857.5,
+              "c3_p1_ms": 70.85,
+              "c3_p2_ms": 811.33,
+              "c3_scan_ms": 882.18,
+              "peak_unit_z": 5.408,
+              "mean_unit_z": 3.235,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.5765,
+              "mean_logprob": -0.0532,
+              "min_logprob": -1.2438,
+              "n_tokens": 78
+            }
+          },
+          {
+            "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+            "gold": "97.40",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 104.98,
+              "pass2_ms": 858.14,
+              "c3_p1_ms": 71.1,
+              "c3_p2_ms": 811.79,
+              "c3_scan_ms": 882.89,
+              "peak_unit_z": 5.49,
+              "mean_unit_z": 3.243,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 104.98,
+              "pass2_ms": 858.14,
+              "c3_p1_ms": 71.1,
+              "c3_p2_ms": 811.79,
+              "c3_scan_ms": 882.89,
+              "peak_unit_z": 5.49,
+              "mean_unit_z": 3.243,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9999,
+              "mean_logprob": -0.0,
+              "min_logprob": -0.0001,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+            "gold": " 2.72",
+            "fmt": "Float",
+            "pred": "2.71",
+            "e1_pred": "1.57",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 105.77,
+              "pass2_ms": 940.9,
+              "c3_p1_ms": 74.83,
+              "c3_p2_ms": 895.22,
+              "c3_scan_ms": 970.06,
+              "peak_unit_z": 2.935,
+              "mean_unit_z": 1.89,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.61,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                108,
+                94,
+                79,
+                72
+              ],
+              "top_vis_units": [
+                60,
+                108,
+                94,
+                79,
+                72
+              ],
+              "ortho_units": [
+                31,
+                61,
+                32
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 104.74,
+              "pass2_ms": 853.48,
+              "c3_p1_ms": 70.72,
+              "c3_p2_ms": 807.49,
+              "c3_scan_ms": 878.22,
+              "peak_unit_z": 5.969,
+              "mean_unit_z": 3.526,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                89
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.7002,
+              "mean_logprob": -0.0757,
+              "min_logprob": -1.2158,
+              "n_tokens": 53
+            }
+          },
+          {
+            "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+            "gold": "1.02",
+            "fmt": "Float",
+            "pred": "1.02",
+            "e1_pred": "0.73",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 106.91,
+              "pass2_ms": 938.53,
+              "c3_p1_ms": 75.59,
+              "c3_p2_ms": 892.22,
+              "c3_scan_ms": 967.81,
+              "peak_unit_z": 3.789,
+              "mean_unit_z": 2.104,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.89,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                61,
+                79,
+                94,
+                108
+              ],
+              "top_vis_units": [
+                60,
+                61,
+                79,
+                94,
+                108
+              ],
+              "ortho_units": [
+                61,
+                66,
+                31
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 104.99,
+              "pass2_ms": 853.23,
+              "c3_p1_ms": 71.09,
+              "c3_p2_ms": 807.4,
+              "c3_scan_ms": 878.49,
+              "peak_unit_z": 4.596,
+              "mean_unit_z": 3.194,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                60,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9511,
+              "mean_logprob": -0.0779,
+              "min_logprob": -0.576,
+              "n_tokens": 42
+            }
+          },
+          {
+            "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+            "gold": "1.85",
+            "fmt": "Float",
+            "pred": "2.57",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 106.93,
+              "pass2_ms": 953.94,
+              "c3_p1_ms": 75.7,
+              "c3_p2_ms": 906.81,
+              "c3_scan_ms": 982.51,
+              "peak_unit_z": 3.239,
+              "mean_unit_z": 1.981,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 2.92,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                60,
+                94,
+                108,
+                61,
+                79
+              ],
+              "top_vis_units": [
+                60,
+                94,
+                108,
+                61,
+                79
+              ],
+              "ortho_units": [
+                61,
+                31,
+                32
+              ],
+              "locked_units": [
+                60
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 104.73,
+              "pass2_ms": 864.28,
+              "c3_p1_ms": 70.93,
+              "c3_p2_ms": 817.12,
+              "c3_scan_ms": 888.04,
+              "peak_unit_z": 5.562,
+              "mean_unit_z": 3.505,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                89,
+                33
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9629,
+              "mean_logprob": -0.0444,
+              "min_logprob": -0.6987,
+              "n_tokens": 90
+            }
+          },
+          {
+            "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+            "gold": "6063.00",
+            "fmt": "Float",
+            "pred": "6,063",
+            "e1_pred": "1,603",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 109.32,
+              "pass2_ms": 974.52,
+              "c3_p1_ms": 76.47,
+              "c3_p2_ms": 924.18,
+              "c3_scan_ms": 1000.65,
+              "peak_unit_z": 5.285,
+              "mean_unit_z": 2.567,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                94,
+                108,
+                9,
+                92,
+                76
+              ],
+              "top_vis_units": [
+                94,
+                108,
+                9,
+                92,
+                76
+              ],
+              "ortho_units": [
+                60,
+                82,
+                93
+              ],
+              "locked_units": [
+                94
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 104.86,
+              "pass2_ms": 884.23,
+              "c3_p1_ms": 71.32,
+              "c3_p2_ms": 834.87,
+              "c3_scan_ms": 906.19,
+              "peak_unit_z": 6.336,
+              "mean_unit_z": 3.173,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.14,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                82,
+                92
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9993,
+              "mean_logprob": -0.0005,
+              "min_logprob": -0.0019,
+              "n_tokens": 5,
+              "zoom_tokens": 2585
+            }
+          },
+          {
+            "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+            "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+            "fmt": "List",
+            "pred": "Running, Basketball, Football, Training, and Lifestyle.",
+            "e1_pred": "Running, Basketball, Football, Training, and Lifestyle.",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.333,
+            "routing": {
+              "pass1_ms": 101.91,
+              "pass2_ms": 838.48,
+              "c3_p1_ms": 68.21,
+              "c3_p2_ms": 792.77,
+              "c3_scan_ms": 860.98,
+              "peak_unit_z": 6.078,
+              "mean_unit_z": 3.619,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 101.91,
+              "pass2_ms": 838.48,
+              "c3_p1_ms": 68.21,
+              "c3_p2_ms": 792.77,
+              "c3_scan_ms": 860.98,
+              "peak_unit_z": 6.078,
+              "mean_unit_z": 3.619,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 11.86,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "top_vis_units": [
+                3,
+                4,
+                25,
+                2,
+                34
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9974,
+              "mean_logprob": -0.1247,
+              "min_logprob": -0.4226,
+              "n_tokens": 11
+            }
+          }
+        ],
+        "telemetry": [
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "3.46",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.549,
+            "b2_locked_units": [
+              94
+            ],
+            "b2_ortho_units": [
+              32,
+              58,
+              89
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.085,
+              0.088
+            ],
+            "mean_rollback_ms": 0.086,
+            "total_ms": 3444.31,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.5515,
+            "b2_locked_units": [
+              104
+            ],
+            "b2_ortho_units": [
+              41,
+              40,
+              89
+            ],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              104,
+              41
+            ],
+            "zoom_ms": 1200.48,
+            "zoom_tokens": 2592,
+            "rollback_ms_list": [
+              0.167,
+              0.107
+            ],
+            "mean_rollback_ms": 0.137,
+            "total_ms": 3629.6,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "9.67",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              58,
+              94
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.097,
+              0.102
+            ],
+            "mean_rollback_ms": 0.1,
+            "total_ms": 3434.37,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "1.23",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "2.71",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6555,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              66,
+              61,
+              31
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.158,
+              0.112
+            ],
+            "mean_rollback_ms": 0.135,
+            "total_ms": 3113.01,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              89,
+              66
+            ],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              60,
+              61
+            ],
+            "zoom_ms": 2076.22,
+            "zoom_tokens": 2593,
+            "rollback_ms_list": [
+              0.164,
+              0.106
+            ],
+            "mean_rollback_ms": 0.135,
+            "total_ms": 4382.69,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "1.57",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "2.71",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6912,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              31,
+              61,
+              32
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.122,
+              0.098
+            ],
+            "mean_rollback_ms": 0.11,
+            "total_ms": 2829.77,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.73",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "1.02",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              66,
+              31
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.151,
+              0.107
+            ],
+            "mean_rollback_ms": 0.129,
+            "total_ms": 2710.75,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "2.57",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.8118,
+            "b2_locked_units": [
+              60
+            ],
+            "b2_ortho_units": [
+              61,
+              31,
+              32
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.142,
+              0.1
+            ],
+            "mean_rollback_ms": 0.121,
+            "total_ms": 3243.86,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "1,603",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "268",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.572,
+            "b2_locked_units": [
+              94
+            ],
+            "b2_ortho_units": [
+              60,
+              82,
+              93
+            ],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "6,063",
+            "zoom_units": [
+              94,
+              60
+            ],
+            "zoom_ms": 1137.56,
+            "zoom_tokens": 2585,
+            "rollback_ms_list": [
+              0.161,
+              0.083
+            ],
+            "mean_rollback_ms": 0.122,
+            "total_ms": 3519.83,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Running, Basketball, Football, Training, and Lifestyle.",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.097
+            ],
+            "mean_rollback_ms": 0.097,
+            "total_ms": 1062.95,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "g3": {
+        "decode_tps": 93.18,
+        "peak_vram_mb": 25365.73,
+        "base_alloc_mb": 19788.07,
+        "branch_peak_vram_delta_mb": 5577.66,
+        "c3_bytes": {
+          "common_kv_bytes": 1803784320,
+          "diff_kv_bytes": 943517952,
+          "total_kv_bytes": 2747302272,
+          "meta_bytes": 180378432,
+          "total_bytes": 2927680704
+        },
+        "mean_e1_scan_ms": 1167.8,
+        "rollback_ms_all": [
+          12.975,
+          13.715,
+          14.334,
+          12.133,
+          13.196,
+          11.915,
+          172.712,
+          12.028,
+          12.9,
+          11.87,
+          11.302,
+          12.472,
+          11.826,
+          11.507,
+          12.967,
+          12.467,
+          12.691,
+          11.757,
+          11.636,
+          11.912,
+          163.43,
+          13.409
+        ],
+        "mean_rollback_ms": 26.5979,
+        "p99_rollback_ms": 170.7628,
+        "c3_ram_delta_mb": 0.0,
+        "h0_max_diff": 0.0,
+        "anchor_guard_verified": true,
+        "fallback_count": 0,
+        "qas": [
+          {
+            "question": "What is Amazon's FY2017 days payable outstanding (DPO)?Round your answer to two decimal places. ",
+            "gold": "97.75",
+            "fmt": "Float",
+            "pred": "113.77",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 288.8,
+              "pass2_ms": 1299.96,
+              "c3_p1_ms": 122.54,
+              "c3_p2_ms": 1112.4,
+              "c3_scan_ms": 1234.94,
+              "peak_unit_z": 4.496,
+              "mean_unit_z": 2.593,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.47,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                14,
+                37,
+                1,
+                4,
+                35
+              ],
+              "top_vis_units": [
+                14,
+                37,
+                1,
+                4,
+                35
+              ],
+              "ortho_units": [
+                39,
+                36,
+                16
+              ],
+              "locked_units": [
+                14
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 319.58,
+              "pass2_ms": 1018.88,
+              "c3_p1_ms": 67.22,
+              "c3_p2_ms": 823.34,
+              "c3_scan_ms": 890.56,
+              "peak_unit_z": 5.468,
+              "mean_unit_z": 3.129,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.72,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                19,
+                2,
+                83,
+                78
+              ],
+              "top_vis_units": [
+                79,
+                19,
+                2,
+                83,
+                78
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.772,
+              "mean_logprob": -0.1884,
+              "min_logprob": -2.0633,
+              "n_tokens": 53
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 Operating Profit Margin Before Depreciation? round your answer to three decimal",
+            "gold": "0.073",
+            "fmt": "Float",
+            "pred": "0.023",
+            "e1_pred": "0.227",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 271.88,
+              "pass2_ms": 1253.38,
+              "c3_p1_ms": 115.77,
+              "c3_p2_ms": 1075.66,
+              "c3_scan_ms": 1191.43,
+              "peak_unit_z": 4.489,
+              "mean_unit_z": 2.392,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.83,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                14,
+                1,
+                4,
+                76,
+                35
+              ],
+              "top_vis_units": [
+                14,
+                1,
+                4,
+                76,
+                35
+              ],
+              "ortho_units": [
+                16,
+                4,
+                1
+              ],
+              "locked_units": [
+                14
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 234.43,
+              "pass2_ms": 955.8,
+              "c3_p1_ms": 69.71,
+              "c3_p2_ms": 771.44,
+              "c3_scan_ms": 841.15,
+              "peak_unit_z": 4.585,
+              "mean_unit_z": 2.968,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.19,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                37,
+                68,
+                25,
+                78
+              ],
+              "top_vis_units": [
+                79,
+                37,
+                68,
+                25,
+                78
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.3578,
+              "mean_logprob": -0.0915,
+              "min_logprob": -1.0277,
+              "n_tokens": 73
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 return on asset ? round your answer to three decimal",
+            "gold": "0.023",
+            "fmt": "Float",
+            "pred": "0.023",
+            "e1_pred": "0.043",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 274.73,
+              "pass2_ms": 1239.12,
+              "c3_p1_ms": 116.16,
+              "c3_p2_ms": 1061.59,
+              "c3_scan_ms": 1177.76,
+              "peak_unit_z": 4.173,
+              "mean_unit_z": 2.397,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                14,
+                1,
+                37,
+                4,
+                16
+              ],
+              "top_vis_units": [
+                14,
+                1,
+                37,
+                4,
+                16
+              ],
+              "ortho_units": [
+                17,
+                16,
+                4
+              ],
+              "locked_units": [
+                14
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 227.29,
+              "pass2_ms": 952.93,
+              "c3_p1_ms": 65.88,
+              "c3_p2_ms": 770.78,
+              "c3_scan_ms": 836.66,
+              "peak_unit_z": 6.401,
+              "mean_unit_z": 3.457,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.97,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                39,
+                2,
+                83,
+                17
+              ],
+              "top_vis_units": [
+                79,
+                39,
+                2,
+                83,
+                17
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9692,
+              "mean_logprob": -0.0656,
+              "min_logprob": -0.8725,
+              "n_tokens": 60
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 return on equity? round your answer to three decimal",
+            "gold": "0.109",
+            "fmt": "Float",
+            "pred": "0.109",
+            "e1_pred": "0.178",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 272.34,
+              "pass2_ms": 1239.39,
+              "c3_p1_ms": 114.82,
+              "c3_p2_ms": 1061.56,
+              "c3_scan_ms": 1176.38,
+              "peak_unit_z": 4.597,
+              "mean_unit_z": 2.456,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.22,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                16,
+                14,
+                1,
+                17
+              ],
+              "top_vis_units": [
+                39,
+                16,
+                14,
+                1,
+                17
+              ],
+              "ortho_units": [
+                16,
+                17,
+                4
+              ],
+              "locked_units": [
+                39
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 223.81,
+              "pass2_ms": 919.0,
+              "c3_p1_ms": 65.72,
+              "c3_p2_ms": 743.31,
+              "c3_scan_ms": 809.02,
+              "peak_unit_z": 5.139,
+              "mean_unit_z": 3.357,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                83,
+                78,
+                17
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                83,
+                78,
+                17
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9791,
+              "mean_logprob": -0.0448,
+              "min_logprob": -0.5672,
+              "n_tokens": 64
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 effective tax rate? round your answer to three decimal",
+            "gold": "0.202",
+            "fmt": "Float",
+            "pred": "0.133",
+            "e1_pred": "21.000",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 224.08,
+              "pass2_ms": 921.05,
+              "c3_p1_ms": 65.58,
+              "c3_p2_ms": 744.04,
+              "c3_scan_ms": 809.62,
+              "peak_unit_z": 5.117,
+              "mean_unit_z": 3.167,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.5,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 224.08,
+              "pass2_ms": 921.05,
+              "c3_p1_ms": 65.58,
+              "c3_p2_ms": 744.04,
+              "c3_scan_ms": 809.62,
+              "peak_unit_z": 5.117,
+              "mean_unit_z": 3.167,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.5,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9241,
+              "mean_logprob": -0.658,
+              "min_logprob": -1.9245,
+              "n_tokens": 5,
+              "zoom_tokens": 2586
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 Interest Expense to Average Long-Term Debt Ratio?  round your answer to three decimal",
+            "gold": "0.052 ",
+            "fmt": "Float",
+            "pred": "0.037",
+            "e1_pred": "0.037",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 222.28,
+              "pass2_ms": 916.66,
+              "c3_p1_ms": 65.61,
+              "c3_p2_ms": 741.32,
+              "c3_scan_ms": 806.93,
+              "peak_unit_z": 4.821,
+              "mean_unit_z": 3.145,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.92,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "top_vis_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 222.28,
+              "pass2_ms": 916.66,
+              "c3_p1_ms": 65.61,
+              "c3_p2_ms": 741.32,
+              "c3_scan_ms": 806.93,
+              "peak_unit_z": 4.821,
+              "mean_unit_z": 3.145,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.92,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "top_vis_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9017,
+              "mean_logprob": -0.7651,
+              "min_logprob": -2.0053,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal",
+            "gold": "0.198",
+            "fmt": "Float",
+            "pred": "0.352",
+            "e1_pred": "0.157",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 224.75,
+              "pass2_ms": 926.79,
+              "c3_p1_ms": 66.92,
+              "c3_p2_ms": 748.61,
+              "c3_scan_ms": 815.54,
+              "peak_unit_z": 5.849,
+              "mean_unit_z": 3.472,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.28,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "top_vis_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 224.75,
+              "pass2_ms": 926.79,
+              "c3_p1_ms": 66.92,
+              "c3_p2_ms": 748.61,
+              "c3_scan_ms": 815.54,
+              "peak_unit_z": 5.849,
+              "mean_unit_z": 3.472,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.28,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "top_vis_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9769,
+              "mean_logprob": -0.2885,
+              "min_logprob": -1.2511,
+              "n_tokens": 5,
+              "zoom_tokens": 2589
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+            "gold": "1.93",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 220.89,
+              "pass2_ms": 928.02,
+              "c3_p1_ms": 64.83,
+              "c3_p2_ms": 751.05,
+              "c3_scan_ms": 815.88,
+              "peak_unit_z": 4.92,
+              "mean_unit_z": 2.899,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 220.89,
+              "pass2_ms": 928.02,
+              "c3_p1_ms": 64.83,
+              "c3_p2_ms": 751.05,
+              "c3_scan_ms": 815.88,
+              "peak_unit_z": 4.92,
+              "mean_unit_z": 2.899,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9119,
+              "mean_logprob": -0.0308,
+              "min_logprob": -0.0923,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what is the percentage change of  return for allowance from 2016 to  2017? Round your answer to one decimal  ",
+            "gold": "60.3%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 228.91,
+              "pass2_ms": 945.33,
+              "c3_p1_ms": 71.34,
+              "c3_p2_ms": 766.4,
+              "c3_scan_ms": 837.74,
+              "peak_unit_z": 4.229,
+              "mean_unit_z": 2.903,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                24,
+                17,
+                26,
+                37
+              ],
+              "top_vis_units": [
+                25,
+                24,
+                17,
+                26,
+                37
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 228.91,
+              "pass2_ms": 945.33,
+              "c3_p1_ms": 71.34,
+              "c3_p2_ms": 766.4,
+              "c3_scan_ms": 837.74,
+              "peak_unit_z": 4.229,
+              "mean_unit_z": 2.903,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                24,
+                17,
+                26,
+                37
+              ],
+              "top_vis_units": [
+                25,
+                24,
+                17,
+                26,
+                37
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.7587,
+              "mean_logprob": -0.092,
+              "min_logprob": -0.2761,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what are the components of cost of sales  for Amazon's FY2017?",
+            "gold": "['the purchase price of consumer products', 'digital media content costs', 'packaging supplies', 'sortation and delivery centers and related equipment costs', 'inbound and outbound shipping costs']",
+            "fmt": "List",
+            "pred": "purchase price of consumer products, digital media content costs, packaging supplies, sortation and delivery center and related equipment costs, and inbound and outbound shipping costs",
+            "e1_pred": "The components of cost of sales for Amazon's FY2017 are: the purchase price of consumer products, digital media content costs, and shipping costs.",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.6,
+            "routing": {
+              "pass1_ms": 219.47,
+              "pass2_ms": 893.18,
+              "c3_p1_ms": 63.72,
+              "c3_p2_ms": 724.64,
+              "c3_scan_ms": 788.36,
+              "peak_unit_z": 5.177,
+              "mean_unit_z": 3.242,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "top_vis_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 219.47,
+              "pass2_ms": 893.18,
+              "c3_p1_ms": 63.72,
+              "c3_p2_ms": 724.64,
+              "c3_scan_ms": 788.36,
+              "peak_unit_z": 5.177,
+              "mean_unit_z": 3.242,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.44,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "top_vis_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.8773,
+              "mean_logprob": -0.0127,
+              "min_logprob": -0.131,
+              "n_tokens": 30,
+              "zoom_tokens": 2585
+            }
+          },
+          {
+            "question": "How do Amazon recognize least cost?",
+            "gold": "straight-line basis without regard to deferred payment terms",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 217.58,
+              "pass2_ms": 903.65,
+              "c3_p1_ms": 62.11,
+              "c3_p2_ms": 730.1,
+              "c3_scan_ms": 792.21,
+              "peak_unit_z": 4.414,
+              "mean_unit_z": 2.968,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "top_vis_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 217.58,
+              "pass2_ms": 903.65,
+              "c3_p1_ms": 62.11,
+              "c3_p2_ms": 730.1,
+              "c3_scan_ms": 792.21,
+              "peak_unit_z": 4.414,
+              "mean_unit_z": 2.968,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "top_vis_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9952,
+              "mean_logprob": -0.0016,
+              "min_logprob": -0.0048,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what amount is liabilities for unredeemed gift cards in FY2017 for Amazon? Answer in billion.",
+            "gold": "3.0",
+            "fmt": "Float",
+            "pred": "$3.0",
+            "e1_pred": "$3.0",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 227.08,
+              "pass2_ms": 923.72,
+              "c3_p1_ms": 67.3,
+              "c3_p2_ms": 747.46,
+              "c3_scan_ms": 814.75,
+              "peak_unit_z": 5.598,
+              "mean_unit_z": 3.026,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                58,
+                39,
+                24,
+                68
+              ],
+              "top_vis_units": [
+                57,
+                58,
+                39,
+                24,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 227.08,
+              "pass2_ms": 923.72,
+              "c3_p1_ms": 67.3,
+              "c3_p2_ms": 747.46,
+              "c3_scan_ms": 814.75,
+              "peak_unit_z": 5.598,
+              "mean_unit_z": 3.026,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.78,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                58,
+                39,
+                24,
+                68
+              ],
+              "top_vis_units": [
+                57,
+                58,
+                39,
+                24,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.5973,
+              "mean_logprob": -0.1353,
+              "min_logprob": -0.5154,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "what is depreciation expense on property and equipment in 2017 for Amazon? Answer in billion",
+            "gold": "8.8",
+            "fmt": "Float",
+            "pred": "8.8",
+            "e1_pred": "3.4",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 223.24,
+              "pass2_ms": 954.5,
+              "c3_p1_ms": 66.43,
+              "c3_p2_ms": 768.87,
+              "c3_scan_ms": 835.3,
+              "peak_unit_z": 4.074,
+              "mean_unit_z": 3.1,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.83,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "top_vis_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 223.24,
+              "pass2_ms": 954.5,
+              "c3_p1_ms": 66.43,
+              "c3_p2_ms": 768.87,
+              "c3_scan_ms": 835.3,
+              "peak_unit_z": 4.074,
+              "mean_unit_z": 3.1,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.83,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "top_vis_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9525,
+              "mean_logprob": -0.0162,
+              "min_logprob": -0.0486,
+              "n_tokens": 3,
+              "zoom_tokens": 2587
+            }
+          },
+          {
+            "question": "what is the total amount of  expected future amortization expense of acquired intangible assets as of December 31, 2017 for Amazon? Answer in million",
+            "gold": "3362",
+            "fmt": "Float",
+            "pred": "3366",
+            "e1_pred": "3366",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 231.23,
+              "pass2_ms": 974.44,
+              "c3_p1_ms": 71.96,
+              "c3_p2_ms": 787.08,
+              "c3_scan_ms": 859.04,
+              "peak_unit_z": 4.997,
+              "mean_unit_z": 3.454,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                53,
+                54,
+                51,
+                52,
+                55
+              ],
+              "top_vis_units": [
+                53,
+                54,
+                51,
+                52,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 231.23,
+              "pass2_ms": 974.44,
+              "c3_p1_ms": 71.96,
+              "c3_p2_ms": 787.08,
+              "c3_scan_ms": 859.04,
+              "peak_unit_z": 4.997,
+              "mean_unit_z": 3.454,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.17,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                53,
+                54,
+                51,
+                52,
+                55
+              ],
+              "top_vis_units": [
+                53,
+                54,
+                51,
+                52,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.8518,
+              "mean_logprob": -0.1426,
+              "min_logprob": -0.3917,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "what is the total long-term capital lease obligation related to technology infrastructure, and buildings? Answer in million",
+            "gold": "8438",
+            "fmt": "Int",
+            "pred": "8,438",
+            "e1_pred": "8,438",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 220.47,
+              "pass2_ms": 918.42,
+              "c3_p1_ms": 64.12,
+              "c3_p2_ms": 740.16,
+              "c3_scan_ms": 804.28,
+              "peak_unit_z": 5.812,
+              "mean_unit_z": 4.328,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.69,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "top_vis_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 220.47,
+              "pass2_ms": 918.42,
+              "c3_p1_ms": 64.12,
+              "c3_p2_ms": 740.16,
+              "c3_scan_ms": 804.28,
+              "peak_unit_z": 5.812,
+              "mean_unit_z": 4.328,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 9.69,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "top_vis_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9271,
+              "mean_logprob": -0.0556,
+              "min_logprob": -0.2018,
+              "n_tokens": 5
+            }
+          }
+        ],
+        "telemetry": [
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "113.77",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.5251,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              39,
+              36,
+              16
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              12.975,
+              13.715
+            ],
+            "mean_rollback_ms": 13.345,
+            "total_ms": 3835.38,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.227",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "0.023",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.7449,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              16,
+              4,
+              1
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              14.334,
+              12.133
+            ],
+            "mean_rollback_ms": 13.233,
+            "total_ms": 3824.63,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.043",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "0.023",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6075,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              17,
+              16,
+              4
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              13.196,
+              11.915
+            ],
+            "mean_rollback_ms": 12.555,
+            "total_ms": 3656.24,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.178",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "0.109",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6242,
+            "b2_locked_units": [
+              39
+            ],
+            "b2_ortho_units": [
+              16,
+              17,
+              4
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              172.712,
+              12.028
+            ],
+            "mean_rollback_ms": 92.37,
+            "total_ms": 3817.07,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "21.000",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "0.104",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6621,
+            "b2_locked_units": [
+              37
+            ],
+            "b2_ortho_units": [
+              16,
+              17,
+              4
+            ],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "0.133",
+            "zoom_units": [
+              37,
+              16
+            ],
+            "zoom_ms": 1135.56,
+            "zoom_tokens": 2586,
+            "rollback_ms_list": [
+              12.9,
+              11.87
+            ],
+            "mean_rollback_ms": 12.385,
+            "total_ms": 4161.15,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.037",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              57,
+              39
+            ],
+            "zoom_ms": 1117.69,
+            "zoom_tokens": 2593,
+            "rollback_ms_list": [
+              11.302
+            ],
+            "mean_rollback_ms": 11.302,
+            "total_ms": 2340.95,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.157",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "0.352",
+            "zoom_units": [
+              39,
+              79
+            ],
+            "zoom_ms": 1140.5,
+            "zoom_tokens": 2589,
+            "rollback_ms_list": [
+              12.472
+            ],
+            "mean_rollback_ms": 12.472,
+            "total_ms": 2377.92,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6075,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              17,
+              16,
+              39
+            ],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              14,
+              17
+            ],
+            "zoom_ms": 1697.11,
+            "zoom_tokens": 2593,
+            "rollback_ms_list": [
+              11.826,
+              11.507
+            ],
+            "mean_rollback_ms": 11.666,
+            "total_ms": 5088.31,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 945.33,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              25,
+              78
+            ],
+            "zoom_ms": 1310.71,
+            "zoom_tokens": 2601,
+            "rollback_ms_list": [
+              12.967
+            ],
+            "mean_rollback_ms": 12.967,
+            "total_ms": 2843.83,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "The components of cost of sales for Amazon's FY2017 are: the purchase price of consumer products, digital media content costs, and shipping costs.",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "purchase price of consumer products, digital media content costs, packaging supplies, sortation and delivery center and related equipment costs, and inbound and outbound shipping costs",
+            "zoom_units": [
+              26,
+              37
+            ],
+            "zoom_ms": 1396.56,
+            "zoom_tokens": 2585,
+            "rollback_ms_list": [
+              12.467
+            ],
+            "mean_rollback_ms": 12.467,
+            "total_ms": 2889.24,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.4052,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              43,
+              10,
+              42
+            ],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              14,
+              43
+            ],
+            "zoom_ms": 1111.76,
+            "zoom_tokens": 2574,
+            "rollback_ms_list": [
+              12.691,
+              11.757
+            ],
+            "mean_rollback_ms": 12.224,
+            "total_ms": 4027.33,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "$3.0",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              57,
+              58
+            ],
+            "zoom_ms": 1112.38,
+            "zoom_tokens": 2590,
+            "rollback_ms_list": [
+              11.636
+            ],
+            "mean_rollback_ms": 11.636,
+            "total_ms": 2338.85,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "3.4",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "8.8",
+            "zoom_units": [
+              51,
+              70
+            ],
+            "zoom_ms": 1114.62,
+            "zoom_tokens": 2587,
+            "rollback_ms_list": [
+              11.912
+            ],
+            "mean_rollback_ms": 11.912,
+            "total_ms": 2359.28,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "3366",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              163.43
+            ],
+            "mean_rollback_ms": 163.43,
+            "total_ms": 1422.65,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "8,438",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              13.409
+            ],
+            "mean_rollback_ms": 13.409,
+            "total_ms": 1216.83,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          }
+        ]
+      },
+      "h1": {
+        "decode_tps": 93.16,
+        "peak_vram_mb": 20704.27,
+        "base_alloc_mb": 19788.07,
+        "branch_peak_vram_delta_mb": 916.19,
+        "c3_bytes": {
+          "common_kv_bytes": 1803784320,
+          "diff_kv_bytes": 943517952,
+          "total_kv_bytes": 2747302272,
+          "meta_bytes": 180378432,
+          "total_bytes": 2927680704
+        },
+        "mean_e1_scan_ms": 861.9,
+        "rollback_ms_all": [
+          0.095,
+          0.117,
+          0.168,
+          0.106,
+          0.154,
+          0.106,
+          0.142,
+          0.113,
+          0.159,
+          0.115,
+          0.108,
+          0.109,
+          0.109,
+          0.115,
+          0.131,
+          0.11,
+          0.113,
+          0.094,
+          0.109,
+          0.101,
+          0.103,
+          0.111
+        ],
+        "mean_rollback_ms": 0.1176,
+        "p99_rollback_ms": 0.1661,
+        "c3_ram_delta_mb": 0.0,
+        "h0_max_diff": 0.0,
+        "anchor_guard_verified": true,
+        "fallback_count": 0,
+        "qas": [
+          {
+            "question": "What is Amazon's FY2017 days payable outstanding (DPO)?Round your answer to two decimal places. ",
+            "gold": "97.75",
+            "fmt": "Float",
+            "pred": "11.37",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 101.1,
+              "pass2_ms": 1056.85,
+              "c3_p1_ms": 67.6,
+              "c3_p2_ms": 1007.47,
+              "c3_scan_ms": 1075.07,
+              "peak_unit_z": 4.503,
+              "mean_unit_z": 2.618,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                14,
+                37,
+                1,
+                4,
+                35
+              ],
+              "top_vis_units": [
+                14,
+                37,
+                1,
+                4,
+                35
+              ],
+              "ortho_units": [
+                39,
+                36,
+                16
+              ],
+              "locked_units": [
+                14
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 97.26,
+              "pass2_ms": 824.64,
+              "c3_p1_ms": 62.99,
+              "c3_p2_ms": 773.6,
+              "c3_scan_ms": 836.58,
+              "peak_unit_z": 5.991,
+              "mean_unit_z": 3.108,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.64,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                19,
+                2,
+                83,
+                78
+              ],
+              "top_vis_units": [
+                79,
+                19,
+                2,
+                83,
+                78
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.7598,
+              "mean_logprob": -0.1731,
+              "min_logprob": -1.8825,
+              "n_tokens": 52
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 Operating Profit Margin Before Depreciation? round your answer to three decimal",
+            "gold": "0.073",
+            "fmt": "Float",
+            "pred": "0.231",
+            "e1_pred": "0.227",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 97.98,
+              "pass2_ms": 844.08,
+              "c3_p1_ms": 65.48,
+              "c3_p2_ms": 798.3,
+              "c3_scan_ms": 863.78,
+              "peak_unit_z": 4.142,
+              "mean_unit_z": 2.385,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 3.97,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                14,
+                1,
+                4,
+                76,
+                35
+              ],
+              "top_vis_units": [
+                14,
+                1,
+                4,
+                76,
+                35
+              ],
+              "ortho_units": [
+                16,
+                4,
+                1
+              ],
+              "locked_units": [
+                14
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 95.12,
+              "pass2_ms": 799.08,
+              "c3_p1_ms": 61.38,
+              "c3_p2_ms": 750.14,
+              "c3_scan_ms": 811.52,
+              "peak_unit_z": 4.75,
+              "mean_unit_z": 3.005,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.19,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                37,
+                68,
+                25,
+                78
+              ],
+              "top_vis_units": [
+                79,
+                37,
+                68,
+                25,
+                78
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.4714,
+              "mean_logprob": -0.1115,
+              "min_logprob": -1.4045,
+              "n_tokens": 71
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 return on asset ? round your answer to three decimal",
+            "gold": "0.023",
+            "fmt": "Float",
+            "pred": "0.023",
+            "e1_pred": "0.043",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 94.07,
+              "pass2_ms": 839.26,
+              "c3_p1_ms": 62.95,
+              "c3_p2_ms": 793.86,
+              "c3_scan_ms": 856.81,
+              "peak_unit_z": 4.177,
+              "mean_unit_z": 2.373,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.28,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                14,
+                1,
+                37,
+                4,
+                16
+              ],
+              "top_vis_units": [
+                14,
+                1,
+                37,
+                4,
+                16
+              ],
+              "ortho_units": [
+                17,
+                16,
+                4
+              ],
+              "locked_units": [
+                14
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 93.3,
+              "pass2_ms": 755.18,
+              "c3_p1_ms": 59.67,
+              "c3_p2_ms": 709.54,
+              "c3_scan_ms": 769.21,
+              "peak_unit_z": 5.865,
+              "mean_unit_z": 3.396,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.92,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                39,
+                2,
+                17,
+                83
+              ],
+              "top_vis_units": [
+                79,
+                39,
+                2,
+                17,
+                83
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9378,
+              "mean_logprob": -0.0566,
+              "min_logprob": -0.872,
+              "n_tokens": 60
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 return on equity? round your answer to three decimal",
+            "gold": "0.109",
+            "fmt": "Float",
+            "pred": "0.109",
+            "e1_pred": "0.271",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 93.27,
+              "pass2_ms": 850.03,
+              "c3_p1_ms": 62.41,
+              "c3_p2_ms": 803.77,
+              "c3_scan_ms": 866.18,
+              "peak_unit_z": 4.769,
+              "mean_unit_z": 2.445,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 4.11,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                16,
+                14,
+                1,
+                17
+              ],
+              "top_vis_units": [
+                39,
+                16,
+                14,
+                1,
+                17
+              ],
+              "ortho_units": [
+                16,
+                17,
+                4
+              ],
+              "locked_units": [
+                39
+              ],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 95.14,
+              "pass2_ms": 752.38,
+              "c3_p1_ms": 61.22,
+              "c3_p2_ms": 707.2,
+              "c3_scan_ms": 768.41,
+              "peak_unit_z": 5.009,
+              "mean_unit_z": 3.28,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.97,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                83,
+                78,
+                17
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                83,
+                78,
+                17
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9859,
+              "mean_logprob": -0.0415,
+              "min_logprob": -0.6825,
+              "n_tokens": 64
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 effective tax rate? round your answer to three decimal",
+            "gold": "0.202",
+            "fmt": "Float",
+            "pred": "0.133",
+            "e1_pred": "21.000",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 91.98,
+              "pass2_ms": 759.32,
+              "c3_p1_ms": 58.27,
+              "c3_p2_ms": 713.5,
+              "c3_scan_ms": 771.76,
+              "peak_unit_z": 5.16,
+              "mean_unit_z": 3.188,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.72,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 91.98,
+              "pass2_ms": 759.32,
+              "c3_p1_ms": 58.27,
+              "c3_p2_ms": 713.5,
+              "c3_scan_ms": 771.76,
+              "peak_unit_z": 5.16,
+              "mean_unit_z": 3.188,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.72,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                64,
+                24,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9241,
+              "mean_logprob": -0.658,
+              "min_logprob": -1.9245,
+              "n_tokens": 5,
+              "zoom_tokens": 2586
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 Interest Expense to Average Long-Term Debt Ratio?  round your answer to three decimal",
+            "gold": "0.052 ",
+            "fmt": "Float",
+            "pred": "0.023",
+            "e1_pred": "0.023",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 93.12,
+              "pass2_ms": 760.29,
+              "c3_p1_ms": 59.35,
+              "c3_p2_ms": 715.18,
+              "c3_scan_ms": 774.54,
+              "peak_unit_z": 4.786,
+              "mean_unit_z": 3.154,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "top_vis_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 93.12,
+              "pass2_ms": 760.29,
+              "c3_p1_ms": 59.35,
+              "c3_p2_ms": 715.18,
+              "c3_scan_ms": 774.54,
+              "peak_unit_z": 4.786,
+              "mean_unit_z": 3.154,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.94,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "top_vis_units": [
+                57,
+                39,
+                79,
+                37,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.8786,
+              "mean_logprob": -0.7982,
+              "min_logprob": -2.1423,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 cash balance to total liability ratio? round your answer to three decimal",
+            "gold": "0.198",
+            "fmt": "Float",
+            "pred": "0.352",
+            "e1_pred": "0.147",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 90.94,
+              "pass2_ms": 759.74,
+              "c3_p1_ms": 57.82,
+              "c3_p2_ms": 714.63,
+              "c3_scan_ms": 772.45,
+              "peak_unit_z": 5.908,
+              "mean_unit_z": 3.465,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "top_vis_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 90.94,
+              "pass2_ms": 759.74,
+              "c3_p1_ms": 57.82,
+              "c3_p2_ms": 714.63,
+              "c3_scan_ms": 772.45,
+              "peak_unit_z": 5.908,
+              "mean_unit_z": 3.465,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.36,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "top_vis_units": [
+                39,
+                79,
+                2,
+                17,
+                83
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9769,
+              "mean_logprob": -0.2885,
+              "min_logprob": -1.2511,
+              "n_tokens": 5,
+              "zoom_tokens": 2589
+            }
+          },
+          {
+            "question": "what is Amazon's FY2017 debt to ebitda ratio? round your answer to three decimal ",
+            "gold": "1.93",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 92.4,
+              "pass2_ms": 754.76,
+              "c3_p1_ms": 58.85,
+              "c3_p2_ms": 710.28,
+              "c3_scan_ms": 769.14,
+              "peak_unit_z": 5.304,
+              "mean_unit_z": 2.952,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.83,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 92.4,
+              "pass2_ms": 754.76,
+              "c3_p1_ms": 58.85,
+              "c3_p2_ms": 710.28,
+              "c3_scan_ms": 769.14,
+              "peak_unit_z": 5.304,
+              "mean_unit_z": 2.952,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 6.83,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "top_vis_units": [
+                79,
+                2,
+                78,
+                83,
+                68
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9462,
+              "mean_logprob": -0.0184,
+              "min_logprob": -0.0553,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what is the percentage change of  return for allowance from 2016 to  2017? Round your answer to one decimal  ",
+            "gold": "60.3%",
+            "fmt": "Float",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 94.41,
+              "pass2_ms": 770.19,
+              "c3_p1_ms": 60.19,
+              "c3_p2_ms": 724.8,
+              "c3_scan_ms": 784.99,
+              "peak_unit_z": 4.143,
+              "mean_unit_z": 2.907,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.11,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                24,
+                17,
+                37,
+                26
+              ],
+              "top_vis_units": [
+                25,
+                24,
+                17,
+                37,
+                26
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 94.41,
+              "pass2_ms": 770.19,
+              "c3_p1_ms": 60.19,
+              "c3_p2_ms": 724.8,
+              "c3_scan_ms": 784.99,
+              "peak_unit_z": 4.143,
+              "mean_unit_z": 2.907,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.11,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                25,
+                24,
+                17,
+                37,
+                26
+              ],
+              "top_vis_units": [
+                25,
+                24,
+                17,
+                37,
+                26
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.7976,
+              "mean_logprob": -0.0754,
+              "min_logprob": -0.2262,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what are the components of cost of sales  for Amazon's FY2017?",
+            "gold": "['the purchase price of consumer products', 'digital media content costs', 'packaging supplies', 'sortation and delivery centers and related equipment costs', 'inbound and outbound shipping costs']",
+            "fmt": "List",
+            "pred": "purchase price of consumer products, digital media content costs, packaging supplies, sortation and delivery center and related equipment costs, and inbound and outbound shipping costs",
+            "e1_pred": "The components of cost of sales for Amazon's FY2017 are: the purchase price of consumer products, digital media content costs, and shipping costs.",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.6,
+            "routing": {
+              "pass1_ms": 90.42,
+              "pass2_ms": 751.75,
+              "c3_p1_ms": 57.41,
+              "c3_p2_ms": 706.74,
+              "c3_scan_ms": 764.15,
+              "peak_unit_z": 5.388,
+              "mean_unit_z": 3.255,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "top_vis_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 90.42,
+              "pass2_ms": 751.75,
+              "c3_p1_ms": 57.41,
+              "c3_p2_ms": 706.74,
+              "c3_scan_ms": 764.15,
+              "peak_unit_z": 5.388,
+              "mean_unit_z": 3.255,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.56,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "top_vis_units": [
+                26,
+                37,
+                25,
+                43,
+                24
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.8773,
+              "mean_logprob": -0.0127,
+              "min_logprob": -0.131,
+              "n_tokens": 30,
+              "zoom_tokens": 2585
+            }
+          },
+          {
+            "question": "How do Amazon recognize least cost?",
+            "gold": "straight-line basis without regard to deferred payment terms",
+            "fmt": "Str",
+            "pred": "Not answerable",
+            "e1_pred": "Not answerable",
+            "hit": false,
+            "e1_hit": false,
+            "score": 0.0,
+            "routing": {
+              "pass1_ms": 87.66,
+              "pass2_ms": 738.0,
+              "c3_p1_ms": 55.46,
+              "c3_p2_ms": 693.08,
+              "c3_scan_ms": 748.54,
+              "peak_unit_z": 4.412,
+              "mean_unit_z": 3.027,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "top_vis_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 87.66,
+              "pass2_ms": 738.0,
+              "c3_p1_ms": 55.46,
+              "c3_p2_ms": 693.08,
+              "c3_scan_ms": 748.54,
+              "peak_unit_z": 4.412,
+              "mean_unit_z": 3.027,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.53,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "top_vis_units": [
+                79,
+                18,
+                2,
+                19,
+                4
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9912,
+              "mean_logprob": -0.003,
+              "min_logprob": -0.0089,
+              "n_tokens": 3
+            }
+          },
+          {
+            "question": "what amount is liabilities for unredeemed gift cards in FY2017 for Amazon? Answer in billion.",
+            "gold": "3.0",
+            "fmt": "Float",
+            "pred": "$3.0",
+            "e1_pred": "$3.0",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 92.21,
+              "pass2_ms": 824.71,
+              "c3_p1_ms": 58.79,
+              "c3_p2_ms": 774.01,
+              "c3_scan_ms": 832.8,
+              "peak_unit_z": 5.106,
+              "mean_unit_z": 2.955,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                58,
+                39,
+                24,
+                55
+              ],
+              "top_vis_units": [
+                57,
+                58,
+                39,
+                24,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 92.21,
+              "pass2_ms": 824.71,
+              "c3_p1_ms": 58.79,
+              "c3_p2_ms": 774.01,
+              "c3_scan_ms": 832.8,
+              "peak_unit_z": 5.106,
+              "mean_unit_z": 2.955,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.31,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                58,
+                39,
+                24,
+                55
+              ],
+              "top_vis_units": [
+                57,
+                58,
+                39,
+                24,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.573,
+              "mean_logprob": -0.291,
+              "min_logprob": -0.6067,
+              "n_tokens": 4
+            }
+          },
+          {
+            "question": "what is depreciation expense on property and equipment in 2017 for Amazon? Answer in billion",
+            "gold": "8.8",
+            "fmt": "Float",
+            "pred": "8.8",
+            "e1_pred": "3.5",
+            "hit": true,
+            "e1_hit": false,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 93.16,
+              "pass2_ms": 774.34,
+              "c3_p1_ms": 60.16,
+              "c3_p2_ms": 727.98,
+              "c3_scan_ms": 788.14,
+              "peak_unit_z": 4.115,
+              "mean_unit_z": 3.123,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "top_vis_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 93.16,
+              "pass2_ms": 774.34,
+              "c3_p1_ms": 60.16,
+              "c3_p2_ms": 727.98,
+              "c3_scan_ms": 788.14,
+              "peak_unit_z": 4.115,
+              "mean_unit_z": 3.123,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 7.58,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "top_vis_units": [
+                51,
+                70,
+                36,
+                25,
+                39
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9525,
+              "mean_logprob": -0.0162,
+              "min_logprob": -0.0486,
+              "n_tokens": 3,
+              "zoom_tokens": 2587
+            }
+          },
+          {
+            "question": "what is the total amount of  expected future amortization expense of acquired intangible assets as of December 31, 2017 for Amazon? Answer in million",
+            "gold": "3362",
+            "fmt": "Float",
+            "pred": "3,362",
+            "e1_pred": "3,362",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 96.44,
+              "pass2_ms": 763.61,
+              "c3_p1_ms": 62.11,
+              "c3_p2_ms": 718.78,
+              "c3_scan_ms": 780.88,
+              "peak_unit_z": 5.268,
+              "mean_unit_z": 3.468,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.39,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                53,
+                51,
+                52,
+                55
+              ],
+              "top_vis_units": [
+                54,
+                53,
+                51,
+                52,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 96.44,
+              "pass2_ms": 763.61,
+              "c3_p1_ms": 62.11,
+              "c3_p2_ms": 718.78,
+              "c3_scan_ms": 780.88,
+              "peak_unit_z": 5.268,
+              "mean_unit_z": 3.468,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 8.39,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                54,
+                53,
+                51,
+                52,
+                55
+              ],
+              "top_vis_units": [
+                54,
+                53,
+                51,
+                52,
+                55
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9397,
+              "mean_logprob": -0.0451,
+              "min_logprob": -0.1632,
+              "n_tokens": 5
+            }
+          },
+          {
+            "question": "what is the total long-term capital lease obligation related to technology infrastructure, and buildings? Answer in million",
+            "gold": "8438",
+            "fmt": "Int",
+            "pred": "8,438",
+            "e1_pred": "8,438",
+            "hit": true,
+            "e1_hit": true,
+            "score": 1.0,
+            "routing": {
+              "pass1_ms": 90.94,
+              "pass2_ms": 746.69,
+              "c3_p1_ms": 57.78,
+              "c3_p2_ms": 701.75,
+              "c3_scan_ms": 759.53,
+              "peak_unit_z": 6.443,
+              "mean_unit_z": 4.288,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 10.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "top_vis_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "e1_routing": {
+              "pass1_ms": 90.94,
+              "pass2_ms": 746.69,
+              "c3_p1_ms": 57.78,
+              "c3_p2_ms": 701.75,
+              "c3_scan_ms": 759.53,
+              "peak_unit_z": 6.443,
+              "mean_unit_z": 4.288,
+              "mean_k_eff": 1536.0,
+              "mean_sig_units": 10.06,
+              "mean_demand_tok": 1536.0,
+              "top_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "top_vis_units": [
+                57,
+                30,
+                51,
+                55,
+                58
+              ],
+              "ortho_units": [],
+              "locked_units": [],
+              "top1_monopoly_ratio": 1.0
+            },
+            "gen_stats": {
+              "first_prob": 0.9318,
+              "mean_logprob": -0.0463,
+              "min_logprob": -0.1605,
+              "n_tokens": 5
+            }
+          }
+        ],
+        "telemetry": [
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "11.37",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.5251,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              39,
+              36,
+              16
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.095,
+              0.117
+            ],
+            "mean_rollback_ms": 0.106,
+            "total_ms": 2886.57,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.227",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "0.231",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.7449,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              16,
+              4,
+              1
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.168,
+              0.106
+            ],
+            "mean_rollback_ms": 0.137,
+            "total_ms": 2868.67,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.043",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "0.023",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6075,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              17,
+              16,
+              4
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.154,
+              0.106
+            ],
+            "mean_rollback_ms": 0.13,
+            "total_ms": 2693.46,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_ortho",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.271",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": true,
+            "b2_pred": "0.109",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6242,
+            "b2_locked_units": [
+              39
+            ],
+            "b2_ortho_units": [
+              16,
+              17,
+              4
+            ],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.142,
+              0.113
+            ],
+            "mean_rollback_ms": 0.128,
+            "total_ms": 2745.71,
+            "b2_committed_hit": true,
+            "b2_e2_direct_hit": true,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "21.000",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "0.107",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6621,
+            "b2_locked_units": [
+              37
+            ],
+            "b2_ortho_units": [
+              16,
+              17,
+              4
+            ],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "0.133",
+            "zoom_units": [
+              37,
+              16
+            ],
+            "zoom_ms": 1139.25,
+            "zoom_tokens": 2586,
+            "rollback_ms_list": [
+              0.159,
+              0.115
+            ],
+            "mean_rollback_ms": 0.137,
+            "total_ms": 3251.45,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.023",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              57,
+              39
+            ],
+            "zoom_ms": 1115.18,
+            "zoom_tokens": 2593,
+            "rollback_ms_list": [
+              0.108
+            ],
+            "mean_rollback_ms": 0.108,
+            "total_ms": 2038.78,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "0.147",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "0.352",
+            "zoom_units": [
+              39,
+              79
+            ],
+            "zoom_ms": 1141.31,
+            "zoom_tokens": 2589,
+            "rollback_ms_list": [
+              0.109
+            ],
+            "mean_rollback_ms": 0.109,
+            "total_ms": 2060.96,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.6075,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              17,
+              16,
+              39
+            ],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              14,
+              17
+            ],
+            "zoom_ms": 1690.29,
+            "zoom_tokens": 2593,
+            "rollback_ms_list": [
+              0.109,
+              0.115
+            ],
+            "mean_rollback_ms": 0.112,
+            "total_ms": 4173.0,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 770.19,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              25,
+              78
+            ],
+            "zoom_ms": 1321.3,
+            "zoom_tokens": 2601,
+            "rollback_ms_list": [
+              0.131
+            ],
+            "mean_rollback_ms": 0.131,
+            "total_ms": 2341.62,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "The components of cost of sales for Amazon's FY2017 are: the purchase price of consumer products, digital media content costs, and shipping costs.",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "purchase price of consumer products, digital media content costs, packaging supplies, sortation and delivery center and related equipment costs, and inbound and outbound shipping costs",
+            "zoom_units": [
+              26,
+              37
+            ],
+            "zoom_ms": 1403.2,
+            "zoom_tokens": 2585,
+            "rollback_ms_list": [
+              0.11
+            ],
+            "mean_rollback_ms": 0.11,
+            "total_ms": 2608.63,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 3,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "Not answerable",
+            "hit_trap": true,
+            "b2_mode": "g2_ortho_dual_vacuum",
+            "b2_ran": true,
+            "b2_committed": false,
+            "b2_pred": "Not answerable",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": 0.4052,
+            "b2_locked_units": [
+              14
+            ],
+            "b2_ortho_units": [
+              43,
+              10,
+              42
+            ],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              14,
+              43
+            ],
+            "zoom_ms": 1116.03,
+            "zoom_tokens": 2574,
+            "rollback_ms_list": [
+              0.113,
+              0.094
+            ],
+            "mean_rollback_ms": 0.104,
+            "total_ms": 3131.68,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "$3.0",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": false,
+            "zoom_pred": "Not answerable",
+            "zoom_units": [
+              57,
+              58
+            ],
+            "zoom_ms": 1118.92,
+            "zoom_tokens": 2590,
+            "rollback_ms_list": [
+              0.109
+            ],
+            "mean_rollback_ms": 0.109,
+            "total_ms": 2097.03,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "slow_zoom",
+            "n_hops": 2,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "3.5",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": true,
+            "zoom_committed": true,
+            "zoom_pred": "8.8",
+            "zoom_units": [
+              51,
+              70
+            ],
+            "zoom_ms": 1110.4,
+            "zoom_tokens": 2587,
+            "rollback_ms_list": [
+              0.101
+            ],
+            "mean_rollback_ms": 0.101,
+            "total_ms": 2026.58,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "3,362",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.103
+            ],
+            "mean_rollback_ms": 0.103,
+            "total_ms": 917.94,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          },
+          {
+            "path": "fast_semantic",
+            "n_hops": 1,
+            "used_direct_anchor": false,
+            "e1_extended": false,
+            "e1_pred": "8,438",
+            "hit_trap": false,
+            "b2_mode": "none",
+            "b2_ran": false,
+            "b2_committed": false,
+            "b2_pred": "",
+            "b2_skip_saved_ms": 0.0,
+            "b2_ortho_overlap": null,
+            "b2_locked_units": [],
+            "b2_ortho_units": [],
+            "zoom_ran": false,
+            "zoom_committed": false,
+            "zoom_pred": "",
+            "zoom_units": [],
+            "zoom_ms": 0.0,
+            "zoom_tokens": 0,
+            "rollback_ms_list": [
+              0.111
+            ],
+            "mean_rollback_ms": 0.111,
+            "total_ms": 895.98,
+            "b2_committed_hit": false,
+            "b2_e2_direct_hit": false,
+            "b2_committed_reg": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -259,6 +259,12 @@ class BF16RollingC2Guard:
             return 0
         return self.verify_and_heal_all_stripes(layer_states)
 
+    def verify_all(self, layer_states: List[Dict[str, Any]]) -> bool:
+        """Return True iff guard is sealed and all 8 stripes x 36 layers pass with 0 healed words."""
+        if not self.sealed:
+            return False
+        return self.verify_and_heal_all_stripes(layer_states) == 0
+
     def record_turn_delta(self, branch_tag: str, seq_len: int) -> Tuple[np.ndarray, np.ndarray]:
         h_val = abs(hash((branch_tag, seq_len)))
         da = np.array([(h_val + i * 131) & ((1 << 40) - 1) for i in range(8)], dtype=np.uint64)
@@ -281,12 +287,18 @@ class ThreeDoorVLMState:
         pos_cursor: int = 0,
         rope_delta: Optional[torch.Tensor] = None,
         guard: Optional[BF16RollingC2Guard] = None,
+        is_branch_view: bool = False,
+        anchor_ref: Optional["ThreeDoorVLMState"] = None,
+        anchor_pos_cursor: Optional[int] = None,
     ) -> None:
         self.num_layers = num_layers
         self.layer_states = layer_states
         self.pos_cursor = int(pos_cursor)
         self.rope_delta = rope_delta
         self.guard = guard
+        self.is_branch_view = bool(is_branch_view)
+        self.anchor_ref = anchor_ref
+        self.anchor_pos_cursor = int(pos_cursor if anchor_pos_cursor is None else anchor_pos_cursor)
         self.last_routing_stats: Optional[Dict[str, Any]] = None
 
     @staticmethod
@@ -320,6 +332,36 @@ class ThreeDoorVLMState:
         )
         st_cp.last_routing_stats = dict(self.last_routing_stats) if self.last_routing_stats is not None else None
         return st_cp
+
+    def branch_view(self, keep_guard: bool = False) -> "ThreeDoorVLMState":
+        """Create a zero-copy read-only view sharing all parent H0 P/C2/C3 tensors."""
+        root = self.anchor_ref if (self.is_branch_view and self.anchor_ref is not None) else self
+        views: List[Dict[str, Any]] = []
+        for st in self.layer_states:
+            d = dict(st)
+            d["branch_k"] = st.get("branch_k") if self.is_branch_view else None
+            d["branch_v"] = st.get("branch_v") if self.is_branch_view else None
+            d["branch_kp"] = st.get("branch_kp") if self.is_branch_view else None
+            d["branch_pos"] = st.get("branch_pos") if self.is_branch_view else None
+            d["c2_recall_k"] = None
+            d["c2_recall_v"] = None
+            d["c2_recall_pos"] = None
+            d["c2_k_eff"] = None
+            d["c2_v_eff"] = None
+            d["c2_pos_eff"] = None
+            views.append(d)
+        st_view = ThreeDoorVLMState(
+            num_layers=self.num_layers,
+            layer_states=views,
+            pos_cursor=self.pos_cursor,
+            rope_delta=self.rope_delta,
+            guard=(self.guard if keep_guard else None),
+            is_branch_view=True,
+            anchor_ref=root,
+            anchor_pos_cursor=root.pos_cursor,
+        )
+        st_view.last_routing_stats = None
+        return st_view
 
 
 class ThreeDoorQwen3VLAdapter:
@@ -1183,51 +1225,72 @@ class ThreeDoorQwen3VLAdapter:
         return_unit_mass: bool = False,
         query_valid_mask: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, Optional[Tuple[torch.Tensor, torch.Tensor]]]:
-        c2_k = st.get("c2_k_eff") if st.get("c2_k_eff") is not None else st["c2_k"]
-        if c2_k is None:
+        c2_eff = st.get("c2_k_eff")
+        c2_base = st.get("c2_k")
+        rk = st.get("c2_recall_k")
+        c2_k = c2_eff if c2_eff is not None else c2_base
+        if c2_k is None and rk is None:
             z = torch.zeros(q.shape[0], q.shape[2], self.num_heads * self.head_dim, device=q.device, dtype=q.dtype)
             return z, None
 
         b, _, t, d = q.shape
-        c2_v = st.get("c2_v_eff") if st.get("c2_v_eff") is not None else st["c2_v"]
         q_gqa = q.reshape(b, self.num_kv_heads, self.n_rep * t, d)
-        s_c2 = (
-            torch.matmul(q_gqa, c2_k.transpose(-2, -1)).float().reshape(b, self.num_heads, t, -1)
-            * (1.0 / math.sqrt(d))
-        )
-        c2_pos = st.get("c2_pos_eff") if st.get("c2_pos_eff") is not None else st["c2_pos"]
-        if t > 1 and c2_pos is not None:
-            c2_p = (
-                c2_pos
-                if self.n_rep == 1
-                else c2_pos[:, :, None, :].expand(b, self.num_kv_heads, self.n_rep, -1).reshape(b, self.num_heads, -1)
-            ).unsqueeze(2)
-            q_lim = (pos_cur.to(torch.int32) - self.tcfg.window_size).view(1, 1, t, 1)
-            s_c2 = s_c2.masked_fill(c2_p > q_lim, -1e9)
+        q_lim = (pos_cur.to(torch.int32) - self.tcfg.window_size).view(1, 1, t, 1) if t > 1 else None
+        scale_c2 = 1.0 / math.sqrt(d)
 
-        lse_c2 = torch.logsumexp(s_c2, dim=-1, keepdim=True)
-        w_c2 = F.softmax(s_c2, dim=-1).to(c2_v.dtype)
+        def _attn_segment(sk: torch.Tensor, sv: torch.Tensor, sp: Optional[torch.Tensor]) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+            sc = torch.matmul(q_gqa, sk.transpose(-2, -1)).float().reshape(b, self.num_heads, t, -1) * scale_c2
+            if q_lim is not None and sp is not None:
+                cp = (
+                    sp
+                    if self.n_rep == 1
+                    else sp[:, :, None, :].expand(b, self.num_kv_heads, self.n_rep, -1).reshape(b, self.num_heads, -1)
+                ).unsqueeze(2)
+                sc = sc.masked_fill(cp > q_lim, -1e9)
+            lse_s = torch.logsumexp(sc, dim=-1, keepdim=True)
+            w_s = F.softmax(sc, dim=-1).to(sv.dtype)
+            o_s = torch.matmul(w_s.reshape(b, self.num_kv_heads, self.n_rep * t, -1), sv).reshape(b, self.num_heads, t, d)
+            return o_s, lse_s, w_s
+
         unit_mass: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
-        if return_unit_mass and c2_pos is not None and st.get("c2_frm") is not None and c2_pos.shape[2] == st["c2_frm"].shape[2]:
-            w_f = w_c2.float()
-            if query_valid_mask is not None and int(query_valid_mask.numel()) == t:
-                vm = query_valid_mask.to(device=w_f.device, dtype=torch.bool).view(1, 1, t, 1)
-                w_f = w_f * vm.float()
-            w_hk = w_f.reshape(b, self.num_kv_heads, self.n_rep, t, -1).mean(dim=2).sum(dim=2)[0]  # (n_kv, N_c2)
-            u_c2 = SpatioTemporalC3Archive._compute_unit_ids(c2_pos[0], st["c2_frm"][0])  # (n_kv, N_c2)
-            val_m = c2_pos[0] >= max(1, int(self.tcfg.sink_size))
-            if val_m.any():
-                u_val = u_c2[val_m]
-                w_val = w_hk[val_m]
-                uniq_u = torch.unique(u_val, sorted=True)
-                u_idx = torch.searchsorted(uniq_u, u_val)
-                mass_u = torch.zeros((uniq_u.numel(),), device=w_f.device, dtype=torch.float32)
-                mass_u.scatter_add_(0, u_idx, w_val)
-                unit_mass = (uniq_u.cpu(), mass_u.cpu())
+        if c2_eff is None and rk is not None and c2_base is not None:
+            o_1, lse_1, _ = _attn_segment(c2_base, st["c2_v"], st.get("c2_pos"))
+            o_2, lse_2, _ = _attn_segment(rk, st["c2_recall_v"], st.get("c2_recall_pos"))
+            m_12 = torch.maximum(lse_1, lse_2)
+            lse_c2 = m_12 + torch.log(torch.exp(lse_1 - m_12) + torch.exp(lse_2 - m_12))
+            alpha_2 = torch.sigmoid(lse_2 - lse_1)
+            attn_c2_f = o_1.float() + alpha_2 * (o_2.float() - o_1.float())
+        else:
+            if c2_eff is not None:
+                c2_v = st["c2_v_eff"]
+                c2_pos = st.get("c2_pos_eff")
+            elif c2_base is not None:
+                c2_v = st["c2_v"]
+                c2_pos = st.get("c2_pos")
+            else:
+                c2_k = rk
+                c2_v = st["c2_recall_v"]
+                c2_pos = st.get("c2_recall_pos")
+            attn_c2, lse_c2, w_c2 = _attn_segment(c2_k, c2_v, c2_pos)
+            attn_c2_f = attn_c2.float()
+            if return_unit_mass and c2_pos is not None and st.get("c2_frm") is not None and c2_pos.shape[2] == st["c2_frm"].shape[2]:
+                w_f = w_c2.float()
+                if query_valid_mask is not None and int(query_valid_mask.numel()) == t:
+                    vm = query_valid_mask.to(device=w_f.device, dtype=torch.bool).view(1, 1, t, 1)
+                    w_f = w_f * vm.float()
+                w_hk = w_f.reshape(b, self.num_kv_heads, self.n_rep, t, -1).mean(dim=2).sum(dim=2)[0]
+                u_c2 = SpatioTemporalC3Archive._compute_unit_ids(c2_pos[0], st["c2_frm"][0])
+                val_m = c2_pos[0] >= max(1, int(self.tcfg.sink_size))
+                if val_m.any():
+                    u_val = u_c2[val_m]
+                    w_val = w_hk[val_m]
+                    uniq_u = torch.unique(u_val, sorted=True)
+                    u_idx = torch.searchsorted(uniq_u, u_val)
+                    mass_u = torch.zeros((uniq_u.numel(),), device=w_f.device, dtype=torch.float32)
+                    mass_u.scatter_add_(0, u_idx, w_val)
+                    unit_mass = (uniq_u.cpu(), mass_u.cpu())
 
-        w_c2_gqa = w_c2.reshape(b, self.num_kv_heads, self.n_rep * t, -1)
-        attn_c2 = torch.matmul(w_c2_gqa, c2_v).reshape(b, self.num_heads, t, d)
-        delta_d3 = torch.sigmoid(lse_c2 - lse_loc.float()) * (attn_c2.float() - attn_loc.float())
+        delta_d3 = torch.sigmoid(lse_c2 - lse_loc.float()) * (attn_c2_f - attn_loc.float())
         out_d3 = delta_d3.transpose(1, 2).contiguous().view(b, t, self.num_heads * d).to(q.dtype)
         return out_d3, unit_mass
 
@@ -1249,6 +1312,7 @@ class ThreeDoorQwen3VLAdapter:
         global_unit_prior: Optional[Tuple[torch.Tensor, torch.Tensor]] = None,
         routing_collect: Optional[Dict[str, Any]] = None,
         routing_overrides: Optional[Dict[str, Any]] = None,
+        branch_readonly_c2: bool = False,
     ) -> torch.Tensor:
         layer = self.model.model.language_model.layers[layer_idx]
         attn = layer.self_attn
@@ -1263,8 +1327,8 @@ class ThreeDoorQwen3VLAdapter:
         v = attn.v_proj(normed).view(hidden_shape).transpose(1, 2)
         q, k = apply_rotary_pos_emb(q_pre, k_pre, cos, sin)
 
-        # Persistent BOS sinks (pos < sink_size) pinned in Visible Sector P
-        if sink_n > 0 and (st["pos_sink"] is None or st["pos_sink"].shape[0] < sink_n):
+        # Persistent BOS sinks (pos < sink_size) pinned in Visible Sector P (read-only in branch views)
+        if (not branch_readonly_c2) and sink_n > 0 and (st["pos_sink"] is None or st["pos_sink"].shape[0] < sink_n):
             cur_s_mask = pos_cur < sink_n
             if cur_s_mask.any():
                 ks_new = k[:, :, cur_s_mask, :].detach()
@@ -1277,30 +1341,50 @@ class ThreeDoorQwen3VLAdapter:
                     st["v_sink"] = torch.cat([st["v_sink"], vs_new], dim=2)[:, :, :sink_n, :]
                     st["pos_sink"] = torch.cat([st["pos_sink"], ps_new], dim=0)[:sink_n]
 
-        use_imp = self.tcfg.door2_imp_weight > 0.0
-        if st["k_win"] is not None and st["k_win"].numel() > 0:
-            k_buf = torch.cat([st["k_win"], k], dim=2)
-            kp_buf = torch.cat([st["kp_win"], k_pre], dim=2)
-            v_buf = torch.cat([st["v_win"], v], dim=2)
-            pos_buf = torch.cat([st["pos_win"], pos_cur], dim=0)
-            frm_buf = torch.cat([st["frm_win"], frm_cur], dim=0)
-            yx_buf = torch.cat([st["yx_win"], yx_cur], dim=0)
-            mod_buf = torch.cat([st["mod_win"], mod_cur], dim=0)
-            if use_imp:
-                imp_cur = torch.zeros(b, self.num_kv_heads, t, device=x.device, dtype=torch.float32)
-                imp_buf = torch.cat([st["imp_win"], imp_cur], dim=2)
-            else:
-                imp_buf = None
+        use_imp = (self.tcfg.door2_imp_weight > 0.0) and (not branch_readonly_c2)
+        if branch_readonly_c2:
+            ks_parts: List[torch.Tensor] = []
+            vs_parts: List[torch.Tensor] = []
+            ps_parts: List[torch.Tensor] = []
+            if st["k_win"] is not None and st["k_win"].numel() > 0:
+                ks_parts.append(st["k_win"])
+                vs_parts.append(st["v_win"])
+                ps_parts.append(st["pos_win"])
+            if st.get("branch_k") is not None and st["branch_k"].numel() > 0:
+                ks_parts.append(st["branch_k"])
+                vs_parts.append(st["branch_v"])
+                ps_parts.append(st["branch_pos"])
+            ks_parts.append(k)
+            vs_parts.append(v)
+            ps_parts.append(pos_cur)
+            k_att = torch.cat(ks_parts, dim=2) if len(ks_parts) > 1 else k
+            v_att = torch.cat(vs_parts, dim=2) if len(vs_parts) > 1 else v
+            pos_att = torch.cat(ps_parts, dim=0) if len(ps_parts) > 1 else pos_cur
+            s_loc_off = 0
         else:
-            k_buf, kp_buf, v_buf = k, k_pre, v
-            pos_buf, frm_buf, yx_buf, mod_buf = pos_cur, frm_cur, yx_cur, mod_cur
-            imp_buf = torch.zeros(b, self.num_kv_heads, k_buf.shape[2], device=x.device, dtype=torch.float32) if use_imp else None
+            if st["k_win"] is not None and st["k_win"].numel() > 0:
+                k_buf = torch.cat([st["k_win"], k], dim=2)
+                kp_buf = torch.cat([st["kp_win"], k_pre], dim=2)
+                v_buf = torch.cat([st["v_win"], v], dim=2)
+                pos_buf = torch.cat([st["pos_win"], pos_cur], dim=0)
+                frm_buf = torch.cat([st["frm_win"], frm_cur], dim=0)
+                yx_buf = torch.cat([st["yx_win"], yx_cur], dim=0)
+                mod_buf = torch.cat([st["mod_win"], mod_cur], dim=0)
+                if use_imp:
+                    imp_cur = torch.zeros(b, self.num_kv_heads, t, device=x.device, dtype=torch.float32)
+                    imp_buf = torch.cat([st["imp_win"], imp_cur], dim=2)
+                else:
+                    imp_buf = None
+            else:
+                k_buf, kp_buf, v_buf = k, k_pre, v
+                pos_buf, frm_buf, yx_buf, mod_buf = pos_cur, frm_cur, yx_cur, mod_cur
+                imp_buf = torch.zeros(b, self.num_kv_heads, k_buf.shape[2], device=x.device, dtype=torch.float32) if use_imp else None
 
-        t_buf = int(k_buf.shape[2])
-        s_loc_off = max(0, t_buf - win - t + 1) if t_buf > win else 0
-        k_att = k_buf[:, :, s_loc_off:, :]
-        v_att = v_buf[:, :, s_loc_off:, :]
-        pos_att = pos_buf[s_loc_off:]
+            t_buf = int(k_buf.shape[2])
+            s_loc_off = max(0, t_buf - win - t + 1) if t_buf > win else 0
+            k_att = k_buf[:, :, s_loc_off:, :]
+            v_att = v_buf[:, :, s_loc_off:, :]
+            pos_att = pos_buf[s_loc_off:]
 
         n_miss = 0
         if sink_n > 0 and st["pos_sink"] is not None:
@@ -1333,51 +1417,63 @@ class ThreeDoorQwen3VLAdapter:
             w_loc.reshape(b, self.num_kv_heads, self.n_rep * t, t_kv), v_att
         ).reshape(b, self.num_heads, t, self.head_dim)
 
-        # Door 2 eviction strictly BEFORE current-chunk importance accumulation
-        n_ev = max(0, t_buf - win)
-        if n_ev > 0:
-            self._door2_evict_v2_st_elastic(
-                layer_idx,
-                k_buf[:, :, :n_ev, :],
-                kp_buf[:, :, :n_ev, :],
-                v_buf[:, :, :n_ev, :],
-                pos_buf[:n_ev],
-                frm_buf[:n_ev],
-                yx_buf[:n_ev],
-                mod_buf[:n_ev],
-                st,
-                imp_evict=imp_buf[:, :, :n_ev] if imp_buf is not None else None,
-            )
-            st["k_win"] = k_buf[:, :, n_ev:, :].detach()
-            st["kp_win"] = kp_buf[:, :, n_ev:, :].detach()
-            st["v_win"] = v_buf[:, :, n_ev:, :].detach()
-            st["pos_win"] = pos_buf[n_ev:].detach()
-            st["frm_win"] = frm_buf[n_ev:].detach()
-            st["yx_win"] = yx_buf[n_ev:].detach()
-            st["mod_win"] = mod_buf[n_ev:].detach()
-            imp_rem = imp_buf[:, :, n_ev:].detach() if imp_buf is not None else None
+        if branch_readonly_c2:
+            if st.get("branch_k") is not None:
+                st["branch_k"] = torch.cat([st["branch_k"], k.detach()], dim=2)
+                st["branch_v"] = torch.cat([st["branch_v"], v.detach()], dim=2)
+                st["branch_kp"] = torch.cat([st["branch_kp"], k_pre.detach()], dim=2)
+                st["branch_pos"] = torch.cat([st["branch_pos"], pos_cur.detach()], dim=0)
+            else:
+                st["branch_k"] = k.detach()
+                st["branch_v"] = v.detach()
+                st["branch_kp"] = k_pre.detach()
+                st["branch_pos"] = pos_cur.detach()
         else:
-            st["k_win"] = k_buf.detach()
-            st["kp_win"] = kp_buf.detach()
-            st["v_win"] = v_buf.detach()
-            st["pos_win"] = pos_buf.detach()
-            st["frm_win"] = frm_buf.detach()
-            st["yx_win"] = yx_buf.detach()
-            st["mod_win"] = mod_buf.detach()
-            imp_rem = imp_buf.detach() if imp_buf is not None else None
+            # Door 2 eviction strictly BEFORE current-chunk importance accumulation
+            n_ev = max(0, t_buf - win)
+            if n_ev > 0:
+                self._door2_evict_v2_st_elastic(
+                    layer_idx,
+                    k_buf[:, :, :n_ev, :],
+                    kp_buf[:, :, :n_ev, :],
+                    v_buf[:, :, :n_ev, :],
+                    pos_buf[:n_ev],
+                    frm_buf[:n_ev],
+                    yx_buf[:n_ev],
+                    mod_buf[:n_ev],
+                    st,
+                    imp_evict=imp_buf[:, :, :n_ev] if imp_buf is not None else None,
+                )
+                st["k_win"] = k_buf[:, :, n_ev:, :].detach()
+                st["kp_win"] = kp_buf[:, :, n_ev:, :].detach()
+                st["v_win"] = v_buf[:, :, n_ev:, :].detach()
+                st["pos_win"] = pos_buf[n_ev:].detach()
+                st["frm_win"] = frm_buf[n_ev:].detach()
+                st["yx_win"] = yx_buf[n_ev:].detach()
+                st["mod_win"] = mod_buf[n_ev:].detach()
+                imp_rem = imp_buf[:, :, n_ev:].detach() if imp_buf is not None else None
+            else:
+                st["k_win"] = k_buf.detach()
+                st["kp_win"] = kp_buf.detach()
+                st["v_win"] = v_buf.detach()
+                st["pos_win"] = pos_buf.detach()
+                st["frm_win"] = frm_buf.detach()
+                st["yx_win"] = yx_buf.detach()
+                st["mod_win"] = mod_buf.detach()
+                imp_rem = imp_buf.detach() if imp_buf is not None else None
 
-        if use_imp and imp_rem is not None:
-            w_recv = (
-                w_loc.float()
-                .reshape(b, self.num_kv_heads, self.n_rep, t, t_kv)
-                .mean(dim=2)
-                .sum(dim=2)
-            )
-            if n_miss > 0:
-                w_recv = w_recv[:, :, n_miss:]
-            rem_skip = n_ev - s_loc_off
-            imp_rem = imp_rem + w_recv[:, :, rem_skip:]
-        st["imp_win"] = imp_rem.detach() if imp_rem is not None else None
+            if use_imp and imp_rem is not None:
+                w_recv = (
+                    w_loc.float()
+                    .reshape(b, self.num_kv_heads, self.n_rep, t, t_kv)
+                    .mean(dim=2)
+                    .sum(dim=2)
+                )
+                if n_miss > 0:
+                    w_recv = w_recv[:, :, n_miss:]
+                rem_skip = n_ev - s_loc_off
+                imp_rem = imp_rem + w_recv[:, :, rem_skip:]
+            st["imp_win"] = imp_rem.detach() if imp_rem is not None else None
 
         # Pass 1 Semantic Routing Probe OR Pass 2 Unified/Legacy C3 Recall
         if (
@@ -1487,7 +1583,7 @@ class ThreeDoorQwen3VLAdapter:
                 if diag_layer:
                     routing_collect.setdefault("layer_diags", []).append(diag_layer)
             st["c2_recall_k"], st["c2_recall_v"], st["c2_recall_pos"] = rk, rv, rp
-            if rk is not None:
+            if (not branch_readonly_c2) and rk is not None:
                 st["c2_k_eff"] = torch.cat([st["c2_k"], rk], dim=2)
                 st["c2_v_eff"] = torch.cat([st["c2_v"], rv], dim=2)
                 st["c2_pos_eff"] = torch.cat([st["c2_pos"], rp], dim=2)
@@ -1588,7 +1684,7 @@ class ThreeDoorQwen3VLAdapter:
             if torch.cuda.is_available():
                 torch.cuda.synchronize(self.device)
             t0 = time.perf_counter()
-            state_p1 = state.shallow_copy(keep_guard=False)
+            state_p1 = state.branch_view(keep_guard=False) if state.is_branch_view else state.shallow_copy(keep_guard=False)
             xp1, _ = self._door1_anomaly_quarantine(x_in)
             max_probe_l = max(self.tcfg.c3_probe_layers) if self.tcfg.c3_probe_layers else (self.num_layers - 1)
             for li in range(self.num_layers):
@@ -1607,6 +1703,7 @@ class ThreeDoorQwen3VLAdapter:
                     pass1_probe=True,
                     routing_collect=routing_collect,
                     routing_overrides=routing_overrides,
+                    branch_readonly_c2=state_p1.is_branch_view,
                 )
                 if ds_full is not None and li < len(ds_full) and n_vis_c > 0 and vm_c_gpu is not None:
                     ds_slice = ds_full[li][vis_cursor : vis_cursor + n_vis_c].to(device=self.device, dtype=xp1.dtype)
@@ -1647,6 +1744,7 @@ class ThreeDoorQwen3VLAdapter:
                 global_unit_prior=global_prior,
                 routing_collect=routing_collect,
                 routing_overrides=routing_overrides,
+                branch_readonly_c2=state.is_branch_view,
             )
             if ds_full is not None and li < len(ds_full) and n_vis_c > 0 and vm_c_gpu is not None:
                 ds_slice = ds_full[li][vis_cursor : vis_cursor + n_vis_c].to(device=self.device, dtype=x.dtype)
@@ -1660,6 +1758,8 @@ class ThreeDoorQwen3VLAdapter:
         diags = routing_collect.get("layer_diags", [])
         top3_u: List[int] = []
         top_vis_u: List[int] = []
+        top_vis_z: List[float] = []
+        top_vis_z_gap: float = 0.0
         if global_prior is not None and global_prior[0].numel() > 0:
             gu, gs = global_prior
             _, ti = torch.topk(gs, k=min(5, gs.numel()))
@@ -1667,8 +1767,14 @@ class ThreeDoorQwen3VLAdapter:
             vis_m = gu >= 0
             if vis_m.any():
                 gu_v, gs_v = gu[vis_m], gs[vis_m]
-                _, tvi = torch.topk(gs_v, k=min(5, gs_v.numel()))
+                tv_vals, tvi = torch.topk(gs_v, k=min(5, gs_v.numel()))
                 top_vis_u = [int(gu_v[i].item()) for i in tvi]
+                top_vis_z = [round(float(v.item()), 3) for v in tv_vals]
+                top_vis_z_gap = (
+                    round(float(tv_vals[0].item() - tv_vals[1].item()), 3)
+                    if tv_vals.numel() >= 2
+                    else (round(float(tv_vals[0].item()), 3) if tv_vals.numel() == 1 else 0.0)
+                )
         elif diags:
             top3_u = diags[len(diags) // 2].get("top3_units", [])
             top_vis_u = [int(u) for u in top3_u if int(u) >= 0]
@@ -1706,6 +1812,8 @@ class ThreeDoorQwen3VLAdapter:
             "mean_demand_tok": round(float(np.mean([d.get("demand_tok", 0) for d in diags])) if diags else 0.0, 1),
             "top_units": top3_u,
             "top_vis_units": top_vis_u,
+            "top_vis_z": top_vis_z,
+            "top_vis_z_gap": top_vis_z_gap,
             "ortho_units": eff_ortho_u,
             "locked_units": eff_locked_u,
             "top1_monopoly_ratio": mono_med,
@@ -1785,6 +1893,8 @@ class ThreeDoorQwen3VLAdapter:
         st_h, lg_h = self.prefill_text_query_suffix(prompt, st_h, chunk_size=256, trigger_c3_recall=False, return_last_logits=True)
         if fast is not None:
             hint, _ = fast.generate_from_logits(lg_h, st_h, max_new_tokens=max_new_tokens, guard_on=False)
+            if hasattr(fast, "restore_pinned_anchor_if_dirty"):
+                fast.restore_pinned_anchor_if_dirty()
         else:
             hint, _ = self.generate_from_logits(lg_h, st_h, max_new_tokens=max_new_tokens)
         del st_h
@@ -2040,6 +2150,7 @@ class ThreeDoorQwen3VLAdapter:
                         state.layer_states[li],
                         trigger_c3_recall=trigger_c3_recall and (ce == end_i),
                         query_valid_mask=q_valid,
+                        branch_readonly_c2=state.is_branch_view,
                     )
                     if ds_full is not None and li < len(ds_full) and n_vis_c > 0:
                         ds_slice = ds_full[li][vis_cursor : vis_cursor + n_vis_c].to(device=self.device, dtype=x.dtype)
@@ -2079,7 +2190,17 @@ class ThreeDoorQwen3VLAdapter:
         x, _ = self._door1_anomaly_quarantine(x)
         for li in range(self.num_layers):
             x = self._layer_forward_three_door(
-                li, x, cos, sin, pos_cur, frm_cur, yx_cur, mod_cur, state.layer_states[li], trigger_c3_recall=False
+                li,
+                x,
+                cos,
+                sin,
+                pos_cur,
+                frm_cur,
+                yx_cur,
+                mod_cur,
+                state.layer_states[li],
+                trigger_c3_recall=False,
+                branch_readonly_c2=state.is_branch_view,
             )
         state.pos_cursor = p_seq + 1
         if state.guard is not None:
@@ -2135,7 +2256,7 @@ class ThreeDoorQwen3VLAdapter:
             probe_ov = dict(ov)
             probe_q = str(probe_ov.pop("c3_probe_query_text"))
             probe_ov["return_pass1_only"] = True
-            probe_state = state.shallow_copy(keep_guard=False)
+            probe_state = state.branch_view(keep_guard=False) if state.is_branch_view else state.shallow_copy(keep_guard=False)
             self.prefill_text_query_suffix(
                 probe_q,
                 probe_state,
@@ -2210,6 +2331,7 @@ class ThreeDoorQwen3VLAdapter:
                         trigger_c3_recall=trigger_c3_recall and (ce == q_len),
                         query_valid_mask=q_valid,
                         routing_overrides=routing_overrides,
+                        branch_readonly_c2=state.is_branch_view,
                     )
             state.pos_cursor = int(pos_cur[-1].item()) + 1
             last_hidden = x
