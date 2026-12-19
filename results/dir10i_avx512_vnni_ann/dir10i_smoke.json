@@ -1,0 +1,4272 @@
+{
+  "video_64k_warm": {
+    "total_index_build_ms": 1265.32,
+    "total_index_bytes": 149027600
+  },
+  "video_64k_arms": {
+    "h1": {
+      "hits": 4,
+      "total": 4,
+      "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 877572",
+      "suffix_prefill_ms": 971.8,
+      "c3_scan_ms": 885.03,
+      "c3_p1_ms": 63.2,
+      "c3_p2_ms": 821.83,
+      "top_units": [
+        25,
+        89,
+        217,
+        0,
+        153
+      ],
+      "t_eff": {
+        "count": 43,
+        "p50": 41.0,
+        "p90": 41.0,
+        "max": 41,
+        "mean": 41.0
+      },
+      "fallback_count": 0,
+      "h0_max_diff": 0.0,
+      "pos_cursor_unchanged": true,
+      "c3_ram_delta_mb": 0.0,
+      "anchor_guard_verified": true,
+      "bit_exact": true
+    },
+    "i1": {
+      "hits": 4,
+      "total": 4,
+      "pred": "GATEWAY ALPHA: 770487\nGATEWAY BRAVO: 216739\nGATEWAY CHARLIE: 126225\nGATEWAY DELTA: 877572",
+      "suffix_prefill_ms": 500.32,
+      "c3_scan_ms": 420.04,
+      "c3_p1_ms": 33.68,
+      "c3_p2_ms": 386.37,
+      "top_units": [
+        25,
+        89,
+        217,
+        0,
+        153
+      ],
+      "t_eff": {
+        "count": 43,
+        "p50": 41.0,
+        "p90": 41.0,
+        "max": 41,
+        "mean": 41.0
+      },
+      "fallback_count": 0,
+      "h0_max_diff": 0.0,
+      "pos_cursor_unchanged": true,
+      "c3_ram_delta_mb": 0.0,
+      "anchor_guard_verified": true,
+      "bit_exact": true
+    },
+    "i2": {
+      "hits": 4,
+      "total": 4,
+      "pred": "GATEWAY ALPHA: 770487\nGATEWAY BRAVO: 216739\nGATEWAY CHARLIE: 126225\nGATEWAY DELTA: 877572",
+      "suffix_prefill_ms": 504.62,
+      "c3_scan_ms": 424.26,
+      "c3_p1_ms": 45.32,
+      "c3_p2_ms": 378.94,
+      "top_units": [
+        25,
+        89,
+        0,
+        217,
+        246
+      ],
+      "t_eff": {
+        "count": 43,
+        "p50": 41.0,
+        "p90": 41.0,
+        "max": 41,
+        "mean": 41.0
+      },
+      "fallback_count": 0,
+      "h0_max_diff": 0.0,
+      "pos_cursor_unchanged": true,
+      "c3_ram_delta_mb": 0.0,
+      "anchor_guard_verified": true,
+      "bit_exact": true
+    }
+  },
+  "cos_i1_vs_h1": 0.999344,
+  "cos_i2_vs_h1": 0.999464,
+  "real_archive_layer_parity": {
+    "8": {
+      "t_q": 46,
+      "min_cos": 0.999321,
+      "ov_i1_vs_h1_pct": 90.51,
+      "ov_i1_vs_fp32_pct": 90.86,
+      "ov_h1_vs_fp32_pct": 98.85
+    },
+    "16": {
+      "t_q": 46,
+      "min_cos": 0.999896,
+      "ov_i1_vs_h1_pct": 92.18,
+      "ov_i1_vs_fp32_pct": 92.5,
+      "ov_h1_vs_fp32_pct": 97.65
+    },
+    "24": {
+      "t_q": 46,
+      "min_cos": 0.999956,
+      "ov_i1_vs_h1_pct": 96.21,
+      "ov_i1_vs_fp32_pct": 97.22,
+      "ov_h1_vs_fp32_pct": 96.97
+    },
+    "32": {
+      "t_q": 46,
+      "min_cos": 0.999853,
+      "ov_i1_vs_h1_pct": 96.39,
+      "ov_i1_vs_fp32_pct": 96.72,
+      "ov_h1_vs_fp32_pct": 98.7
+    }
+  },
+  "nike_warm": {
+    "total_index_build_ms": 1254.87,
+    "total_index_bytes": 152099424
+  },
+  "nike_pdf": {
+    "h1": {
+      "decode_tps": 93.11,
+      "peak_vram_mb": 20767.31,
+      "base_alloc_mb": 19791.62,
+      "branch_peak_vram_delta_mb": 975.69,
+      "c3_bytes": {
+        "common_kv_bytes": 2359094400,
+        "diff_kv_bytes": 1270281600,
+        "total_kv_bytes": 3629376000,
+        "meta_bytes": 235909440,
+        "total_bytes": 3865285440
+      },
+      "mean_e1_scan_ms": 932.1,
+      "mean_rollback_ms": 0.1136,
+      "p99_rollback_ms": 0.1538,
+      "c3_ram_delta_mb": 0.0,
+      "h0_max_diff": 0.0,
+      "anchor_guard_verified": true,
+      "fallback_count": 0,
+      "qas": [
+        {
+          "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+          "gold": "3.46",
+          "fmt": "Float",
+          "pred": "3.46",
+          "e1_pred": "Not answerable",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 160.13,
+            "pass2_ms": 1134.29,
+            "c3_p1_ms": 126.59,
+            "c3_p2_ms": 1086.39,
+            "c3_scan_ms": 1212.98,
+            "peak_unit_z": 3.031,
+            "mean_unit_z": 1.813,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.69,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              94,
+              9,
+              101,
+              93,
+              58
+            ],
+            "top_vis_units": [
+              94,
+              9,
+              101,
+              93,
+              58
+            ],
+            "top_vis_z": [
+              2.22,
+              1.584,
+              1.421,
+              1.333,
+              1.256
+            ],
+            "top_vis_z_gap": 0.636,
+            "ortho_units": [
+              32,
+              89,
+              58
+            ],
+            "locked_units": [
+              94
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 104.96,
+            "pass2_ms": 833.38,
+            "c3_p1_ms": 70.2,
+            "c3_p2_ms": 788.58,
+            "c3_scan_ms": 858.78,
+            "peak_unit_z": 4.054,
+            "mean_unit_z": 2.978,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 9.67,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              89,
+              34
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              89,
+              34
+            ],
+            "top_vis_z": [
+              3.265,
+              3.089,
+              2.343,
+              1.933,
+              1.681
+            ],
+            "top_vis_z_gap": 0.176,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.7032,
+            "first_margin": 0.608,
+            "first_log_odds": 2.0,
+            "mean_logprob": -0.0639,
+            "min_logprob": -0.654,
+            "n_tokens": 81
+          }
+        },
+        {
+          "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": " 12.35",
+          "fmt": "Float",
+          "pred": "Not answerable",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 103.75,
+            "pass2_ms": 827.89,
+            "c3_p1_ms": 69.22,
+            "c3_p2_ms": 783.02,
+            "c3_scan_ms": 852.23,
+            "peak_unit_z": 5.386,
+            "mean_unit_z": 3.341,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.5,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_z": [
+              3.764,
+              3.376,
+              2.437,
+              2.404,
+              2.204
+            ],
+            "top_vis_z_gap": 0.388,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 103.75,
+            "pass2_ms": 827.89,
+            "c3_p1_ms": 69.22,
+            "c3_p2_ms": 783.02,
+            "c3_scan_ms": 852.23,
+            "peak_unit_z": 5.386,
+            "mean_unit_z": 3.341,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.5,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_z": [
+              3.764,
+              3.376,
+              2.437,
+              2.404,
+              2.204
+            ],
+            "top_vis_z_gap": 0.388,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9908,
+            "first_margin": 0.9832,
+            "first_log_odds": 4.875,
+            "mean_logprob": -0.0031,
+            "min_logprob": -0.0093,
+            "n_tokens": 3
+          }
+        },
+        {
+          "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "9.67",
+          "fmt": "Float",
+          "pred": "9.67",
+          "e1_pred": "Not answerable",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 104.77,
+            "pass2_ms": 923.2,
+            "c3_p1_ms": 73.15,
+            "c3_p2_ms": 876.25,
+            "c3_scan_ms": 949.4,
+            "peak_unit_z": 2.902,
+            "mean_unit_z": 2.004,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 3.19,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              94,
+              104,
+              9,
+              79
+            ],
+            "top_vis_units": [
+              60,
+              94,
+              104,
+              9,
+              79
+            ],
+            "top_vis_z": [
+              3.074,
+              2.215,
+              2.025,
+              2.023,
+              1.966
+            ],
+            "top_vis_z_gap": 0.858,
+            "ortho_units": [
+              61,
+              58,
+              94
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 105.74,
+            "pass2_ms": 831.18,
+            "c3_p1_ms": 71.41,
+            "c3_p2_ms": 786.91,
+            "c3_scan_ms": 858.32,
+            "peak_unit_z": 4.884,
+            "mean_unit_z": 3.236,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.08,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_z": [
+              3.546,
+              3.463,
+              2.527,
+              1.979,
+              1.419
+            ],
+            "top_vis_z_gap": 0.084,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.3548,
+            "first_margin": 0.2069,
+            "first_log_odds": 0.875,
+            "mean_logprob": -0.0581,
+            "min_logprob": -1.0361,
+            "n_tokens": 110
+          }
+        },
+        {
+          "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "1.02",
+          "fmt": "Float",
+          "pred": "2.71",
+          "e1_pred": "1.23",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 105.62,
+            "pass2_ms": 907.12,
+            "c3_p1_ms": 73.55,
+            "c3_p2_ms": 860.24,
+            "c3_scan_ms": 933.78,
+            "peak_unit_z": 3.755,
+            "mean_unit_z": 2.038,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 3.0,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              94,
+              79,
+              31
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              94,
+              79,
+              31
+            ],
+            "top_vis_z": [
+              3.639,
+              2.441,
+              1.752,
+              1.734,
+              1.722
+            ],
+            "top_vis_z_gap": 1.198,
+            "ortho_units": [
+              66,
+              61,
+              31
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 104.45,
+            "pass2_ms": 829.45,
+            "c3_p1_ms": 69.59,
+            "c3_p2_ms": 783.16,
+            "c3_scan_ms": 852.75,
+            "peak_unit_z": 4.289,
+            "mean_unit_z": 3.123,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.17,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_z": [
+              3.742,
+              3.647,
+              2.716,
+              2.19,
+              1.607
+            ],
+            "top_vis_z_gap": 0.095,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.578,
+            "first_margin": 0.305,
+            "first_log_odds": 0.75,
+            "mean_logprob": -0.0524,
+            "min_logprob": -1.1543,
+            "n_tokens": 78
+          }
+        },
+        {
+          "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "97.40",
+          "fmt": "Float",
+          "pred": "Not answerable",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 104.86,
+            "pass2_ms": 825.95,
+            "c3_p1_ms": 70.26,
+            "c3_p2_ms": 779.97,
+            "c3_scan_ms": 850.23,
+            "peak_unit_z": 5.137,
+            "mean_unit_z": 3.231,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.78,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_z": [
+              4.132,
+              4.064,
+              2.901,
+              1.974,
+              1.834
+            ],
+            "top_vis_z_gap": 0.068,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 104.86,
+            "pass2_ms": 825.95,
+            "c3_p1_ms": 70.26,
+            "c3_p2_ms": 779.97,
+            "c3_scan_ms": 850.23,
+            "peak_unit_z": 5.137,
+            "mean_unit_z": 3.231,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.78,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_z": [
+              4.132,
+              4.064,
+              2.901,
+              1.974,
+              1.834
+            ],
+            "top_vis_z_gap": 0.068,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9999,
+            "first_margin": 0.9999,
+            "first_log_odds": 10.375,
+            "mean_logprob": -0.0,
+            "min_logprob": -0.0001,
+            "n_tokens": 3
+          }
+        },
+        {
+          "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+          "gold": " 2.72",
+          "fmt": "Float",
+          "pred": "2.71",
+          "e1_pred": "1.57",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 104.85,
+            "pass2_ms": 910.44,
+            "c3_p1_ms": 73.14,
+            "c3_p2_ms": 863.96,
+            "c3_scan_ms": 937.1,
+            "peak_unit_z": 2.785,
+            "mean_unit_z": 1.895,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.75,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              108,
+              94,
+              79,
+              72
+            ],
+            "top_vis_units": [
+              60,
+              108,
+              94,
+              79,
+              72
+            ],
+            "top_vis_z": [
+              2.416,
+              1.811,
+              1.667,
+              1.578,
+              1.512
+            ],
+            "top_vis_z_gap": 0.605,
+            "ortho_units": [
+              31,
+              61,
+              32
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 104.6,
+            "pass2_ms": 829.47,
+            "c3_p1_ms": 69.98,
+            "c3_p2_ms": 784.75,
+            "c3_scan_ms": 854.73,
+            "peak_unit_z": 6.098,
+            "mean_unit_z": 3.475,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.11,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              89
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              89
+            ],
+            "top_vis_z": [
+              3.654,
+              3.565,
+              2.568,
+              2.376,
+              1.49
+            ],
+            "top_vis_z_gap": 0.088,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.6824,
+            "first_margin": 0.4869,
+            "first_log_odds": 1.25,
+            "mean_logprob": -0.0781,
+            "min_logprob": -1.2446,
+            "n_tokens": 53
+          }
+        },
+        {
+          "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+          "gold": "1.02",
+          "fmt": "Float",
+          "pred": "1.02",
+          "e1_pred": "0.78",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 105.1,
+            "pass2_ms": 902.86,
+            "c3_p1_ms": 73.26,
+            "c3_p2_ms": 856.81,
+            "c3_scan_ms": 930.08,
+            "peak_unit_z": 3.77,
+            "mean_unit_z": 2.13,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 3.06,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              79,
+              94,
+              108
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              79,
+              94,
+              108
+            ],
+            "top_vis_z": [
+              3.089,
+              2.025,
+              1.962,
+              1.73,
+              1.719
+            ],
+            "top_vis_z_gap": 1.064,
+            "ortho_units": [
+              61,
+              66,
+              31
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 105.02,
+            "pass2_ms": 835.02,
+            "c3_p1_ms": 70.3,
+            "c3_p2_ms": 788.32,
+            "c3_scan_ms": 858.62,
+            "peak_unit_z": 4.842,
+            "mean_unit_z": 3.184,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.83,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_z": [
+              3.714,
+              3.629,
+              2.713,
+              1.84,
+              1.593
+            ],
+            "top_vis_z_gap": 0.085,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.941,
+            "first_margin": 0.9126,
+            "first_log_odds": 3.5,
+            "mean_logprob": -0.0706,
+            "min_logprob": -0.4414,
+            "n_tokens": 42
+          }
+        },
+        {
+          "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+          "gold": "1.85",
+          "fmt": "Float",
+          "pred": "2.57",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 105.51,
+            "pass2_ms": 909.23,
+            "c3_p1_ms": 73.44,
+            "c3_p2_ms": 862.79,
+            "c3_scan_ms": 936.23,
+            "peak_unit_z": 2.954,
+            "mean_unit_z": 1.959,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.86,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              94,
+              108,
+              61,
+              79
+            ],
+            "top_vis_units": [
+              60,
+              94,
+              108,
+              61,
+              79
+            ],
+            "top_vis_z": [
+              2.394,
+              1.811,
+              1.622,
+              1.355,
+              1.308
+            ],
+            "top_vis_z_gap": 0.583,
+            "ortho_units": [
+              61,
+              31,
+              32
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 102.89,
+            "pass2_ms": 827.35,
+            "c3_p1_ms": 68.76,
+            "c3_p2_ms": 781.71,
+            "c3_scan_ms": 850.47,
+            "peak_unit_z": 4.823,
+            "mean_unit_z": 3.274,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.67,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_z": [
+              3.95,
+              3.803,
+              2.721,
+              1.657,
+              1.63
+            ],
+            "top_vis_z_gap": 0.146,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.959,
+            "first_margin": 0.9454,
+            "first_log_odds": 4.25,
+            "mean_logprob": -0.044,
+            "min_logprob": -0.6091,
+            "n_tokens": 89
+          }
+        },
+        {
+          "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+          "gold": "6063.00",
+          "fmt": "Float",
+          "pred": "6,063",
+          "e1_pred": "1,603",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 103.6,
+            "pass2_ms": 883.34,
+            "c3_p1_ms": 72.0,
+            "c3_p2_ms": 837.23,
+            "c3_scan_ms": 909.23,
+            "peak_unit_z": 4.942,
+            "mean_unit_z": 2.576,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 4.81,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              94,
+              108,
+              9,
+              92,
+              76
+            ],
+            "top_vis_units": [
+              94,
+              108,
+              9,
+              92,
+              76
+            ],
+            "top_vis_z": [
+              1.965,
+              1.865,
+              1.765,
+              1.538,
+              1.299
+            ],
+            "top_vis_z_gap": 0.1,
+            "ortho_units": [
+              60,
+              93,
+              82
+            ],
+            "locked_units": [
+              94
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 102.73,
+            "pass2_ms": 815.09,
+            "c3_p1_ms": 68.05,
+            "c3_p2_ms": 770.29,
+            "c3_scan_ms": 838.34,
+            "peak_unit_z": 5.992,
+            "mean_unit_z": 3.064,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.03,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              82,
+              42
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              82,
+              42
+            ],
+            "top_vis_z": [
+              3.564,
+              3.441,
+              1.983,
+              1.794,
+              1.442
+            ],
+            "top_vis_z_gap": 0.123,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9993,
+            "first_margin": 0.9986,
+            "first_log_odds": 7.25,
+            "mean_logprob": -0.0005,
+            "min_logprob": -0.0019,
+            "n_tokens": 5,
+            "zoom_tokens": 2585
+          }
+        },
+        {
+          "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+          "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+          "fmt": "List",
+          "pred": "Running, Basketball, Jordan Brand, Football, Training, and Sportswear.",
+          "e1_pred": "Running, Basketball, Jordan Brand, Football, Training, and Sportswear.",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.333,
+          "routing": {
+            "pass1_ms": 101.22,
+            "pass2_ms": 825.88,
+            "c3_p1_ms": 67.46,
+            "c3_p2_ms": 777.76,
+            "c3_scan_ms": 845.23,
+            "peak_unit_z": 6.154,
+            "mean_unit_z": 3.562,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.11,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_z": [
+              4.385,
+              3.901,
+              3.037,
+              2.898,
+              2.569
+            ],
+            "top_vis_z_gap": 0.485,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 101.22,
+            "pass2_ms": 825.88,
+            "c3_p1_ms": 67.46,
+            "c3_p2_ms": 777.76,
+            "c3_scan_ms": 845.23,
+            "peak_unit_z": 6.154,
+            "mean_unit_z": 3.562,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.11,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_z": [
+              4.385,
+              3.901,
+              3.037,
+              2.898,
+              2.569
+            ],
+            "top_vis_z_gap": 0.485,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9927,
+            "first_margin": 0.9887,
+            "first_log_odds": 5.5,
+            "mean_logprob": -0.0782,
+            "min_logprob": -0.5112,
+            "n_tokens": 16
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "3.46",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.549,
+          "b2_locked_units": [
+            94
+          ],
+          "b2_ortho_units": [
+            32,
+            89,
+            58
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.115,
+            0.119
+          ],
+          "mean_rollback_ms": 0.117,
+          "total_ms": 3354.73,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.5515,
+          "b2_locked_units": [
+            104
+          ],
+          "b2_ortho_units": [
+            41,
+            42,
+            89
+          ],
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            104,
+            41
+          ],
+          "zoom_ms": 1221.35,
+          "zoom_tokens": 2592,
+          "rollback_ms_list": [
+            0.134,
+            0.103
+          ],
+          "mean_rollback_ms": 0.118,
+          "total_ms": 3613.21,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "9.67",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            58,
+            94
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.095,
+            0.091
+          ],
+          "mean_rollback_ms": 0.093,
+          "total_ms": 3394.46,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1.23",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.71",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.6555,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            66,
+            61,
+            31
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.146,
+            0.095
+          ],
+          "mean_rollback_ms": 0.12,
+          "total_ms": 3042.21,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            89,
+            91
+          ],
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            60,
+            61
+          ],
+          "zoom_ms": 2069.59,
+          "zoom_tokens": 2593,
+          "rollback_ms_list": [
+            0.128,
+            0.096
+          ],
+          "mean_rollback_ms": 0.112,
+          "total_ms": 4306.03,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1.57",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.71",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.6912,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            31,
+            61,
+            32
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.12,
+            0.108
+          ],
+          "mean_rollback_ms": 0.114,
+          "total_ms": 2774.9,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "0.78",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "1.02",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            66,
+            31
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.153,
+            0.092
+          ],
+          "mean_rollback_ms": 0.122,
+          "total_ms": 2654.85,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.57",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            31,
+            32
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.113,
+            0.094
+          ],
+          "mean_rollback_ms": 0.104,
+          "total_ms": 3149.13,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1,603",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "268",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.572,
+          "b2_locked_units": [
+            94
+          ],
+          "b2_ortho_units": [
+            60,
+            93,
+            82
+          ],
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "hysteresis_escalated": false,
+          "zoom_pred": "6,063",
+          "zoom_units": [
+            94,
+            60
+          ],
+          "zoom_ms": 1134.29,
+          "zoom_tokens": 2585,
+          "rollback_ms_list": [
+            0.154,
+            0.098
+          ],
+          "mean_rollback_ms": 0.126,
+          "total_ms": 3346.31,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Running, Basketball, Jordan Brand, Football, Training, and Sportswear.",
+          "hit_trap": false,
+          "b2_mode": "none",
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": null,
+          "b2_locked_units": [],
+          "b2_ortho_units": [],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.105
+          ],
+          "mean_rollback_ms": 0.105,
+          "total_ms": 1103.96,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        }
+      ],
+      "mean_c3_scan_ms": 851.97,
+      "mean_query_ms": 3074.0,
+      "hits": 5,
+      "total": 10,
+      "t_eff": {
+        "count": 860,
+        "p50": 73.0,
+        "p90": 77.0,
+        "max": 77,
+        "mean": 67.78
+      },
+      "archive_fallback_count": 0
+    },
+    "i1": {
+      "decode_tps": 93.12,
+      "peak_vram_mb": 20718.7,
+      "base_alloc_mb": 19791.62,
+      "branch_peak_vram_delta_mb": 927.07,
+      "c3_bytes": {
+        "common_kv_bytes": 2359094400,
+        "diff_kv_bytes": 1270281600,
+        "total_kv_bytes": 3629376000,
+        "meta_bytes": 235909440,
+        "total_bytes": 3865285440
+      },
+      "mean_e1_scan_ms": 556.7,
+      "mean_rollback_ms": 0.1121,
+      "p99_rollback_ms": 0.1511,
+      "c3_ram_delta_mb": 0.0,
+      "h0_max_diff": 0.0,
+      "anchor_guard_verified": true,
+      "fallback_count": 0,
+      "qas": [
+        {
+          "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+          "gold": "3.46",
+          "fmt": "Float",
+          "pred": "3.46",
+          "e1_pred": "Not answerable",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 80.24,
+            "pass2_ms": 545.22,
+            "c3_p1_ms": 47.77,
+            "c3_p2_ms": 499.78,
+            "c3_scan_ms": 547.55,
+            "peak_unit_z": 2.872,
+            "mean_unit_z": 1.822,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.97,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              94,
+              9,
+              101,
+              93,
+              108
+            ],
+            "top_vis_units": [
+              94,
+              9,
+              101,
+              93,
+              108
+            ],
+            "top_vis_z": [
+              2.158,
+              1.495,
+              1.367,
+              1.31,
+              1.271
+            ],
+            "top_vis_z_gap": 0.663,
+            "ortho_units": [
+              32,
+              89,
+              58
+            ],
+            "locked_units": [
+              94
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 84.89,
+            "pass2_ms": 476.62,
+            "c3_p1_ms": 49.88,
+            "c3_p2_ms": 430.03,
+            "c3_scan_ms": 479.92,
+            "peak_unit_z": 5.467,
+            "mean_unit_z": 3.045,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 9.78,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              89,
+              34
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              89,
+              34
+            ],
+            "top_vis_z": [
+              3.231,
+              3.066,
+              2.313,
+              1.892,
+              1.679
+            ],
+            "top_vis_z_gap": 0.165,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.6922,
+            "first_margin": 0.5719,
+            "first_log_odds": 1.75,
+            "mean_logprob": -0.0704,
+            "min_logprob": -0.6926,
+            "n_tokens": 81
+          }
+        },
+        {
+          "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": " 12.35",
+          "fmt": "Float",
+          "pred": "Not answerable",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 81.96,
+            "pass2_ms": 471.28,
+            "c3_p1_ms": 47.29,
+            "c3_p2_ms": 426.56,
+            "c3_scan_ms": 473.85,
+            "peak_unit_z": 5.181,
+            "mean_unit_z": 3.331,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.81,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_z": [
+              3.793,
+              3.404,
+              2.454,
+              2.426,
+              2.212
+            ],
+            "top_vis_z_gap": 0.389,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 81.96,
+            "pass2_ms": 471.28,
+            "c3_p1_ms": 47.29,
+            "c3_p2_ms": 426.56,
+            "c3_scan_ms": 473.85,
+            "peak_unit_z": 5.181,
+            "mean_unit_z": 3.331,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.81,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              33,
+              87
+            ],
+            "top_vis_z": [
+              3.793,
+              3.404,
+              2.454,
+              2.426,
+              2.212
+            ],
+            "top_vis_z_gap": 0.389,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9952,
+            "first_margin": 0.9921,
+            "first_log_odds": 5.75,
+            "mean_logprob": -0.0016,
+            "min_logprob": -0.0048,
+            "n_tokens": 3
+          }
+        },
+        {
+          "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "9.67",
+          "fmt": "Float",
+          "pred": "9.67",
+          "e1_pred": "Not answerable",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 79.64,
+            "pass2_ms": 561.86,
+            "c3_p1_ms": 47.65,
+            "c3_p2_ms": 515.42,
+            "c3_scan_ms": 563.07,
+            "peak_unit_z": 2.916,
+            "mean_unit_z": 2.021,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 3.25,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              94,
+              9,
+              104,
+              79
+            ],
+            "top_vis_units": [
+              60,
+              94,
+              9,
+              104,
+              79
+            ],
+            "top_vis_z": [
+              2.893,
+              2.065,
+              1.945,
+              1.928,
+              1.816
+            ],
+            "top_vis_z_gap": 0.827,
+            "ortho_units": [
+              61,
+              58,
+              93
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 81.89,
+            "pass2_ms": 463.01,
+            "c3_p1_ms": 47.27,
+            "c3_p2_ms": 418.37,
+            "c3_scan_ms": 465.65,
+            "peak_unit_z": 4.991,
+            "mean_unit_z": 3.245,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.11,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_z": [
+              3.647,
+              3.555,
+              2.59,
+              2.058,
+              1.467
+            ],
+            "top_vis_z_gap": 0.092,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.5135,
+            "first_margin": 0.3989,
+            "first_log_odds": 1.5,
+            "mean_logprob": -0.0567,
+            "min_logprob": -0.9188,
+            "n_tokens": 110
+          }
+        },
+        {
+          "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "1.02",
+          "fmt": "Float",
+          "pred": "2.71",
+          "e1_pred": "1.23",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 85.73,
+            "pass2_ms": 566.82,
+            "c3_p1_ms": 51.92,
+            "c3_p2_ms": 520.49,
+            "c3_scan_ms": 572.4,
+            "peak_unit_z": 3.62,
+            "mean_unit_z": 2.028,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.94,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              94,
+              31,
+              79
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              94,
+              31,
+              79
+            ],
+            "top_vis_z": [
+              3.57,
+              2.407,
+              1.751,
+              1.705,
+              1.682
+            ],
+            "top_vis_z_gap": 1.163,
+            "ortho_units": [
+              66,
+              61,
+              31
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 83.61,
+            "pass2_ms": 501.84,
+            "c3_p1_ms": 48.66,
+            "c3_p2_ms": 454.5,
+            "c3_scan_ms": 503.16,
+            "peak_unit_z": 5.647,
+            "mean_unit_z": 3.216,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.28,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_z": [
+              3.717,
+              3.658,
+              2.706,
+              2.169,
+              1.585
+            ],
+            "top_vis_z_gap": 0.059,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.596,
+            "first_margin": 0.3768,
+            "first_log_odds": 1.0,
+            "mean_logprob": -0.0503,
+            "min_logprob": -1.0833,
+            "n_tokens": 78
+          }
+        },
+        {
+          "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "97.40",
+          "fmt": "Float",
+          "pred": "$4,453",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 80.32,
+            "pass2_ms": 559.35,
+            "c3_p1_ms": 48.21,
+            "c3_p2_ms": 514.07,
+            "c3_scan_ms": 562.28,
+            "peak_unit_z": 3.116,
+            "mean_unit_z": 2.0,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 3.33,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              91,
+              61,
+              94,
+              108
+            ],
+            "top_vis_units": [
+              60,
+              91,
+              61,
+              94,
+              108
+            ],
+            "top_vis_z": [
+              3.382,
+              2.262,
+              2.143,
+              1.84,
+              1.485
+            ],
+            "top_vis_z_gap": 1.12,
+            "ortho_units": [
+              61,
+              89,
+              91
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 85.85,
+            "pass2_ms": 473.86,
+            "c3_p1_ms": 50.81,
+            "c3_p2_ms": 428.96,
+            "c3_scan_ms": 479.77,
+            "peak_unit_z": 5.636,
+            "mean_unit_z": 3.235,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.83,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_z": [
+              4.042,
+              3.989,
+              2.836,
+              2.029,
+              1.848
+            ],
+            "top_vis_z_gap": 0.052,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.3228,
+            "first_margin": 0.0,
+            "first_log_odds": 0.0,
+            "mean_logprob": -0.0911,
+            "min_logprob": -1.1472,
+            "n_tokens": 160
+          }
+        },
+        {
+          "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+          "gold": " 2.72",
+          "fmt": "Float",
+          "pred": "2.71",
+          "e1_pred": "1.57",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 80.24,
+            "pass2_ms": 554.85,
+            "c3_p1_ms": 47.93,
+            "c3_p2_ms": 509.85,
+            "c3_scan_ms": 557.78,
+            "peak_unit_z": 2.844,
+            "mean_unit_z": 1.898,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.78,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              108,
+              94,
+              79,
+              72
+            ],
+            "top_vis_units": [
+              60,
+              108,
+              94,
+              79,
+              72
+            ],
+            "top_vis_z": [
+              2.391,
+              1.878,
+              1.636,
+              1.558,
+              1.533
+            ],
+            "top_vis_z_gap": 0.513,
+            "ortho_units": [
+              31,
+              61,
+              32
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 82.61,
+            "pass2_ms": 466.83,
+            "c3_p1_ms": 47.82,
+            "c3_p2_ms": 421.96,
+            "c3_scan_ms": 469.77,
+            "peak_unit_z": 5.802,
+            "mean_unit_z": 3.449,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.0,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              89
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              89
+            ],
+            "top_vis_z": [
+              3.648,
+              3.584,
+              2.562,
+              2.414,
+              1.469
+            ],
+            "top_vis_z_gap": 0.065,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.6462,
+            "first_margin": 0.4085,
+            "first_log_odds": 1.0,
+            "mean_logprob": -0.074,
+            "min_logprob": -1.2398,
+            "n_tokens": 53
+          }
+        },
+        {
+          "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+          "gold": "1.02",
+          "fmt": "Float",
+          "pred": "1.02",
+          "e1_pred": "0.73",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 80.29,
+            "pass2_ms": 563.2,
+            "c3_p1_ms": 48.26,
+            "c3_p2_ms": 517.74,
+            "c3_scan_ms": 566.01,
+            "peak_unit_z": 3.767,
+            "mean_unit_z": 2.126,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.97,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              79,
+              94,
+              108
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              79,
+              94,
+              108
+            ],
+            "top_vis_z": [
+              3.063,
+              2.013,
+              1.929,
+              1.697,
+              1.68
+            ],
+            "top_vis_z_gap": 1.05,
+            "ortho_units": [
+              66,
+              61,
+              31
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 84.06,
+            "pass2_ms": 479.23,
+            "c3_p1_ms": 49.25,
+            "c3_p2_ms": 434.26,
+            "c3_scan_ms": 483.52,
+            "peak_unit_z": 4.538,
+            "mean_unit_z": 3.213,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.89,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_z": [
+              3.821,
+              3.734,
+              2.803,
+              1.902,
+              1.677
+            ],
+            "top_vis_z_gap": 0.087,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9601,
+            "first_margin": 0.9464,
+            "first_log_odds": 4.25,
+            "mean_logprob": -0.0777,
+            "min_logprob": -0.5134,
+            "n_tokens": 42
+          }
+        },
+        {
+          "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+          "gold": "1.85",
+          "fmt": "Float",
+          "pred": "2.57",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 79.78,
+            "pass2_ms": 555.29,
+            "c3_p1_ms": 47.99,
+            "c3_p2_ms": 510.23,
+            "c3_scan_ms": 558.21,
+            "peak_unit_z": 3.084,
+            "mean_unit_z": 1.979,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 2.92,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              94,
+              108,
+              61,
+              79
+            ],
+            "top_vis_units": [
+              60,
+              94,
+              108,
+              61,
+              79
+            ],
+            "top_vis_z": [
+              2.317,
+              1.753,
+              1.63,
+              1.282,
+              1.265
+            ],
+            "top_vis_z_gap": 0.564,
+            "ortho_units": [
+              61,
+              31,
+              32
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 82.64,
+            "pass2_ms": 474.01,
+            "c3_p1_ms": 48.06,
+            "c3_p2_ms": 428.53,
+            "c3_scan_ms": 476.6,
+            "peak_unit_z": 5.672,
+            "mean_unit_z": 3.344,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 8.03,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              89,
+              33
+            ],
+            "top_vis_z": [
+              4.143,
+              4.016,
+              2.857,
+              1.724,
+              1.717
+            ],
+            "top_vis_z_gap": 0.127,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9508,
+            "first_margin": 0.9372,
+            "first_log_odds": 4.25,
+            "mean_logprob": -0.0411,
+            "min_logprob": -0.5822,
+            "n_tokens": 89
+          }
+        },
+        {
+          "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+          "gold": "6063.00",
+          "fmt": "Float",
+          "pred": "6,063",
+          "e1_pred": "1,603",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 85.8,
+            "pass2_ms": 465.54,
+            "c3_p1_ms": 50.64,
+            "c3_p2_ms": 420.65,
+            "c3_scan_ms": 471.29,
+            "peak_unit_z": 5.78,
+            "mean_unit_z": 3.055,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.86,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              82,
+              92
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              82,
+              92
+            ],
+            "top_vis_z": [
+              3.475,
+              3.331,
+              1.904,
+              1.742,
+              1.404
+            ],
+            "top_vis_z_gap": 0.143,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 85.8,
+            "pass2_ms": 465.54,
+            "c3_p1_ms": 50.64,
+            "c3_p2_ms": 420.65,
+            "c3_scan_ms": 471.29,
+            "peak_unit_z": 5.78,
+            "mean_unit_z": 3.055,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.86,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              82,
+              92
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              82,
+              92
+            ],
+            "top_vis_z": [
+              3.475,
+              3.331,
+              1.904,
+              1.742,
+              1.404
+            ],
+            "top_vis_z_gap": 0.143,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9993,
+            "first_margin": 0.9986,
+            "first_log_odds": 7.25,
+            "mean_logprob": -0.0005,
+            "min_logprob": -0.0019,
+            "n_tokens": 5,
+            "zoom_tokens": 2585
+          }
+        },
+        {
+          "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+          "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+          "fmt": "List",
+          "pred": "Running, Basketball, Football, Training, Sportswear, and Accessories.",
+          "e1_pred": "Running, Basketball, Football, Training, Sportswear, and Accessories.",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.333,
+          "routing": {
+            "pass1_ms": 80.13,
+            "pass2_ms": 461.15,
+            "c3_p1_ms": 46.41,
+            "c3_p2_ms": 417.36,
+            "c3_scan_ms": 463.76,
+            "peak_unit_z": 5.802,
+            "mean_unit_z": 3.566,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.33,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_z": [
+              4.241,
+              3.775,
+              2.932,
+              2.774,
+              2.46
+            ],
+            "top_vis_z_gap": 0.466,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 80.13,
+            "pass2_ms": 461.15,
+            "c3_p1_ms": 46.41,
+            "c3_p2_ms": 417.36,
+            "c3_scan_ms": 463.76,
+            "peak_unit_z": 5.802,
+            "mean_unit_z": 3.566,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.33,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              2,
+              34
+            ],
+            "top_vis_z": [
+              4.241,
+              3.775,
+              2.932,
+              2.774,
+              2.46
+            ],
+            "top_vis_z_gap": 0.466,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9885,
+            "first_margin": 0.9826,
+            "first_log_odds": 5.125,
+            "mean_logprob": -0.1892,
+            "min_logprob": -0.8944,
+            "n_tokens": 15
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "3.46",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.549,
+          "b2_locked_units": [
+            94
+          ],
+          "b2_ortho_units": [
+            32,
+            89,
+            58
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.087,
+            0.094
+          ],
+          "mean_rollback_ms": 0.09,
+          "total_ms": 2305.75,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.5515,
+          "b2_locked_units": [
+            104
+          ],
+          "b2_ortho_units": [
+            41,
+            40,
+            89
+          ],
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            104,
+            41
+          ],
+          "zoom_ms": 1199.93,
+          "zoom_tokens": 2592,
+          "rollback_ms_list": [
+            0.144,
+            0.095
+          ],
+          "mean_rollback_ms": 0.119,
+          "total_ms": 2798.93,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "9.67",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            58,
+            93
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.122,
+            0.094
+          ],
+          "mean_rollback_ms": 0.108,
+          "total_ms": 2616.56,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1.23",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.71",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.6555,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            66,
+            61,
+            31
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.144,
+            0.08
+          ],
+          "mean_rollback_ms": 0.112,
+          "total_ms": 2337.53,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "$4,453",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            89,
+            91
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.152,
+            0.093
+          ],
+          "mean_rollback_ms": 0.122,
+          "total_ms": 3171.5,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1.57",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.71",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.6912,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            31,
+            61,
+            32
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.144,
+            0.092
+          ],
+          "mean_rollback_ms": 0.118,
+          "total_ms": 2010.87,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "0.73",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "1.02",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.6555,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            66,
+            61,
+            31
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.139,
+            0.089
+          ],
+          "mean_rollback_ms": 0.114,
+          "total_ms": 1913.57,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.57",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            31,
+            32
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.127,
+            0.09
+          ],
+          "mean_rollback_ms": 0.108,
+          "total_ms": 2394.96,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1,603",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "268",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.572,
+          "b2_locked_units": [
+            94
+          ],
+          "b2_ortho_units": [
+            60,
+            93,
+            82
+          ],
+          "zoom_ran": true,
+          "zoom_committed": true,
+          "hysteresis_escalated": false,
+          "zoom_pred": "6,063",
+          "zoom_units": [
+            94,
+            60
+          ],
+          "zoom_ms": 1138.34,
+          "zoom_tokens": 2585,
+          "rollback_ms_list": [
+            0.147,
+            0.097
+          ],
+          "mean_rollback_ms": 0.122,
+          "total_ms": 2613.17,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Running, Basketball, Football, Training, Sportswear, and Accessories.",
+          "hit_trap": false,
+          "b2_mode": "none",
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": null,
+          "b2_locked_units": [],
+          "b2_ortho_units": [],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.1
+          ],
+          "mean_rollback_ms": 0.1,
+          "total_ms": 707.06,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        }
+      ],
+      "mean_c3_scan_ms": 476.73,
+      "mean_query_ms": 2287.0,
+      "hits": 5,
+      "total": 10,
+      "t_eff": {
+        "count": 860,
+        "p50": 73.0,
+        "p90": 77.0,
+        "max": 77,
+        "mean": 67.78
+      },
+      "archive_fallback_count": 0
+    },
+    "i2": {
+      "decode_tps": 93.11,
+      "peak_vram_mb": 20712.46,
+      "base_alloc_mb": 19791.62,
+      "branch_peak_vram_delta_mb": 920.83,
+      "c3_bytes": {
+        "common_kv_bytes": 2359094400,
+        "diff_kv_bytes": 1270281600,
+        "total_kv_bytes": 3629376000,
+        "meta_bytes": 235909440,
+        "total_bytes": 3865285440
+      },
+      "mean_e1_scan_ms": 550.2,
+      "mean_rollback_ms": 0.1114,
+      "p99_rollback_ms": 0.1639,
+      "c3_ram_delta_mb": 0.0,
+      "h0_max_diff": 0.0,
+      "anchor_guard_verified": true,
+      "fallback_count": 0,
+      "qas": [
+        {
+          "question": "what is the FY2021 inventory turnover ratio for Nike?Round your answer to two decimal places.",
+          "gold": "3.46",
+          "fmt": "Float",
+          "pred": "3.46",
+          "e1_pred": "Not answerable",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 78.74,
+            "pass2_ms": 512.21,
+            "c3_p1_ms": 46.91,
+            "c3_p2_ms": 466.37,
+            "c3_scan_ms": 513.28,
+            "peak_unit_z": 3.422,
+            "mean_unit_z": 2.454,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.56,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              101,
+              9,
+              61,
+              11,
+              96
+            ],
+            "top_vis_units": [
+              101,
+              9,
+              61,
+              11,
+              96
+            ],
+            "top_vis_z": [
+              3.394,
+              2.827,
+              2.811,
+              2.471,
+              2.022
+            ],
+            "top_vis_z_gap": 0.567,
+            "ortho_units": [
+              58,
+              61,
+              29
+            ],
+            "locked_units": [
+              101
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 85.84,
+            "pass2_ms": 471.4,
+            "c3_p1_ms": 50.72,
+            "c3_p2_ms": 425.2,
+            "c3_scan_ms": 475.93,
+            "peak_unit_z": 5.67,
+            "mean_unit_z": 3.92,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 22.11,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              34,
+              87
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              34,
+              87
+            ],
+            "top_vis_z": [
+              4.538,
+              4.279,
+              3.661,
+              2.715,
+              2.587
+            ],
+            "top_vis_z_gap": 0.259,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.7098,
+            "first_margin": 0.6438,
+            "first_log_odds": 2.375,
+            "mean_logprob": -0.0699,
+            "min_logprob": -1.1329,
+            "n_tokens": 61
+          }
+        },
+        {
+          "question": "What is receive turnover in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": " 12.35",
+          "fmt": "Float",
+          "pred": "Not answerable",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 81.75,
+            "pass2_ms": 460.15,
+            "c3_p1_ms": 47.26,
+            "c3_p2_ms": 414.91,
+            "c3_scan_ms": 462.16,
+            "peak_unit_z": 5.944,
+            "mean_unit_z": 4.088,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 23.0,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              87,
+              88
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              87,
+              88
+            ],
+            "top_vis_z": [
+              5.043,
+              4.545,
+              3.805,
+              3.669,
+              3.615
+            ],
+            "top_vis_z_gap": 0.498,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 81.75,
+            "pass2_ms": 460.15,
+            "c3_p1_ms": 47.26,
+            "c3_p2_ms": 414.91,
+            "c3_scan_ms": 462.16,
+            "peak_unit_z": 5.944,
+            "mean_unit_z": 4.088,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 23.0,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              87,
+              88
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              87,
+              88
+            ],
+            "top_vis_z": [
+              5.043,
+              4.545,
+              3.805,
+              3.669,
+              3.615
+            ],
+            "top_vis_z_gap": 0.498,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9815,
+            "first_margin": 0.9656,
+            "first_log_odds": 4.125,
+            "mean_logprob": -0.0062,
+            "min_logprob": -0.0187,
+            "n_tokens": 3
+          }
+        },
+        {
+          "question": "What is payables  turnover in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "9.67",
+          "fmt": "Float",
+          "pred": "17.52",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 77.72,
+            "pass2_ms": 522.93,
+            "c3_p1_ms": 45.75,
+            "c3_p2_ms": 476.54,
+            "c3_scan_ms": 522.3,
+            "peak_unit_z": 3.969,
+            "mean_unit_z": 2.56,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 10.31,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              9,
+              101,
+              11
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              9,
+              101,
+              11
+            ],
+            "top_vis_z": [
+              3.691,
+              3.102,
+              2.563,
+              2.507,
+              2.3
+            ],
+            "top_vis_z_gap": 0.589,
+            "ortho_units": [
+              61,
+              66,
+              58
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 82.52,
+            "pass2_ms": 482.31,
+            "c3_p1_ms": 48.04,
+            "c3_p2_ms": 434.74,
+            "c3_scan_ms": 482.78,
+            "peak_unit_z": 5.226,
+            "mean_unit_z": 3.972,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 20.94,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              61,
+              88
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              61,
+              88
+            ],
+            "top_vis_z": [
+              4.967,
+              4.612,
+              3.893,
+              2.816,
+              2.538
+            ],
+            "top_vis_z_gap": 0.355,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.2946,
+            "first_margin": 0.1369,
+            "first_log_odds": 0.625,
+            "mean_logprob": -0.0879,
+            "min_logprob": -1.2221,
+            "n_tokens": 129
+          }
+        },
+        {
+          "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "1.02",
+          "fmt": "Float",
+          "pred": "2.71",
+          "e1_pred": "1.23",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 77.49,
+            "pass2_ms": 523.51,
+            "c3_p1_ms": 45.46,
+            "c3_p2_ms": 477.23,
+            "c3_scan_ms": 522.69,
+            "peak_unit_z": 4.46,
+            "mean_unit_z": 2.913,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.53,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              11,
+              9,
+              71
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              11,
+              9,
+              71
+            ],
+            "top_vis_z": [
+              3.949,
+              3.453,
+              2.243,
+              2.037,
+              1.988
+            ],
+            "top_vis_z_gap": 0.495,
+            "ortho_units": [
+              61,
+              66,
+              71
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 85.16,
+            "pass2_ms": 472.21,
+            "c3_p1_ms": 49.41,
+            "c3_p2_ms": 425.17,
+            "c3_scan_ms": 474.58,
+            "peak_unit_z": 5.093,
+            "mean_unit_z": 4.203,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 22.47,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_z": [
+              5.527,
+              5.214,
+              4.513,
+              3.957,
+              3.559
+            ],
+            "top_vis_z_gap": 0.313,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.663,
+            "first_margin": 0.4731,
+            "first_log_odds": 1.25,
+            "mean_logprob": -0.0941,
+            "min_logprob": -1.1134,
+            "n_tokens": 70
+          }
+        },
+        {
+          "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold": "97.40",
+          "fmt": "Float",
+          "pred": "$4,453",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 76.89,
+            "pass2_ms": 515.9,
+            "c3_p1_ms": 45.2,
+            "c3_p2_ms": 469.89,
+            "c3_scan_ms": 515.09,
+            "peak_unit_z": 4.442,
+            "mean_unit_z": 2.856,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 10.53,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              91,
+              101,
+              9
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              91,
+              101,
+              9
+            ],
+            "top_vis_z": [
+              4.439,
+              3.757,
+              2.843,
+              2.57,
+              2.342
+            ],
+            "top_vis_z_gap": 0.682,
+            "ortho_units": [
+              61,
+              91,
+              66
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 84.04,
+            "pass2_ms": 469.13,
+            "c3_p1_ms": 48.93,
+            "c3_p2_ms": 422.5,
+            "c3_scan_ms": 471.43,
+            "peak_unit_z": 5.376,
+            "mean_unit_z": 4.043,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 21.94,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              61,
+              60
+            ],
+            "top_vis_z": [
+              5.345,
+              5.036,
+              4.116,
+              3.386,
+              3.004
+            ],
+            "top_vis_z_gap": 0.309,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.2946,
+            "first_margin": 0.0921,
+            "first_log_odds": 0.375,
+            "mean_logprob": -0.095,
+            "min_logprob": -1.2221,
+            "n_tokens": 160
+          }
+        },
+        {
+          "question": "What is current ratio in FY2021 for Nike?  Round your answer to two decimal places.",
+          "gold": " 2.72",
+          "fmt": "Float",
+          "pred": "2.71",
+          "e1_pred": "1.57",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 76.93,
+            "pass2_ms": 530.64,
+            "c3_p1_ms": 45.3,
+            "c3_p2_ms": 482.6,
+            "c3_scan_ms": 527.9,
+            "peak_unit_z": 3.595,
+            "mean_unit_z": 2.47,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 10.5,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              11,
+              79,
+              101
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              11,
+              79,
+              101
+            ],
+            "top_vis_z": [
+              3.63,
+              2.796,
+              2.778,
+              2.268,
+              2.021
+            ],
+            "top_vis_z_gap": 0.834,
+            "ortho_units": [
+              61,
+              31,
+              35
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 84.7,
+            "pass2_ms": 475.07,
+            "c3_p1_ms": 49.71,
+            "c3_p2_ms": 427.93,
+            "c3_scan_ms": 477.64,
+            "peak_unit_z": 5.584,
+            "mean_unit_z": 4.378,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 22.78,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              91
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              91
+            ],
+            "top_vis_z": [
+              5.113,
+              4.84,
+              3.992,
+              3.566,
+              2.611
+            ],
+            "top_vis_z_gap": 0.273,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.6574,
+            "first_margin": 0.4691,
+            "first_log_odds": 1.25,
+            "mean_logprob": -0.0702,
+            "min_logprob": -1.159,
+            "n_tokens": 53
+          }
+        },
+        {
+          "question": "What is cash ratio  in FY2021 for Nike? Round your answer to two decimal places.\n\n ",
+          "gold": "1.02",
+          "fmt": "Float",
+          "pred": "1.02",
+          "e1_pred": "0.73",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 82.01,
+            "pass2_ms": 518.17,
+            "c3_p1_ms": 49.08,
+            "c3_p2_ms": 471.51,
+            "c3_scan_ms": 520.59,
+            "peak_unit_z": 4.002,
+            "mean_unit_z": 2.939,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.19,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              11,
+              101,
+              9
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              11,
+              101,
+              9
+            ],
+            "top_vis_z": [
+              4.703,
+              4.188,
+              2.852,
+              2.72,
+              2.669
+            ],
+            "top_vis_z_gap": 0.515,
+            "ortho_units": [
+              61,
+              66,
+              71
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 84.28,
+            "pass2_ms": 471.71,
+            "c3_p1_ms": 48.7,
+            "c3_p2_ms": 425.75,
+            "c3_scan_ms": 474.45,
+            "peak_unit_z": 5.138,
+            "mean_unit_z": 4.136,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 22.17,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              60,
+              61
+            ],
+            "top_vis_z": [
+              5.229,
+              4.907,
+              4.238,
+              3.261,
+              3.235
+            ],
+            "top_vis_z_gap": 0.323,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9436,
+            "first_margin": 0.9214,
+            "first_log_odds": 3.75,
+            "mean_logprob": -0.086,
+            "min_logprob": -0.6083,
+            "n_tokens": 42
+          }
+        },
+        {
+          "question": "What is quick ratio cycle in FY2021 for Nike? Round your answer to two decimal places.\n\n",
+          "gold": "1.85",
+          "fmt": "Float",
+          "pred": "2.57",
+          "e1_pred": "Not answerable",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.0,
+          "routing": {
+            "pass1_ms": 82.84,
+            "pass2_ms": 517.63,
+            "c3_p1_ms": 49.43,
+            "c3_p2_ms": 471.14,
+            "c3_scan_ms": 520.57,
+            "peak_unit_z": 3.628,
+            "mean_unit_z": 2.391,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 7.78,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              60,
+              61,
+              101,
+              11,
+              29
+            ],
+            "top_vis_units": [
+              60,
+              61,
+              101,
+              11,
+              29
+            ],
+            "top_vis_z": [
+              3.768,
+              3.051,
+              2.393,
+              2.119,
+              2.0
+            ],
+            "top_vis_z_gap": 0.717,
+            "ortho_units": [
+              61,
+              31,
+              32
+            ],
+            "locked_units": [
+              60
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 80.72,
+            "pass2_ms": 458.79,
+            "c3_p1_ms": 45.91,
+            "c3_p2_ms": 413.28,
+            "c3_scan_ms": 459.19,
+            "peak_unit_z": 5.165,
+            "mean_unit_z": 4.167,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 20.78,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              61,
+              87
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              61,
+              87
+            ],
+            "top_vis_z": [
+              5.178,
+              4.757,
+              3.784,
+              2.738,
+              2.323
+            ],
+            "top_vis_z_gap": 0.421,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9483,
+            "first_margin": 0.9348,
+            "first_log_odds": 4.25,
+            "mean_logprob": -0.0445,
+            "min_logprob": -0.5958,
+            "n_tokens": 89
+          }
+        },
+        {
+          "question": "what is accrual liabilities in FY2021 for Nike? Answer in millions.",
+          "gold": "6063.00",
+          "fmt": "Float",
+          "pred": "6,063",
+          "e1_pred": "1,603",
+          "hit": true,
+          "e1_hit": false,
+          "score": 1.0,
+          "routing": {
+            "pass1_ms": 77.21,
+            "pass2_ms": 514.71,
+            "c3_p1_ms": 44.67,
+            "c3_p2_ms": 468.15,
+            "c3_scan_ms": 512.82,
+            "peak_unit_z": 5.749,
+            "mean_unit_z": 3.113,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 11.28,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              9,
+              60,
+              101,
+              100,
+              29
+            ],
+            "top_vis_units": [
+              9,
+              60,
+              101,
+              100,
+              29
+            ],
+            "top_vis_z": [
+              3.401,
+              3.213,
+              2.996,
+              2.062,
+              2.053
+            ],
+            "top_vis_z_gap": 0.188,
+            "ortho_units": [
+              60,
+              76,
+              82
+            ],
+            "locked_units": [
+              9
+            ],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 80.73,
+            "pass2_ms": 451.23,
+            "c3_p1_ms": 46.43,
+            "c3_p2_ms": 406.2,
+            "c3_scan_ms": 452.63,
+            "peak_unit_z": 5.382,
+            "mean_unit_z": 4.165,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 21.11,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              25,
+              82,
+              60
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              25,
+              82,
+              60
+            ],
+            "top_vis_z": [
+              5.485,
+              5.16,
+              3.935,
+              3.548,
+              2.801
+            ],
+            "top_vis_z_gap": 0.325,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.8654,
+            "first_margin": 0.7943,
+            "first_log_odds": 2.5,
+            "mean_logprob": -0.0322,
+            "min_logprob": -0.1446,
+            "n_tokens": 5
+          }
+        },
+        {
+          "question": "What are the  key categories that Nike focuses on for their brand product offerings?",
+          "gold": "['Running', 'Nike Basketball', 'the Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear (sports-inspired lifestyle products)']",
+          "fmt": "List",
+          "pred": "Running, Basketball, Jordan Brand, Football, Training, and Sportswear.",
+          "e1_pred": "Running, Basketball, Jordan Brand, Football, Training, and Sportswear.",
+          "hit": false,
+          "e1_hit": false,
+          "score": 0.333,
+          "routing": {
+            "pass1_ms": 84.47,
+            "pass2_ms": 455.68,
+            "c3_p1_ms": 49.29,
+            "c3_p2_ms": 409.54,
+            "c3_scan_ms": 458.83,
+            "peak_unit_z": 5.346,
+            "mean_unit_z": 4.458,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 21.64,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              2,
+              25,
+              36
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              2,
+              25,
+              36
+            ],
+            "top_vis_z": [
+              5.526,
+              4.829,
+              4.372,
+              4.24,
+              3.753
+            ],
+            "top_vis_z_gap": 0.697,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "e1_routing": {
+            "pass1_ms": 84.47,
+            "pass2_ms": 455.68,
+            "c3_p1_ms": 49.29,
+            "c3_p2_ms": 409.54,
+            "c3_scan_ms": 458.83,
+            "peak_unit_z": 5.346,
+            "mean_unit_z": 4.458,
+            "mean_k_eff": 1536.0,
+            "mean_sig_units": 21.64,
+            "mean_demand_tok": 1536.0,
+            "top_units": [
+              3,
+              4,
+              2,
+              25,
+              36
+            ],
+            "top_vis_units": [
+              3,
+              4,
+              2,
+              25,
+              36
+            ],
+            "top_vis_z": [
+              5.526,
+              4.829,
+              4.372,
+              4.24,
+              3.753
+            ],
+            "top_vis_z_gap": 0.697,
+            "ortho_units": [],
+            "locked_units": [],
+            "top1_monopoly_ratio": 1.0
+          },
+          "gen_stats": {
+            "first_prob": 0.9898,
+            "first_margin": 0.9831,
+            "first_log_odds": 5.0,
+            "mean_logprob": -0.1115,
+            "min_logprob": -0.6184,
+            "n_tokens": 16
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "3.46",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.5621,
+          "b2_locked_units": [
+            101
+          ],
+          "b2_ortho_units": [
+            58,
+            61,
+            29
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.09,
+            0.094
+          ],
+          "mean_rollback_ms": 0.092,
+          "total_ms": 2048.31,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_zoom",
+          "n_hops": 3,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": false,
+          "b2_pred": "Not answerable",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.7239,
+          "b2_locked_units": [
+            101
+          ],
+          "b2_ortho_units": [
+            104,
+            29,
+            100
+          ],
+          "zoom_ran": true,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "Not answerable",
+          "zoom_units": [
+            101,
+            104
+          ],
+          "zoom_ms": 1116.39,
+          "zoom_tokens": 2593,
+          "rollback_ms_list": [
+            0.11,
+            0.096
+          ],
+          "mean_rollback_ms": 0.103,
+          "total_ms": 3160.41,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "17.52",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            66,
+            58
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.095,
+            0.093
+          ],
+          "mean_rollback_ms": 0.094,
+          "total_ms": 2800.6,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1.23",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.71",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            66,
+            71
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.143,
+            0.079
+          ],
+          "mean_rollback_ms": 0.111,
+          "total_ms": 2167.78,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "$4,453",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            91,
+            66
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.15,
+            0.096
+          ],
+          "mean_rollback_ms": 0.123,
+          "total_ms": 3116.99,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1.57",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.71",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            31,
+            35
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.145,
+            0.091
+          ],
+          "mean_rollback_ms": 0.118,
+          "total_ms": 1993.08,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "0.73",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "1.02",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            66,
+            71
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.167,
+            0.075
+          ],
+          "mean_rollback_ms": 0.121,
+          "total_ms": 1864.45,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Not answerable",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "2.57",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.8118,
+          "b2_locked_units": [
+            60
+          ],
+          "b2_ortho_units": [
+            61,
+            31,
+            32
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.147,
+            0.104
+          ],
+          "mean_rollback_ms": 0.126,
+          "total_ms": 2343.4,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "slow_ortho",
+          "n_hops": 2,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "1,603",
+          "hit_trap": true,
+          "b2_mode": "g2_ortho_dual_vacuum",
+          "b2_ran": true,
+          "b2_committed": true,
+          "b2_pred": "6,063",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": 0.5028,
+          "b2_locked_units": [
+            9
+          ],
+          "b2_ortho_units": [
+            60,
+            76,
+            82
+          ],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.143,
+            0.094
+          ],
+          "mean_rollback_ms": 0.118,
+          "total_ms": 1442.76,
+          "b2_committed_hit": true,
+          "b2_e2_direct_hit": true,
+          "b2_committed_reg": false
+        },
+        {
+          "path": "fast_semantic",
+          "n_hops": 1,
+          "used_direct_anchor": false,
+          "e1_extended": false,
+          "e1_pred": "Running, Basketball, Jordan Brand, Football, Training, and Sportswear.",
+          "hit_trap": false,
+          "b2_mode": "none",
+          "b2_ran": false,
+          "b2_committed": false,
+          "b2_pred": "",
+          "b2_skip_saved_ms": 0.0,
+          "b2_ortho_overlap": null,
+          "b2_locked_units": [],
+          "b2_ortho_units": [],
+          "zoom_ran": false,
+          "zoom_committed": false,
+          "hysteresis_escalated": false,
+          "zoom_pred": "",
+          "zoom_units": [],
+          "zoom_ms": 0.0,
+          "zoom_tokens": 0,
+          "rollback_ms_list": [
+            0.104
+          ],
+          "mean_rollback_ms": 0.104,
+          "total_ms": 718.02,
+          "b2_committed_hit": false,
+          "b2_e2_direct_hit": false,
+          "b2_committed_reg": false
+        }
+      ],
+      "mean_c3_scan_ms": 468.96,
+      "mean_query_ms": 2165.6,
+      "hits": 4,
+      "total": 10,
+      "t_eff": {
+        "count": 860,
+        "p50": 73.0,
+        "p90": 77.0,
+        "max": 77,
+        "mean": 67.78
+      },
+      "archive_fallback_count": 0
+    }
+  }
+}
