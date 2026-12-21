@@ -1,0 +1,32 @@
+{
+  "Gate 11b-1": {
+    "desc": "KPI Beat W0 (TC>=80%, VG>=81%, VM>=56%)",
+    "pass": false,
+    "observed": "TC=79.20%, VG=81.00%, VM=46.03%"
+  },
+  "Gate 11b-2": {
+    "desc": "Motion Sub-dims Fixed (dir>=60%, spd>=74%)",
+    "pass": false,
+    "observed": "dir=60.0% (W0=60.0%), spd=72.0% (W0=74.0%)"
+  },
+  "Gate 11b-3": {
+    "desc": "Weight<=6.2GB & Mode A VRAM<=7.5GB",
+    "pass": true,
+    "observed": "weight=6.01GB, VRAM=7.38GB (-58.5%)"
+  },
+  "Gate 11b-4": {
+    "desc": "Speed Beat W0 (TTFT<=215ms, Decode>=90 tok/s)",
+    "pass": true,
+    "observed": "TTFT=214.9ms (W0=258.3), Dec=90.4 tok/s (sync=90.3, W0=60.94)"
+  },
+  "Gate 11b-5": {
+    "desc": "C3-KV 16c VRAM<=9.0GB, rb<=0.05ms, H0_diff=0.0",
+    "pass": true,
+    "observed": "16c VRAM=6.80GB, rb=0.0043ms, h0_diff=0.0"
+  },
+  "Gate 11b-6": {
+    "desc": "Mode B VRAM<=4.8GB, 0 flips, Rust heal=True, <=1.0%",
+    "pass": true,
+    "observed": "VRAM=3.74GB, flips=(0,0), heal=True, ovhd=0.71%"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "n_disjoint_calib_clips": 64,
+  "ablation_tc100_vg40": {
+    "static_k64_128": {
+      "weight_info": {
+        "mode": "static",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 160,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 1.6,
+        "converted_gb": 5.933,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.008
+      },
+      "eval": {
+        "tag": "S5-static_k64_128 (6.01G)",
+        "tempcompass": {
+          "hits": 81,
+          "total": 100,
+          "acc_pct": 81.0,
+          "by_dim": {
+            "action": 100.0,
+            "attribute_change": 100.0,
+            "direction": 60.0,
+            "order": 80.0,
+            "speed": 65.0
+          },
+          "mean_margin": 4.072
+        },
+        "vinoground": {
+          "pair_hits": 35,
+          "pairs": 40,
+          "text_pair_acc_pct": 87.5,
+          "single_acc_pct": 93.75,
+          "mean_margin": 3.192
+        },
+        "videomme_long": null,
+        "vjepa_cka": null,
+        "bridge_cka": null,
+        "vjepa_cos": null,
+        "bridge_cos": null,
+        "elapsed_s": 36.1
+      }
+    },
+    "motion_k64_128": {
+      "weight_info": {
+        "mode": "motion",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 160,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 1.6,
+        "converted_gb": 5.933,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.008
+      },
+      "eval": {
+        "tag": "S5-motion_k64_128 (6.01G)",
+        "tempcompass": {
+          "hits": 81,
+          "total": 100,
+          "acc_pct": 81.0,
+          "by_dim": {
+            "action": 100.0,
+            "attribute_change": 100.0,
+            "direction": 60.0,
+            "order": 80.0,
+            "speed": 65.0
+          },
+          "mean_margin": 4.051
+        },
+        "vinoground": {
+          "pair_hits": 34,
+          "pairs": 40,
+          "text_pair_acc_pct": 85.0,
+          "single_acc_pct": 92.5,
+          "mean_margin": 3.18
+        },
+        "videomme_long": null,
+        "vjepa_cka": null,
+        "bridge_cka": null,
+        "vjepa_cos": null,
+        "bridge_cos": null,
+        "elapsed_s": 36.7
+      }
+    },
+    "motion_k96_192": {
+      "weight_info": {
+        "mode": "motion",
+        "k_hot_4096": 96,
+        "k_hot_12288": 192,
+        "n_ve_fp8": 160,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 1.7,
+        "converted_gb": 6.025,
+        "qwen_hot_gb": 0.284,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.1
+      },
+      "eval": {
+        "tag": "S5-motion_k96_192 (6.10G)",
+        "tempcompass": {
+          "hits": 81,
+          "total": 100,
+          "acc_pct": 81.0,
+          "by_dim": {
+            "action": 100.0,
+            "attribute_change": 100.0,
+            "direction": 60.0,
+            "order": 80.0,
+            "speed": 65.0
+          },
+          "mean_margin": 4.077
+        },
+        "vinoground": {
+          "pair_hits": 34,
+          "pairs": 40,
+          "text_pair_acc_pct": 85.0,
+          "single_acc_pct": 92.5,
+          "mean_margin": 3.164
+        },
+        "videomme_long": null,
+        "vjepa_cka": null,
+        "bridge_cka": null,
+        "vjepa_cos": null,
+        "bridge_cos": null,
+        "elapsed_s": 37.2
+      }
+    }
+  },
+  "selected_config": {
+    "tag": "static_k64_128",
+    "mode": "static",
+    "k_hot_4096": 64,
+    "k_hot_12288": 128
+  },
+  "weight_info": {
+    "mode": "static",
+    "k_hot_4096": 64,
+    "k_hot_12288": 128,
+    "n_ve_fp8": 160,
+    "n_lm_ds": 252,
+    "n_head_emb": 2,
+    "n_fused_proj": 72,
+    "build_s": 2.0,
+    "converted_gb": 5.933,
+    "qwen_hot_gb": 0.191,
+    "qwen_cold_gb": 3.639,
+    "other_gb": 0.075,
+    "total_weight_gb": 6.008
+  },
+  "eval_full": {
+    "tag": "S5-FINAL (6.01G)",
+    "tempcompass": {
+      "hits": 198,
+      "total": 250,
+      "acc_pct": 79.2,
+      "by_dim": {
+        "action": 90.0,
+        "attribute_change": 90.0,
+        "direction": 60.0,
+        "order": 84.0,
+        "speed": 72.0
+      },
+      "mean_margin": 3.883
+    },
+    "vinoground": {
+      "pair_hits": 81,
+      "pairs": 100,
+      "text_pair_acc_pct": 81.0,
+      "single_acc_pct": 90.0,
+      "mean_margin": 3.33
+    },
+    "videomme_long": {
+      "hits": 32,
+      "total": 63,
+      "acc_pct": 50.79
+    },
+    "vjepa_cka": 0.99986,
+    "bridge_cka": 0.99695,
+    "vjepa_cos": 0.99973,
+    "bridge_cos": 0.99593,
+    "elapsed_s": 95.4
+  }
+}
