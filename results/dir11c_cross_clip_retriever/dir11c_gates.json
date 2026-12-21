@@ -1,0 +1,32 @@
+{
+  "Gate 11c-1": {
+    "desc": "Video-MME Long (63) Beats W0 & S5 ov (>=55.0%)",
+    "pass": false,
+    "observed": "SigLIP2=46.03% (29/63) vs ov=50.79%, W0=49.21%, B3=46.03%, v1=47.62%"
+  },
+  "Gate 11c-2": {
+    "desc": "Disjoint Medium (60) Beats S5 ov",
+    "pass": true,
+    "observed": "SigLIP2=40.00% (24/60) vs ov=31.67% (19/60, +8.33 pp)"
+  },
+  "Gate 11c-3": {
+    "desc": "Fast Contrastive Retrieval Latency (<=20 ms/QA)",
+    "pass": false,
+    "observed": "ret=193.94ms/QA (total=528ms)"
+  },
+  "Gate 11c-4": {
+    "desc": "Mode A Peak VRAM (offloaded SigLIP2) <= 7.8 GB",
+    "pass": true,
+    "observed": "eval_long=7.60GB, mode_a=7.60GB"
+  },
+  "Gate 11c-5": {
+    "desc": "C3-KV J2 H0 Integrity (rb<=0.05ms, max_diff=0.0)",
+    "pass": true,
+    "observed": "rb=0.0066ms, max_diff=0.0"
+  },
+  "Gate 11c-6": {
+    "desc": "Mode B VRAM<=4.8GB, 0 flips, Rust bit-exact heal",
+    "pass": true,
+    "observed": "VRAM=3.44GB, flips=0/12, heal=True"
+  }
+}

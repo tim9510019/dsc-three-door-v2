@@ -1,0 +1,185 @@
+{
+  "duration": "medium",
+  "n_videos": 20,
+  "n_qas": 60,
+  "s5_weight_gb": 6.008,
+  "grid": {
+    "base_4x8": {
+      "retriever_tag": "base",
+      "model_id": "google/siglip2-base-patch16-384",
+      "retriever_gb": 0.699,
+      "n_windows": 4,
+      "win_len": 8,
+      "hits": {
+        "ov": 19,
+        "ret": 24,
+        "eq": 23,
+        "gate": 21,
+        "full": 21
+      },
+      "acc_pct": {
+        "ov": 31.67,
+        "ret": 40.0,
+        "eq": 38.33,
+        "gate": 35.0,
+        "full": 35.0
+      },
+      "mean_decode_ms": 13000.8,
+      "mean_index_ms": 510.6,
+      "mean_ret_ms": 208.14,
+      "mean_qa_ms": 523.6
+    },
+    "base_2x16": {
+      "retriever_tag": "base",
+      "model_id": "google/siglip2-base-patch16-384",
+      "retriever_gb": 0.699,
+      "n_windows": 2,
+      "win_len": 16,
+      "hits": {
+        "ov": 19,
+        "ret": 22,
+        "eq": 21,
+        "gate": 21,
+        "full": 21
+      },
+      "acc_pct": {
+        "ov": 31.67,
+        "ret": 36.67,
+        "eq": 35.0,
+        "gate": 35.0,
+        "full": 35.0
+      },
+      "mean_decode_ms": 13000.8,
+      "mean_index_ms": 510.6,
+      "mean_ret_ms": 232.21,
+      "mean_qa_ms": 549.4
+    },
+    "base_8x4": {
+      "retriever_tag": "base",
+      "model_id": "google/siglip2-base-patch16-384",
+      "retriever_gb": 0.699,
+      "n_windows": 8,
+      "win_len": 4,
+      "hits": {
+        "ov": 19,
+        "ret": 21,
+        "eq": 21,
+        "gate": 21,
+        "full": 21
+      },
+      "acc_pct": {
+        "ov": 31.67,
+        "ret": 35.0,
+        "eq": 35.0,
+        "gate": 35.0,
+        "full": 35.0
+      },
+      "mean_decode_ms": 13000.8,
+      "mean_index_ms": 510.6,
+      "mean_ret_ms": 235.72,
+      "mean_qa_ms": 554.0
+    },
+    "so400m_4x8": {
+      "retriever_tag": "so400m",
+      "model_id": "google/siglip2-so400m-patch14-384",
+      "retriever_gb": 2.116,
+      "n_windows": 4,
+      "win_len": 8,
+      "hits": {
+        "ov": 19,
+        "ret": 24,
+        "eq": 20,
+        "gate": 21,
+        "full": 21
+      },
+      "acc_pct": {
+        "ov": 31.67,
+        "ret": 40.0,
+        "eq": 33.33,
+        "gate": 35.0,
+        "full": 35.0
+      },
+      "mean_decode_ms": 12886.4,
+      "mean_index_ms": 1209.9,
+      "mean_ret_ms": 227.56,
+      "mean_qa_ms": 544.2
+    },
+    "so400m_2x16": {
+      "retriever_tag": "so400m",
+      "model_id": "google/siglip2-so400m-patch14-384",
+      "retriever_gb": 2.116,
+      "n_windows": 2,
+      "win_len": 16,
+      "hits": {
+        "ov": 19,
+        "ret": 24,
+        "eq": 21,
+        "gate": 21,
+        "full": 21
+      },
+      "acc_pct": {
+        "ov": 31.67,
+        "ret": 40.0,
+        "eq": 35.0,
+        "gate": 35.0,
+        "full": 35.0
+      },
+      "mean_decode_ms": 12886.4,
+      "mean_index_ms": 1209.9,
+      "mean_ret_ms": 216.41,
+      "mean_qa_ms": 532.8
+    },
+    "so400m_8x4": {
+      "retriever_tag": "so400m",
+      "model_id": "google/siglip2-so400m-patch14-384",
+      "retriever_gb": 2.116,
+      "n_windows": 8,
+      "win_len": 4,
+      "hits": {
+        "ov": 19,
+        "ret": 23,
+        "eq": 22,
+        "gate": 20,
+        "full": 20
+      },
+      "acc_pct": {
+        "ov": 31.67,
+        "ret": 38.33,
+        "eq": 36.67,
+        "gate": 33.33,
+        "full": 33.33
+      },
+      "mean_decode_ms": 12886.4,
+      "mean_index_ms": 1209.9,
+      "mean_ret_ms": 216.28,
+      "mean_qa_ms": 535.4
+    }
+  },
+  "selected": {
+    "retriever_tag": "base",
+    "model_id": "google/siglip2-base-patch16-384",
+    "retriever_gb": 0.699,
+    "n_windows": 4,
+    "win_len": 8,
+    "hits": {
+      "ov": 19,
+      "ret": 24,
+      "eq": 23,
+      "gate": 21,
+      "full": 21
+    },
+    "acc_pct": {
+      "ov": 31.67,
+      "ret": 40.0,
+      "eq": 38.33,
+      "gate": 35.0,
+      "full": 35.0
+    },
+    "mean_decode_ms": 13000.8,
+    "mean_index_ms": 510.6,
+    "mean_ret_ms": 208.14,
+    "mean_qa_ms": 523.6,
+    "selected_rule": "ret",
+    "selected_acc_pct": 40.0
+  }
+}

@@ -1,0 +1,1726 @@
+{
+  "duration": "long",
+  "n_videos": 21,
+  "n_qas": 63,
+  "n_clips": 16,
+  "weight_gb": 6.008,
+  "peak_vram_mb": 7106.87,
+  "hits": {
+    "ov": 32,
+    "st4": 32,
+    "ovc": 31,
+    "c1c": 32,
+    "fuse": 30,
+    "oracle_16c": 46
+  },
+  "acc_pct": {
+    "ov": 50.79,
+    "st4": 50.79,
+    "ovc": 49.21,
+    "c1c": 50.79,
+    "fuse": 47.62,
+    "oracle_16c": 73.02
+  },
+  "oracle_capture_pct": 65.22,
+  "retrieval_recall": {
+    "solvable_by_clips": 45,
+    "r_at_1_hits": 31,
+    "r_at_1_pct": 68.89,
+    "r_at_4_hits": 39,
+    "r_at_4_pct": 86.67
+  },
+  "latency_ms": {
+    "mean_encode_per_vid_ms": 10793.6,
+    "mean_stage1_yn_ms": 901.5,
+    "mean_stage2_qg_ms": 1073.3,
+    "mean_stage3_fuse_ms": 185.9,
+    "mean_qa_total_ms": 2160.6
+  },
+  "by_task_type": {
+    "Information Synopsis": {
+      "tot": 9,
+      "ov": 7,
+      "fuse": 8
+    },
+    "Action Reasoning": {
+      "tot": 7,
+      "ov": 4,
+      "fuse": 4
+    },
+    "Attribute Perception": {
+      "tot": 2,
+      "ov": 1,
+      "fuse": 1
+    },
+    "Object Reasoning": {
+      "tot": 19,
+      "ov": 8,
+      "fuse": 8
+    },
+    "Object Recognition": {
+      "tot": 4,
+      "ov": 2,
+      "fuse": 2
+    },
+    "Temporal Reasoning": {
+      "tot": 8,
+      "ov": 3,
+      "fuse": 3
+    },
+    "Counting Problem": {
+      "tot": 8,
+      "ov": 3,
+      "fuse": 2
+    },
+    "Temporal Perception": {
+      "tot": 1,
+      "ov": 1,
+      "fuse": 1
+    },
+    "Action Recognition": {
+      "tot": 5,
+      "ov": 3,
+      "fuse": 1
+    }
+  },
+  "per_qa": [
+    {
+      "video_id": "zxKPjD8urG4",
+      "qid": "607-1",
+      "task_type": "Information Synopsis",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "top4_yn": [
+        -0.375,
+        -0.562,
+        -0.438,
+        -0.406
+      ],
+      "t_total_ms": 1869.3
+    },
+    {
+      "video_id": "zxKPjD8urG4",
+      "qid": "607-2",
+      "task_type": "Action Reasoning",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": "negation",
+      "top4_clips": [
+        7,
+        8,
+        9,
+        11
+      ],
+      "top4_yn": [
+        -0.625,
+        -0.688,
+        -0.688,
+        -0.625
+      ],
+      "t_total_ms": 4998.8
+    },
+    {
+      "video_id": "zxKPjD8urG4",
+      "qid": "607-3",
+      "task_type": "Attribute Perception",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": "negation",
+      "top4_clips": [
+        2,
+        4,
+        9,
+        14
+      ],
+      "top4_yn": [
+        -0.5,
+        -0.562,
+        -0.469,
+        -0.531
+      ],
+      "t_total_ms": 4941.6
+    },
+    {
+      "video_id": "Z4Ug2ONxgYw",
+      "qid": "626-1",
+      "task_type": "Object Reasoning",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        3,
+        4,
+        8,
+        13
+      ],
+      "top4_yn": [
+        -0.625,
+        -0.562,
+        -0.562,
+        -0.531
+      ],
+      "t_total_ms": 1896.3
+    },
+    {
+      "video_id": "Z4Ug2ONxgYw",
+      "qid": "626-2",
+      "task_type": "Object Recognition",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        3,
+        7,
+        13
+      ],
+      "top4_yn": [
+        0.375,
+        0.5,
+        0.312,
+        0.375
+      ],
+      "t_total_ms": 1841.2
+    },
+    {
+      "video_id": "Z4Ug2ONxgYw",
+      "qid": "626-3",
+      "task_type": "Temporal Reasoning",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": "ordering",
+      "top4_clips": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "top4_yn": [
+        -1.188,
+        -1.156,
+        -1.156,
+        -1.125
+      ],
+      "t_total_ms": 5298.0
+    },
+    {
+      "video_id": "yQ6VOOd73MA",
+      "qid": "627-1",
+      "task_type": "Object Reasoning",
+      "gold": 0,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 1,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": "negation",
+      "top4_clips": [
+        7,
+        8,
+        11,
+        14
+      ],
+      "top4_yn": [
+        -0.656,
+        -0.688,
+        -0.562,
+        -0.688
+      ],
+      "t_total_ms": 4948.3
+    },
+    {
+      "video_id": "yQ6VOOd73MA",
+      "qid": "627-2",
+      "task_type": "Temporal Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": "ordering",
+      "top4_clips": [
+        2,
+        4,
+        9,
+        12
+      ],
+      "top4_yn": [
+        -0.656,
+        -0.719,
+        -0.75,
+        -0.719
+      ],
+      "t_total_ms": 6152.8
+    },
+    {
+      "video_id": "yQ6VOOd73MA",
+      "qid": "627-3",
+      "task_type": "Object Reasoning",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        7,
+        11
+      ],
+      "top4_yn": [
+        -0.719,
+        -0.75,
+        -0.875,
+        -0.875
+      ],
+      "t_total_ms": 1934.5
+    },
+    {
+      "video_id": "YdMCL9_UTE4",
+      "qid": "628-1",
+      "task_type": "Object Reasoning",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": "negation",
+      "top4_clips": [
+        0,
+        2,
+        3,
+        12
+      ],
+      "top4_yn": [
+        -0.875,
+        -0.844,
+        -0.875,
+        -0.75
+      ],
+      "t_total_ms": 5236.6
+    },
+    {
+      "video_id": "YdMCL9_UTE4",
+      "qid": "628-2",
+      "task_type": "Temporal Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": "ordering",
+      "top4_clips": [
+        1,
+        2,
+        4,
+        15
+      ],
+      "top4_yn": [
+        -1.031,
+        -1.0,
+        -1.031,
+        -1.031
+      ],
+      "t_total_ms": 6480.4
+    },
+    {
+      "video_id": "YdMCL9_UTE4",
+      "qid": "628-3",
+      "task_type": "Object Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        10,
+        12,
+        15
+      ],
+      "top4_yn": [
+        -0.25,
+        -0.406,
+        -0.375,
+        -0.438
+      ],
+      "t_total_ms": 1773.9
+    },
+    {
+      "video_id": "Z9mOrNcX4j0",
+      "qid": "629-1",
+      "task_type": "Temporal Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 0,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "top4_yn": [
+        -0.531,
+        -0.469,
+        -0.562,
+        -0.5
+      ],
+      "t_total_ms": 1802.7
+    },
+    {
+      "video_id": "Z9mOrNcX4j0",
+      "qid": "629-2",
+      "task_type": "Information Synopsis",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        3,
+        4,
+        10,
+        15
+      ],
+      "top4_yn": [
+        0.5,
+        0.688,
+        0.5,
+        0.625
+      ],
+      "t_total_ms": 2054.6
+    },
+    {
+      "video_id": "Z9mOrNcX4j0",
+      "qid": "629-3",
+      "task_type": "Object Recognition",
+      "gold": 0,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "top4_yn": [
+        -0.906,
+        -0.875,
+        -0.906,
+        -0.875
+      ],
+      "t_total_ms": 2139.0
+    },
+    {
+      "video_id": "YtAL8y2lACs",
+      "qid": "653-1",
+      "task_type": "Counting Problem",
+      "gold": 2,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        3,
+        4,
+        10
+      ],
+      "top4_yn": [
+        -1.0,
+        -1.031,
+        -1.062,
+        -1.062
+      ],
+      "t_total_ms": 1557.4
+    },
+    {
+      "video_id": "YtAL8y2lACs",
+      "qid": "653-2",
+      "task_type": "Action Reasoning",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        3,
+        8,
+        9
+      ],
+      "top4_yn": [
+        -0.562,
+        -0.25,
+        -0.5,
+        -0.438
+      ],
+      "t_total_ms": 1721.6
+    },
+    {
+      "video_id": "YtAL8y2lACs",
+      "qid": "653-3",
+      "task_type": "Object Reasoning",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "top4_yn": [
+        -1.375,
+        -1.438,
+        -1.5,
+        -1.438
+      ],
+      "t_total_ms": 1832.9
+    },
+    {
+      "video_id": "YPzzGPXW8fs",
+      "qid": "676-1",
+      "task_type": "Information Synopsis",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "top4_yn": [
+        -0.625,
+        -0.594,
+        -0.625,
+        -0.562
+      ],
+      "t_total_ms": 1737.1
+    },
+    {
+      "video_id": "YPzzGPXW8fs",
+      "qid": "676-2",
+      "task_type": "Temporal Reasoning",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "top4_yn": [
+        -0.75,
+        -0.75,
+        -0.375,
+        -0.562
+      ],
+      "t_total_ms": 1808.1
+    },
+    {
+      "video_id": "YPzzGPXW8fs",
+      "qid": "676-3",
+      "task_type": "Object Reasoning",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "top4_yn": [
+        -0.781,
+        -0.781,
+        -0.781,
+        -0.719
+      ],
+      "t_total_ms": 2351.5
+    },
+    {
+      "video_id": "z7SoAIq20lA",
+      "qid": "679-1",
+      "task_type": "Information Synopsis",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 0,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        3,
+        8,
+        13,
+        14
+      ],
+      "top4_yn": [
+        -0.531,
+        -0.531,
+        -0.438,
+        -0.406
+      ],
+      "t_total_ms": 1958.9
+    },
+    {
+      "video_id": "z7SoAIq20lA",
+      "qid": "679-2",
+      "task_type": "Temporal Reasoning",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 1,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        3,
+        6,
+        13,
+        14
+      ],
+      "top4_yn": [
+        -1.0,
+        -1.062,
+        -1.031,
+        -1.0
+      ],
+      "t_total_ms": 1699.8
+    },
+    {
+      "video_id": "z7SoAIq20lA",
+      "qid": "679-3",
+      "task_type": "Counting Problem",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        6,
+        9,
+        12,
+        15
+      ],
+      "top4_yn": [
+        -0.25,
+        -0.219,
+        -0.281,
+        -0.219
+      ],
+      "t_total_ms": 1414.2
+    },
+    {
+      "video_id": "yGiM3kD12cU",
+      "qid": "687-1",
+      "task_type": "Attribute Perception",
+      "gold": 0,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        4,
+        5,
+        6,
+        15
+      ],
+      "top4_yn": [
+        -0.875,
+        -0.875,
+        -0.812,
+        -0.844
+      ],
+      "t_total_ms": 2043.7
+    },
+    {
+      "video_id": "yGiM3kD12cU",
+      "qid": "687-2",
+      "task_type": "Temporal Perception",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        9,
+        10,
+        12,
+        15
+      ],
+      "top4_yn": [
+        -0.594,
+        -0.594,
+        -0.531,
+        -0.469
+      ],
+      "t_total_ms": 1849.4
+    },
+    {
+      "video_id": "yGiM3kD12cU",
+      "qid": "687-3",
+      "task_type": "Counting Problem",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "top4_yn": [
+        -0.781,
+        -0.781,
+        -0.812,
+        -0.844
+      ],
+      "t_total_ms": 1506.8
+    },
+    {
+      "video_id": "yk4eWjYVNYg",
+      "qid": "727-1",
+      "task_type": "Object Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        2,
+        10,
+        14
+      ],
+      "top4_yn": [
+        -0.75,
+        -0.781,
+        -0.75,
+        -0.75
+      ],
+      "t_total_ms": 1452.3
+    },
+    {
+      "video_id": "yk4eWjYVNYg",
+      "qid": "727-2",
+      "task_type": "Counting Problem",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        3,
+        5,
+        12
+      ],
+      "top4_yn": [
+        -0.75,
+        -0.812,
+        -0.844,
+        -0.844
+      ],
+      "t_total_ms": 1878.3
+    },
+    {
+      "video_id": "yk4eWjYVNYg",
+      "qid": "727-3",
+      "task_type": "Object Reasoning",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        5,
+        6,
+        11
+      ],
+      "top4_yn": [
+        -0.438,
+        -0.625,
+        -0.625,
+        -0.625
+      ],
+      "t_total_ms": 1630.8
+    },
+    {
+      "video_id": "YcU9d-RPEog",
+      "qid": "740-1",
+      "task_type": "Action Recognition",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        1,
+        5,
+        9
+      ],
+      "top4_yn": [
+        -0.75,
+        -0.781,
+        -0.75,
+        -0.781
+      ],
+      "t_total_ms": 1655.4
+    },
+    {
+      "video_id": "YcU9d-RPEog",
+      "qid": "740-2",
+      "task_type": "Action Recognition",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        6,
+        10,
+        15
+      ],
+      "top4_yn": [
+        -1.375,
+        -1.312,
+        -1.375,
+        -1.375
+      ],
+      "t_total_ms": 1661.2
+    },
+    {
+      "video_id": "YcU9d-RPEog",
+      "qid": "740-3",
+      "task_type": "Action Reasoning",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        3,
+        6,
+        13
+      ],
+      "top4_yn": [
+        -0.625,
+        -0.656,
+        -0.594,
+        -0.562
+      ],
+      "t_total_ms": 1610.2
+    },
+    {
+      "video_id": "-yWE13LbFd4",
+      "qid": "751-1",
+      "task_type": "Counting Problem",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "top4_yn": [
+        -0.688,
+        -0.75,
+        -0.75,
+        -0.812
+      ],
+      "t_total_ms": 1388.0
+    },
+    {
+      "video_id": "-yWE13LbFd4",
+      "qid": "751-2",
+      "task_type": "Counting Problem",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        4,
+        7,
+        9
+      ],
+      "top4_yn": [
+        -1.125,
+        -1.156,
+        -1.156,
+        -1.094
+      ],
+      "t_total_ms": 1836.9
+    },
+    {
+      "video_id": "-yWE13LbFd4",
+      "qid": "751-3",
+      "task_type": "Object Reasoning",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        3,
+        5,
+        11
+      ],
+      "top4_yn": [
+        -0.875,
+        -0.906,
+        -0.875,
+        -0.906
+      ],
+      "t_total_ms": 2343.8
+    },
+    {
+      "video_id": "z9Wfy8rzwQ4",
+      "qid": "777-1",
+      "task_type": "Information Synopsis",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        4,
+        14
+      ],
+      "top4_yn": [
+        -0.5,
+        -0.406,
+        -0.438,
+        -0.438
+      ],
+      "t_total_ms": 1778.9
+    },
+    {
+      "video_id": "z9Wfy8rzwQ4",
+      "qid": "777-2",
+      "task_type": "Object Reasoning",
+      "gold": 2,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        6,
+        8,
+        14
+      ],
+      "top4_yn": [
+        -0.688,
+        -0.656,
+        -0.656,
+        -0.688
+      ],
+      "t_total_ms": 1611.8
+    },
+    {
+      "video_id": "z9Wfy8rzwQ4",
+      "qid": "777-3",
+      "task_type": "Object Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        2,
+        6,
+        10
+      ],
+      "top4_yn": [
+        -1.031,
+        -1.062,
+        -1.031,
+        -1.031
+      ],
+      "t_total_ms": 1715.0
+    },
+    {
+      "video_id": "yh-EHgkFci4",
+      "qid": "812-1",
+      "task_type": "Action Reasoning",
+      "gold": 0,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        4,
+        8,
+        12,
+        13
+      ],
+      "top4_yn": [
+        -0.75,
+        -0.75,
+        -0.781,
+        -0.781
+      ],
+      "t_total_ms": 1804.1
+    },
+    {
+      "video_id": "yh-EHgkFci4",
+      "qid": "812-2",
+      "task_type": "Object Reasoning",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        3,
+        9,
+        10
+      ],
+      "top4_yn": [
+        -1.156,
+        -1.125,
+        -1.062,
+        -1.0
+      ],
+      "t_total_ms": 1930.1
+    },
+    {
+      "video_id": "yh-EHgkFci4",
+      "qid": "812-3",
+      "task_type": "Counting Problem",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 1,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        3,
+        4,
+        9
+      ],
+      "top4_yn": [
+        -0.344,
+        -0.125,
+        -0.438,
+        -0.156
+      ],
+      "t_total_ms": 1392.3
+    },
+    {
+      "video_id": "Z2G9bTvffAw",
+      "qid": "816-1",
+      "task_type": "Object Reasoning",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "top4_yn": [
+        -0.75,
+        -0.75,
+        -0.719,
+        -0.688
+      ],
+      "t_total_ms": 1746.0
+    },
+    {
+      "video_id": "Z2G9bTvffAw",
+      "qid": "816-2",
+      "task_type": "Temporal Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 1,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "top4_yn": [
+        -0.906,
+        -0.812,
+        -0.844,
+        -0.875
+      ],
+      "t_total_ms": 1418.0
+    },
+    {
+      "video_id": "Z2G9bTvffAw",
+      "qid": "816-3",
+      "task_type": "Action Recognition",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        9,
+        10,
+        11,
+        13
+      ],
+      "top4_yn": [
+        -0.312,
+        -0.312,
+        -0.25,
+        -0.312
+      ],
+      "t_total_ms": 1499.9
+    },
+    {
+      "video_id": "yG0W82PGAcQ",
+      "qid": "830-1",
+      "task_type": "Action Reasoning",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        3,
+        8,
+        9,
+        12
+      ],
+      "top4_yn": [
+        -0.094,
+        -0.125,
+        0.0,
+        -0.125
+      ],
+      "t_total_ms": 1639.0
+    },
+    {
+      "video_id": "yG0W82PGAcQ",
+      "qid": "830-2",
+      "task_type": "Object Reasoning",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        3,
+        14
+      ],
+      "top4_yn": [
+        -0.625,
+        -0.562,
+        -0.562,
+        -0.594
+      ],
+      "t_total_ms": 1457.9
+    },
+    {
+      "video_id": "yG0W82PGAcQ",
+      "qid": "830-3",
+      "task_type": "Information Synopsis",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        7,
+        8,
+        12
+      ],
+      "top4_yn": [
+        -0.562,
+        -0.062,
+        -0.375,
+        -0.188
+      ],
+      "t_total_ms": 1583.2
+    },
+    {
+      "video_id": "YEok4Ykw204",
+      "qid": "865-1",
+      "task_type": "Temporal Reasoning",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "top4_yn": [
+        -0.844,
+        -0.75,
+        -0.812,
+        -0.812
+      ],
+      "t_total_ms": 1756.4
+    },
+    {
+      "video_id": "YEok4Ykw204",
+      "qid": "865-2",
+      "task_type": "Object Reasoning",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        3,
+        5,
+        13
+      ],
+      "top4_yn": [
+        -0.969,
+        -0.875,
+        -0.906,
+        -0.938
+      ],
+      "t_total_ms": 1748.2
+    },
+    {
+      "video_id": "YEok4Ykw204",
+      "qid": "865-3",
+      "task_type": "Counting Problem",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        3,
+        13,
+        15
+      ],
+      "top4_yn": [
+        -1.156,
+        -1.219,
+        -1.188,
+        -1.094
+      ],
+      "t_total_ms": 1593.4
+    },
+    {
+      "video_id": "ZLRyTFIZOIs",
+      "qid": "867-1",
+      "task_type": "Object Recognition",
+      "gold": 2,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        3,
+        11,
+        14
+      ],
+      "top4_yn": [
+        -1.0,
+        -0.719,
+        -0.906,
+        -0.938
+      ],
+      "t_total_ms": 1569.1
+    },
+    {
+      "video_id": "ZLRyTFIZOIs",
+      "qid": "867-2",
+      "task_type": "Object Reasoning",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "top4_yn": [
+        -0.812,
+        -0.75,
+        -0.812,
+        -0.812
+      ],
+      "t_total_ms": 1832.3
+    },
+    {
+      "video_id": "ZLRyTFIZOIs",
+      "qid": "867-3",
+      "task_type": "Object Reasoning",
+      "gold": 1,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "top4_yn": [
+        -0.719,
+        -0.719,
+        -0.781,
+        -0.781
+      ],
+      "t_total_ms": 1801.6
+    },
+    {
+      "video_id": "ZkhAbUGoD18",
+      "qid": "871-1",
+      "task_type": "Action Reasoning",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        5,
+        11,
+        12,
+        13
+      ],
+      "top4_yn": [
+        0.375,
+        0.312,
+        0.625,
+        0.5
+      ],
+      "t_total_ms": 1806.3
+    },
+    {
+      "video_id": "ZkhAbUGoD18",
+      "qid": "871-2",
+      "task_type": "Object Reasoning",
+      "gold": 2,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 0,
+      "ok_c1c": 1,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        8,
+        9,
+        11,
+        12
+      ],
+      "top4_yn": [
+        0.062,
+        -0.188,
+        -0.062,
+        -0.438
+      ],
+      "t_total_ms": 2027.5
+    },
+    {
+      "video_id": "ZkhAbUGoD18",
+      "qid": "871-3",
+      "task_type": "Information Synopsis",
+      "gold": 1,
+      "ok_ov": 0,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 0,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        11,
+        15
+      ],
+      "top4_yn": [
+        -0.25,
+        -0.312,
+        -0.312,
+        0.188
+      ],
+      "t_total_ms": 2085.4
+    },
+    {
+      "video_id": "ZP-Y2S750KY",
+      "qid": "872-1",
+      "task_type": "Information Synopsis",
+      "gold": 3,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        3,
+        6,
+        7,
+        12
+      ],
+      "top4_yn": [
+        -0.281,
+        -0.219,
+        -0.25,
+        -0.094
+      ],
+      "t_total_ms": 1599.7
+    },
+    {
+      "video_id": "ZP-Y2S750KY",
+      "qid": "872-2",
+      "task_type": "Object Recognition",
+      "gold": 0,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        5,
+        10,
+        12,
+        14
+      ],
+      "top4_yn": [
+        -0.25,
+        -0.062,
+        0.188,
+        0.125
+      ],
+      "t_total_ms": 1645.2
+    },
+    {
+      "video_id": "ZP-Y2S750KY",
+      "qid": "872-3",
+      "task_type": "Action Recognition",
+      "gold": 2,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        0,
+        2,
+        3,
+        12
+      ],
+      "top4_yn": [
+        -0.812,
+        -0.844,
+        -0.844,
+        -0.688
+      ],
+      "t_total_ms": 1690.1
+    },
+    {
+      "video_id": "zAXbdzvCeV8",
+      "qid": "879-1",
+      "task_type": "Action Reasoning",
+      "gold": 0,
+      "ok_ov": 0,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 0,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "top4_yn": [
+        -1.375,
+        -1.188,
+        -1.375,
+        -1.125
+      ],
+      "t_total_ms": 1731.3
+    },
+    {
+      "video_id": "zAXbdzvCeV8",
+      "qid": "879-2",
+      "task_type": "Action Recognition",
+      "gold": 2,
+      "ok_ov": 1,
+      "ok_st4": 0,
+      "ok_ovc": 0,
+      "ok_c1c": 0,
+      "ok_fuse": 0,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        2,
+        7,
+        8,
+        9
+      ],
+      "top4_yn": [
+        -0.844,
+        -0.719,
+        -0.844,
+        -0.875
+      ],
+      "t_total_ms": 1571.1
+    },
+    {
+      "video_id": "zAXbdzvCeV8",
+      "qid": "879-3",
+      "task_type": "Information Synopsis",
+      "gold": 3,
+      "ok_ov": 1,
+      "ok_st4": 1,
+      "ok_ovc": 1,
+      "ok_c1c": 1,
+      "ok_fuse": 1,
+      "oracle_16c": 1,
+      "struct_kind": null,
+      "top4_clips": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "top4_yn": [
+        0.562,
+        0.625,
+        0.688,
+        0.688
+      ],
+      "t_total_ms": 1777.1
+    }
+  ]
+}
