@@ -1,0 +1,235 @@
+{
+  "flips_j1_vs_h1": 0,
+  "flips_j2_vs_h1": 0,
+  "warmed_rb_mean_ms": 0.021,
+  "warmed_rb_p99_ms": 0.0288,
+  "all_zero_flips": true,
+  "rb_pass": true,
+  "cases": [
+    {
+      "kind": "doc",
+      "id": "2309.17421v2.pdf:Q[5]",
+      "gold": "JoooDeee",
+      "question": "In Figure 89, what is the brand name of the coffee machine in the picture?",
+      "warmed_rb_mean_ms": 0.0209,
+      "arms": {
+        "h1": {
+          "hit": true,
+          "pred": "JoooDeee",
+          "e1_pred": "Jooobee",
+          "path": "slow_zoom",
+          "zoom_units": [
+            116,
+            117
+          ],
+          "pz1": 3.979,
+          "c3_scan_ms": 1096.83,
+          "total_ms": 2424.54,
+          "h0_max_diff": 0.0
+        },
+        "j1": {
+          "hit": true,
+          "pred": "JoooDeee",
+          "e1_pred": "Jooobee",
+          "path": "slow_zoom",
+          "zoom_units": [
+            116,
+            117
+          ],
+          "pz1": 4.013,
+          "c3_scan_ms": 738.73,
+          "total_ms": 2006.74,
+          "h0_max_diff": 0.0
+        },
+        "j2": {
+          "hit": true,
+          "pred": "JoooDeee",
+          "e1_pred": "Jooobee",
+          "path": "slow_zoom",
+          "zoom_units": [
+            116,
+            117
+          ],
+          "pz1": 4.013,
+          "c3_scan_ms": 455.67,
+          "total_ms": 1747.86,
+          "h0_max_diff": 0.0
+        }
+      }
+    },
+    {
+      "kind": "doc",
+      "id": "3M_2018_10K.pdf:Q[0]",
+      "gold": "$1577.00",
+      "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+      "warmed_rb_mean_ms": 0.0211,
+      "arms": {
+        "h1": {
+          "hit": true,
+          "pred": "1,577",
+          "e1_pred": "1,577",
+          "path": "slow_zoom",
+          "zoom_units": [
+            124,
+            125
+          ],
+          "pz1": 2.198,
+          "c3_scan_ms": 1203.53,
+          "total_ms": 2496.78,
+          "h0_max_diff": 0.0
+        },
+        "j1": {
+          "hit": true,
+          "pred": "1,577",
+          "e1_pred": "1,577",
+          "path": "slow_zoom",
+          "zoom_units": [
+            124,
+            125
+          ],
+          "pz1": 2.198,
+          "c3_scan_ms": 802.76,
+          "total_ms": 2088.84,
+          "h0_max_diff": 0.0
+        },
+        "j2": {
+          "hit": true,
+          "pred": "1,577",
+          "e1_pred": "1,577",
+          "path": "slow_zoom",
+          "zoom_units": [
+            124,
+            125
+          ],
+          "pz1": 2.198,
+          "c3_scan_ms": 473.18,
+          "total_ms": 1747.74,
+          "h0_max_diff": 0.0
+        }
+      }
+    },
+    {
+      "kind": "doc",
+      "id": "PS_2018.01.09_STEM_FINAL.pdf:Q[2]",
+      "gold": "14%",
+      "question": "A particular racial group was treated least fairly in opportunities for promotion and advancement, as well as in recruitment and hiring processes in the survey of Pew Research Center, January 2018. What is the percentage of this group been denied a promotion in STEM jobs?",
+      "warmed_rb_mean_ms": 0.0217,
+      "arms": {
+        "h1": {
+          "hit": true,
+          "pred": "14",
+          "e1_pred": "14",
+          "path": "slow_zoom",
+          "zoom_units": [
+            104,
+            81
+          ],
+          "pz1": 7.042,
+          "c3_scan_ms": 899.45,
+          "total_ms": 3816.56,
+          "h0_max_diff": 0.0
+        },
+        "j1": {
+          "hit": true,
+          "pred": "14",
+          "e1_pred": "14",
+          "path": "slow_zoom",
+          "zoom_units": [
+            104,
+            81
+          ],
+          "pz1": 7.042,
+          "c3_scan_ms": 695.26,
+          "total_ms": 2930.81,
+          "h0_max_diff": 0.0
+        },
+        "j2": {
+          "hit": true,
+          "pred": "14",
+          "e1_pred": "14",
+          "path": "slow_zoom",
+          "zoom_units": [
+            104,
+            81
+          ],
+          "pz1": 7.042,
+          "c3_scan_ms": 423.05,
+          "total_ms": 2453.67,
+          "h0_max_diff": 0.0
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "id": "Z9mOrNcX4j0:384f:629-3",
+      "gold": "A",
+      "question": "Which small animal appears most frequently in the video?",
+      "warmed_rb_mean_ms": 0.0208,
+      "arms": {
+        "h1": {
+          "hit": true,
+          "pred": "A",
+          "path": "slow_temporal_expand",
+          "fp": 0.7768,
+          "c3_scan_ms": 765.17,
+          "total_ms": 1764.85,
+          "h0_max_diff": 0.0
+        },
+        "j1": {
+          "hit": true,
+          "pred": "A",
+          "path": "slow_temporal_expand",
+          "fp": 0.7769,
+          "c3_scan_ms": 490.42,
+          "total_ms": 1222.78,
+          "h0_max_diff": 0.0
+        },
+        "j2": {
+          "hit": true,
+          "pred": "A",
+          "path": "slow_temporal_expand",
+          "fp": 0.7769,
+          "c3_scan_ms": 278.42,
+          "total_ms": 768.41,
+          "h0_max_diff": 0.0
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "id": "-yWE13LbFd4:1900f:751-1",
+      "gold": "B",
+      "question": "How many goals did the number 9 of the blue team score in the match?",
+      "warmed_rb_mean_ms": 0.0206,
+      "arms": {
+        "h1": {
+          "hit": true,
+          "pred": "B",
+          "path": "slow_temporal_expand",
+          "fp": 0.4773,
+          "c3_scan_ms": 2377.46,
+          "total_ms": 4962.97,
+          "h0_max_diff": 0.0
+        },
+        "j1": {
+          "hit": true,
+          "pred": "B",
+          "path": "slow_temporal_expand",
+          "fp": 0.4773,
+          "c3_scan_ms": 1734.88,
+          "total_ms": 3719.17,
+          "h0_max_diff": 0.0
+        },
+        "j2": {
+          "hit": true,
+          "pred": "B",
+          "path": "slow_temporal_expand",
+          "fp": 0.4773,
+          "c3_scan_ms": 1247.83,
+          "total_ms": 2722.51,
+          "h0_max_diff": 0.0
+        }
+      }
+    }
+  ]
+}

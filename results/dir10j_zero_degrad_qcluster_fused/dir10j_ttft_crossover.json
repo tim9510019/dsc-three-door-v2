@@ -1,0 +1,135 @@
+{
+  "seq_len": 251633,
+  "out_lens": [
+    8,
+    16,
+    64,
+    128
+  ],
+  "j3_cfg": {
+    "r_thresh": 256,
+    "video_only": true,
+    "min_tokens": 65536,
+    "k_q": 32,
+    "top_m": 8192,
+    "alpha": 1.0,
+    "bg_sample": 1024,
+    "n_outliers": 4
+  },
+  "native": {
+    "8": {
+      "ttft_ms": 713.99,
+      "decode_ms": 701.5,
+      "total_ms": 1415.49
+    },
+    "16": {
+      "ttft_ms": 713.97,
+      "decode_ms": 1405.27,
+      "total_ms": 2119.24
+    },
+    "64": {
+      "ttft_ms": 714.21,
+      "decode_ms": 5626.66,
+      "total_ms": 6340.86
+    },
+    "128": {
+      "ttft_ms": 714.33,
+      "decode_ms": 11239.44,
+      "total_ms": 11953.77
+    }
+  },
+  "native_vram_mb": 66520.87,
+  "h1": {
+    "8": {
+      "ttft_ms": 1958.67,
+      "decode_ms": 85.93,
+      "total_ms": 2044.6
+    },
+    "16": {
+      "ttft_ms": 1939.26,
+      "decode_ms": 171.83,
+      "total_ms": 2111.08
+    },
+    "64": {
+      "ttft_ms": 1932.47,
+      "decode_ms": 687.25,
+      "total_ms": 2619.72
+    },
+    "128": {
+      "ttft_ms": 1895.6,
+      "decode_ms": 1374.85,
+      "total_ms": 3270.46
+    },
+    "t_eff": {
+      "count": 516,
+      "p50": 16.0,
+      "p90": 16.0,
+      "max": 16,
+      "mean": 16.0
+    },
+    "j2_dispatch_count": 0,
+    "j3_dispatch_count": 0
+  },
+  "j2": {
+    "8": {
+      "ttft_ms": 466.51,
+      "decode_ms": 85.94,
+      "total_ms": 552.44
+    },
+    "16": {
+      "ttft_ms": 446.81,
+      "decode_ms": 171.81,
+      "total_ms": 618.62
+    },
+    "64": {
+      "ttft_ms": 436.46,
+      "decode_ms": 687.33,
+      "total_ms": 1123.79
+    },
+    "128": {
+      "ttft_ms": 408.99,
+      "decode_ms": 1374.8,
+      "total_ms": 1783.79
+    },
+    "t_eff": {
+      "count": 516,
+      "p50": 16.0,
+      "p90": 16.0,
+      "max": 16,
+      "mean": 16.0
+    },
+    "j2_dispatch_count": 516,
+    "j3_dispatch_count": 0
+  },
+  "j3": {
+    "8": {
+      "ttft_ms": 411.72,
+      "decode_ms": 85.93,
+      "total_ms": 497.65
+    },
+    "16": {
+      "ttft_ms": 440.02,
+      "decode_ms": 171.84,
+      "total_ms": 611.85
+    },
+    "64": {
+      "ttft_ms": 446.53,
+      "decode_ms": 687.31,
+      "total_ms": 1133.84
+    },
+    "128": {
+      "ttft_ms": 459.7,
+      "decode_ms": 1374.91,
+      "total_ms": 1834.61
+    },
+    "t_eff": {
+      "count": 516,
+      "p50": 16.0,
+      "p90": 16.0,
+      "max": 16,
+      "mean": 16.0
+    },
+    "j2_dispatch_count": 516,
+    "j3_dispatch_count": 0
+  }
+}
