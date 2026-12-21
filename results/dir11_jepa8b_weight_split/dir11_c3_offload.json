@@ -1,0 +1,188 @@
+{
+  "W0_GPU": {
+    "speed": {
+      "ttft_ms": 254.22,
+      "decode_ms": 546.75,
+      "decode_tps": 58.53,
+      "peak_vram_mb": 18234.33
+    }
+  },
+  "Naive_BF16_Offload": {
+    "speed": {
+      "ttft_ms": 3939.36,
+      "decode_ms": 113674.14,
+      "decode_tps": 0.28,
+      "peak_vram_mb": 3300.81
+    }
+  },
+  "S3_GPU": {
+    "weight_info": {
+      "n_converted": 412,
+      "build_s": 6.9,
+      "converted_gb": 5.15,
+      "other_gb": 2.393,
+      "total_weight_gb": 7.543
+    },
+    "speed": {
+      "ttft_ms": 457.14,
+      "decode_ms": 678.19,
+      "decode_tps": 47.18,
+      "peak_vram_mb": 8445.77
+    },
+    "eval": {
+      "tag": "S3-GPU (All-VRAM)",
+      "tempcompass": {
+        "hits": 78,
+        "total": 100,
+        "acc_pct": 78.0,
+        "by_dim": {
+          "action": 100.0,
+          "attribute_change": 100.0,
+          "direction": 45.0,
+          "order": 80.0,
+          "speed": 65.0
+        },
+        "mean_margin": 3.792
+      },
+      "vinoground": {
+        "pair_hits": 35,
+        "pairs": 40,
+        "text_pair_acc_pct": 87.5,
+        "single_acc_pct": 93.75,
+        "mean_margin": 3.255
+      },
+      "videomme_long": null,
+      "vjepa_cka": null,
+      "bridge_cka": null,
+      "vjepa_cos": null,
+      "bridge_cos": null,
+      "elapsed_s": 77.6
+    }
+  },
+  "multiclip_S3_GPU": {
+    "1": {
+      "n_vis_tok": 1024,
+      "ttft_ms": 437.7,
+      "peak_vram_mb": 8437.8
+    },
+    "4": {
+      "n_vis_tok": 4096,
+      "ttft_ms": 1733.5,
+      "peak_vram_mb": 8461.8
+    },
+    "8": {
+      "n_vis_tok": 8192,
+      "ttft_ms": 3520.6,
+      "peak_vram_mb": 8831.4
+    },
+    "16": {
+      "n_vis_tok": 16384,
+      "ttft_ms": 7335.9,
+      "peak_vram_mb": 9797.7
+    }
+  },
+  "S3_C3Weight_Async": {
+    "offload_info": {
+      "n_blocks": 76,
+      "n_cold_blocks": 76,
+      "n_hot_blocks": 0,
+      "max_slab_mb": 97.75,
+      "pingpong_vram_mb": 195.5,
+      "total_cold_ram_mb": 4030.33,
+      "total_hot_vram_mb": 1242.94
+    },
+    "speed": {
+      "ttft_ms": 457.08,
+      "decode_ms": 2105.2,
+      "decode_tps": 15.2,
+      "peak_vram_mb": 4554.77
+    },
+    "eval": {
+      "tag": "S3-C3Weight-Async",
+      "tempcompass": {
+        "hits": 78,
+        "total": 100,
+        "acc_pct": 78.0,
+        "by_dim": {
+          "action": 100.0,
+          "attribute_change": 100.0,
+          "direction": 45.0,
+          "order": 80.0,
+          "speed": 65.0
+        },
+        "mean_margin": 3.792
+      },
+      "vinoground": {
+        "pair_hits": 35,
+        "pairs": 40,
+        "text_pair_acc_pct": 87.5,
+        "single_acc_pct": 93.75,
+        "mean_margin": 3.255
+      },
+      "videomme_long": null,
+      "vjepa_cka": null,
+      "bridge_cka": null,
+      "vjepa_cos": null,
+      "bridge_cos": null,
+      "elapsed_s": 78.2
+    }
+  },
+  "parity_async_vs_gpu": {
+    "tc_hit_diff": 0,
+    "vg_pair_diff": 0
+  },
+  "multiclip_S3_C3Weight_Async": {
+    "1": {
+      "n_vis_tok": 1024,
+      "ttft_ms": 435.8,
+      "peak_vram_mb": 4546.8
+    },
+    "4": {
+      "n_vis_tok": 4096,
+      "ttft_ms": 1720.3,
+      "peak_vram_mb": 4570.8
+    },
+    "8": {
+      "n_vis_tok": 8192,
+      "ttft_ms": 3515.7,
+      "peak_vram_mb": 4939.9
+    },
+    "16": {
+      "n_vis_tok": 16384,
+      "ttft_ms": 7312.9,
+      "peak_vram_mb": 5906.6
+    }
+  },
+  "rust_guard": {
+    "seal": {
+      "sealed_blocks": 76,
+      "stripes_per_block": 8,
+      "total_guarded_u64_words": 38912,
+      "seal_ms": 3.66
+    },
+    "tamper_heal": {
+      "block_id": 0,
+      "tampered_u16_positions": 16,
+      "corrupted_bytes_before": 16,
+      "healed_words": 16,
+      "corrupted_bytes_after": 0,
+      "bit_exact_healed": true,
+      "verify_ms": 3.29
+    },
+    "full_verify": {
+      "checked_stripes": 608,
+      "healed_words": 0,
+      "verify_ms": 3.207
+    },
+    "overhead_pct_of_ttft": 0.7
+  },
+  "S3_C3Weight_Arbiter": {
+    "mode": "vision_selective_cold_bypass",
+    "tau_margin": 3.5,
+    "fast_path_pct": 15.0,
+    "tc_hits": 76,
+    "tc_total": 100,
+    "tc_acc_pct": 76.0,
+    "mean_query_ms": 690.1
+  }
+}

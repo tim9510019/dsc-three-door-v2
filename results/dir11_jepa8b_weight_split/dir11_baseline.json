@@ -1,0 +1,74 @@
+{
+  "weight_gb": 17.168,
+  "speed": {
+    "ttft_ms": 258.34,
+    "decode_ms": 1050.19,
+    "decode_tps": 60.94,
+    "peak_vram_mb": 18234.33
+  },
+  "spikes": {
+    "200x": {
+      "vjepa_cka": 0.9995,
+      "bridge_cka": 0.9866
+    },
+    "10000x": {
+      "vjepa_cka": 0.9994,
+      "bridge_cka": 0.9845
+    }
+  },
+  "cka_keys": [
+    "tc::1040541401",
+    "tc::1089201973",
+    "tc::1037628617",
+    "tc::1069338034",
+    "tc::1106899445",
+    "tc::1093139559",
+    "tc::1099738787_reverse",
+    "tc::1111601171_reverse",
+    "tc::1086105089_reverse",
+    "tc::1080591311",
+    "tc::1099984801_reverse",
+    "tc::1034419625",
+    "tc::1073914229_reverse",
+    "tc::1067268403_1064645467_0",
+    "tc::1091090295",
+    "tc::1061351290",
+    "tc::27537016",
+    "tc::1084518106_concat_2",
+    "tc::1098153561_concat_1",
+    "tc::1100058499_concat_0"
+  ],
+  "eval": {
+    "tag": "W0 (Native BF16)",
+    "tempcompass": {
+      "hits": 198,
+      "total": 250,
+      "acc_pct": 79.2,
+      "by_dim": {
+        "action": 90.0,
+        "attribute_change": 88.0,
+        "direction": 60.0,
+        "order": 84.0,
+        "speed": 74.0
+      },
+      "mean_margin": 3.826
+    },
+    "vinoground": {
+      "pair_hits": 79,
+      "pairs": 100,
+      "text_pair_acc_pct": 79.0,
+      "single_acc_pct": 88.5,
+      "mean_margin": 3.379
+    },
+    "videomme_long": {
+      "hits": 31,
+      "total": 63,
+      "acc_pct": 49.21
+    },
+    "vjepa_cka": null,
+    "bridge_cka": null,
+    "vjepa_cos": null,
+    "bridge_cos": null,
+    "elapsed_s": 110.7
+  }
+}

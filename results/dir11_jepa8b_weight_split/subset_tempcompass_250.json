@@ -1,0 +1,3355 @@
+[
+  {
+    "video_id": "1040541401",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1040541401.mp4",
+    "dim": "action",
+    "question": "What is the main action performed by the children?",
+    "options": [
+      "doing chemical experiments",
+      "flying kites",
+      "jumping on the trampoline",
+      "riding bicycles"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1107947873",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1107947873.mp4",
+    "dim": "action",
+    "question": "What is the doctor doing in the scenario?",
+    "options": [
+      "writing a prescription",
+      "giving medicine to a patient",
+      "performing a surgery"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1073831006",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1073831006.mp4",
+    "dim": "action",
+    "question": "Which of the following actions are the zebras performing?",
+    "options": [
+      "running",
+      "jumping",
+      "eating"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1090578917",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1090578917.mp4",
+    "dim": "action",
+    "question": "What sport is the man participating in?",
+    "options": [
+      "volleyball",
+      "basketball",
+      "soccer",
+      "tennis"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1064645467",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1064645467.mp4",
+    "dim": "action",
+    "question": "What is the man doing?",
+    "options": [
+      "cooking",
+      "reading a book",
+      "exercising",
+      "watching TV"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1107180099",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1107180099.mp4",
+    "dim": "action",
+    "question": "What is the primary action of the group of women?",
+    "options": [
+      "playing football",
+      "dancing",
+      "reading",
+      "skiing"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1062736174",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1062736174.mp4",
+    "dim": "action",
+    "question": "What is the chef's activity related to the steak?",
+    "options": [
+      "marinating with spices",
+      "sprinkling salt on it",
+      "cutting into slices",
+      "serving with salad"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1098710341",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098710341.mp4",
+    "dim": "action",
+    "question": "What action is being performed by the person?",
+    "options": [
+      "washing hands with water",
+      "spilling water on the floor",
+      "drinking water from a glass",
+      "pouring water into a glass"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1108398787",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1108398787.mp4",
+    "dim": "action",
+    "question": "What is the person doing with the smartphone?",
+    "options": [
+      "Listening to music",
+      "Watching a movie",
+      "Texting a friend",
+      "Operating system settings"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "3402234027",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3402234027.mp4",
+    "dim": "action",
+    "question": "What action is the cat performing?",
+    "options": [
+      "running on the ground",
+      "sitting on a chair",
+      "eating food on the ground"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1103088481",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1103088481.mp4",
+    "dim": "action",
+    "question": "What activity is the person engaged in at the grocery store?",
+    "options": [
+      "packaging vegetables",
+      "cooking vegetables",
+      "selling vegetables",
+      "buying vegetables"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1100329207",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100329207.mp4",
+    "dim": "action",
+    "question": "What is the sheep doing?",
+    "options": [
+      "running",
+      "sleeping",
+      "eating grass"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1089201973",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1089201973.mp4",
+    "dim": "action",
+    "question": "Which sport are the people participating in?",
+    "options": [
+      "kicking football",
+      "stopping football",
+      "throwing football",
+      "spinning football"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1093041749",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1093041749.mp4",
+    "dim": "action",
+    "question": "What activity does the dragon engage in?",
+    "options": [
+      "eating food",
+      "breathing fire",
+      "laying eggs"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1107034223",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1107034223.mp4",
+    "dim": "action",
+    "question": "What is the bear doing in the river?",
+    "options": [
+      "swimming",
+      "climbing trees",
+      "sleeping",
+      "catching fishes"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "15695290",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/15695290.mp4",
+    "dim": "action",
+    "question": "What is the person doing?",
+    "options": [
+      "playing soccer",
+      "reading a book",
+      "drawing a picture"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1050000214",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1050000214.mp4",
+    "dim": "action",
+    "question": "Which action is the little child engaged in?",
+    "options": [
+      "Reading",
+      "Writing",
+      "Singing",
+      "Water jumping"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1092065543",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1092065543.mp4",
+    "dim": "action",
+    "question": "Which activity is the man engaged in?",
+    "options": [
+      "cooking",
+      "gardening",
+      "shopping",
+      "painting"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1107116885",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1107116885.mp4",
+    "dim": "action",
+    "question": "Which sport is the man participating in?",
+    "options": [
+      "soccer",
+      "archery",
+      "basketball"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1073873933",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1073873933.mp4",
+    "dim": "action",
+    "question": "What is the main action of the monkey?",
+    "options": [
+      "reading",
+      "hiding",
+      "painting",
+      "fighting"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1049434159",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1049434159.mp4",
+    "dim": "action",
+    "question": "What activity are the parents and daughter engaged in?",
+    "options": [
+      "hiking",
+      "playing video games",
+      "dancing"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1084153195",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1084153195.mp4",
+    "dim": "action",
+    "question": "Which activity can be observed in the dolphins?",
+    "options": [
+      "Dancing",
+      "Swimming",
+      "Climbing",
+      "Diving"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "3405088753",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3405088753.mp4",
+    "dim": "action",
+    "question": "What is the woman doing in the video?",
+    "options": [
+      "cooking soup",
+      "eating apple",
+      "buying bread",
+      "sleeping"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1088428381",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1088428381.mp4",
+    "dim": "action",
+    "question": "In the video, what action can be observed from the woman?",
+    "options": [
+      "storing items in a gift box",
+      "delivering a gift box",
+      "wrapping a gift box",
+      "opening a gift box"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1037628617",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1037628617.mp4",
+    "dim": "action",
+    "question": "What is the person doing?",
+    "options": [
+      "Pressing a keyboard key and rotating a jog dial",
+      "clicking button and rolling wheel on a mouse",
+      "Tapping a touchpad and scrolling with two fingers"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1086286649",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086286649.mp4",
+    "dim": "action",
+    "question": "What are the armored vehicles doing in the video?",
+    "options": [
+      "Loading People",
+      "Parked",
+      "Driving",
+      "Firing"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1065272113",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1065272113.mp4",
+    "dim": "action",
+    "question": "What is the doctor doing to the woman?",
+    "options": [
+      "taking her blood pressure",
+      "checking her temperature",
+      "giving her an injection"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1089810969",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1089810969.mp4",
+    "dim": "action",
+    "question": "Which of the following actions is the little girl performing?",
+    "options": [
+      "she runs towards a woman and hugs her",
+      "she walks towards a woman and hugs her",
+      "she runs towards a woman and jumps on her back",
+      "she runs towards a woman and talks to her"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1056491306",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1056491306.mp4",
+    "dim": "action",
+    "question": "What activity are the passengers engaged in while on the subway train?",
+    "options": [
+      "talking",
+      "reading",
+      "taking a seat",
+      "eating"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1033101626",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1033101626.mp4",
+    "dim": "action",
+    "question": "What is the man doing?",
+    "options": [
+      "cooking",
+      "singing",
+      "playing instrument"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1100329207",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100329207.mp4",
+    "dim": "action",
+    "question": "Which of the following actions is the sheep engaged in?",
+    "options": [
+      "swimming",
+      "flying",
+      "running"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1064310466",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1064310466.mp4",
+    "dim": "action",
+    "question": "What action is the man performing?",
+    "options": [
+      "planting cocoa seeds",
+      "watering cocoa seeds",
+      "baking cocoa seeds",
+      "peeling cocoa seeds"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1055022287",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055022287.mp4",
+    "dim": "action",
+    "question": "What action is the man undertaking?",
+    "options": [
+      "reading",
+      "sleeping",
+      "cleaning a swimming pool"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "3406618583",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3406618583.mp4",
+    "dim": "action",
+    "question": "What is the woman demonstrating?",
+    "options": [
+      "freestyle dance",
+      "hip-hop",
+      "jazz dance",
+      "ballet"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1104663381",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1104663381.mp4",
+    "dim": "action",
+    "question": "What activity is the man engaged in while being filmed?",
+    "options": [
+      "cutting a pizza dough",
+      "stretching a pizza dough",
+      "folding a pizza dough"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1107116885",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1107116885.mp4",
+    "dim": "action",
+    "question": "What action is being performed by the man?",
+    "options": [
+      "dancing",
+      "shooting an arrow",
+      "singing"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1069338034",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1069338034.mp4",
+    "dim": "action",
+    "question": "What activity are the elephants engaged in?",
+    "options": [
+      "swimming and cleaning themselves",
+      "eating and drinking",
+      "swimming and resting"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "23391142",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/23391142.mp4",
+    "dim": "action",
+    "question": "What action can be seen in the video?",
+    "options": [
+      "knitting",
+      "playing badminton",
+      "painting"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1085910917",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1085910917.mp4",
+    "dim": "action",
+    "question": "What is the woman doing in the video?",
+    "options": [
+      "drinking",
+      "sleeping",
+      "dancing"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1077590324",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1077590324.mp4",
+    "dim": "action",
+    "question": "Which action is the woman performing?",
+    "options": [
+      "swimming",
+      "doing laundry",
+      "hiking"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1100397435",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100397435.mp4",
+    "dim": "action",
+    "question": "What action does the person perform?",
+    "options": [
+      "sweeping the floor",
+      "starts the robot vacuum cleaner",
+      "turning off the robot vacuum cleaner"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1108398787",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1108398787.mp4",
+    "dim": "action",
+    "question": "What activity is the person engaged in?",
+    "options": [
+      "Watching videos on a smartphone device",
+      "Making a phone call using a smartphone device",
+      "Operating system settings on a smartphone device",
+      "Chatting on a smartphone device"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1111469465",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1111469465.mp4",
+    "dim": "action",
+    "question": "What is the man doing in the video?",
+    "options": [
+      "raising his arm to look at the watch looking happy",
+      "raising his arm to look at the watch looking calm",
+      "raising his arm to look at the watch looking anxious",
+      "putting his hands in his pockets looking anxious"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "6165731",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/6165731.mp4",
+    "dim": "action",
+    "question": "What is the emotional state of the scientist during the experiment?",
+    "options": [
+      "calm and content",
+      "happy and satisfied",
+      "confused and frustrated"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "3399348431",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3399348431.mp4",
+    "dim": "action",
+    "question": "What is the video showing?",
+    "options": [
+      "dipping vegetables on the sauce",
+      "squeezing the sauce into a bowl of vegetables",
+      "mixing sauce with the vegetables"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1073873933",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1073873933.mp4",
+    "dim": "action",
+    "question": "What activity is the monkey engaged in?",
+    "options": [
+      "swimming",
+      "running",
+      "climbing",
+      "fighting"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "3401191309",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3401191309.mp4",
+    "dim": "action",
+    "question": "Which activity is the athletic man engaged in?",
+    "options": [
+      "taking off prosthetic running blade",
+      "putting on prosthetic running blade",
+      "repairing a prosthetic running blade"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1085910917",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1085910917.mp4",
+    "dim": "action",
+    "question": "What activity is the woman engaged in?",
+    "options": [
+      "running",
+      "drinking",
+      "cooking"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1106899445",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1106899445.mp4",
+    "dim": "action",
+    "question": "What action is the person performing with the toothbrush?",
+    "options": [
+      "brushing teeth",
+      "removing toothpaste from the toothbrush",
+      "squeezing out toothpaste on the toothbrush"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1072000366",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1072000366.mp4",
+    "dim": "action",
+    "question": "What are the girls doing to each other?",
+    "options": [
+      "elbowing each other",
+      "giving high five to each other",
+      "waving at each other",
+      "shaking hands"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1082268005_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1082268005_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "In what way is the planet earth transforming?",
+    "options": [
+      "it is disassembling and disappearing",
+      "it is dissolving into water",
+      "it is assembling from toy bricks"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1051211272_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1051211272_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the toast with cream cheese?",
+    "options": [
+      "gradually reappearing piece by piece",
+      "staying the same size",
+      "gradually being eaten out and disappearing"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1055981522_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055981522_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "Which shape are the 3d shapes transforming into?",
+    "options": [
+      "cubes",
+      "triangles",
+      "spheres",
+      "pentagons"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1079384099_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1079384099_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the 3d pixel?",
+    "options": [
+      "It is transforming from the shape of a heart into a triangle",
+      "It is transforming from a triangle into the shape of a heart",
+      "It is transforming from a white square into the shape of a flower",
+      "It is transforming from the shape of a flower into a white square"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1049965795_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1049965795_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What alteration takes place in the light bulb?",
+    "options": [
+      "rusting",
+      "turn off",
+      "crackling",
+      "light up"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1094219575_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1094219575_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is the condition of the flowers?",
+    "options": [
+      "decaying",
+      "dormant",
+      "budding",
+      "blooming"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1055194940",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055194940.mp4",
+    "dim": "attribute_change",
+    "question": "What is the final form of the insect after it undergoes transformation?",
+    "options": [
+      "larva",
+      "pupa",
+      "butterfly",
+      "egg"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1080990179_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1080990179_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "How is the apple changing?",
+    "options": [
+      "getting smaller",
+      "remaining in the same shape",
+      "getting bigger"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1086688682_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086688682_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is the attribute change occurring to the traffic lights?",
+    "options": [
+      "Changing color sequence",
+      "Dimming brightness",
+      "Switching off",
+      "Blinking rapidly"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1059718130",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059718130.mp4",
+    "dim": "attribute_change",
+    "question": "How is the attribute of brightness changing?",
+    "options": [
+      "remaining stable",
+      "increasing",
+      "decreasing"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1093139559",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1093139559.mp4",
+    "dim": "attribute_change",
+    "question": "How would you describe the change in light on the football players?",
+    "options": [
+      "dimming",
+      "flickering",
+      "intensifying"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1091143117",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1091143117.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the eye?",
+    "options": [
+      "from closed to open",
+      "turning red",
+      "becoming blurry",
+      "from open to closed"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1093340469",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1093340469.mp4",
+    "dim": "attribute_change",
+    "question": "How is the attribute of the room changing?",
+    "options": [
+      "staying unchanged",
+      "brightening up",
+      "becoming darker"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1057447372",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1057447372.mp4",
+    "dim": "attribute_change",
+    "question": "How is the sport stadium transforming?",
+    "options": [
+      "staying the same brightness",
+      "becoming darker",
+      "becoming brighter"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1049965795_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1049965795_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What change occurs in the light bulb?",
+    "options": [
+      "becoming darker",
+      "getting smaller",
+      "light up",
+      "flickering"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1058498242",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1058498242.mp4",
+    "dim": "attribute_change",
+    "question": "In what shape are the 3d pixels changing into?",
+    "options": [
+      "a cuboid",
+      "a man",
+      "a sphere",
+      "a tree"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1070711428_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1070711428_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What change is happening to the glacier?",
+    "options": [
+      "falling in water",
+      "freezing",
+      "rising from water",
+      "becoming shorter"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1055973887",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055973887.mp4",
+    "dim": "attribute_change",
+    "question": "How is the fire ball changing?",
+    "options": [
+      "splitting in half",
+      "expanding out",
+      "contracting into the center"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1099984801_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099984801_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "Which of the following best describes the change in the entire video?",
+    "options": [
+      "getting darker",
+      "getting blurry",
+      "turning brighter"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1100468035",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100468035.mp4",
+    "dim": "attribute_change",
+    "question": "What option best describes the change of the door?",
+    "options": [
+      "opening",
+      "staying closed",
+      "staying half-opened",
+      "closing"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1099738787",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099738787.mp4",
+    "dim": "attribute_change",
+    "question": "What is the attribute change of the concrete wall?",
+    "options": [
+      "rebuilding",
+      "shrinking",
+      "disappearing",
+      "falling apart"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1050618460_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1050618460_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the flowers?",
+    "options": [
+      "turning into buds",
+      "shrinking and wilting",
+      "turning into full bloom",
+      "remaining as buds"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1099738787_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099738787_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "In what state is the concrete wall?",
+    "options": [
+      "expanding",
+      "assembling together",
+      "falling apart",
+      "intact"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1099116143",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099116143.mp4",
+    "dim": "attribute_change",
+    "question": "What can be observed visually on the pink liquid?",
+    "options": [
+      "White foam appears on the surface",
+      "The liquid is turning transparent",
+      "White foam disappears from the surface"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1059072773_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "Which term best describes the state change of the ice cream?",
+    "options": [
+      "evaporation",
+      "solidifying",
+      "melting"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1099116143",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099116143.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the pink liquid?",
+    "options": [
+      "White foam disappears from the surface",
+      "White foam appears on the surface",
+      "It is freezing",
+      "It is evaporating"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1084736389",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1084736389.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the face?",
+    "options": [
+      "Aging",
+      "Morphing from a chimpanzee into a human",
+      "Becoming younger",
+      "Morphing from a human into a chimpanzee"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1077146132_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1077146132_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is occurring with the video's attribute?",
+    "options": [
+      "maintaining steady brightness",
+      "getting brighter",
+      "getting dimmer"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1093948229",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1093948229.mp4",
+    "dim": "attribute_change",
+    "question": "Which of the following best describes the change in the attribute of the golden particles?",
+    "options": [
+      "freezing",
+      "exploding",
+      "melting",
+      "shrinking"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1051211272",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1051211272.mp4",
+    "dim": "attribute_change",
+    "question": "What alteration is taking place with the cream cheese-covered toast?",
+    "options": [
+      "Gradually emerging piece by piece",
+      "Remaining constant in size",
+      "Slowly diminishing as it is consumed"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1055194940_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055194940_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What change is occurring in the insect",
+    "options": [
+      "transforming from pupa into butterfly",
+      "transforming from dead to live",
+      "transforming from live to dead",
+      "transforming from butterfly into pupa"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1058498242_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1058498242_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the 3d pixels?",
+    "options": [
+      "changing from a flat surface into a cuboid",
+      "changing from a cuboid into a flat surface",
+      "changing from a cuboid into the shape of a man",
+      "changing from the shape of a man into a cuboid"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1050618460_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1050618460_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What happens when the flowers go through the attribute_change?",
+    "options": [
+      "reaching full maturity",
+      "shedding leaves",
+      "sprouting more buds",
+      "shrinking into buds"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1059815936",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059815936.mp4",
+    "dim": "attribute_change",
+    "question": "How does the paper transform?",
+    "options": [
+      "crumpling into a ball",
+      "tearing apart",
+      "unfolding"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1111601171_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1111601171_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is the final color of the sphere building?",
+    "options": [
+      "Red",
+      "Green",
+      "Blue",
+      "Black"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1055973887",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055973887.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the fire ball?",
+    "options": [
+      "staying the same size",
+      "getting smaller",
+      "getting larger"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1059072773",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773.mp4",
+    "dim": "attribute_change",
+    "question": "Which term best describes the state change of the ice cream?",
+    "options": [
+      "evaporation",
+      "solidifying",
+      "melting"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1060403198_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1060403198_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What term can be used to describe the change happening to the tree?",
+    "options": [
+      "wilting",
+      "growing in size",
+      "falling down",
+      "reducing in size"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1049965795",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1049965795.mp4",
+    "dim": "attribute_change",
+    "question": "What alteration takes place in the light bulb?",
+    "options": [
+      "rusting",
+      "turn off",
+      "crackling",
+      "light up"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1059072773_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the ice cream?",
+    "options": [
+      "melting",
+      "freezing",
+      "evaporating",
+      "solidifying"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1050618460",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1050618460.mp4",
+    "dim": "attribute_change",
+    "question": "What happens when the flowers go through the attribute_change?",
+    "options": [
+      "reaching full maturity",
+      "shedding leaves",
+      "sprouting more buds",
+      "shrinking into buds"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1049965795",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1049965795.mp4",
+    "dim": "attribute_change",
+    "question": "What change occurs in the light bulb?",
+    "options": [
+      "becoming darker",
+      "getting smaller",
+      "light up",
+      "flickering"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1058498242",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1058498242.mp4",
+    "dim": "attribute_change",
+    "question": "What is happening to the 3d pixels?",
+    "options": [
+      "changing from a cuboid into a flat surface",
+      "changing from the shape of a man into a cuboid",
+      "changing from a cuboid into the shape of a man",
+      "changing from a flat surface into a cuboid"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1100468035",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100468035.mp4",
+    "dim": "attribute_change",
+    "question": "How is the door changing?",
+    "options": [
+      "by gradually opening",
+      "by shrinking",
+      "by staying the same",
+      "by gradually closing"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1016172301",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1016172301.mp4",
+    "dim": "attribute_change",
+    "question": "What change is occurring to the 3D house model?",
+    "options": [
+      "being renovated",
+      "being constructed",
+      "being dismantled"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1099116143_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099116143_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "How is the appearance of the pink liquid affected?",
+    "options": [
+      "White foam appears on the surface",
+      "It becomes blue",
+      "White foam disappears from the surface",
+      "It becomes green"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1086105089_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086105089_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "How is the building changing?",
+    "options": [
+      "staying the same",
+      "getting shorter",
+      "growing taller"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1016172301_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1016172301_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What change is occurring to the 3D house model?",
+    "options": [
+      "being constructed",
+      "being dismantled",
+      "being renovated"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1086105089_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086105089_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What is being done to the building?",
+    "options": [
+      "constructing",
+      "renovating",
+      "deconstructing"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1099984801_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099984801_reverse.mp4",
+    "dim": "attribute_change",
+    "question": "What change is occurring to the light condition of the video?",
+    "options": [
+      "getting darker",
+      "remaining stable",
+      "getting brighter"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1034736653_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034736653_reverse.mp4",
+    "dim": "direction",
+    "question": "From which side are the woman athletes entering the screen?",
+    "options": [
+      "right",
+      "top",
+      "left",
+      "bottom"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1086286649",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086286649.mp4",
+    "dim": "direction",
+    "question": "Which way are the armored vehicles moving from the camera's point of view?",
+    "options": [
+      "Stationary",
+      "Right to left",
+      "Left to right"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1081092839_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1081092839_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the movement pattern of the sun?",
+    "options": [
+      "falling",
+      "rising",
+      "remaining still"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1034736653_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034736653_reverse.mp4",
+    "dim": "direction",
+    "question": "Which way are the woman athletes heading?",
+    "options": [
+      "from left to right",
+      "away from the camera",
+      "from right to left",
+      "towards the camera"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1099984801_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099984801_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the movement direction of the clouds?",
+    "options": [
+      "forward",
+      "in a circular motion",
+      "side to side",
+      "backward"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1089810425",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1089810425.mp4",
+    "dim": "direction",
+    "question": "What is the direction of the panning in the video?",
+    "options": [
+      "left to right",
+      "right to left",
+      "up and down",
+      "circular motion"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1095939659_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1095939659_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the direction of the light's movement?",
+    "options": [
+      "Clockwise",
+      "Anticlockwise",
+      "Straight forward",
+      "Downwards"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "3396473605_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3396473605_reverse.mp4",
+    "dim": "direction",
+    "question": "Which star disappears first?",
+    "options": [
+      "the star in the center",
+      "the star in the right",
+      "the star in the left",
+      "all stars appear at the same time"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1080591311",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1080591311.mp4",
+    "dim": "direction",
+    "question": "What direction is the jellyfish moving?",
+    "options": [
+      "moving towards the right",
+      "floating upwards",
+      "moving towards the left",
+      "sinking downwards"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1083845854",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1083845854.mp4",
+    "dim": "direction",
+    "question": "In what direction are the clock hands moving?",
+    "options": [
+      "clockwise",
+      "alternating between clockwise and counterclockwise",
+      "counterclockwise"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1096612823",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1096612823.mp4",
+    "dim": "direction",
+    "question": "How is the video changing?",
+    "options": [
+      "panning upwards",
+      "rewinding",
+      "zooming out",
+      "zooming in"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1099984801",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099984801.mp4",
+    "dim": "direction",
+    "question": "What is the movement direction of the clouds?",
+    "options": [
+      "forward",
+      "in a circular motion",
+      "side to side",
+      "backward"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1067268403_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1067268403_reverse.mp4",
+    "dim": "direction",
+    "question": "Which way are the wind turbines rotating?",
+    "options": [
+      "Randomly",
+      "Clockwise",
+      "Anti-clockwise"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1075484900_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1075484900_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the orientation of the child with respect to the man?",
+    "options": [
+      "Downwards",
+      "Upwards",
+      "Turning away from the man",
+      "Turning towards the man"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "3411806181_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3411806181_reverse.mp4",
+    "dim": "direction",
+    "question": "Towards which side is the person moving the charging gun?",
+    "options": [
+      "himself",
+      "the car",
+      "none of both"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1053758117_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1053758117_reverse.mp4",
+    "dim": "direction",
+    "question": "In which direction is the camera moving in the video?",
+    "options": [
+      "zooming in",
+      "downwards",
+      "upwards",
+      "zooming out"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1034736653",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034736653.mp4",
+    "dim": "direction",
+    "question": "In which direction are the woman athletes running?",
+    "options": [
+      "from right to left",
+      "in circles",
+      "from left to right"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1067268403",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1067268403.mp4",
+    "dim": "direction",
+    "question": "Which way are the wind turbines rotating?",
+    "options": [
+      "Randomly",
+      "Clockwise",
+      "Anti-clockwise"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1059462749",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059462749.mp4",
+    "dim": "direction",
+    "question": "What word describes the movement of the person?",
+    "options": [
+      "standing",
+      "descending",
+      "climbing up",
+      "jumping"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1099984801_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099984801_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the movement of the clouds?",
+    "options": [
+      "moving away from the camera",
+      "staying still",
+      "moving towards the camera"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1099984801_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099984801_reverse.mp4",
+    "dim": "direction",
+    "question": "In what direction are the clouds heading?",
+    "options": [
+      "towards the camera",
+      "upward",
+      "downward",
+      "away from the camera"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1081684532_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1081684532_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the direction of the asteroids in the video?",
+    "options": [
+      "flying away from the camera",
+      "flying to the left",
+      "flying towards the camera",
+      "flying to the right"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1093139559",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1093139559.mp4",
+    "dim": "direction",
+    "question": "What is the type of camera motion in the video?",
+    "options": [
+      "Zooming into three football players",
+      "Panning left",
+      "Panning right",
+      "Zooming out from three football palyers"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "3411228673_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3411228673_reverse.mp4",
+    "dim": "direction",
+    "question": "In which direction is the camera moving?",
+    "options": [
+      "backwards",
+      "forwards",
+      "downwards",
+      "upwards"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1055413730_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055413730_reverse.mp4",
+    "dim": "direction",
+    "question": "Considering the camera's perspective, what is the rotational movement of the planet Earth?",
+    "options": [
+      "spinning to the left",
+      "rotating upward",
+      "spinning to the right"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1021488277",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1021488277.mp4",
+    "dim": "direction",
+    "question": "What action is taking place in the video?",
+    "options": [
+      "The pineapple is being dropped by a person.",
+      "The pineapple is being rotated by a person.",
+      "The pineapple is being pushed forward by a person.",
+      "The pineapple is being picked up by a person."
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1093737353",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1093737353.mp4",
+    "dim": "direction",
+    "question": "What type of motion is the camera performing in the video?",
+    "options": [
+      "panning to the right",
+      "panning to the left",
+      "tilting up",
+      "zooming in"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1106668103_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1106668103_reverse.mp4",
+    "dim": "direction",
+    "question": "How would you describe the primary trajectory in the video?",
+    "options": [
+      "descending",
+      "moving backward",
+      "moving forward"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1088279109",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1088279109.mp4",
+    "dim": "direction",
+    "question": "What is the elevator doing?",
+    "options": [
+      "rising",
+      "going down",
+      "staying still"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1072453637_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1072453637_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the camera's panning orientation in the video?",
+    "options": [
+      "Moving to the front of a fighter jet",
+      "Ascending around a fighter jet",
+      "Moving to the rear of a fighter jet",
+      "Descending around a fighter jet"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1106668103_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1106668103_reverse.mp4",
+    "dim": "direction",
+    "question": "In what way is the primary motion depicted in the video?",
+    "options": [
+      "turning leftward",
+      "moving forward",
+      "moving backward",
+      "turning rightward"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1098785169_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098785169_reverse.mp4",
+    "dim": "direction",
+    "question": "In which direction is the galaxy rotating?",
+    "options": [
+      "backward",
+      "counter clockwise",
+      "clockwise",
+      "forward"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1034419625",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034419625.mp4",
+    "dim": "direction",
+    "question": "What is the direction of the man?",
+    "options": [
+      "moving towards the camera",
+      "moving from left to right",
+      "moving away from the camera"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1088279109_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1088279109_reverse.mp4",
+    "dim": "direction",
+    "question": "In which direction is the elevator moving?",
+    "options": [
+      "up",
+      "down",
+      "not moving"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1017768724_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1017768724_reverse.mp4",
+    "dim": "direction",
+    "question": "How is the person moving?",
+    "options": [
+      "moving rightwards",
+      "jumping upwards",
+      "moving leftwards",
+      "running forwards"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1058985719_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1058985719_reverse.mp4",
+    "dim": "direction",
+    "question": "What is the trajectory of the airplane?",
+    "options": [
+      "vertically upwards",
+      "vertically downwards",
+      "horizontally rightwards",
+      "horizontally leftwards"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1094590221_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1094590221_reverse.mp4",
+    "dim": "direction",
+    "question": "From which side of the screen does the basketball start moving?",
+    "options": [
+      "right top",
+      "right bottom",
+      "left bottom",
+      "left top"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1057163434_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1057163434_reverse.mp4",
+    "dim": "direction",
+    "question": "Which direction is the chef moving the bread?",
+    "options": [
+      "throwing it away",
+      "removing it from the burger",
+      "putting it on top of the burger",
+      "putting it inside the burger"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1084153195_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1084153195_reverse.mp4",
+    "dim": "direction",
+    "question": "In which direction are the dolphins swimming?",
+    "options": [
+      "parallel to the shore",
+      "towards the shore",
+      "away from the shore"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1056433484",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1056433484.mp4",
+    "dim": "direction",
+    "question": "In which direction does the Earth travel in its orbit around the Sun?",
+    "options": [
+      "Clockwise",
+      "Counter-clockwise",
+      "Vertical"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1055413730",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055413730.mp4",
+    "dim": "direction",
+    "question": "Considering the camera's perspective, what is the rotational movement of the planet Earth?",
+    "options": [
+      "spinning to the left",
+      "rotating upward",
+      "spinning to the right"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "3396473605",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3396473605.mp4",
+    "dim": "direction",
+    "question": "What is the direction that the stars appear?",
+    "options": [
+      "from right to left",
+      "from left to right",
+      "upwards",
+      "downwards"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1100329207",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100329207.mp4",
+    "dim": "direction",
+    "question": "What is the direction of the camera movement?",
+    "options": [
+      "moving forward",
+      "tilting up",
+      "tilting down",
+      "moving backward"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1075484900_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1075484900_reverse.mp4",
+    "dim": "direction",
+    "question": "Which way is the child facing in relation to the man?",
+    "options": [
+      "Forward",
+      "Turning towards the man",
+      "Turning away from the man",
+      "Backward"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1073914229_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1073914229_reverse.mp4",
+    "dim": "direction",
+    "question": "What direction are the trains moving?",
+    "options": [
+      "in the same direction",
+      "towards each other",
+      "away from each other"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1084153195",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1084153195.mp4",
+    "dim": "direction",
+    "question": "What is the movement of the dolphins?",
+    "options": [
+      "swimming towards the shore",
+      "hovering in one place",
+      "swimming away from the shore"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1053758117_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1053758117_reverse.mp4",
+    "dim": "direction",
+    "question": "How would you describe the trajectory of the video's direction?",
+    "options": [
+      "panning right",
+      "panning left",
+      "zooming out",
+      "zooming in"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1086820415",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086820415.mp4",
+    "dim": "direction",
+    "question": "How does the large wave travel across the screen?",
+    "options": [
+      "moving vertically towards the bottom",
+      "contracting towards the center",
+      "moving vertically towards the top",
+      "expanding from the center"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1095939659_reverse",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1095939659_reverse.mp4",
+    "dim": "direction",
+    "question": "In which direction is the light growing?",
+    "options": [
+      "Downwards",
+      "Clockwise",
+      "Counterclockwise",
+      "Upwards"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1081092839",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1081092839.mp4",
+    "dim": "direction",
+    "question": "What is the movement direction of the sun?",
+    "options": [
+      "descending",
+      "ascending",
+      "rotating"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1059072773_1059718130_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_1059718130_0.mp4",
+    "dim": "order",
+    "question": "In what sequence do the events occur in the video?",
+    "options": [
+      "Both events occur at the same time",
+      "Ice cream melting, sun rising",
+      "Sun rising, ice cream melting"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1072453637",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1072453637.mp4",
+    "dim": "order",
+    "question": "What was the order of events for the fighter jet in the video?",
+    "options": [
+      "shooting three missiles, then shooting four missiles",
+      "shooting two missiles, then shooting one missile",
+      "shooting one missile, then shooting two missiles",
+      "shooting four missiles, then shooting three missiles"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1055413730_1055973887_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055413730_1055973887_2.mp4",
+    "dim": "order",
+    "question": "What is happening in the first event of the video?",
+    "options": [
+      "The fire ball is expanding",
+      "Both events happen together",
+      "The earth is spinning"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1055413730_1055973887_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055413730_1055973887_2.mp4",
+    "dim": "order",
+    "question": "What is happening in the second event of the video?",
+    "options": [
+      "The fire ball is expanding",
+      "The earth is spinning",
+      "Both events happen together"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "15695290",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/15695290.mp4",
+    "dim": "order",
+    "question": "What is the chronological order of the events in the video?",
+    "options": [
+      "The house is drawn first, then the family of people is drawn",
+      "The family of people is drawn first, then the house is drawn",
+      "Both events happen at the same time"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1106280325",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1106280325.mp4",
+    "dim": "order",
+    "question": "What happens first in the video?",
+    "options": [
+      "Both events happen at the same time",
+      "A body of water is shown",
+      "A girl is shown reading a book"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1067268403_1064645467_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1067268403_1064645467_0.mp4",
+    "dim": "order",
+    "question": "What is happening in the second event of the video?",
+    "options": [
+      "Wind turbines are rotating",
+      "A man is doing exercise while wind turbines are rotating",
+      "A man is doing exercise"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1041584314",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1041584314.mp4",
+    "dim": "order",
+    "question": "When does the man start to smile?",
+    "options": [
+      "After showing a serious expression",
+      "Before showing a serious expression",
+      "The man doesn't smile"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1067268406_1067427023_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1067268406_1067427023_2.mp4",
+    "dim": "order",
+    "question": "What is the order of events in the video?",
+    "options": [
+      "a white car is driving while snow particles are melting simultaneously",
+      "snow particles are melting, then a white car is driving",
+      "a white car is driving, then snow particles are melting"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1107034223",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1107034223.mp4",
+    "dim": "order",
+    "question": "What is the order of events involving the bear?",
+    "options": [
+      "Turning back and then catching a fish",
+      "Running forward and then catching a fish",
+      "Catching a fish and then swallow it",
+      "Catching a fish and then turning back"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1089201973_1086820415_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1089201973_1086820415_2.mp4",
+    "dim": "order",
+    "question": "Which event is shown second in the video?",
+    "options": [
+      "A person is kicking football",
+      "Both events happen simultaneously",
+      "A big wave is shown"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1086423566_1094782389_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086423566_1094782389_0.mp4",
+    "dim": "order",
+    "question": "Which event happens first in the video?",
+    "options": [
+      "Foods are added into a bowl",
+      "Simultaneously, foods are added into a bowl and a dog is giving a high five to a woman",
+      "A dog is giving a high five to a woman"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1091143117_1094219575_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1091143117_1094219575_2.mp4",
+    "dim": "order",
+    "question": "In what order do the events occur in the video?",
+    "options": [
+      "A flower is wilting followed by an eye is opening",
+      "An eye is opening followed by a flower is wilting",
+      "Both events happen at the same time"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1077507593",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1077507593.mp4",
+    "dim": "order",
+    "question": "When does the skillet smoke?",
+    "options": [
+      "After burning in fire",
+      "The skillet doesn't smoke",
+      "Before burning in fire"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1108398787",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1108398787.mp4",
+    "dim": "order",
+    "question": "How is the person performing the actions?",
+    "options": [
+      "Scrolling down and then entering passwords",
+      "Scrolling up and then entering passwords",
+      "Entering passwords and then scrolling down",
+      "Entering passwords and then scrolling up"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1024867412_1034049020_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1024867412_1034049020_2.mp4",
+    "dim": "order",
+    "question": "Which event happens first in the video?",
+    "options": [
+      "A girl is walking on the street",
+      "A dog is driving",
+      "Both events happen concurrently"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1107034223",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1107034223.mp4",
+    "dim": "order",
+    "question": "What was the sequential arrangement of events for the bear?",
+    "options": [
+      "Catching a fish and then climbing up a tree",
+      "Turning back and then catching a fish",
+      "Catching a fish and then turning back",
+      "Jumping into the water and then catching a fish"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1091143117_1094219575_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1091143117_1094219575_0.mp4",
+    "dim": "order",
+    "question": "Which event happens first in the video?",
+    "options": [
+      "A flower is wilting",
+      "Both events happen at the same time",
+      "An eye is opening"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1091090295",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1091090295.mp4",
+    "dim": "order",
+    "question": "In what order do the events occur in the video?",
+    "options": [
+      "A bird flying onto the back of a hippo, then a hippo pokes its head out of water",
+      "The events happen simultaneously",
+      "A hippo pokes its head out of water, then a bird flying onto the back of a hippo"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1097341567",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1097341567.mp4",
+    "dim": "order",
+    "question": "What is the first event that occurs in the video?",
+    "options": [
+      "The bars appear",
+      "The arrow appears",
+      "The bars and the arrow appear at the same time"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1055413730_1055973887_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1055413730_1055973887_1.mp4",
+    "dim": "order",
+    "question": "What is happening in the second event of the video?",
+    "options": [
+      "Both events happen together",
+      "The earth is spinning",
+      "The fire ball is expanding"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1091090295",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1091090295.mp4",
+    "dim": "order",
+    "question": "What event happens first in the video?",
+    "options": [
+      "A bird flying onto the back of a hippo",
+      "A bird flying away from the back of a hippo",
+      "A hippo pokes its head out of water",
+      "A hippo puts its head into water"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "13324343",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/13324343.mp4",
+    "dim": "order",
+    "question": "What is the correct order of actions by the man?",
+    "options": [
+      "gliding on the skateboard and then tying his shoelaces",
+      "tying his shoelaces and then gliding on the skateboard",
+      "jumping and then tying his shoelaces",
+      "gliding on the skateboard and then jumping"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1024867412_1034049020_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1024867412_1034049020_2.mp4",
+    "dim": "order",
+    "question": "In what sequence do the events occur in the video?A. A dog is driving, followed by a girl walking on the street",
+    "options": [
+      "A girl is walking on the street, followed by a dog driving",
+      "A girl is walking on the street while a dog is driving at the same time"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1085910917",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1085910917.mp4",
+    "dim": "order",
+    "question": "In what sequence do the events occur in the video?",
+    "options": [
+      "drinking a glass of water and then turning back",
+      "turning back and then drinking a glass of water",
+      "both events occur at the same time"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1067268403_1064645467_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1067268403_1064645467_2.mp4",
+    "dim": "order",
+    "question": "What is the order of events in the video?",
+    "options": [
+      "A man doing exercise and wind turbines rotating concurrently",
+      "A man doing exercise followed by wind turbines rotating",
+      "Wind turbines are rotating followed by a man doing exercise"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1058907236_1021488277_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1058907236_1021488277_2.mp4",
+    "dim": "order",
+    "question": "What is the arrangement of the events in the video?",
+    "options": [
+      "A squirrel is foraging before a person picks up a pineapple",
+      "They happen at exactly the same time",
+      "A person picks up a pineapple before a squirrel starts foraging"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "3405120819",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3405120819.mp4",
+    "dim": "order",
+    "question": "In what order does the chef perform the actions?",
+    "options": [
+      "cutting dough and then shaping dough",
+      "smiling at the camera and then shaping dough",
+      "shaping dough and then smiling at the camera",
+      "shaping dough and then cutting dough"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1100350201",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100350201.mp4",
+    "dim": "order",
+    "question": "What is the order of events in the video?",
+    "options": [
+      "The man is drawn and then the little girl is drawn",
+      "The man is drawn first, then the little girl disappears and is drawn",
+      "The little girl is drawn and then the man is drawn",
+      "The little girl is drawn first, then the man gets erased and drawn"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1096238125_1098970151_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1096238125_1098970151_1.mp4",
+    "dim": "order",
+    "question": "In what order do the events take place in the video?",
+    "options": [
+      "Two people are lifting weights followed by a cat licking its paw",
+      "The events happen simultaneously",
+      "A cat is licking its paw followed by two people lifting weights"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1061351290",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1061351290.mp4",
+    "dim": "order",
+    "question": "In what order does the woman perform the actions in the video?",
+    "options": [
+      "taking off clothes then measuring her belly with a measuring tape",
+      "touching her pregnant belly and then measuring her belly with a measuring tape",
+      "measuring her belly with a measuring tape and then touching her pregnant belly",
+      "touching her pregnant belly and then taking off clothes"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "3406661033",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3406661033.mp4",
+    "dim": "order",
+    "question": "Which action did the man perform first?",
+    "options": [
+      "Standing up from wheelchair",
+      "Sitting down onto wheelchair",
+      "Propelling himself forward in wheelchair",
+      "Handing the document to colleagues"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1082268005_1063373449_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1082268005_1063373449_1.mp4",
+    "dim": "order",
+    "question": "What is the order of events in the video?",
+    "options": [
+      "planet earth is assembling from toy bricks and then viruses are dissolving",
+      "viruses are dissolving and then planet earth is assembling from toy bricks",
+      "The events are happening simultaneously"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "3405088753",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/3405088753.mp4",
+    "dim": "order",
+    "question": "What is the last event in the video involving the salesman?",
+    "options": [
+      "baking bread",
+      "packing up the bread for the woman",
+      "saying something to the woman"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1105233293",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1105233293.mp4",
+    "dim": "order",
+    "question": "What is the sequence of actions performed by the players?",
+    "options": [
+      "Shooting the basketball and then passing the ball to each other",
+      "Shooting the basketball and then blocking the opponent",
+      "Passing the ball to each other and then shooting the basketball"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1097341567",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1097341567.mp4",
+    "dim": "order",
+    "question": "What is the second event that occurs in the video?",
+    "options": [
+      "The bars appear",
+      "The arrow appears",
+      "The bars and the arrow appear at the same time"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1059072773_1059718130_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_1059718130_2.mp4",
+    "dim": "order",
+    "question": "Which event happens first in the video?",
+    "options": [
+      "Both events happen simultaneously",
+      "Sun rising",
+      "Ice cream melting"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1034736653_1043054206_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034736653_1043054206_0.mp4",
+    "dim": "order",
+    "question": "Which event happens first in the video?",
+    "options": [
+      "They happen simultaneously",
+      "Cars are racing",
+      "Women are running"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "27537016",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/27537016.mp4",
+    "dim": "order",
+    "question": "In what order did the man do the activities?",
+    "options": [
+      "showing off his car key, pulling back inside the car",
+      "pulling back inside the car, showing off his car key",
+      "throwing away his car key, pulling back inside the car",
+      "pulling back inside the car, throwing away his car key"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1061351290",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1061351290.mp4",
+    "dim": "order",
+    "question": "What sequence of actions does the woman follow in the video?",
+    "options": [
+      "measuring her belly with a measuring tape and then touching her pregnant belly",
+      "taking off clothes then measuring her belly with a measuring tape",
+      "touching her pregnant belly and then taking off clothes",
+      "touching her pregnant belly and then measuring her belly with a measuring tape"
+    ],
+    "gold_idx": 3,
+    "gold_letter": "D"
+  },
+  {
+    "video_id": "1082268005_1063373449_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1082268005_1063373449_0.mp4",
+    "dim": "order",
+    "question": "Which event occurs last in the video?",
+    "options": [
+      "The events are happening simultaneously",
+      "planet earth is assembling from toy bricks",
+      "viruses are dissolving"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1034736653_1043054206_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034736653_1043054206_0.mp4",
+    "dim": "order",
+    "question": "In what order do the events occur in the video?",
+    "options": [
+      "Women running, then cars racing",
+      "They happen simultaneously",
+      "Cars racing, then women running"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "27537016",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/27537016.mp4",
+    "dim": "order",
+    "question": "What is the sequence of events involving the man?",
+    "options": [
+      "showing off his car key then pulling back inside the car",
+      "pulling back inside the car then showing off his car key",
+      "throwing away his car key then pulling back inside the car",
+      "pulling back inside the car then throwing away his car key"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1100397435",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100397435.mp4",
+    "dim": "order",
+    "question": "What is the order of events in the video?",
+    "options": [
+      "A person enters the screen and then the robot vacuum cleaner starts moving",
+      "The robot vacuum cleaner starts moving and then a person enters the screen"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1034049020",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034049020.mp4",
+    "dim": "order",
+    "question": "In which order are the events occurring?",
+    "options": [
+      "Turning back first and later painting a wall while walking",
+      "Painting a wall while walking, then turning back",
+      "Turning back and painting the wall, then walking"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1067268403_1064645467_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1067268403_1064645467_0.mp4",
+    "dim": "order",
+    "question": "What is the order of events in the video?",
+    "options": [
+      "Wind turbines are rotating followed by a man doing exercise",
+      "A man doing exercise followed by wind turbines rotating",
+      "A man doing exercise and wind turbines rotating concurrently"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1034736653_1043054206_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1034736653_1043054206_0.mp4",
+    "dim": "order",
+    "question": "Which event happens last in the video?",
+    "options": [
+      "Cars are racing",
+      "Women are running",
+      "They happen at the same time"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "8307961",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/8307961.mp4",
+    "dim": "order",
+    "question": "What is the correct order of actions performed by the man?",
+    "options": [
+      "Walking and simultaneously showing something on his tablet to a woman",
+      "Chatting with a woman while walking and then showing something on his tablet to a woman",
+      "Showing something on his tablet to a woman and then chatting with a woman while walking"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1076877854_1073914229_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1076877854_1073914229_1.mp4",
+    "dim": "order",
+    "question": "What event happens last in the video?",
+    "options": [
+      "they happen at the same time",
+      "trains are driving",
+      "robotic arms are working"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1105233293",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1105233293.mp4",
+    "dim": "order",
+    "question": "Arrange the events involving the players in the correct order.",
+    "options": [
+      "dribbling, shooting, passing the basketball",
+      "shooting the basketball, passing the ball to each other",
+      "passing the ball to each other, shooting the basketball"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "15695290_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/15695290_concat_2.mp4",
+    "dim": "speed",
+    "question": "Comparing the speeds, how does the person above draw a picture compared to the person below?",
+    "options": [
+      "at an equal speed",
+      "more rapidly",
+      "more slowly"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1062609286_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1062609286_concat_1.mp4",
+    "dim": "speed",
+    "question": "In relation to the charging speed below, how is the charging speed above?",
+    "options": [
+      "the same",
+      "slower",
+      "faster"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1098153561_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098153561_concat_0.mp4",
+    "dim": "speed",
+    "question": "In relation to the speed of the forest below, how does the speed of color change in the forest above appear?",
+    "options": [
+      "Faster",
+      "Slower",
+      "Equally fast"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1059072773_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_concat_2.mp4",
+    "dim": "speed",
+    "question": "How does the melting speed of the ice cream above compare to the ice cream below?",
+    "options": [
+      "melting slower",
+      "at the same speed",
+      "melting faster"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1084518106_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1084518106_concat_2.mp4",
+    "dim": "speed",
+    "question": "How does the speed of the truck above compare to the truck below?",
+    "options": [
+      "the same speed",
+      "faster",
+      "slower"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1098982673",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098982673.mp4",
+    "dim": "speed",
+    "question": "Which speed setting does the video appear to be at?",
+    "options": [
+      "fluctuating speed",
+      "real-time speed",
+      "decelerated speed",
+      "accelerated speed"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1098153561",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098153561.mp4",
+    "dim": "speed",
+    "question": "Which of the following best describes the tempo of the video?",
+    "options": [
+      "sluggish",
+      "steady",
+      "accelerated"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1059072773_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_concat_0.mp4",
+    "dim": "speed",
+    "question": "What is the speed of the ice cream above?",
+    "options": [
+      "melting at the same speed as the ice cream below",
+      "melting faster than the ice cream below",
+      "melting slower than the ice cream below"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1105233293",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1105233293.mp4",
+    "dim": "speed",
+    "question": "What is the tempo of the video playback?",
+    "options": [
+      "normal speed",
+      "freeze frame",
+      "time-lapse",
+      "fast-forward"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1059718130",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059718130.mp4",
+    "dim": "speed",
+    "question": "At what rate does the video progress?",
+    "options": [
+      "slow motion",
+      "normal speed",
+      "time-lapse",
+      "reverse motion"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1056433484_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1056433484_concat_2.mp4",
+    "dim": "speed",
+    "question": "What is the speed of the earth above?",
+    "options": [
+      "faster than the earth below",
+      "rotates at the same speed as the earth below",
+      "slower than the earth below"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "15695290_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/15695290_concat_1.mp4",
+    "dim": "speed",
+    "question": "In the comparison of the speed of drawing, who is considered as faster?",
+    "options": [
+      "The person above",
+      "They draw at an equal rate",
+      "The person below"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1059072773_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_concat_2.mp4",
+    "dim": "speed",
+    "question": "In comparison, how would you describe the speed of melting of the ice creams?",
+    "options": [
+      "The ice cream above is melting slower than the ice cream below.",
+      "The ice cream above is melting at the same speed as the ice cream below.",
+      "The ice cream above is melting faster than the ice cream below."
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1081092839",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1081092839.mp4",
+    "dim": "speed",
+    "question": "What is the rate of the video?",
+    "options": [
+      "regular speed",
+      "slow motion",
+      "time-lapse"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1089201973",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1089201973.mp4",
+    "dim": "speed",
+    "question": "What is the pace at which the video is playing?",
+    "options": [
+      "rapid speed",
+      "slow motion",
+      "moderate speed"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1042819039",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1042819039.mp4",
+    "dim": "speed",
+    "question": "In what manner is the video being shown?",
+    "options": [
+      "in real-time",
+      "in time-lapse",
+      "in slow motion"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1098153561_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098153561_concat_1.mp4",
+    "dim": "speed",
+    "question": "What is the speed that the forest above changing color?",
+    "options": [
+      "slower than the forest below",
+      "faster than the forest below",
+      "at the same speed as the forest below"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "315784",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/315784.mp4",
+    "dim": "speed",
+    "question": "How does the speedometer in the center differ from the speedometer on the left?",
+    "options": [
+      "moving at the same speed",
+      "moving at a slower speed",
+      "moving at a faster speed"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1062609286_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1062609286_concat_1.mp4",
+    "dim": "speed",
+    "question": "What is happening to the battery charge above?",
+    "options": [
+      "increasing at a faster speed than the battery charge below",
+      "increasing at the same speed as the battery charge below",
+      "increasing at a slower speed than the battery charge below"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1075338140_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1075338140_concat_0.mp4",
+    "dim": "speed",
+    "question": "Compared to the ball below, how would you describe the speed of the ball above?",
+    "options": [
+      "slower",
+      "faster",
+      "same"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1103623921",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1103623921.mp4",
+    "dim": "speed",
+    "question": "What playback rate is the video currently at?",
+    "options": [
+      "Slow motion",
+      "Paused",
+      "Normal pace",
+      "Fast-forwarded"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1099360359",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099360359.mp4",
+    "dim": "speed",
+    "question": "According to the video, which train has a higher speed?",
+    "options": [
+      "The train further away from the screen",
+      "They both drive at the same speed",
+      "There is no information about their speeds",
+      "The train closer to the screen"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1067427023",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1067427023.mp4",
+    "dim": "speed",
+    "question": "In what manner is the video progressing?",
+    "options": [
+      "real-time",
+      "slow motion",
+      "sped up"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1047368344_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1047368344_concat_0.mp4",
+    "dim": "speed",
+    "question": "How does the speed of the girl above compare to the girl below?",
+    "options": [
+      "the same",
+      "slower",
+      "faster"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1077590324",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1077590324.mp4",
+    "dim": "speed",
+    "question": "In what fashion is the video being played?",
+    "options": [
+      "rapid motion",
+      "average speed",
+      "slow motion"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1083113449",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1083113449.mp4",
+    "dim": "speed",
+    "question": "What is the speed of the video?",
+    "options": [
+      "slow motion",
+      "time-lapse",
+      "normal speed"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "23391142",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/23391142.mp4",
+    "dim": "speed",
+    "question": "What is the speed of the video?",
+    "options": [
+      "normal speed",
+      "slow motion",
+      "time-lapse"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "15695290_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/15695290_concat_0.mp4",
+    "dim": "speed",
+    "question": "What is the speed of the person above when drawing a picture?",
+    "options": [
+      "faster than the person below",
+      "at the same speed as the person below",
+      "slower than the person below"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1100058499_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1100058499_concat_0.mp4",
+    "dim": "speed",
+    "question": "How does the man above jump rope, relative to the man below?",
+    "options": [
+      "the same speed",
+      "slower",
+      "faster"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1092278063",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1092278063.mp4",
+    "dim": "speed",
+    "question": "How fast is the conveyor belt moving?",
+    "options": [
+      "very slowly",
+      "very quickly",
+      "at a moderate pace",
+      "not moving at all"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1059462749_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059462749_concat_1.mp4",
+    "dim": "speed",
+    "question": "What can be said about the speed of the person above and the person below?",
+    "options": [
+      "The person above is moving faster than the person below",
+      "The person above and below are moving at the same speed",
+      "The person above is moving slower than the person below"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1086820415_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086820415_concat_1.mp4",
+    "dim": "speed",
+    "question": "Which wave is moving faster, the wave above or the wave below?",
+    "options": [
+      "The wave below",
+      "Both waves are moving at the same speed",
+      "The wave above"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1059718130_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059718130_concat_2.mp4",
+    "dim": "speed",
+    "question": "Which sun is rising faster?",
+    "options": [
+      "Both suns are rising at the same speed",
+      "the sun below",
+      "the sun above"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1086286649",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086286649.mp4",
+    "dim": "speed",
+    "question": "How are the armored vehicles moving?",
+    "options": [
+      "Stationary",
+      "Rapidly",
+      "Slowly"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1084153195",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1084153195.mp4",
+    "dim": "speed",
+    "question": "What type of motion does the video exhibit?",
+    "options": [
+      "standard speed",
+      "immobile speed",
+      "sluggish speed",
+      "swift speed"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1098153561_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098153561_concat_1.mp4",
+    "dim": "speed",
+    "question": "How does the speed of the forest above compare to the forest below?",
+    "options": [
+      "it changes color faster than the forest below",
+      "it changes color at the same speed as the forest below",
+      "it changes color slower than the forest below"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1059462749",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059462749.mp4",
+    "dim": "speed",
+    "question": "How fast is the video playing?",
+    "options": [
+      "slowly",
+      "quickly",
+      "normally"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "15695290_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/15695290_concat_2.mp4",
+    "dim": "speed",
+    "question": "In the comparison of the speed of drawing, who is considered as faster?",
+    "options": [
+      "The person below",
+      "They draw at an equal rate",
+      "The person above"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1061017846",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1061017846.mp4",
+    "dim": "speed",
+    "question": "What is the speed of the boat on the top of the screen?",
+    "options": [
+      "slower than the boat on the bottom of the screen",
+      "faster than the boat on the bottom of the screen",
+      "travels at the same speed as the boat on the bottom of the screen"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1098153561_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1098153561_concat_0.mp4",
+    "dim": "speed",
+    "question": "How does the speed of the forest above compare to the forest below?",
+    "options": [
+      "it changes color at the same speed as the forest below",
+      "it changes color slower than the forest below",
+      "it changes color faster than the forest below"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1099984801",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1099984801.mp4",
+    "dim": "speed",
+    "question": "What speed is the video set to?",
+    "options": [
+      "time-lapse",
+      "time dilation",
+      "real-time"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1090578917_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1090578917_concat_2.mp4",
+    "dim": "speed",
+    "question": "In comparison to the man below, how does the speed of the man above jumping look?",
+    "options": [
+      "Slower speed",
+      "Faster speed",
+      "The same speed"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1059462749_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059462749_concat_1.mp4",
+    "dim": "speed",
+    "question": "How is the person above climbing compared to the person below?",
+    "options": [
+      "Climbing slower than the person below",
+      "Climbing faster than the person below",
+      "Climbing at the same speed as the person below"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1059718130",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059718130.mp4",
+    "dim": "speed",
+    "question": "What is the pace at which the video is playing?",
+    "options": [
+      "fast-forward",
+      "slow motion",
+      "real-time"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  },
+  {
+    "video_id": "1056433484",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1056433484.mp4",
+    "dim": "speed",
+    "question": "In terms of speed, how does the earth's rotation compare to the sun?",
+    "options": [
+      "The sun rotates slower than the earth",
+      "The sun rotates faster than the earth",
+      "The earth rotates faster than the sun"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1083845854",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1083845854.mp4",
+    "dim": "speed",
+    "question": "At what rate is the video progressing?",
+    "options": [
+      "slow motion",
+      "time-lapse",
+      "normal speed"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1059072773_concat_1",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1059072773_concat_1.mp4",
+    "dim": "speed",
+    "question": "In comparison, how would you describe the speed of melting of the ice creams?",
+    "options": [
+      "The ice cream above is melting at the same speed as the ice cream below.",
+      "The ice cream above is melting faster than the ice cream below.",
+      "The ice cream above is melting slower than the ice cream below."
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1064645467",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1064645467.mp4",
+    "dim": "speed",
+    "question": "Which option describes the speed of the video accurately?",
+    "options": [
+      "slowest speed",
+      "fastest speed",
+      "normal speed"
+    ],
+    "gold_idx": 2,
+    "gold_letter": "C"
+  },
+  {
+    "video_id": "1075338140_concat_2",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1075338140_concat_2.mp4",
+    "dim": "speed",
+    "question": "What is the speed of the ball above?",
+    "options": [
+      "moving at the same speed as the ball below",
+      "faster than the ball below",
+      "slower than the ball below"
+    ],
+    "gold_idx": 1,
+    "gold_letter": "B"
+  },
+  {
+    "video_id": "1086820415_concat_0",
+    "video_path": "/home/tim9510019/special/dsc-three-door-v2/data/dir11_benchmarks/tempcompass/videos/videos/1086820415_concat_0.mp4",
+    "dim": "speed",
+    "question": "How is the speed of the wave above compared to the wave below?",
+    "options": [
+      "Moving at the same speed as the wave below",
+      "Moving faster than the wave below",
+      "Moving slower than the wave below"
+    ],
+    "gold_idx": 0,
+    "gold_letter": "A"
+  }
+]
