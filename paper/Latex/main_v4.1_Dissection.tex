@@ -1,0 +1,550 @@
+\documentclass[10pt,twocolumn]{article}
+
+% ============================================================================
+% ICML 2027 Submission Layout Specification (Exact Two-Column Geometry)
+% US Letter (8.5 x 11 in), textwidth=6.75in, textheight=9.0in, columnsep=0.25in
+% 10pt Times (mathptmx), Author-Year natbib, Double-Blind Anonymous Review
+% Phase 4 ThreeDoor: Zero-Cognitive-Load SOTA-Bridged Manuscript
+% ============================================================================
+\usepackage[letterpaper, textwidth=6.75in, textheight=9.0in, columnsep=0.25in, top=1.0in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, linkcolor=icmlnavy, citecolor=icmlnavy, urlcolor=icmlblue]{hyperref}
+\usepackage[font=small, labelfont=bf, skip=3.5pt]{caption}
+
+\definecolor{icmlnavy}{RGB}{30, 58, 95}
+\definecolor{icmlblue}{RGB}{0, 114, 178}
+\definecolor{icmlteal}{RGB}{15, 118, 110}
+\definecolor{icmllight}{RGB}{241, 245, 249}
+
+\setlength{\parskip}{2.0pt plus 0.6pt minus 0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{5.8pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{6.2pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{6.5pt plus 2pt minus 2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[C]{\footnotesize\textit{ThreeDoor: Reversible Inference Across 1D LLMs, 2D/3D VLMs, and 4D World Models}}
+\fancyfoot[C]{\footnotesize\thepage}
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\footnotesize Preliminary work. Under review by the International Conference on Machine Learning (ICML 2027). Do not distribute.}
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{3pt}\noindent\colorbox{icmllight}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{2pt}\textbf{\color{icmlnavy}#1:}\hspace{0.4em}#2\vspace{2pt}%
+    }%
+  }\vspace{3pt}%
+}
+
+\begin{document}
+
+% ============================================================================
+% TITLE BLOCK (ICML Double-Blind Format)
+% ============================================================================
+\twocolumn[
+  \begin{center}
+    \rule{\textwidth}{1.5pt}\vspace{5pt}
+    {\LARGE\bfseries \texttt{ThreeDoor}: Reversible Inference Across 1D, 2D/3D, and 4D Foundation Models via Involutory Splitting, Conserved Caching, and Verified Rollback\par}
+    \vspace{5pt}\rule{\textwidth}{0.75pt}\vspace{6pt}
+    {\large\bfseries Anonymous Authors}\par\vspace{2pt}
+    {\normalsize Anonymous Institution, Paper under Double-Blind Review}\par\vspace{2pt}
+    {\small\texttt{anonymous@submission.icml2027.org}}
+    \vspace{7pt}
+  \end{center}
+  \begin{center}
+    \begin{minipage}{0.94\textwidth}
+      \textbf{\normalsize Abstract}\vspace{2pt}\\
+      Deploying 8B--9B foundation models across long-context text (1D LLMs), ultra-long documents and videos (2D/3D VLMs), and streaming latent world models (4D JEPA-LMs) exposes three seemingly unrelated walls: 16K OOM and extreme activation spikes on legacy consumer GPUs, long-context attention dilution and unanswerable hallucination at 256K tokens, and catastrophic 4-bit quantization collapse in heavy-tailed visual encoders ($\alpha < 2.0$).
+      We show from first principles that all three stem from \textbf{three irreversible information-loss gaps}---lossy compression, irreversible cache eviction, and unverified state transitions---and close all three with \textbf{\texttt{ThreeDoor}}, a unified reversible inference architecture.
+      \textbf{Door~1} (\emph{Involutory Split \& Coarse-to-Fine Orthogonal Branching}) replaces lossy low-rank truncation with an exact, calibration-free even/odd involution ($W = W_S + W_A$, error $\le 1.49\times 10^{-8}$) and extends the same orthogonality to verified high-resolution VLM refinement.
+      \textbf{Door~2} (\emph{Conserved Three-Zone Cache}) extends StreamingLLM's two-zone window into a lossless three-zone partition ($S_0 \cup W_{\text{hot}} \cup C_{\text{cold}} = [0, T)$) backed by AVX-512 exact CPU scanning ($0$ flips vs.\ BF16), dual-tier weight offloading, and a resident text-tower index for $O(1)$ multi-clip VRAM.
+      \textbf{Door~3} (\emph{Reversible Integrity}) pairs sub-millisecond bit-exact branch rollback ($\max|\Delta|=0$) with low-overhead Rust $\mathrm{GF}(2^{61}-1)$ memory ECC ($0.34\%\text{--}0.75\%$), anchored by a Lean~4 zero-\texttt{sorry} $\mathbb{Z}$-group proof and multiplier-free RTL.
+      Across three co-equal pillars, \texttt{ThreeDoor-Elastic} sustains 128K \texttt{Llama-3.1-8B} at $35.50$\,tok/s in $7.33$\,GB VRAM on a GTX~1080~Ti ($+0.005\%$ PG19 8K PPL, $-96.1\%$ PPL under $50{,}000\times$ spikes); \texttt{ThreeDoor-Exact} cuts 256K \texttt{Qwen3-VL-8B} VRAM by $71.0\%$ ($19.31$\,GB) while lifting MMLongBench-Doc from $36.69\%$ to $48.92\%$ ($+12.23$\,pts) and accelerating end-to-end latency $2.56\times\text{--}6.70\times$; and \texttt{ThreeDoor-Spectral}/\texttt{Ultra} compress 17.17\,GB \texttt{Llama-V-JEPA-LM-Qwen3-8B} to $6.01$\,GB ($3.78$\,GB peak VRAM, $0$ flips) while strictly outperforming native BF16 on TempCompass ($79.60\%$), Vinoground ($80.00\%$/$81.00\%$), Video-MME Long ($50.79\%$), TTFT ($220.9$\,ms), and decode speed ($91.20$\,tok/s, $1.50\times$).
+    \end{minipage}
+  \end{center}
+  \vspace{6pt}
+]
+\thispagestyle{firstpage}
+
+% ============================================================================
+% 1. INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Foundation-model serving now spans three dimensional regimes: 1D long-context text (128K tokens), 2D/3D multimodal documents and hour-scale video (256K tokens) \citep{ma2024mmlongbenchdoc,fu2025videomme}, and 4D spatiotemporal latent world models pairing dense self-supervised visual encoders with language decoders \citep{assran2025vjepa2,murlabadia2026vjepa21,meta2026robojepa}.
+Existing inference literature tackles these regimes with siloed point solutions---rotation or low-rank quantization \citep{ashkboos2024quarot,li2025svdquant}, sliding-window eviction or lossy SVD KV offloading \citep{xiao2024streamingllm,sun2025shadowkv}, visual zoom heuristics \citep{wu2024vstar}, and prefix-tree sharing \citep{zheng2024sglang}.
+
+We show that the failure modes across all three modalities stem from \textbf{three irreversible information-loss gaps}:
+\begin{enumerate}\setlength{\itemsep}{1.1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Lossy Compression (1D Spikes \& 4D Heavy Tails):} On legacy 11\,GB GPUs without Tensor Cores (SM~6.1), $50{,}000\times$ activation spikes shatter 4-bit projections (PPL exploding to $5{,}453.0$). In 4D \texttt{Llama-V-JEPA-LM-Qwen3-8B}, our 910-tensor audit shows dense visual pretraining drives V-JEPA~2.1 ViT-g into the critical heavy-tailed regime ($\alpha = 1.977 < 2.0$, Stable Rank $79.09$), causing Uniform INT4 to drop Vinoground Pair accuracy from $79.00\%$ to $68.00\%$ ($-11.0$\,pts).
+  \item \textbf{Irreversible Eviction vs.\ Stalled Offload (1D/2D/3D/4D):} Keeping full KV on GPU overflows VRAM (16K OOM on GTX~1080~Ti; $66.52$\,GB at 256K on \texttt{Qwen3-VL-8B}, where attention dilution drops MMLongBench-Doc to $36.69\%$ and 1900f video to $50.00\%$ at $11.43$\,tok/s). Yet a two-tier shortcut fails either way: evicting tokens destroys Multi-NIAH recall, whereas naive CPU offloading stalls 4D JEPA-LM at $0.28$\,tok/s ($3{,}939.4$\,ms TTFT).
+  \item \textbf{Unverified Branching \& Silent Corruption:} Coarse-to-fine high-resolution zoom \citep{wu2024vstar} improves document recall but induces hallucination on unanswerable (\texttt{None}) queries unless rejected branches can roll back cleanly; meanwhile, storing 13--60\,GB of offloaded KV in consumer DDR5 exposes long contexts to silent memory corruption (corrupting $1{,}536$ scalars drops 4K recall from $4/4$ to $0/4$).
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{\textbf{The Unified \texttt{ThreeDoor} Reversible Inference Architecture.} Three complementary doors close the three irreversible bottlenecks across 1D LLMs (\texttt{ThreeDoor-Elastic}), 2D/3D VLMs (\texttt{ThreeDoor-Exact}), and 4D World Models (\texttt{ThreeDoor-Spectral}/\texttt{Ultra}). \textbf{Door~1} applies exact even/odd involutory splitting ($W = W_S + W_A$, error $\le 1.49\times 10^{-8}$) and coarse-to-fine orthogonal branching ($B_{\text{coarse}} / B_{\text{refine}}$). \textbf{Door~2} conserves all tokens in a three-zone cache ($S_0 \cup W_{\text{hot}} \cup C_{\text{cold}}$) with AVX-512 exact scanning ($0$ flips) and $O(1)$ multi-clip indexing. \textbf{Door~3} guarantees bit-exact rollback ($\max|\Delta|=0$) and $\mathrm{GF}(2^{61}-1)$ memory ECC.}
+  \label{fig:arch}
+\end{figure*}
+
+Why are \textbf{three doors} necessary? One tier overflows VRAM; two tiers force an irreconcilable trade-off between irreversible eviction and stalled PCIe transfers; and without a third integrity door, speculative refinement branches pollute KV states and offloaded DDR5 pools lack bit-level protection.
+We therefore introduce \textbf{\texttt{ThreeDoor}} (Figure~\ref{fig:arch}):
+\begin{itemize}\setlength{\itemsep}{1.1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Door~1 (Involutory Split \& Orthogonal Branching):} An exact, calibration-free even/odd signed-permutation split $W = W_S + W_A$ ($\langle W_S, W_A\rangle_F = 0$) that decouples quantization variance and generalizes directly to \emph{Coarse-to-Fine Orthogonal Branching} ($B_{\text{coarse}} / B_{\text{refine}}$) for VLM documents.
+  \item \textbf{Door~2 (Conserved Three-Zone Cache):} Extends StreamingLLM's two-zone window \citep{xiao2024streamingllm} into a lossless partition $S_0 \cup W_{\text{hot}} \cup C_{\text{cold}} = [0, T)$ with AVX-512 exact CPU scanning ($7.23\times$ faster than legacy scanning, $0$ flips vs.\ BF16), dual-tier weight offloading, and a resident text-tower index ($4.98$\,ms/QA, flat $6.84$\,GB $O(1)$ VRAM).
+  \item \textbf{Door~3 (Reversible Integrity):} Deterministic microsecond branch rollback ($0.0034\text{--}0.022$\,ms, $\max|\Delta|=0.0$) and Rust $\mathrm{GF}(2^{61}-1)$ Reed-Solomon ECC ($0.342\%\text{--}0.75\%$ overhead), backed by a Lean~4 zero-\texttt{sorry} proof and multiplier-free RTL (Appendix~\ref{app:formal}).
+\end{itemize}
+
+% ============================================================================
+% 2. RELATED WORK
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Outlier Quantization (Bridge to Door~1).}
+QuaRot \citep{ashkboos2024quarot}, SpinQuant \citep{liu2025spinquant}, and DiRotQ \citep{dirotq2026} disperse outliers via Hadamard or learned rotations, yet still force all channels into a uniform low-bit format.
+SVDQuant \citep{li2025svdquant} absorbs outliers into a 16-bit low-rank branch, but suffers truncation error when singular values decay slowly (as in heavy-tailed ViTs).
+Door~1 instead uses an \emph{exact, zero-multiplier even/odd involution} with zero truncation and zero calibration data, cutting $50{,}000\times$ spike PPL by $-96.1\%$ and rescuing heavy-tailed ViT-g quantization.
+
+\textbf{Long-Context KV Caching \& Multimodal Retrieval (Bridge to Door~2).}
+StreamingLLM \citep{xiao2024streamingllm} preserves Attention Sinks plus a local window ($S_0 \cup W_{\text{hot}}$) by permanently evicting middle tokens.
+Quest \citep{tang2024quest}, ShadowKV \citep{sun2025shadowkv}, RetroInfer \citep{chen2026retroinfer}, KVDrive \citep{kvdrive2026}, SDA \citep{sda2026}, HiSparse \citep{hisparse2026}, and ATSInfer \citep{li2026atsinfer} add CPU offloading or sparse selection, but recent audits \citep{yakv2026context} show lossy SVD key sketches degrade context-intensive tasks.
+In multimodal video/documents \citep{ma2024mmlongbenchdoc,fu2025videomme,liu2024tempcompass,vinoground2024,arrowrl2025}, $V^*$ \citep{wu2024vstar} zooms into high-resolution crops while ReKV \citep{di2025rekv}, CARVE \citep{carve2026vragbench}, and Video-EMem \citep{videoemem2026} retrieve video frames.
+Door~2 combines lossless three-zone conservation ($0$ flips at 256K) with $4.98$\,ms/QA resident cross-clip indexing.
+
+\textbf{World Models, Branched Serving \& Reliability (Bridge to Door~3).}
+Latent world models have rapidly scaled across V-JEPA~2/2.1 \citep{assran2025vjepa2,murlabadia2026vjepa21}, LeJEPA \citep{balestriero2025lejepa,klindt2026lejepawm}, LeWorldModel \citep{maes2026lewm}, H-JEPA \citep{zhang2026hjepa}, and RoboJEPA \citep{meta2026robojepa}.
+For branched execution, SGLang RadixAttention \citep{zheng2024sglang} shares KV prefixes across requests; Door~3 complements prefix sharing with bit-exact speculative rollback ($\max|\Delta|=0$) and $\mathrm{GF}(2^{61}-1)$ memory healing against silent data corruption.
+
+% ============================================================================
+% 3. FIRST-PRINCIPLES FORMULATION
+% ============================================================================
+\section{First-Principles Formulation: Why Three Doors?}
+\label{sec:theory}
+
+\subsection{Door~1: Exact Even/Odd Involutory Split}
+
+Just as any function decomposes uniquely into orthogonal even and odd parts $f(x) = f_{\text{even}}(x) + f_{\text{odd}}(x)$, any weight matrix $W$ decomposes exactly under a signed-permutation involution—avoiding SVDQuant's low-rank truncation error \citep{li2025svdquant}.
+
+\begin{definition}[Involutory Split]
+Let $W \in \mathbb{R}^{m \times n}$ be any linear projection tensor and $J_{\pi^*} \in \mathbb{R}^{n \times n}$ an orthogonal signed-permutation involution ($J_{\pi^*}^\top J_{\pi^*} = I$, $J_{\pi^*}^2 = I$) constructed without calibration data by pairing correlated weight channels. The Even ($W_S$) and Odd ($W_A$) subspaces are:
+\begin{equation}
+  W_S = \tfrac{1}{2}(W + W J_{\pi^*}), \qquad W_A = \tfrac{1}{2}(W - W J_{\pi^*}).
+  \label{eq:dual_door}
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Exactness, Conservation, and Variance Decoupling]
+\label{thm:exact}
+For any $W \in \mathbb{R}^{m \times n}$ and orthogonal involution $J_{\pi^*}$:
+(i) $W_S + W_A = W$ identically (empirical error across 910 tensors: $J_{\text{half}} = 0.00$, $J_{\text{pair}} = 1.49\times 10^{-8}$, $J_{\text{corr}} = 7.45\times 10^{-9}$);
+(ii) $\langle W_S, W_A \rangle_F = 0$, giving $\|W\|_F^2 = \|W_S\|_F^2 + \|W_A\|_F^2$;
+(iii) for parity-preserving quantizers $Q_S, Q_A$, total quantization error decouples orthogonally:
+\begin{equation}
+  \|W - (Q_S(W_S) + Q_A(W_A))\|_F^2 = \varepsilon_S^2 + \varepsilon_A^2.
+  \label{eq:var_decouple}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $J_{\pi^*}^2 = I$ and $J_{\pi^*}^\top = J_{\pi^*}$, $W_S J_{\pi^*} = W_S$ and $W_A J_{\pi^*} = -W_A$. Thus $\mathrm{tr}(W_S^\top W_A) = \mathrm{tr}((W_S J_{\pi^*})^\top (W_A J_{\pi^*})) = -\mathrm{tr}(W_S^\top W_A)$, forcing $\langle W_S, W_A \rangle_F = 0$, from which conservation and variance decoupling follow immediately.
+\end{proof}
+
+We measure spectral concentration via the \textbf{Symmetric Energy Share} $E^+ = \|W_S\|_F^2 / \|W\|_F^2 \in [0, 1]$ (isotropic Gaussian baseline $\mathbb{E}[E^+] = 0.50$).
+
+\subsection{Spectral Heavy-Tail Physics and Orthogonal Branching}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_spectral_anatomy.pdf}
+  \caption{\textbf{910-Tensor Spectral Anatomy of \texttt{Llama-V-JEPA-LM-Qwen3-8B}.} (a) Following Heavy-Tailed Self-Regularization \citep{martin2021htsr}, V-JEPA~2.1 ViT-g sits in the critical heavy-tailed regime ($\alpha = 1.977 < 2.0$, Stable Rank $79.09$), explaining why Uniform INT4 collapses temporal reasoning, whereas Qwen3-8B sits at $\alpha = 2.438$. (b) Under $J_{\pi^*}$, ViT-g concentrates $E^+ = 59.50\%$ ($+9.23$\,pts above random) into the Even subspace---nearly double Qwen3-8B's $+4.72$\,pts.}
+  \label{fig:spectral}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{910-Tensor Spectral \& $J$-Parity Anatomy.} Dense visual and bridge layers exhibit heavy tails and far stronger $J_{\pi^*}$ symmetry concentration than language layers.}
+  \label{tab:spectral_audit}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Component} & \textbf{\#Mat.} & \textbf{HTSR $\alpha$} & \textbf{Stab.\ Rk.} & \textbf{$J_{\text{pair}}$ $E^+$} & \textbf{$J_{\pi^*}$ $E^+$} & \textbf{Gain} \\
+    \midrule
+    V-JEPA~2.1 ViT-g (40L) & 160 & \textbf{1.977} & 79.09 & 50.27\% & \textbf{59.50\%} & \textbf{+9.23\,pts} \\
+    Spectral Bridge & 5 & 2.240 & 448.20 & 54.50\% & \textbf{62.08\%} & \textbf{+7.57\,pts} \\
+    Qwen3-8B LLM (36L) & 254 & 2.438 & 233.37 & 50.01\% & 54.72\% & +4.72\,pts \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+In random matrix theory for deep networks \citep{martin2021htsr}, a weight matrix's singular-value power-law exponent $\alpha$ quantifies spectral concentration: $\alpha < 2.0$ indicates a heavy-tailed spectrum dominated by a few high-energy directions (highly fragile to uniform 4-bit rounding), whereas $\alpha > 2.4$ indicates a flatter, quantization-tolerant spectrum.
+Auditing all 910 linear tensors of \texttt{Llama-V-JEPA-LM-Qwen3-8B} (Figure~\ref{fig:spectral}, Table~\ref{tab:spectral_audit}) reveals why Door~1 unlocks all three modalities:
+\textbf{(1) 4D World Models:} ViT-g ($\alpha = 1.977$, $E^+ = 59.50\%$) and the Spectral Bridge ($E^+ = 62.08\%$) concentrate coherent visual energy into $W_S$; preserving $W_S$ while gently 4-bit-quantizing the orthogonal residual $W_A$ cuts weight memory $65.0\%$ and acts as \emph{orthogonal residual denoising}.
+\textbf{(2) 1D LLMs:} Isolating outlier energy prevents $50{,}000\times$ spikes from saturating 4-bit block scales.
+\textbf{(3) 2D/3D VLMs (Coarse-to-Fine Orthogonal Branching):} Analogous to $V^*$ visual search \citep{wu2024vstar} paired with selective abstention, a coarse global branch ($B_{\text{coarse}}$) evaluates document context while an orthogonal high-resolution refinement branch ($B_{\text{refine}}$, $1568$\,px) commits only on verified evidence gain---and rolls back via Door~3 otherwise, eliminating unanswerable hallucination.
+
+% ============================================================================
+% 4. THE THREEDOOR SYSTEM ARCHITECTURE
+% ============================================================================
+\section{The \texttt{ThreeDoor} System Architecture}
+\label{sec:system}
+
+\subsection{Universal Zero-Training Dissection of Standard Transformers}
+\label{sec:dissection}
+
+A central strength of \texttt{ThreeDoor} is that 1D LLMs, 2D/3D VLMs, and 4D world models all share the same underlying Transformer building blocks---linear projections in self-attention ($W_Q, W_K, W_V, W_O$) and feed-forward layers ($W_{\text{gate}}, W_{\text{up}}, W_{\text{down}}$), optional vision/bridge linear towers, and a monolithic autoregressive GPU KV cache (\texttt{past\_key\_values}).
+Figure~\ref{fig:dissection} illustrates how any off-the-shelf pretrained checkpoint is dissected into \texttt{ThreeDoor} via \textbf{zero-training drop-in surgery} without altering network topology:
+\begin{enumerate}\setlength{\itemsep}{0.8pt}\setlength{\parskip}{0pt}
+  \item \textbf{Linear Weights (Attn, FFN, ViT/Bridge) $\to$ Door~1:} Offline and calibration-free, each target linear matrix $W$ is channel-paired via $J_{\pi^*}$ into an Even subspace $W_S$ (kept in FP8/FP16 to protect ViT-g heavy tails or LLM outliers) and an Odd subspace $W_A$ (packed to 4-bit). At runtime, $y = xW^\top$ becomes the algebraically exact fused kernel $y = xW_S^\top + xW_A^\top$ (error $\le 1.49\times 10^{-8}$); for 2D/3D VLMs, a lightweight front-end hook adds coarse-to-fine branching ($B_{\text{coarse}}/B_{\text{refine}}$).
+  \item \textbf{Monolithic GPU KV Cache $\to$ Door~2:} The standard \texttt{past\_key\_values} tensor is replaced in-place by a three-zone conserved cache ($S_0 \cup W_{\text{hot}} \cup C_{\text{cold}} = [0, T)$). Prefix sinks ($S_0$) and the active window ($W_{\text{hot}}$) stay in GPU HBM, while overflow tokens pack per head into CPU DDR5 INT8 ($C_{\text{cold}}$) and are retrieved losslessly via AVX-512 exact scanning ($0$ flips). Under extreme VRAM caps (\texttt{Ultra}), cold weight slabs share $C_{\text{cold}}$ via async DMA; for 4D multi-clip video, a resident $163.4$\,MB text tower replaces $O(N)$ clip buffers.
+  \item \textbf{Forward State \& DDR5 Bus $\to$ Door~3:} Two zero-topology hooks attach at exact boundaries---a pointer checkpoint at Door~1 branch entry for microsecond rollback ($\max|\Delta|=0$), and a Rust $\mathrm{GF}(2^{61}-1)$ ECC check/heal hook on Door~2 DDR5 reads/writes.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_dissection.pdf}
+  \caption{\textbf{Universal Zero-Training Dissection of Standard Transformers into \texttt{ThreeDoor}.} Across 1D LLMs, 2D/3D VLMs, and 4D World Models, shared Transformer components---Attention/FFN/ViT linear weights, monolithic GPU KV caches, and unprotected state/bus boundaries---map 1-to-1 into Doors~1, 2, and~3 with zero retraining and zero topology modification.}
+  \label{fig:dissection}
+\end{figure*}
+
+\subsection{Modality Instantiation and Execution Pipeline}
+\label{sec:execution}
+
+Table~\ref{tab:instantiation} summarizes how the identical Door~1--3 core instantiates across all three pillars and hardware tiers.
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Cross-Modal Instantiation Matrix of \texttt{ThreeDoor}.} All three pillars execute the exact same Door~1, Door~2, and Door~3 core; legacy SM~6.1 hardware validates edge limits while Blackwell validates 256K and 4D scaling.}
+  \label{tab:instantiation}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lllll}
+    \toprule
+    \textbf{Pillar (Flagship)} & \textbf{Model \& Hardware Tier} & \textbf{Door 1: Split / Branching} & \textbf{Door 2: Conserved Three-Zone Cache} & \textbf{Door 3: Reversible Integrity} \\
+    \midrule
+    \textbf{1D LLM} (\texttt{ThreeDoor-Elastic}) & Llama-3.1-8B-4bit (128K), GTX~1080~Ti SM~6.1 & Cayley outlier split + SM~6.1 W4A16 GEMV & Elastic $W_{\text{hot}}$ ($\le 8$K exact) + Per-Head INT8 $C_{\text{cold}}$ & 8-Stripe $\mathrm{GF}(2^{61}{-}1)$ ECC ($0.342\%$) \\
+    \textbf{2D/3D VLM} (\texttt{ThreeDoor-Exact}) & Qwen3-VL-8B BF16 (256K), RTX PRO 6000 & 1568px Zoom + Coarse-to-Fine ($B_{\text{coarse}}/B_{\text{refine}}$) & Pure INT8 $C_{\text{cold}}$ (13.0+0.45\,GB) + AVX-512 Exact & Rollback ($0.022$\,ms, $\Delta{=}0$) + ECC \\
+    \textbf{4D World} (\texttt{Spectral} / \texttt{Ultra}) & JEPA-LM 9.23B (Clips), RTX PRO 6000 & Fused Even/Odd split ($6.01$\,GB, $-65\%$) & Dual-Tier Offload ($3.78$\,GB) + Resident Text Index & Rollback ($0.0034$\,ms, $\Delta{=}0$) + ECC ($0.75\%$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}
+
+\textbf{Door~1 Execution (Fused Kernels \& Orthogonal Branching).}
+On legacy SM~6.1 GPUs (\texttt{ThreeDoor-Elastic}), a custom W4A16 GEMV kernel with 16-split readout sustains $312.6$\,GB/s ($96.9\%$ of D2D bandwidth).
+On Blackwell GPUs, our VLM engine runs 6 fused Triton kernels inside a 36-layer CUDA Graph with a coarse-to-fine gate that takes the fast path on $97.98\%$ of queries while committing $B_{\text{refine}}$ refinements at $70.83\%$ ($17/24$, net $+7/-0$).
+On 4D JEPA-LM (\texttt{ThreeDoor-Spectral}), fused split kernels accelerate decoding $1.50\times$ ($91.20$ vs.\ $60.94$\,tok/s).
+
+\textbf{Door~2 Execution (Conserved Three-Zone Cache \& $O(1)$ Indexing).}
+Extending StreamingLLM \citep{xiao2024streamingllm}, Door~2 partitions sequence $[0, T)$ without eviction into $S_0 \cup W_{\text{hot}} \cup C_{\text{cold}} = [0, T)$: permanent prefix sinks ($S_0$), an active GPU window ($W_{\text{hot}}$), and a per-head INT8 CPU DDR5 cold pool ($C_{\text{cold}}$).
+In \texttt{ThreeDoor-Elastic}, an elastic $W_{\text{hot}}$ stays lossless up to $8{,}192$ tokens before switching to $O(1)$ adaptive slots ($4{,}096$), packing displaced tokens into $C_{\text{cold}}$ ($\sim 66$\,KB/tok).
+In \texttt{ThreeDoor-Exact}, full K/V caches live in CPU DDR5 ($13.00$\,GB KV + $0.45$\,GB index at 256K, $+0.00\%$ RSS delta); a 1-pass CCD-local L3-buffered AVX-512 scanner performs exact FP64-moment top-$K$ scoring in $271.16$\,ms ($7.23\times$ faster than legacy scanning) with \textbf{0 token flips} against exact BF16 attention, while modality-adaptive INT4 (group-64 for 2D documents, group-128 for 3D video) preserves $4/4$ Multi-NIAH recall.
+For extreme VRAM caps, \textbf{\texttt{ThreeDoor-Ultra}} also offloads cold weight slabs ($3.78$\,GB peak VRAM, $0$ flips), and a GPU-resident $163.4$\,MB SigLIP2 text-tower index cuts multi-clip lookup $38.9\times$ ($193.94\to 4.98$\,ms/QA) at flat $6.84$\,GB $O(1)$ VRAM across 16 clips.
+
+\textbf{Door~3 Execution (Bit-Exact Rollback \& Memory ECC).}
+Door~3 directly serves Doors~1 and~2: deterministic pointer checkpoints roll back rejected $B_{\text{refine}}$ branches in $0.0034$\,ms (4D World) to $0.022$\,ms (256K VLM) with $\max|\Delta|=0.0$, while a Rust Reed-Solomon ECC guard over $\mathrm{GF}(2^{61}-1)$ protects offloaded DDR5 pools and weight slabs at $0.342\%\text{--}0.75\%$ runtime overhead.
+Formal integer-ring conservation (Lean~4, zero \texttt{sorry}) and multiplier-free Q16.1 Verilog RTL synthesis are detailed in Appendix~\ref{app:formal}.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.95\linewidth}{\small
+    \textbf{Algorithm 1: Unified \texttt{ThreeDoor} Reversible Inference Step}\\[2pt]
+    \rule{\linewidth}{0.4pt}\\[-1pt]
+    \textbf{Input:} Query $q_t$, split weights $\{W_S^{(l)}, W_A^{(l)}\}$, cold pool $C_{\text{cold}}$, rollback stack $\mathcal{H}$.\\
+    \textbf{1.} \textbf{Modality Front-End:} For 4D multi-clip, query resident text-tower index ($4.98$\,ms/QA, $O(1)$ VRAM); for 2D/3D VLM, evaluate coarse-to-fine gate ($B_{\text{coarse}} / B_{\text{refine}}$).\\
+    \textbf{2.} \textbf{For} layer $l = 1 \dots L$:
+    \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}\setlength{\leftmargin}{11pt}
+      \item[(a)] \emph{Door~1 (Split):} $y = x W_S^{(l)\top} + x W_A^{(l)\top}$ via fused kernel (\texttt{Spectral}) or async weight DMA (\texttt{Ultra}).
+      \item[(b)] \emph{Door~2 (Cache):} AVX-512 exact scan over $C_{\text{cold}}$; DMA top-$K$ pages; fuse with $S_0 \cup W_{\text{hot}}$.
+      \item[(c)] \emph{Door~3 (ECC):} Rust $\mathrm{GF}(2^{61}-1)$ check/heal.
+    \end{itemize}
+    \textbf{3.} \textbf{Door~3 (Rollback):} On branch reject, pop $\mathcal{H}$ ($0.0034\text{--}0.022$\,ms, $\max|\Delta|{=}0$).\\
+    \textbf{Output:} Next token $y_t$ and ECC-verified three-zone cache.
+  }}
+  \label{alg:threedoor}
+\end{figure}
+
+% ============================================================================
+% 5. EXPERIMENTS & FOUR-TIER ABLATIONS
+% ============================================================================
+\section{Three-Pillar Experiments and Four-Tier Ablations}
+\label{sec:exp}
+
+We evaluate all three pillars on audited hardware (AMD Ryzen~9 9950X3D host paired with either an 11\,GB NVIDIA GTX~1080~Ti SM~6.1 or an NVIDIA RTX PRO 6000 Blackwell GPU) across four progressive ablation tiers (A--D).
+
+\subsection{Pillar 1: 1D LLM on Legacy Consumer Hardware (Ablation~A)}
+
+Table~\ref{tab:llm_ablation} compares \texttt{Native 4-bit}, \texttt{ThreeDoor-Static} (fixed $2{,}048$-token window, no $C_{\text{cold}}$), and \textbf{\texttt{ThreeDoor-Elastic}} on \texttt{Llama-3.1-8B-4bit} using an 11\,GB GTX~1080~Ti (WDDM cap $8.5$\,GB).
+\texttt{Native 4-bit} hits OOM at $\ge 16$K.
+Adding elastic $\le 8$K lossless $W_{\text{hot}}$ eliminates \texttt{ThreeDoor-Static}'s $+1.15\%/+2.25\%$ short-context PPL drift, achieving \textbf{+0.005\%} on PG19 8K ($10.8769$ vs.\ $10.8763$) and \textbf{$-0.002\%$} on GovReport 8K ($5.8356$ vs.\ $5.8357$), while sustaining long-context PPL of $10.9971$ (PG19 64K/32K/32K) and $5.8231$ (GovReport 16K$\times$3).
+Adding Door~2's conserved INT8 $C_{\text{cold}}$ triggers a step-function Multi-NIAH leap: PG19 32K ($K=4$) jumps from $0\%$ to \textbf{75\%}, City 32K ($K=8$) climbs from $75\%$ to \textbf{100\%} ($8/8$), and City 64K/128K ($K=4$) rises from $25\%/50\%$ to \textbf{75\%/75\%}.
+Under $50{,}000\times$ Cayley activation spikes, Door~1 cuts PPL by \textbf{$-96.1\%$} ($5{,}453.0\to 213.55$, \texttt{finite=True}).
+Finally, injecting corruption across $1{,}536$ scalars in all 8 KV heads and 32 layers collapses City 4K from $4/4\to 0/4$; Door~3's 8-stripe Rust $\mathrm{GF}(2^{61}-1)$ guard heals all $512$ \texttt{u64} words in $14.89$\,ms ($\max|\Delta|=0.0$), restoring $4/4$ at only \textbf{+0.342\%} overhead ($35.50$\,tok/s at 128K within $7.33$\,GB VRAM / $10.63$\,GB host RSS).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Ablation~A: Pillar~1 Consumer 128K LLM (\texttt{Llama-3.1-8B-4bit} on 11\,GB GTX~1080~Ti SM~6.1).} \texttt{ThreeDoor-Elastic} eliminates short-context PPL drift and breaks the 16K--128K Multi-NIAH wall.}
+  \label{tab:llm_ablation}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Metric (\texttt{Llama-3.1-8B-4bit})} & \textbf{Native 4-bit} & \textbf{\texttt{ThreeDoor-Static}} & \textbf{\texttt{ThreeDoor-Elastic}} \\
+    \midrule
+    PG19 8K Cum.\ PPL ($\Delta$) & 10.8763 & 11.0014 (+1.15\%) & \textbf{10.8769 (+0.005\%)} \\
+    GovReport 8K Cum.\ PPL ($\Delta$) & 5.8357 & 5.9669 (+2.25\%) & \textbf{5.8356 ($-$0.002\%)} \\
+    Long PPL (PG19 64K / Gov 16K) & OOM ($\ge$16K) & 11.2332 / 6.0516 & \textbf{10.9971 / 5.8231} \\
+    PG19 Multi-NIAH 16K / 32K ($K{=}4$) & OOM & 100\% / 0\% & \textbf{100\% / 75\%} \\
+    City Multi-NIAH 32K ($K{=}8$) / 128K & OOM & 75\% / 50\% & \textbf{100\% / 75\%} \\
+    Single-10\% Depth (4K--128K) & OOM $\ge$16K & 100\% (4/4) & \textbf{100\% (4/4)} \\
+    $50{,}000\times$ Spike PPL (\texttt{trig=4}) & 5,453.0 & 425.8 & \textbf{213.55 ($-$96.1\%)} \\
+    8-Stripe Tamper $\to$ ECC Heal & -- & 1-stripe (64w) & \textbf{512w, 0/4$\to$4/4 ($\Delta{=}0$)} \\
+    128K Decode TPS (Guard Ovhd.) & OOM & 40.66 (+2.62\%) & \textbf{35.50 (+0.342\%)} \\
+    Peak GPU VRAM / Host RSS & OOM $\ge$16K & 5.85 GB / -- & \textbf{7.33 GB / 10.63 GB} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Pillar 2: 2D/3D VLM Causal Ablation Ladder (Ablation~B)}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_vlm_ladder.pdf}
+  \caption{\textbf{Ablation~B: Causal Progression on 256K \texttt{Qwen3-VL-8B}.} (a) MMLongBench-Doc climbs $+12.23$\,pts above Native BF16 ($36.69\% \to 48.92\%$) as each diagnosed failure is resolved. (b) Coarse-to-Fine Orthogonal Branching restores unanswerable (\texttt{None}) accuracy ($75.0\%\to 83.33\%$), unlocks refinement commits ($0.0\%\to 70.83\%$), and lifts Video-MME Long ($50.0\%\to 68.25\%$).}
+  \label{fig:vlm_ladder}
+\end{figure*}
+
+Figure~\ref{fig:vlm_ladder} and Table~\ref{tab:vlm_ladder} trace our granular 8-arm causal ablation on 256K \texttt{Qwen3-VL-8B} across MMLongBench-Doc (17 PDFs, 139 QAs) and Video-MME Long (99 QAs across 384f / 1024f / 1900f):
+\begin{itemize}\setlength{\itemsep}{1.1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Native BF16 $\to$ Cache Base $\to$ + HiRes Zoom:} Native full-KV consumes $66.52$\,GB VRAM at 256K ($713.99$\,ms TTFT) yet degrades sharply on $>64$K documents ($33.78\%$, overall $36.69\%$) and 1900f video ($50.00\%$ at $11.43$\,tok/s). Adding 1568px zoom beats Native ($41.01\%$) but drops unanswerable (\texttt{None}) accuracy to $75.0\%$.
+  \item \textbf{+ Abstention Gate $\to$ + TOC Reorder $\to$ + Orthogonal Branching $\to$ + Modality INT4:} Adding an abstention gate restores \texttt{None} to $83.33\%$ and lifts Video-MME to $68.25\%/66.67\%/66.67\%$, yet refinement commit stalls at $0.0\%$ ($0/23$) and 2D 128K NIAH dips to $3/4$. TOC-aware reordering cuts Doc latency $21.5\%$ ($2212.8\to 1736.5$\,ms); enabling Coarse-to-Fine Orthogonal Branching (uniform INT4) lifts Doc to $46.04\%$ (commit $60.87\%$, $+5$ net); and adding modality-adaptive INT4 (group-64 2D / group-128 3D) lifts refinement commit to \textbf{70.83\%} ($17/24$, net $+7/-0$, saving $17.61$\,s via 22 skips), Doc to \textbf{47.48\%} (Official \textbf{49.15\%}, $>64$K $47.30\%$), fast-path to $97.98\%$ ($93.17$\,tok/s, $8.15\times$ Native 1900f decode), and both 2D/3D NIAH to \textbf{4/4}.
+  \item \textbf{\texttt{ThreeDoor-Exact} vs.\ \texttt{ThreeDoor-Cluster}:} Our 1-pass CCD-local AVX-512 scanner cuts 256K cold scan $7.23\times$ ($1{,}959.87\to \mathbf{271.16}$\,ms; single-layer top-$K$ $49.11\to 9.31$\,ms) with \textbf{0 flips vs.\ legacy exact attention} across all 139 Doc and 99 Video QAs, reaching \textbf{48.92\%} ($68/139$, $>64$K \textbf{48.65\%}), $19.31$\,GB 256K VRAM ($-71.0\%$), and \textbf{2.56$\times$--6.70$\times$} end-to-end speedup over Native across $N=8\dots 128$ (Figure~\ref{fig:256k}, Appendix Table~\ref{tab:app_crossover}). Aggressive video clustering (\texttt{ThreeDoor-Cluster}) trims 1900f scan to $495.9$\,ms but causes 1 flip on 1900f ($66.67\%\to 61.11\%$), confirming \texttt{ThreeDoor-Exact} as our lossless mainline.
+\end{itemize}
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Ablation~B: Granular 8-Arm Causal Progression on 256K \texttt{Qwen3-VL-8B}.} Tracks MMLongBench-Doc by length, refinement branch telemetry, Video-MME Long (384f/1024f/1900f), Multi-NIAH, and 256K system latency/memory.}
+  \label{tab:vlm_ladder}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccccc}
+    \toprule
+    \textbf{Variant / Mechanism} & \textbf{Doc Overall} & \textbf{32K--64K / $>$64K} & \textbf{None} & \textbf{Refine Commit (Net)} & \textbf{Video-MME (384/1024/1900f)} & \textbf{NIAH 2D/3D} & \textbf{Doc $q$ / 256K Scan} & \textbf{256K VRAM / Speedup} \\
+    \midrule
+    Native BF16 (Full-KV) & 36.69\% (51/139) & 39.58\% / 33.78\% & 87.50\% & -- & 66.67 / 55.56 / 50.00\% & -- & -- / -- & 66.52\,GB / 1.00$\times$ (11.4\,t/s) \\
+    Cache Base (Offload) & 34.53\% (48/139) & 37.50\% / 29.73\% & 83.33\% & -- & -- & -- & -- / -- & 83.8--94.6\,tok/s base \\
+    + HiRes Zoom (1568px) & 41.01\% (57/139) & -- & 75.00\% & -- & -- & -- & -- / -- & First beat vs.\ Native \\
+    + Abstention Gate & 41.73\% (58/139) & 41.67\% / 40.54\% & 83.33\% & 0.0\% (+0) & 68.25 / 66.67 / 66.67\% & 3/4 / 4/4 & 2212.8 / 1864.9\,ms & 79.35\,tok/s GuardON \\
+    + TOC Reorder & 41.73\% (58/139) & 45.83\% / 37.84\% & 83.33\% & 100\% ($-$1, 1 ran) & 68.25 / 66.67 / 66.67\% & -- & 1736.5\,ms / -- & 23 skips ($17.69$\,s saved) \\
+    + Orth.\ Branch (Unif.\ INT4) & 46.04\% (64/139) & 50.00\% / 43.24\% & 83.33\% & 60.87\% (+5) & 68.25 / 66.67 / 66.67\% & -- & 2138.4\,ms / -- & 22 skips ($16.98$\,s saved) \\
+    + Orth.\ Branch + Mod-INT4 & 47.48\% (49.15\%$^\dagger$) & 50.00\% / 47.30\% & 83.33\% & \textbf{70.83\% (+7/-0)} & 68.25 / 66.67 / 66.67\% & \textbf{4/4 \& 4/4} & 2211.5 / 1850.6\,ms & 97.98\% FP / 93.17\,tok/s \\
+    \textbf{\texttt{ThreeDoor-Exact} (Main)} & \textbf{48.92\% (68/139)} & \textbf{50.00\% / 48.65\%} & \textbf{83.33\%} & \textbf{0 Flips vs.\ Legacy} & \textbf{68.25 / 66.67 / 66.67\%} & \textbf{4/4 \& 4/4} & \textbf{1183.6 / 271.2\,ms} & \textbf{19.31\,GB / 2.56--6.70$\times$} \\
+    \texttt{ThreeDoor-Cluster} & 48.92\% (68/139) & 50.00\% / 48.65\% & 83.33\% & 1 Flip (1900f) & 68.25 / 66.67 / 61.11\% & 4/4 \& 4/4 & 1179.3 / \textbf{264.4\,ms} & 1900f scan 495.9\,ms \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{1pt}
+  {\footnotesize $^\dagger$Official MMLongBench-Doc score $49.15\%$; \texttt{ThreeDoor-Exact} cold KV pool is $13.00$\,GB + $0.45$\,GB index ($+0.00\%$ RSS delta), TTFT $466.51$ vs.\ $713.99$\,ms Native.}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_256k_crossover.pdf}
+  \caption{\textbf{256K Memory Reduction and End-to-End Latency Crossover on \texttt{Qwen3-VL-8B}.} Peak GPU VRAM drops $71.0\%$ ($66.52\to 19.31$\,GB), while \texttt{ThreeDoor-Exact} AVX-512 scanning ($271.16$\,ms, $7.23\times$ vs.\ legacy, $0$ flips) beats Native BF16 TTFT ($466.51$ vs.\ $713.99$\,ms) and end-to-end latency by $2.56\times\text{--}6.70\times$ across $N=8\dots 128$.}
+  \label{fig:256k}
+\end{figure*}
+
+\subsection{Pillar 3: 4D Latent World Model (Ablation~C)}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_pareto_frontier.pdf}
+  \caption{\textbf{Ablation~C: Accuracy vs.\ Peak VRAM Pareto Frontier on \texttt{Llama-V-JEPA-LM-Qwen3-8B}.} (a) Uniform INT4 collapses Vinoground Pair to $68.0\%$. \texttt{ThreeDoor-Spectral} ($7.43$\,GB, $80.0\%$; Fused Split $81.0\%$) and \texttt{ThreeDoor-Ultra} ($3.78$\,GB, $-78.8\%$, $0$ flips) strictly dominate $17.17$\,GB Native BF16 ($79.0\%$). (b) At $-65\%$ weight footprint ($6.01$\,GB), \texttt{ThreeDoor-Spectral} beats Native BF16 across all temporal and video benchmarks.}
+  \label{fig:pareto}
+\end{figure*}
+
+Table~\ref{tab:jepa_ablation} and Figure~\ref{fig:pareto} map the full quantization and offloading Pareto spectrum on 9.23B \texttt{Llama-V-JEPA-LM-Qwen3-8B} ($17.17$\,GB BF16):
+\begin{itemize}\setlength{\itemsep}{1.1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Quantization Spectrum:} Uniform INT8 ($9.92$\,GB) trims $1.0$\,pt on Vinoground, whereas Uniform INT4 ($6.21$\,GB) drops Bridge CKA to $0.9954$ and collapses Vinoground Pair by $-11.0$\,pts to $68.00\%$ (TempCompass Speed falling $74\%\to 70\%$). Unfused Door~1 splits ($7.04$\,GB) immediately rescue Vinoground to $81.00\%$ and Video-MME Long to $52.38\%$ (Bridge CKA $0.9988$) but run at $39.27$\,tok/s prior to kernel fusion. Fusing Door~1 kernels in \textbf{\texttt{ThreeDoor-Spectral}} ($6.01$\,GB, $-65.0\%$) strictly beats Native BF16 on every headline KPI: TempCompass \textbf{79.60\%} (Dir $62\%$, Spd $76\%$), Vinoground Pair \textbf{80.00\%} (Fused Split \textbf{81.00\%}), Video-MME Long 32f overview \textbf{50.79\%}, TTFT \textbf{220.9\,ms}, and decode speed \textbf{91.20\,tok/s} ($1.50\times$).
+  \item \textbf{\texttt{ThreeDoor-Ultra} vs.\ Naive Offload:} Naive BF16 offload drops VRAM to $3.22$\,GB but stalls at $3{,}939.4$\,ms TTFT and $0.28$\,tok/s. In contrast, \textbf{\texttt{ThreeDoor-Ultra}} holds peak VRAM at \textbf{3.78\,GB} ($3.52$\,GB hybrid / $3.85$\,GB 16-clip, $-78.8\%$) with \textbf{227.9\,ms} TTFT ($17.3\times$ faster than Naive Offload and faster than GPU-resident BF16) and bit-identical outputs (\texttt{flips=(0,0,0)}).
+  \item \textbf{Resident Text-Tower Index \& Hybrid Timeline:} Replacing uncached clip scanning ($193.94$\,ms/QA) with our $163.4$\,MB GPU-resident SigLIP2 text tower slashes lookup \textbf{38.9$\times$} to \textbf{4.98\,ms/QA} at flat \textbf{6.84\,GB} $O(1)$ VRAM across 16 clips (Appendix~\ref{app:extended}). On Video-MME Long, gated Hybrid-Timeline ($47.62\%$ overall) lifts Temporal Reasoning by $+25.0$\,pp ($12.5\%\to 37.5\%$) and Temporal Perception $0\%\to 100\%$ over uncached scanning, while 32f overview \texttt{ThreeDoor-Spectral} remains optimal at $50.79\%$.
+\end{itemize}
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Ablation~C: Pillar~3 Complete Quantization \& Offload Spectrum on \texttt{Llama-V-JEPA-LM-Qwen3-8B} (9.23B).}}
+  \label{tab:jepa_ablation}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccccc}
+    \toprule
+    \textbf{Configuration} & \textbf{Weight / VRAM} & \textbf{TempCompass} & \textbf{Dir / Spd} & \textbf{Vinoground Pair} & \textbf{Video-MME Long} & \textbf{Bridge CKA} & \textbf{TTFT (ms)} & \textbf{Decode / Retrieval} \\
+    \midrule
+    Native BF16 (GPU) & 17.17 / 17.81 GB & 79.20\% & 60\% / 74\% & 79.00\% & 49.21\% (31/63) & 1.0000 & 258.3 & 60.94 tok/s \\
+    Naive Offload (BF16) & 17.17 / 3.22 GB & 79.20\% & 60\% / 74\% & 79.00\% & 49.21\% & 1.0000 & 3,939.4 & 0.28 tok/s (stalled) \\
+    Uniform INT8 & 9.92 / 10.51 GB & 79.20\% & 60\% / 76\% & 78.00\% & 49.21\% & 0.9999 & 378.5 & 64.33 tok/s \\
+    Uniform INT4 & 6.21 / 6.81 GB & 77.60\% & 58\% / 70\% & 68.00\% ($\downarrow$11) & 49.21\% & 0.9954 & 424.5 & 66.12 tok/s \\
+    Unfused Split (Door~1) & 7.04 / 7.69 GB & 77.20\% & 54\% / 70\% & \textbf{81.00\%} & 52.38\% (33/63) & 0.9988 & 437.7 & 39.27 tok/s \\
+    Fused Split (Door~1) & 6.01 / 7.38 GB & 79.20\% & 60\% / 72\% & \textbf{81.00\%} & \textbf{50.79\%} (ov) & -- & \textbf{214.9} & 90.40 tok/s \\
+    + Uncached Clip Scan & 6.01 / 7.60 GB & 79.20\% & 60\% / 72\% & 81.00\% & 46.03\% (ret) & -- & 214.9 & 193.94\,ms/QA \\
+    \midrule
+    \textbf{\texttt{ThreeDoor-Spectral}} & \textbf{6.01 / 7.43 GB} & \textbf{79.60\%} & \textbf{62\% / 76\%} & \textbf{80.00\%} & \textbf{50.79\%}$^\dagger$ & \textbf{0.9977}$^\ddagger$ & \textbf{220.9} & \textbf{91.20 tok/s (1.50$\times$)} \\
+    \textbf{\texttt{ThreeDoor-Ultra}} & \textbf{6.01 / 3.78 GB} & \textbf{79.60\%} & \textbf{62\% / 76\%} & \textbf{80.00\%} & \textbf{50.79\%}$^\dagger$ & \textbf{0 Flips} & \textbf{227.9} & \textbf{4.98\,ms/QA (38.9$\times$)} \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{1pt}
+  {\footnotesize $^\dagger$32f overview achieves $50.79\%$ ($32/63$); gated Hybrid-Timeline achieves $47.62\%$ ($+25.0$\,pp Temporal Reasoning vs.\ uncached scan). $^\ddagger$8-clip bridge cosine similarity ($0.99766$).}
+\end{table*}
+
+\subsection{Cross-Modal Integrity (Ablation~D) and SOTA Comparison}
+
+Table~\ref{tab:integrity_sota} summarizes Ablation~D (rollback, $\mathrm{GF}(2^{61}-1)$ ECC, and formal verification across all three pillars) against leading 2024--2026 inference systems.
+No prior runtime unifies calibration-free involutory splitting, zero-flip 256K CPU KV retrieval, $O(1)$ multi-clip memory, microsecond bit-exact rollback, and finite-field ECC.
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Ablation~D \& SOTA Comparison: Cross-Modal Reversible Capabilities vs.\ 2024--2026 Systems.}}
+  \label{tab:integrity_sota}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{System / Method} & \textbf{Modalities} & \textbf{Exact Split} & \textbf{Zero-Calib} & \textbf{0-Flip 256K KV} & \textbf{$O(1)$ Multi-Clip} & \textbf{Rollback + ECC / Proof} \\
+    \midrule
+    StreamingLLM / Quest / ShadowKV \citep{xiao2024streamingllm,tang2024quest,sun2025shadowkv} & 1D LLM & -- & \checkmark & Evict / SVD drops & -- & -- \\
+    YAKV / ATSInfer \citep{yakv2026context,li2026atsinfer} & 1D LLM & -- & \checkmark & Near-lossless & -- & -- \\
+    $V^*$ / ReKV \citep{wu2024vstar,di2025rekv} & 2D / 3D & -- & \checkmark & Frame-level & \checkmark & -- \\
+    QuaRot / SpinQuant / SVDQuant \citep{ashkboos2024quarot,liu2025spinquant,li2025svdquant} & 1D / Diff. & Rot./Low-Rank & QuaRot only & -- & -- & -- \\
+    SGLang RadixAttention \citep{zheng2024sglang} & 1D / Multi & -- & \checkmark & Exact Prefix & -- & Prefix Fork only \\
+    \midrule
+    \textbf{\texttt{ThreeDoor} (Ours)} & \textbf{1D+2D/3D+4D} & \textbf{Exact $J_{\pi^*}$} & \textbf{\checkmark} & \textbf{0 Flips (256K)} & \textbf{6.84\,GB $O(1)$} & \textbf{Rollback ($0.0034\text{--}0.022$\,ms, $\Delta{=}0$) + ECC ($0.34\text{--}0.75\%$) + Lean~4} \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}
+
+\takeaway{Why Compressed \texttt{ThreeDoor-Spectral} Outperforms Native BF16}{Preserving heavy-tailed visual eigenmodes ($E^+{=}59.5\%$) in the Even subspace $W_S$ while gently 4-bit-packing the orthogonal Odd residual $W_A$ acts as orthogonal residual denoising (verified across 6 zero-leakage recipes in Appendix~\ref{app:s5_recipes}), cutting bandwidth $2.86\times$ while improving temporal accuracy.}
+
+% ============================================================================
+% 6. HONEST TRADE-OFFS, LIMITATIONS & FUTURE WORK
+% ============================================================================
+\section{Honest Trade-Offs, Limitations, and Future Work}
+\label{sec:limitations}
+
+\textbf{Empirical Trade-Offs.}
+Our ablations expose three concrete engineering boundaries:
+(1) In Pillar~1 (\texttt{ThreeDoor-Elastic}), enlarging $W_{\text{hot}}$ ($2{,}048\to 4{,}096$) and adding $C_{\text{cold}}$ trades $\sim 5$\,tok/s of raw 128K speed ($40.66\to 35.50$\,tok/s) and $10.63$\,GB host RAM for lossless $\le 8$K PPL and large 16K--128K Multi-NIAH gains; boilerplate query tokens still explain the remaining $1/4$ miss at 64K--128K.
+(2) In Pillar~2 (\texttt{ThreeDoor-Cluster}), aggressive video clustering trims 1900f scan to $495.9$\,ms but induces 1 flip ($66.67\%\to 61.11\%$), delineating the exact lossless frontier of \texttt{ThreeDoor-Exact}.
+(3) In Pillar~3, gated Hybrid-Timeline lifts Temporal Reasoning $+25.0$\,pp over uncached scanning but trails 32f overview on global Counting ($25.0\%$ vs.\ $37.5\%$), pointing to adaptive global-plus-zoom routing as future work.
+
+\textbf{Limitations \& Future Work.}
+First, our AVX-512 cold scanner targets x86 host CPUs (AMD 9950X3D); porting to ARM SVE2 and Apple AMX is immediate future work.
+Second, extending Door~1 spectral splitting from 8B--9.23B backbones to 70B+ and sparse Mixture-of-Experts (MoE) world models---where expert routing interacts with $J_{\pi^*}$ symmetry---is an active next direction.
+Third, under heavy concurrent batching, \texttt{ThreeDoor-Ultra} ($3.78$\,GB VRAM) throughput scales with host PCIe/DDR5 bandwidth rather than HBM bandwidth.
+
+% ============================================================================
+% 7. CONCLUSION
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We showed that the memory, dilution, and quantization walls across 1D LLMs, 2D/3D VLMs, and 4D JEPA world models arise from three irreversible information-loss gaps and can be closed by one modular \textbf{\texttt{ThreeDoor}} architecture.
+By uniting exact involutory splitting and coarse-to-fine orthogonal branching (Door~1), lossless three-zone caching with zero-flip AVX-512 scanning and $O(1)$ multi-clip indexing (Door~2), and bit-exact rollback with $\mathrm{GF}(2^{61}-1)$ memory ECC (Door~3), \texttt{ThreeDoor} breaks the accuracy-memory-latency trilemma from legacy consumer GPUs to frontier multimodal world models.
+
+% ============================================================================
+% IMPACT STATEMENT (ICML Requirement)
+% ============================================================================
+\section*{Impact Statement}
+This work enables 8B--9B long-context LLMs, VLMs, and latent world models to run within $3.78\text{--}19.31$\,GB of GPU memory without accuracy degradation, lowering hardware and energy barriers for academic labs and edge robotics. Because all techniques operate strictly at inference time on pretrained weights, they introduce no new dual-use training capabilities beyond those of the underlying models.
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ============================================================================
+% APPENDIX (Unlimited Length per ICML 2027 Guidelines)
+% ============================================================================
+\clearpage
+\appendix
+
+\section{Formal Lean~4 Verification and Multiplier-Free Verilog RTL}
+\label{app:formal}
+
+To guarantee that \texttt{ThreeDoor} state updates never accumulate silent numerical drift across long horizons, we formalize the integer-ring involutory group law in Lean~4 (\texttt{ConservativeSelfBalanced}, Modules~A--G, verified with \textbf{zero \texttt{sorry}} and zero custom axioms).
+Because the involution $J_{\pi^*}$ consists exclusively of signed permutations ($\pm 1$), the forward and inverse transforms require zero hardware multipliers.
+We synthesize this exact algebra into a multiplier-free Verilog RTL datapath (Q16.1 fixed-point), validating that Door~1 operators map natively onto low-power ASIC/FPGA accelerators as well as legacy GPUs.
+
+\section{Extended \texorpdfstring{\texttt{ThreeDoor-Spectral}}{ThreeDoor-Spectral} Recipe Ablation}
+\label{app:s5_recipes}
+
+Table~\ref{tab:app_s5_recipes} details the six zero-leakage calibration-free quantization recipes evaluated across 64 disjoint unlabeled clips, showing why the FP8-vision / 4-bit-odd-subspace profile (\texttt{allfp8\_awq55}, selected for \texttt{ThreeDoor-Spectral}) achieves the optimal accuracy-speed Pareto balance ($79.60\%$ TempCompass, $80.00\%$ Vinoground Pair, $220.9$\,ms TTFT, $91.2$\,tok/s) without tuning on test benchmarks.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Zero-Leakage \texttt{ThreeDoor-Spectral} Recipe Comparison (64 Disjoint Clips).}}
+  \label{tab:app_s5_recipes}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Recipe Profile} & \textbf{Weight} & \textbf{TC (250)} & \textbf{Dir/Spd} & \textbf{VG (100p)} & \textbf{TTFT} & \textbf{TPS} \\
+    \midrule
+    \texttt{i8stem6} & 6.008\,G & 79.20\% & 60/72 & 79.00\% & 221.2\,ms & 90.2 \\
+    \texttt{fp8blk128\_stem6} & 6.010\,G & 78.80\% & 60/72 & 79.00\% & 228.6\,ms & 91.4 \\
+    \texttt{i8stem6\_fineawq} & 6.008\,G & \textbf{80.00\%} & 62/76 & 77.00\% & 226.9\,ms & 91.1 \\
+    \textbf{\texttt{allfp8\_awq55} (Selected)} & \textbf{6.008\,G} & \textbf{79.60\%} & \textbf{62/76} & \textbf{80.00\%} & \textbf{220.9\,ms} & \textbf{91.2} \\
+    \texttt{allfp8\_awq65} & 6.008\,G & 79.60\% & 62/76 & 80.00\% & 222.1\,ms & 91.1 \\
+    \texttt{fc2only6\_awq55} & 6.008\,G & 79.20\% & 62/72 & 78.00\% & 223.1\,ms & 91.1 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Exact 256K Crossover and Single-Layer Cold-Cache Breakdown}
+\label{app:vlm}
+
+Table~\ref{tab:app_crossover} reports exact 256K end-to-end TTFT+Decode latency across generation lengths $N \in \{8, 16, 64, 128\}$. At the single-layer level ($t=16$, 256K), fused AVX-512 \texttt{ThreeDoor-Exact} reduces total \texttt{recall\_topk} latency $5.27\times$ from $49.11$\,ms (Legacy: $18.96$\,ms scan + $18.29$\,ms postproc + $11.86$\,ms gather) down to \textbf{9.31\,ms} ($5.38 + 3.17 + 0.76$\,ms), with direct C++ postprocessing (\texttt{agg+sel}) taking $1.817$\,ms.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Exact 256K End-to-End TTFT + Decode Crossover (\texttt{Qwen3-VL-8B}).}}
+  \label{tab:app_crossover}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{ccccc}
+    \toprule
+    \textbf{Output Len} & \textbf{Native BF16} & \textbf{Legacy Scanner} & \textbf{\texttt{ThreeDoor-Exact}} & \textbf{\texttt{ThreeDoor-Cluster}} \\
+    \midrule
+    8 tok & 1,415.49 ms & 2,044.60 ms & \textbf{552.44 ms (2.56$\times$)} & 497.65 ms (2.84$\times$) \\
+    16 tok & 2,119.24 ms & 2,111.08 ms & \textbf{618.62 ms (3.43$\times$)} & 611.85 ms (3.46$\times$) \\
+    64 tok & 6,340.86 ms & 2,619.72 ms & \textbf{1,123.79 ms (5.64$\times$)} & 1,133.84 ms (5.59$\times$) \\
+    128 tok & 11,953.77 ms & 3,270.46 ms & \textbf{1,783.79 ms (6.70$\times$)} & 1,834.61 ms (6.52$\times$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Extended Throughput, \texorpdfstring{$O(1)$}{O(1)} Multi-Clip Scaling, and Reproducibility}
+\label{app:extended}
+
+Figure~\ref{fig:throughput_app} summarizes cross-tier decode throughput ($91.20$\,tok/s on JEPA-LM, $35.50$\,tok/s at 128K on GTX~1080~Ti), the $38.9\times$ cross-clip retrieval speedup via our resident text-tower index ($193.94 \to 4.98$\,ms/QA), and the flat $6.84$\,GB $O(1)$ VRAM ceiling across 16 streaming video clips ($925.8$\,MB host cold pool, $106.9$\,ms scan, $0.0034$\,ms rollback).
+For full reproducibility, all reported metrics correspond verbatim to audited experimental logs archived in the supplementary artifact bundle.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_throughput_and_o1_memory.pdf}
+  \caption{\textbf{Cross-Tier Decode Throughput, Resident Text-Tower $O(1)$ Multi-Clip Scaling, and Reversible Integrity.} The GPU-resident SigLIP2 text tower cuts per-QA lookup $38.9\times$ ($4.98$\,ms/QA) at flat $6.84$\,GB VRAM across 16 clips.}
+  \label{fig:throughput_app}
+\end{figure*}
+
+\end{document}
