@@ -1,0 +1,684 @@
+{
+  "n_disjoint_calib_clips": 64,
+  "top_ve_outlier_blocks": [
+    {
+      "block": 1,
+      "max_over_median": 4342.4
+    },
+    {
+      "block": 3,
+      "max_over_median": 1936.3
+    },
+    {
+      "block": 2,
+      "max_over_median": 1179.7
+    },
+    {
+      "block": 4,
+      "max_over_median": 558.9
+    },
+    {
+      "block": 5,
+      "max_over_median": 213.9
+    },
+    {
+      "block": 0,
+      "max_over_median": 204.5
+    },
+    {
+      "block": 6,
+      "max_over_median": 20.5
+    },
+    {
+      "block": 10,
+      "max_over_median": 10.6
+    },
+    {
+      "block": 9,
+      "max_over_median": 8.6
+    },
+    {
+      "block": 7,
+      "max_over_median": 8.5
+    }
+  ],
+  "recipes": {
+    "s5plus_i8stem6": {
+      "recipe": {
+        "tag": "s5plus_i8stem6",
+        "ve_prot_kind": "i8_row",
+        "ve_prot_blocks": 6,
+        "awq_alphas": [
+          0.0,
+          0.25,
+          0.4,
+          0.55
+        ],
+        "k_hot_4096": 64,
+        "k_hot_12288": 128
+      },
+      "weight_info": {
+        "mode": "static",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 136,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 3.2,
+        "converted_gb": 5.933,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.008,
+        "ve_prot_kind": "i8_row",
+        "ve_prot_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_ve_prot": 24,
+        "awq_alphas": [
+          0.0,
+          0.25,
+          0.4,
+          0.55
+        ]
+      },
+      "unlabeled_probe": {
+        "bridge_cos_8clip": 0.999393,
+        "bridge_mse_8clip": 0.00058
+      },
+      "eval": {
+        "tag": "s5plus_i8stem6 (6.01G)",
+        "tempcompass": {
+          "hits": 198,
+          "total": 250,
+          "acc_pct": 79.2,
+          "by_dim": {
+            "action": 90.0,
+            "attribute_change": 90.0,
+            "direction": 60.0,
+            "order": 84.0,
+            "speed": 72.0
+          },
+          "mean_margin": 3.868
+        },
+        "vinoground": {
+          "pair_hits": 79,
+          "pairs": 100,
+          "text_pair_acc_pct": 79.0,
+          "single_acc_pct": 89.0,
+          "mean_margin": 3.322
+        },
+        "videomme_long": null,
+        "vjepa_cka": 0.99998,
+        "bridge_cka": 0.99952,
+        "vjepa_cos": 1.00112,
+        "bridge_cos": 0.99935,
+        "elapsed_s": 88.1
+      },
+      "speed_mode_a": {
+        "ttft_vision_bridge_ms": 162.4,
+        "ttft_llm_prefill_ms": 58.85,
+        "ttft_ms": 221.24,
+        "decode_64_sync_ms": 710.26,
+        "decode_tps_graph_sync": 90.11,
+        "decode_64_nosync_ms": 709.61,
+        "decode_tps_graph_nosync": 90.19,
+        "peak_vram_mb": 7621.06,
+        "h0_reset_ms": 0.027,
+        "prompt_len": 1050
+      }
+    },
+    "s5plus_fp8blk128_stem6": {
+      "recipe": {
+        "tag": "s5plus_fp8blk128_stem6",
+        "ve_prot_kind": "fp8_blk128",
+        "ve_prot_blocks": 6,
+        "awq_alphas": [
+          0.0,
+          0.25,
+          0.4,
+          0.55
+        ],
+        "k_hot_4096": 64,
+        "k_hot_12288": 128
+      },
+      "weight_info": {
+        "mode": "static",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 136,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 3.2,
+        "converted_gb": 5.935,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.01,
+        "ve_prot_kind": "fp8_blk128",
+        "ve_prot_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_ve_prot": 24,
+        "awq_alphas": [
+          0.0,
+          0.25,
+          0.4,
+          0.55
+        ]
+      },
+      "unlabeled_probe": {
+        "bridge_cos_8clip": 0.999332,
+        "bridge_mse_8clip": 0.000678
+      },
+      "eval": {
+        "tag": "s5plus_fp8blk128_stem6 (6.01G)",
+        "tempcompass": {
+          "hits": 197,
+          "total": 250,
+          "acc_pct": 78.8,
+          "by_dim": {
+            "action": 90.0,
+            "attribute_change": 88.0,
+            "direction": 60.0,
+            "order": 84.0,
+            "speed": 72.0
+          },
+          "mean_margin": 3.852
+        },
+        "vinoground": {
+          "pair_hits": 79,
+          "pairs": 100,
+          "text_pair_acc_pct": 79.0,
+          "single_acc_pct": 89.0,
+          "mean_margin": 3.326
+        },
+        "videomme_long": null,
+        "vjepa_cka": 0.99998,
+        "bridge_cka": 0.99949,
+        "vjepa_cos": 1.00109,
+        "bridge_cos": 0.9993,
+        "elapsed_s": 91.0
+      },
+      "speed_mode_a": {
+        "ttft_vision_bridge_ms": 168.3,
+        "ttft_llm_prefill_ms": 60.28,
+        "ttft_ms": 228.62,
+        "decode_64_sync_ms": 709.36,
+        "decode_tps_graph_sync": 90.22,
+        "decode_64_nosync_ms": 700.45,
+        "decode_tps_graph_nosync": 91.37,
+        "peak_vram_mb": 7629.23,
+        "h0_reset_ms": 0.038,
+        "prompt_len": 1050
+      }
+    },
+    "s5plus_i8stem6_fineawq": {
+      "recipe": {
+        "tag": "s5plus_i8stem6_fineawq",
+        "ve_prot_kind": "i8_row",
+        "ve_prot_blocks": 6,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55,
+          0.65,
+          0.75
+        ],
+        "k_hot_4096": 64,
+        "k_hot_12288": 128
+      },
+      "weight_info": {
+        "mode": "static",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 136,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 5.0,
+        "converted_gb": 5.933,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.008,
+        "ve_prot_kind": "i8_row",
+        "ve_prot_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_ve_prot": 24,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55,
+          0.65,
+          0.75
+        ]
+      },
+      "unlabeled_probe": {
+        "bridge_cos_8clip": 0.999393,
+        "bridge_mse_8clip": 0.00058
+      },
+      "eval": {
+        "tag": "s5plus_i8stem6_fineawq (6.01G)",
+        "tempcompass": {
+          "hits": 200,
+          "total": 250,
+          "acc_pct": 80.0,
+          "by_dim": {
+            "action": 88.0,
+            "attribute_change": 90.0,
+            "direction": 62.0,
+            "order": 84.0,
+            "speed": 76.0
+          },
+          "mean_margin": 3.772
+        },
+        "vinoground": {
+          "pair_hits": 77,
+          "pairs": 100,
+          "text_pair_acc_pct": 77.0,
+          "single_acc_pct": 87.5,
+          "mean_margin": 3.29
+        },
+        "videomme_long": null,
+        "vjepa_cka": 0.99998,
+        "bridge_cka": 0.99952,
+        "vjepa_cos": 1.00112,
+        "bridge_cos": 0.99935,
+        "elapsed_s": 92.6
+      },
+      "speed_mode_a": {
+        "ttft_vision_bridge_ms": 167.01,
+        "ttft_llm_prefill_ms": 59.92,
+        "ttft_ms": 226.93,
+        "decode_64_sync_ms": 702.75,
+        "decode_tps_graph_sync": 91.07,
+        "decode_64_nosync_ms": 702.22,
+        "decode_tps_graph_nosync": 91.14,
+        "peak_vram_mb": 7627.12,
+        "h0_reset_ms": 0.0328,
+        "prompt_len": 1050
+      }
+    },
+    "s5plus_allfp8_awq55": {
+      "recipe": {
+        "tag": "s5plus_allfp8_awq55",
+        "ve_prot_kind": "none",
+        "ve_prot_blocks": 0,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55
+        ],
+        "k_hot_4096": 64,
+        "k_hot_12288": 128
+      },
+      "weight_info": {
+        "mode": "static",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 160,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 4.6,
+        "converted_gb": 5.933,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.008,
+        "ve_prot_kind": "none",
+        "ve_prot_blocks": [],
+        "n_ve_prot": 0,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55
+        ]
+      },
+      "unlabeled_probe": {
+        "bridge_cos_8clip": 0.997657,
+        "bridge_mse_8clip": 0.00252
+      },
+      "eval": {
+        "tag": "s5plus_allfp8_awq55 (6.01G)",
+        "tempcompass": {
+          "hits": 199,
+          "total": 250,
+          "acc_pct": 79.6,
+          "by_dim": {
+            "action": 88.0,
+            "attribute_change": 88.0,
+            "direction": 62.0,
+            "order": 84.0,
+            "speed": 76.0
+          },
+          "mean_margin": 3.778
+        },
+        "vinoground": {
+          "pair_hits": 80,
+          "pairs": 100,
+          "text_pair_acc_pct": 80.0,
+          "single_acc_pct": 89.5,
+          "mean_margin": 3.31
+        },
+        "videomme_long": null,
+        "vjepa_cka": 0.99986,
+        "bridge_cka": 0.99695,
+        "vjepa_cos": 0.99973,
+        "bridge_cos": 0.99593,
+        "elapsed_s": 88.5
+      },
+      "speed_mode_a": {
+        "ttft_vision_bridge_ms": 161.39,
+        "ttft_llm_prefill_ms": 59.6,
+        "ttft_ms": 220.95,
+        "decode_64_sync_ms": 707.98,
+        "decode_tps_graph_sync": 90.4,
+        "decode_64_nosync_ms": 701.56,
+        "decode_tps_graph_nosync": 91.23,
+        "peak_vram_mb": 7604.8,
+        "h0_reset_ms": 0.0462,
+        "prompt_len": 1050
+      }
+    },
+    "s5plus_allfp8_awq65": {
+      "recipe": {
+        "tag": "s5plus_allfp8_awq65",
+        "ve_prot_kind": "none",
+        "ve_prot_blocks": 0,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55,
+          0.65
+        ],
+        "k_hot_4096": 64,
+        "k_hot_12288": 128
+      },
+      "weight_info": {
+        "mode": "static",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 160,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 4.4,
+        "converted_gb": 5.933,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.008,
+        "ve_prot_kind": "none",
+        "ve_prot_blocks": [],
+        "n_ve_prot": 0,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55,
+          0.65
+        ]
+      },
+      "unlabeled_probe": {
+        "bridge_cos_8clip": 0.997657,
+        "bridge_mse_8clip": 0.00252
+      },
+      "eval": {
+        "tag": "s5plus_allfp8_awq65 (6.01G)",
+        "tempcompass": {
+          "hits": 199,
+          "total": 250,
+          "acc_pct": 79.6,
+          "by_dim": {
+            "action": 88.0,
+            "attribute_change": 88.0,
+            "direction": 62.0,
+            "order": 84.0,
+            "speed": 76.0
+          },
+          "mean_margin": 3.778
+        },
+        "vinoground": {
+          "pair_hits": 80,
+          "pairs": 100,
+          "text_pair_acc_pct": 80.0,
+          "single_acc_pct": 89.5,
+          "mean_margin": 3.31
+        },
+        "videomme_long": null,
+        "vjepa_cka": 0.99986,
+        "bridge_cka": 0.99695,
+        "vjepa_cos": 0.99973,
+        "bridge_cos": 0.99593,
+        "elapsed_s": 89.8
+      },
+      "speed_mode_a": {
+        "ttft_vision_bridge_ms": 162.37,
+        "ttft_llm_prefill_ms": 59.75,
+        "ttft_ms": 222.11,
+        "decode_64_sync_ms": 705.12,
+        "decode_tps_graph_sync": 90.76,
+        "decode_64_nosync_ms": 702.37,
+        "decode_tps_graph_nosync": 91.12,
+        "peak_vram_mb": 7613.38,
+        "h0_reset_ms": 0.0582,
+        "prompt_len": 1050
+      }
+    },
+    "s5plus_fc2only6_awq55": {
+      "recipe": {
+        "tag": "s5plus_fc2only6_awq55",
+        "ve_prot_kind": "i8_fc2_only",
+        "ve_prot_blocks": 6,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55
+        ],
+        "k_hot_4096": 64,
+        "k_hot_12288": 128
+      },
+      "weight_info": {
+        "mode": "static",
+        "k_hot_4096": 64,
+        "k_hot_12288": 128,
+        "n_ve_fp8": 154,
+        "n_lm_ds": 252,
+        "n_head_emb": 2,
+        "n_fused_proj": 72,
+        "build_s": 4.0,
+        "converted_gb": 5.933,
+        "qwen_hot_gb": 0.191,
+        "qwen_cold_gb": 3.639,
+        "other_gb": 0.075,
+        "total_weight_gb": 6.008,
+        "ve_prot_kind": "i8_fc2_only",
+        "ve_prot_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_ve_prot": 6,
+        "awq_alphas": [
+          0.0,
+          0.15,
+          0.25,
+          0.35,
+          0.45,
+          0.55
+        ]
+      },
+      "unlabeled_probe": {
+        "bridge_cos_8clip": 0.998466,
+        "bridge_mse_8clip": 0.001615
+      },
+      "eval": {
+        "tag": "s5plus_fc2only6_awq55 (6.01G)",
+        "tempcompass": {
+          "hits": 198,
+          "total": 250,
+          "acc_pct": 79.2,
+          "by_dim": {
+            "action": 88.0,
+            "attribute_change": 90.0,
+            "direction": 62.0,
+            "order": 84.0,
+            "speed": 72.0
+          },
+          "mean_margin": 3.803
+        },
+        "vinoground": {
+          "pair_hits": 78,
+          "pairs": 100,
+          "text_pair_acc_pct": 78.0,
+          "single_acc_pct": 88.5,
+          "mean_margin": 3.327
+        },
+        "videomme_long": null,
+        "vjepa_cka": 0.99993,
+        "bridge_cka": 0.99829,
+        "vjepa_cos": 1.00051,
+        "bridge_cos": 0.99781,
+        "elapsed_s": 90.1
+      },
+      "speed_mode_a": {
+        "ttft_vision_bridge_ms": 163.3,
+        "ttft_llm_prefill_ms": 59.76,
+        "ttft_ms": 223.06,
+        "decode_64_sync_ms": 703.82,
+        "decode_tps_graph_sync": 90.93,
+        "decode_64_nosync_ms": 702.82,
+        "decode_tps_graph_nosync": 91.06,
+        "peak_vram_mb": 7629.83,
+        "h0_reset_ms": 0.0434,
+        "prompt_len": 1050
+      }
+    }
+  },
+  "selected_tag": "s5plus_allfp8_awq55",
+  "selected_recipe": {
+    "tag": "s5plus_allfp8_awq55",
+    "ve_prot_kind": "none",
+    "ve_prot_blocks": 0,
+    "awq_alphas": [
+      0.0,
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.55
+    ],
+    "k_hot_4096": 64,
+    "k_hot_12288": 128
+  },
+  "selected_weight_info": {
+    "mode": "static",
+    "k_hot_4096": 64,
+    "k_hot_12288": 128,
+    "n_ve_fp8": 160,
+    "n_lm_ds": 252,
+    "n_head_emb": 2,
+    "n_fused_proj": 72,
+    "build_s": 4.6,
+    "converted_gb": 5.933,
+    "qwen_hot_gb": 0.191,
+    "qwen_cold_gb": 3.639,
+    "other_gb": 0.075,
+    "total_weight_gb": 6.008,
+    "ve_prot_kind": "none",
+    "ve_prot_blocks": [],
+    "n_ve_prot": 0,
+    "awq_alphas": [
+      0.0,
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.55
+    ]
+  },
+  "selected_eval": {
+    "tag": "s5plus_allfp8_awq55 (6.01G)",
+    "tempcompass": {
+      "hits": 199,
+      "total": 250,
+      "acc_pct": 79.6,
+      "by_dim": {
+        "action": 88.0,
+        "attribute_change": 88.0,
+        "direction": 62.0,
+        "order": 84.0,
+        "speed": 76.0
+      },
+      "mean_margin": 3.778
+    },
+    "vinoground": {
+      "pair_hits": 80,
+      "pairs": 100,
+      "text_pair_acc_pct": 80.0,
+      "single_acc_pct": 89.5,
+      "mean_margin": 3.31
+    },
+    "videomme_long": null,
+    "vjepa_cka": 0.99986,
+    "bridge_cka": 0.99695,
+    "vjepa_cos": 0.99973,
+    "bridge_cos": 0.99593,
+    "elapsed_s": 88.5
+  },
+  "selected_speed_mode_a": {
+    "ttft_vision_bridge_ms": 161.39,
+    "ttft_llm_prefill_ms": 59.6,
+    "ttft_ms": 220.95,
+    "decode_64_sync_ms": 707.98,
+    "decode_tps_graph_sync": 90.4,
+    "decode_64_nosync_ms": 701.56,
+    "decode_tps_graph_nosync": 91.23,
+    "peak_vram_mb": 7604.8,
+    "h0_reset_ms": 0.0462,
+    "prompt_len": 1050
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Gate 11d-1": {
+    "desc": "TC>=79.6% (dir>=60%, spd>=74%), VG>=81.0%",
+    "pass": false,
+    "observed": "TC=79.60% (dir=62%, spd=76%), VG=80.00%"
+  },
+  "Gate 11d-2": {
+    "desc": "Long>=54.0% (TempReas>=50.0%), Disjoint Med>=40.0%",
+    "pass": false,
+    "observed": "Long=47.62% (30/63, TR=37.5% [3/8]), Med=38.33%"
+  },
+  "Gate 11d-3": {
+    "desc": "Split SigLIP2 resident retrieval <= 15.0 ms/QA",
+    "pass": true,
+    "observed": "ret=4.98ms/QA (11c=193.94ms, 38.9x faster)"
+  },
+  "Gate 11d-4": {
+    "desc": "Weight<=6.20G, ModeA VRAM<=7.80G, TTFT<=215ms, Dec>=90 tok/s",
+    "pass": false,
+    "observed": "w=6.01G, VRAM=7.43G (hyb=6.98G), TTFT=220.9ms, Dec=91.2 tok/s"
+  },
+  "Gate 11d-5": {
+    "desc": "C3-KV 16c VRAM<=8.0G, H0 rb<=0.05ms, max_diff=0.0",
+    "pass": true,
+    "observed": "16c VRAM=6.84G, rb=0.0034ms, h0_diff=0.0"
+  },
+  "Gate 11d-6": {
+    "desc": "Mode B VRAM<=4.20G, 0 flips, Rust heal=True, ovhd<=1.0%",
+    "pass": true,
+    "observed": "VRAM=3.85G (1k=3.78G, hyb=3.52G, 16c=3.85G), flips=(0,0,0), heal=True, ovhd=0.75%"
+  }
+}
