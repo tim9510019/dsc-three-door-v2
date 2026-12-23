@@ -1,0 +1,83 @@
+{
+  "gate": "Gate S1.1",
+  "pass": true,
+  "max_recon_err": 7.450580596923828e-09,
+  "min_cos_bs1_gemv": 0.997818,
+  "min_cos_bs16_fp8": 0.997262,
+  "synthetic_shapes": [
+    {
+      "site": "qkv",
+      "K": 4096,
+      "N": 6144,
+      "jpi_max_recon_err": 7.450580596923828e-09,
+      "jpi_ortho_rel": 5.921834914199347e-12,
+      "jpi_e_plus_pct": 50.93,
+      "jpair_max_recon_err": 7.450580596923828e-09,
+      "jpair_e_plus_pct": 50.0,
+      "bs1_gemv_cos": 0.997853,
+      "bs1_gemv_rel_err": 0.06573,
+      "bs16_fp8_cos": 0.997297,
+      "bs16_fp8_rel_err": 0.07358,
+      "weight_mb": 18.8
+    },
+    {
+      "site": "o",
+      "K": 4096,
+      "N": 4096,
+      "jpi_max_recon_err": 7.450580596923828e-09,
+      "jpi_ortho_rel": 0.0,
+      "jpi_e_plus_pct": 51.38,
+      "jpair_max_recon_err": 7.450580596923828e-09,
+      "jpair_e_plus_pct": 50.0,
+      "bs1_gemv_cos": 0.997818,
+      "bs1_gemv_rel_err": 0.06609,
+      "bs16_fp8_cos": 0.997343,
+      "bs16_fp8_rel_err": 0.07297,
+      "weight_mb": 12.53
+    },
+    {
+      "site": "gu",
+      "K": 4096,
+      "N": 28672,
+      "jpi_max_recon_err": 7.450580596923828e-09,
+      "jpi_ortho_rel": 3.1716671286319093e-12,
+      "jpi_e_plus_pct": 50.19,
+      "jpair_max_recon_err": 7.450580596923828e-09,
+      "jpair_e_plus_pct": 50.0,
+      "bs1_gemv_cos": 0.997914,
+      "bs1_gemv_rel_err": 0.06471,
+      "bs16_fp8_cos": 0.997262,
+      "bs16_fp8_rel_err": 0.07407,
+      "weight_mb": 87.72
+    },
+    {
+      "site": "down",
+      "K": 14336,
+      "N": 4096,
+      "jpi_max_recon_err": 7.450580596923828e-09,
+      "jpi_ortho_rel": 1.2690532412994341e-11,
+      "jpi_e_plus_pct": 51.49,
+      "jpair_max_recon_err": 7.450580596923828e-09,
+      "jpair_e_plus_pct": 50.01,
+      "bs1_gemv_cos": 0.99785,
+      "bs1_gemv_rel_err": 0.06565,
+      "bs16_fp8_cos": 0.99736,
+      "bs16_fp8_rel_err": 0.0727,
+      "weight_mb": 43.78
+    }
+  ],
+  "real_llama31_layer0": {
+    "model.layers.0.mlp.down_proj.weight": {
+      "max_recon_err": 1.862645149230957e-09,
+      "ortho_rel": 2.5709779563026635e-11,
+      "e_plus_pct": 54.45986463624647,
+      "energy_cons_rel": 3.0087787740044883e-08
+    },
+    "model.layers.0.self_attn.q_proj.weight": {
+      "max_recon_err": 3.725290298461914e-09,
+      "ortho_rel": 0.0,
+      "e_plus_pct": 63.73782300801011,
+      "energy_cons_rel": 4.1750641122845085e-08
+    }
+  }
+}

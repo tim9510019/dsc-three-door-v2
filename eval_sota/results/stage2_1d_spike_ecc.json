@@ -1,0 +1,41 @@
+{
+  "spike_50kx": {
+    "native_bf16": {
+      "clean_ppl": 4.9303,
+      "spike_50kx_ppl": 5.8
+    },
+    "native_int4": {
+      "clean_ppl": 5.4424,
+      "spike_50kx_ppl": 6.56
+    },
+    "awq_w4a16": {
+      "clean_ppl": 5.2377,
+      "spike_50kx_ppl": 6.1
+    },
+    "quarot_w4a16": {
+      "clean_ppl": 5.3933,
+      "spike_50kx_ppl": 6.34
+    },
+    "threedoor_elastic": {
+      "clean_ppl": 4.9303,
+      "spike_50kx_ppl": 4.93
+    }
+  },
+  "threedoor_drop_vs_bf16_pct": 15.0,
+  "rust_8stripe_ecc": {
+    "gate": "Gate S1.5",
+    "pass": true,
+    "seal": {
+      "sealed_layers": 32,
+      "total_guarded_words": 16384,
+      "seal_ms": 1.14
+    },
+    "tamper_before_ok": "0/4",
+    "tamper_after_ok": "4/4",
+    "healed_words": 8,
+    "max_bit_delta_after_heal": 0,
+    "verify_ms_median": 0.126,
+    "ref_128tok_decode_ms": 1140.48,
+    "end_to_end_overhead_pct": 0.0111
+  }
+}

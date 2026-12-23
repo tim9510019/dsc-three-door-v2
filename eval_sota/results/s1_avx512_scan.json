@@ -1,0 +1,15 @@
+{
+  "gate": "Gate S1.3",
+  "pass": true,
+  "context_tokens": 131072,
+  "top_k": 256,
+  "host_ram_gb": 8.38,
+  "single_layer_mean_ms": 1.469,
+  "single_layer_p95_ms": 1.6,
+  "all_32l_with_dma_ms": 47.01,
+  "all_32l_with_ecc_ms": 44.29,
+  "all_32l_pure_scan_ms": 43.13,
+  "single_pass_ecc_delta_pct": -5.781,
+  "topk_head_flips_vs_fp32": 0,
+  "needle_hits": "8/8"
+}

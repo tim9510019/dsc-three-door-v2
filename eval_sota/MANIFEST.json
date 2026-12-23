@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-12-22T08:20:52Z",
+  "hardware": {
+    "gpus": "2x NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB GDDR7, SM 12.0)",
+    "cpu": "AMD Ryzen Threadripper 9970X 32-Cores (64T, AVX-512 VNNI)",
+    "host_ram": "251 GiB",
+    "cuda_toolkits": [
+      "/usr/local/cuda-12.8",
+      "/usr/local/cuda-13.1"
+    ]
+  },
+  "models": {
+    "llama_31_8b_instruct": "/home/tim9510019/special/dsc-three-door-v2/data/Meta-Llama-3.1-8B-Instruct",
+    "qwen3_vl_8b_instruct": "/home/tim9510019/special/dsc-three-door-v2/data/Qwen3-VL-8B-Instruct",
+    "jepa_lm_qwen3_8b": "/home/tim9510019/special/dsc-three-door-v2/data/Llama-V-JEPA-LM-Qwen3-8B"
+  },
+  "repos": {
+    "LongBench": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+    "QuaRot": "5008669b08c1f11f9b64d52d16fddd47ca754c5a",
+    "RULER": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+    "ReKV": "5a17285d5e1a7488228eb0098b5e586d72a73e3a",
+    "ShadowKV": "e51904cdeab7d4d34013370f09f2cf5fcd655e15",
+    "lm-evaluation-harness": "65a25f43a712bceced763bcb2a1e31e16936253f",
+    "lmms-eval": "b328f2b282eca509fe9f78a15b29748cf48a404a",
+    "quest": "01c1623bf9395009520874e989e29f683203b357"
+  },
+  "datasets": {
+    "ruler": {
+      "n_files": 65,
+      "samples_per_task": 20,
+      "digest_sha256": "5bd89b2d98bddb7e2705dee7154608009f6491e70f7a5cafb4ef6f044deb695e"
+    },
+    "longbench": {
+      "2wikimqa": {
+        "count": 200,
+        "sha256": "dda279cf93a99e1e5bfa3291fb199fd55978d10a1feb31822953cf77a1742e37"
+      },
+      "gov_report": {
+        "count": 200,
+        "sha256": "d28112beb3a9b41d80aa390837fa1a31c9e3da84a5262009c97585cc49f597c4"
+      },
+      "hotpotqa": {
+        "count": 200,
+        "sha256": "a0005ab2a1bc2ac3a70352dccbf96cccc4e0aac6bb677f6a55180fa51b92ef6f"
+      },
+      "multifieldqa_en": {
+        "count": 150,
+        "sha256": "0aac182fd317dcf6d74f8e1e0f3e61029407435346c2e0b3ff9fb45ae49c5c3f"
+      },
+      "musique": {
+        "count": 200,
+        "sha256": "4ac69b91281c4ec6b21316cb7282e83fb6b4dda04fc68480bb8d8ed1e19ff7bd"
+      },
+      "narrativeqa": {
+        "count": 200,
+        "sha256": "0fb8d08ba5cdad4b74244224b0dc2e8b41ee6b850d954a13eb2d282621ce2f71"
+      },
+      "qasper": {
+        "count": 200,
+        "sha256": "29aa07d2a63f36f4fb8e8cd200a3428ee3126d750bde6af1c8f9bc41c2366854"
+      },
+      "qmsum": {
+        "count": 200,
+        "sha256": "e992f5157679b0c1ca281d0da19d1a8b3496117630ae639c9683ed3dab029113"
+      }
+    },
+    "wikitext2_sha256": "c5b5caea5bd655cb221545a484f2f0f59d35092a17a66840d7b9513d0b99687d",
+    "mmlongbench_doc_pdfs": 135,
+    "videomme_long_mp4s": 300,
+    "videomme_long_missing": 0,
+    "videomme_srts": 744
+  }
+}

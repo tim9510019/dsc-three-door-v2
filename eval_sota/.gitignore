@@ -1,0 +1,9 @@
+envs/
+repos/
+data_cache/
+*.pt
+*.so
+*.log
+log_*.txt
+*_partial.json
+__pycache__/
