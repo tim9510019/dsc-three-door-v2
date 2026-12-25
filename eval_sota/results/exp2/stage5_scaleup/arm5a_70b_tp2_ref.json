@@ -1,0 +1,38 @@
+{
+  "wt2_ppl": 2.6517,
+  "long_128k": {
+    "seq_len": 131072,
+    "ppl": 8.5608,
+    "prefill_peak_vram_gb": 86.12,
+    "batch_bench": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 82.03,
+        "agg_tok_per_s": 5.57
+      }
+    ]
+  },
+  "mem_gb_gpu0": 62.52,
+  "mem_gb_gpu1": 66.94,
+  "ruler_128k": {
+    "seq_len": 131072,
+    "n_total": 26,
+    "acc_pct": 65.38,
+    "by_task": {
+      "niah_single_1": 100.0,
+      "niah_single_2": 100.0,
+      "niah_single_3": 50.0,
+      "niah_multikey_1": 100.0,
+      "niah_multikey_2": 100.0,
+      "niah_multikey_3": 0.0,
+      "niah_multivalue": 0.0,
+      "niah_multiquery": 0.0,
+      "vt": 0.0,
+      "cwe": 100.0,
+      "fwe": 100.0,
+      "qa_1": 100.0,
+      "qa_2": 100.0
+    }
+  }
+}

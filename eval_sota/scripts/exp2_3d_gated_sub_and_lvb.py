@@ -384,7 +384,34 @@ def _load_lvb_items() -> List[Dict[str, Any]]:
     return valid
 
 
+def _build_lvb_prompt(question: str, options: Sequence[str]) -> str:
+    opts = "\n".join(str(o) for o in options)
+    labels = [chr(ord("A") + i) for i in range(len(options))]
+    if len(labels) >= 2:
+        lstr = ", ".join(labels[:-1]) + f", or {labels[-1]}"
+    else:
+        lstr = "A, B, C, D, or E"
+    return (
+        "Watch the video and select the best option to answer the multiple-choice question.\n"
+        f"Respond with ONLY the single option letter ({lstr}).\n"
+        f"Question: {question}\n{opts}\nAnswer:"
+    )
+
+
+def _extract_lvb_choice(pred: str) -> str:
+    m = re.search(r"\b([A-E])\b", str(pred).strip().upper())
+    if m:
+        return m.group(1)
+    for ch in str(pred).strip().upper():
+        if ch in ("A", "B", "C", "D", "E"):
+            return ch
+    return ""
+
+
 def run_arm_3c_lvb(adapter, fast, model, processor, lam_ortho: float, tau_ortho: float, max_items: int = 0, n_frames: int = 256) -> Dict[str, Any]:
+    import eval_3d_full_900 as _e3d_mod
+    import run_dir10h_bench as _d10h_mod
+
     items = _load_lvb_items()
     if max_items > 0:
         items = items[:max_items]
@@ -401,73 +428,92 @@ def run_arm_3c_lvb(adapter, fast, model, processor, lam_ortho: float, tau_ortho:
             done_map[r["video_path"]] = r
         print(f"  Resuming LVB from {len(done_map)} cached videos", flush=True)
 
+    # Temporarily enable A-E multiple-choice prompting/parsing for LongVideoBench (5-choice!)
+    orig_e3d_prompt, orig_e3d_ext = _e3d_mod._build_videomme_prompt, _e3d_mod._extract_mc_choice
+    orig_h_prompt, orig_h_ext = _d10h_mod._build_videomme_prompt, _d10h_mod._extract_mc_choice
+    _e3d_mod._build_videomme_prompt = _build_lvb_prompt
+    _e3d_mod._extract_mc_choice = _extract_lvb_choice
+    _d10h_mod._build_videomme_prompt = _build_lvb_prompt
+    _d10h_mod._extract_mc_choice = _extract_lvb_choice
+
     SpatioTemporalC3Archive.set_scan_backend("avx512_j2_fused")
     letters = "ABCDE"
     recs = []
-    for vi, vp_str in enumerate(vid_keys):
-        if vp_str in done_map:
-            recs.append(done_map[vp_str])
-            continue
-        v_items = by_vid[vp_str]
-        mp4_p = Path(vp_str)
-        dg = str(v_items[0].get("duration_group", "unknown"))
-        q_rows = []
-        for it in v_items:
-            cands = list(it["candidates"])
-            ans_l = letters[int(it["correct_choice"])]
-            q_rows.append({
-                "question": str(it["question"]),
-                "options": [f"{letters[i]}. {c}" for i, c in enumerate(cands)],
-                "answer": ans_l,
-                "task_type": str(it.get("question_category", "unknown")),
-                "duration_group": dg,
-            })
-        try:
-            frames = _decode_video_uniform_frames(mp4_p, num_frames=n_frames, size=512)
-            fr32 = [frames[int(round(i * (len(frames) - 1) / 31))] for i in range(32)]
-            nat_w, _ = _eval_native_32f_both(model, processor, fr32, q_rows, [], both_sub=False)
-            del fr32
-            rekv_w, _ = _eval_rekv_block_retrieval_both(model, processor, frames, q_rows, [], both_sub=False)
+    n_err_logged = 0
+    try:
+        for vi, vp_str in enumerate(vid_keys):
+            if vp_str in done_map:
+                recs.append(done_map[vp_str])
+                continue
+            v_items = by_vid[vp_str]
+            mp4_p = Path(vp_str)
+            dg = str(v_items[0].get("duration_group", "unknown"))
+            q_rows = []
+            for qi, it in enumerate(v_items):
+                cands = list(it["candidates"])
+                ans_l = letters[int(it["correct_choice"])]
+                q_rows.append({
+                    "question_id": str(it.get("id", f"{mp4_p.stem}_{qi}")),
+                    "question": str(it["question"]),
+                    "options": [f"{letters[i]}. {c}" for i, c in enumerate(cands)],
+                    "answer": ans_l,
+                    "task_type": str(it.get("question_category", "unknown")),
+                    "duration_group": dg,
+                })
+            try:
+                frames = _decode_video_uniform_frames(mp4_p, num_frames=n_frames, size=512)
+                fr32 = [frames[int(round(i * (len(frames) - 1) / 31))] for i in range(32)]
+                nat_w, _ = _eval_native_32f_both(model, processor, fr32, q_rows, [], both_sub=False)
+                del fr32
+                rekv_w, _ = _eval_rekv_block_retrieval_both(model, processor, frames, q_rows, [], both_sub=False)
 
-            cleanup_cuda()
-            dummy_msgs = [{"role": "user", "content": [{"type": "video", "video": frames}, {"type": "text", "text": "Q"}]}]
-            prep = adapter.prepare_multimodal_inputs(dummy_msgs, add_generation_prompt=True, vit_vid_pairs_batch=16)
-            pe = adapter.find_visual_prefix_end(prep)
-            pref_a, _ = adapter.prefill_prepared(prep, start_idx=0, end_idx=pe, chunk_size=256)
-            pref_b = _convert_state_involution_g(pref_a, "phase_b_int4", int4_k_group_size=128, int4_v_group_size=128)
-            del pref_a, prep, frames
-            _warmup_doc_or_vid_arm(adapter, fast, pref_b, "avx512_j2_fused")
-            eng = DualGateBranchingEngine(
-                adapter, fast, lambda_neg=2.0, tau_neg=0.70, arbiter_mode="dir10h",
-                lambda_neg_ortho=lam_ortho, ortho_tau_neg=tau_ortho, use_zero_copy=True, threshold_scale=1.0,
-            )
-            td_w = _eval_one_video_arm_h(adapter, fast, eng, pref_b, mp4_p, n_frames, q_rows, bench_tps=False)
-            for q, r0 in zip(td_w["qas"], q_rows):
-                q["task_type"] = r0["task_type"]
-                q["duration_group"] = dg
-                q["hit"] = int(bool(q["hit"]))
-            for q, r0 in zip(nat_w["qas"], q_rows):
-                q["duration_group"] = dg
-            for q, r0 in zip(rekv_w["qas"], q_rows):
-                q["duration_group"] = dg
-            del pref_b
-            cleanup_cuda()
-            rec = {"video_path": vp_str, "duration_group": dg, "native_32f": nat_w, "rekv": rekv_w, "threedoor_exact": td_w}
-        except Exception as e:
-            cleanup_cuda()
-            mk = lambda: {"oom": ("out of memory" in str(e).lower()), "err": str(e)[:120], "peak_vram_mb": 0.0, "qas": [{"hit": 0, "duration_group": dg, "task_type": r["task_type"]} for r in q_rows]}
-            rec = {"video_path": vp_str, "duration_group": dg, "native_32f": mk(), "rekv": mk(), "threedoor_exact": mk()}
+                cleanup_cuda()
+                dummy_msgs = [{"role": "user", "content": [{"type": "video", "video": frames}, {"type": "text", "text": "Q"}]}]
+                prep = adapter.prepare_multimodal_inputs(dummy_msgs, add_generation_prompt=True, vit_vid_pairs_batch=16)
+                pe = adapter.find_visual_prefix_end(prep)
+                pref_a, _ = adapter.prefill_prepared(prep, start_idx=0, end_idx=pe, chunk_size=256)
+                pref_b = _convert_state_involution_g(pref_a, "phase_b_int4", int4_k_group_size=128, int4_v_group_size=128)
+                del pref_a, prep, frames
+                _warmup_doc_or_vid_arm(adapter, fast, pref_b, "avx512_j2_fused")
+                eng = DualGateBranchingEngine(
+                    adapter, fast, lambda_neg=2.0, tau_neg=0.70, arbiter_mode="dir10h",
+                    lambda_neg_ortho=lam_ortho, ortho_tau_neg=tau_ortho, use_zero_copy=True, threshold_scale=1.0,
+                )
+                td_w = _eval_one_video_arm_h(adapter, fast, eng, pref_b, mp4_p, n_frames, q_rows, bench_tps=False)
+                for q, r0 in zip(td_w["qas"], q_rows):
+                    q["task_type"] = r0["task_type"]
+                    q["duration_group"] = dg
+                    q["hit"] = int(bool(q["hit"]))
+                for q, r0 in zip(nat_w["qas"], q_rows):
+                    q["duration_group"] = dg
+                for q, r0 in zip(rekv_w["qas"], q_rows):
+                    q["duration_group"] = dg
+                del pref_b
+                cleanup_cuda()
+                rec = {"video_path": vp_str, "duration_group": dg, "native_32f": nat_w, "rekv": rekv_w, "threedoor_exact": td_w}
+            except Exception as e:
+                if n_err_logged < 5:
+                    import traceback
+                    print(f"  [LVB ERR {mp4_p.name}] {type(e).__name__}: {e}", flush=True)
+                    traceback.print_exc()
+                    n_err_logged += 1
+                cleanup_cuda()
+                mk = lambda: {"oom": ("out of memory" in str(e).lower()), "err": f"{type(e).__name__}: {str(e)[:120]}", "peak_vram_mb": 0.0, "qas": [{"hit": 0, "duration_group": dg, "task_type": r["task_type"]} for r in q_rows]}
+                rec = {"video_path": vp_str, "duration_group": dg, "native_32f": mk(), "rekv": mk(), "threedoor_exact": mk()}
 
-        done_map[vp_str] = rec
-        recs.append(rec)
-        if (vi + 1) % 20 == 0 or vi == len(vid_keys) - 1:
-            parts = []
-            for ak in ("native_32f", "rekv", "threedoor_exact"):
-                h = sum(int(q["hit"]) for r in recs for q in r[ak]["qas"])
-                n = sum(len(r[ak]["qas"]) for r in recs)
-                parts.append(f"{ak[:8]}={h}/{n}({h/max(1,n)*100:.1f}%)")
-            print(f"  [LVB {vi+1}/{len(vid_keys)}] " + " | ".join(parts), flush=True)
-            save_json(partial_p, {"vids": list(done_map.values())})
+            done_map[vp_str] = rec
+            recs.append(rec)
+            if (vi + 1) % 20 == 0 or vi == len(vid_keys) - 1:
+                parts = []
+                for ak in ("native_32f", "rekv", "threedoor_exact"):
+                    h = sum(int(q["hit"]) for r in recs for q in r[ak]["qas"])
+                    n = sum(len(r[ak]["qas"]) for r in recs)
+                    parts.append(f"{ak[:8]}={h}/{n}({h/max(1,n)*100:.1f}%)")
+                print(f"  [LVB {vi+1}/{len(vid_keys)}] " + " | ".join(parts), flush=True)
+                save_json(partial_p, {"vids": list(done_map.values())})
+    finally:
+        _e3d_mod._build_videomme_prompt, _e3d_mod._extract_mc_choice = orig_e3d_prompt, orig_e3d_ext
+        _d10h_mod._build_videomme_prompt, _d10h_mod._extract_mc_choice = orig_h_prompt, orig_h_ext
 
     summ = {}
     for ak in ("native_32f", "rekv", "threedoor_exact"):

@@ -322,7 +322,7 @@ def _eval_wt2_ppl(model, tok, max_toks: int = 16384, chunk: int = 2048) -> float
 
 
 @torch.no_grad()
-def _eval_long_ppl_and_speed(model, tok, seq_len: int, hot_budget: int = 4096, eval_tail: int = 512, use_hot_evict: bool = True, batch_sizes: List[int] = [1]) -> Dict[str, Any]:
+def _eval_long_ppl_and_speed(model, tok, seq_len: int, hot_budget: int = 4096, eval_tail: int = 512, use_hot_evict: bool = True, batch_sizes: List[int] = [1], chunk_size: int = 4096) -> Dict[str, Any]:
     wt = (CACHE_DIR / "wikitext2" / "test.txt").read_text(encoding="utf-8")
     texts = [wt]
     for ln in (CACHE_DIR / "longbench_en16" / "gov_report.jsonl").read_text(encoding="utf-8").splitlines()[:60]:
@@ -341,12 +341,13 @@ def _eval_long_ppl_and_speed(model, tok, seq_len: int, hot_budget: int = 4096, e
     else:
         cache = DynamicCache()
         pos = 0
-        cs = 4096
+        cs = int(chunk_size)
         while pos < pref_len:
             end = min(pref_len, pos + cs)
             ch = ids[:, pos:end].to(dev)
             pids = torch.arange(pos, end, device=dev).unsqueeze(0)
-            _ = model.model(input_ids=ch, position_ids=pids, past_key_values=cache, use_cache=True)
+            o_p = model.model(input_ids=ch, position_ids=pids, past_key_values=cache, use_cache=True)
+            del o_p, ch, pids
             pos = end
 
     tail = ids[:, pref_len:].to(dev)
@@ -356,13 +357,13 @@ def _eval_long_ppl_and_speed(model, tok, seq_len: int, hot_budget: int = 4096, e
     nll = float(F.cross_entropy(lg.reshape(-1, lg.shape[-1]), tail[:, 1:].to(lg.device).reshape(-1)).item())
     ppl = round(math.exp(min(nll, 20.0)), 4)
     pk_gb = round(torch.cuda.max_memory_allocated() / 1024**3, 2)
-    del cache
+    del out, lg, tail, tail_pids, cache
     cleanup()
 
     # Decode TPS & Peak VRAM across requested batch sizes at target seq_len
     bs_rows = []
     cfg = model.config
-    cl = hot_budget if use_hot_evict else seq_len
+    cl = max(1, (hot_budget if use_hot_evict else seq_len) - 12)
     for bs in batch_sizes:
         cleanup()
         torch.cuda.reset_peak_memory_stats()
@@ -382,18 +383,22 @@ def _eval_long_ppl_and_speed(model, tok, seq_len: int, hot_budget: int = 4096, e
             inp = torch.full((bs, 1), 100, device=dev)
             pos_t = torch.full((bs, 1), seq_len, device=dev)
             for wi in range(2):
-                _ = model.model(input_ids=inp, position_ids=pos_t + wi, past_key_values=bc, use_cache=True)
+                o_b = model.model(input_ids=inp, position_ids=pos_t + wi, past_key_values=bc, use_cache=True)
+                del o_b
             torch.cuda.synchronize()
             t0 = time.perf_counter()
             n_st = 8
             for si in range(n_st):
-                _ = model.model(input_ids=inp, position_ids=pos_t + 2 + si, past_key_values=bc, use_cache=True)
+                o_b = model.model(input_ids=inp, position_ids=pos_t + 2 + si, past_key_values=bc, use_cache=True)
+                del o_b
             torch.cuda.synchronize()
             dt = time.perf_counter() - t0
             bs_rows.append({"bs": bs, "oom": False, "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1024**3, 2), "agg_tok_per_s": round((bs * n_st) / dt, 2)})
-            del bc
+            del bc, inp, pos_t
+            cleanup()
         except Exception as e:
             bs_rows.append({"bs": bs, "oom": ("out of memory" in str(e).lower()), "err": str(e)[:80]})
+            cleanup()
     return {"seq_len": seq_len, "ppl": ppl, "prefill_peak_vram_gb": pk_gb, "batch_bench": bs_rows}
 
 
@@ -515,7 +520,7 @@ def _build_c3_cpu_retrieved_cache(
 
 
 @torch.no_grad()
-def _eval_ruler_sample(model, tok, seq_len: int, n_per_task: int = 2, hot_budget: int = 4096, use_hot_evict: bool = True, policy: str = "threedoor") -> Dict[str, Any]:
+def _eval_ruler_sample(model, tok, seq_len: int, n_per_task: int = 2, hot_budget: int = 4096, use_hot_evict: bool = True, policy: str = "threedoor", chunk_size: int = 8192) -> Dict[str, Any]:
     rdir = CACHE_DIR / "ruler_100" / str(seq_len)
     if not rdir.exists():
         rdir = CACHE_DIR / "ruler_100" / "32768"
@@ -598,17 +603,23 @@ def _eval_ruler_sample(model, tok, seq_len: int, n_per_task: int = 2, hot_budget
                 pos = 0
                 out = None
                 while pos < sl:
-                    end = min(sl, pos + 8192)
-                    out = model.model(input_ids=ids[:, pos:end].to(dev), position_ids=torch.arange(pos, end, device=dev).unsqueeze(0), past_key_values=cache, use_cache=True)
+                    end = min(sl, pos + int(chunk_size))
+                    o_c = model.model(input_ids=ids[:, pos:end].to(dev), position_ids=torch.arange(pos, end, device=dev).unsqueeze(0), past_key_values=cache, use_cache=True)
+                    if end == sl:
+                        last_lg = model.lm_head(o_c.last_hidden_state[:, -1:, :])[:, 0, :]
+                    del o_c
                     pos = end
-                last_lg = model.lm_head(out.last_hidden_state[:, -1:, :])[:, 0, :]
             else:
+                out = None
                 cache, last_lg = _build_c3_cpu_retrieved_cache(model, ids, hot_budget=hot_budget, sink=4, page_sz=16, q_tail=32)
             nxt = last_lg.argmax(dim=-1, keepdim=True)
             gen = [int(nxt.item())]
+            o = None
             for si in range(24):
                 o = model.model(input_ids=nxt.to(dev), position_ids=torch.tensor([[sl + si]], device=dev), past_key_values=cache, use_cache=True)
                 nxt = model.lm_head(o.last_hidden_state[:, -1:, :])[:, 0, :].argmax(dim=-1, keepdim=True)
+                del o
+                o = None
                 gen.append(int(nxt.item()))
                 if gen[-1] == tok.eos_token_id:
                     break
@@ -616,8 +627,12 @@ def _eval_ruler_sample(model, tok, seq_len: int, n_per_task: int = 2, hot_budget
             ok = int(all(str(a).lower() in pred.lower() for a in row["outputs"]))
             th.append(ok)
             hits_all.append(ok)
-            del cache
+            del cache, out, last_lg, o
+            if not use_hot_evict:
+                cleanup()
         by_t[tk] = round(float(np.mean(th)) * 100.0, 1) if th else 0.0
+        if not use_hot_evict:
+            print(f"  [RULER {seq_len} {tk}] acc={by_t[tk]}% ({sum(th)}/{len(th)})", flush=True)
     return {"seq_len": seq_len, "n_total": len(hits_all), "acc_pct": round(float(np.mean(hits_all)) * 100.0, 2) if hits_all else 0.0, "by_task": by_t}
 
 
@@ -664,11 +679,25 @@ def run_arm_5a_single() -> Dict[str, Any]:
 def run_arm_5a_tp2() -> Dict[str, Any]:
     print("=== Exp2 Arm 5A (TP=2 Ref, CUDA_VISIBLE_DEVICES=0,1): Llama-3.3-70B-Instruct BF16 ===", flush=True)
     tok = AutoTokenizer.from_pretrained(str(LLAMA70_DIR))
-    m = AutoModelForCausalLM.from_pretrained(str(LLAMA70_DIR), dtype=torch.bfloat16, attn_implementation="sdpa", device_map="balanced").eval()
+    m = AutoModelForCausalLM.from_pretrained(
+        str(LLAMA70_DIR),
+        dtype=torch.bfloat16,
+        attn_implementation="sdpa",
+        device_map="balanced",
+        max_memory={0: "66GiB", 1: "68GiB"},
+    ).eval()
+    n_meta = sum(1 for p in m.parameters() if p.device.type == "meta")
+    mem0 = round(torch.cuda.memory_allocated(0) / 1024**3, 2)
+    mem1 = round(torch.cuda.memory_allocated(1) / 1024**3, 2)
+    print(f"  [70B Native TP=2 Loaded] gpu0={mem0:.2f} GB, gpu1={mem1:.2f} GB, meta_params={n_meta}", flush=True)
     wt2 = _eval_wt2_ppl(m, tok, max_toks=8192, chunk=2048)
-    s128 = _eval_long_ppl_and_speed(m, tok, seq_len=131072, hot_budget=131072, eval_tail=512, use_hot_evict=False, batch_sizes=[1])
-    r128 = _eval_ruler_sample(m, tok, seq_len=131072, n_per_task=2, use_hot_evict=False)
-    out = {"wt2_ppl": wt2, "long_128k": s128, "ruler_128k": r128, "mem_gb_gpu0": round(torch.cuda.memory_allocated(0) / 1024**3, 2), "mem_gb_gpu1": round(torch.cuda.memory_allocated(1) / 1024**3, 2)}
+    print(f"  [70B Native TP=2] WT2={wt2}", flush=True)
+    s128 = _eval_long_ppl_and_speed(m, tok, seq_len=131072, hot_budget=131072, eval_tail=512, use_hot_evict=False, batch_sizes=[1], chunk_size=2048)
+    print(f"  [70B Native TP=2] long_128k={s128}", flush=True)
+    out = {"wt2_ppl": wt2, "long_128k": s128, "mem_gb_gpu0": mem0, "mem_gb_gpu1": mem1}
+    save_json(OUT_DIR / "arm5a_70b_tp2_ref.json", out)
+    r128 = _eval_ruler_sample(m, tok, seq_len=131072, n_per_task=2, use_hot_evict=False, chunk_size=2048)
+    out["ruler_128k"] = r128
     save_json(OUT_DIR / "arm5a_70b_tp2_ref.json", out)
     print(f"  [70B Native TP=2] {out}", flush=True)
     del m; cleanup()

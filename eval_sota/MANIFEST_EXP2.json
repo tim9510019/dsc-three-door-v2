@@ -68,5 +68,40 @@
       "lvb_val_sha256": "7f76c17ff81480a475960d4b70aafc050c38e0d8d72672a5be05e1fc98b62d6f",
       "n_mp4": 753
     }
-  }
+  },
+  "exp2_stage6_artifacts_sha256": {
+    "eval_sota/results/exp2/stage1_1d/longbench_en16_summary.json": "f3df232230dca4f3e603d1e442457c2bbc40317e2baaf4b14108b10ae9fc72af",
+    "eval_sota/results/exp2/stage1_1d/ppl_all6_summary.json": "f004622d82a069ba18baee851a5cceb1492d0b7966d70ff49b4e685434d51f83",
+    "eval_sota/results/exp2/stage1_1d/ruler_summary.json": "2b6b1863dfa09dcbc4172e05640dde42ae879e6933eb32074ceb9efc57c6133e",
+    "eval_sota/results/exp2/stage1_1d/sys_bench_blackwell.json": "e23d76abfedc14f3951d8ee0a81b416c56b4b0aa479c8fe419f5cc3be8c82be6",
+    "eval_sota/results/exp2/stage1_1d/zeroshot_6_summary.json": "c7da7fc5807f18f9190d155cecdad47fc99bb3c8fe33ed09e785336d20b7b7f4",
+    "eval_sota/results/exp2/stage1_1d_smoke/ruler_summary.json": "8b588455b0d55c9423dea0afc58af49ce603bc62b311553070074a8ef07b0e94",
+    "eval_sota/results/exp2/stage1_1d_smoke_v2/ruler_summary.json": "6b3ff9cc91234ba508353a4b02df6d1959c01d18e530eef5a330483168e36671",
+    "eval_sota/results/exp2/stage2_2d/arm2a_unif4_breakdown.json": "d325e8f2bc696801a766d1c6dd7ccda2e921a2ee3800de60db4a6feace571a81",
+    "eval_sota/results/exp2/stage2_2d/arm2b_quest_2d.json": "52614d60294ec69ccb5375292dc7bd56ffb0d59d98c8380e2a6562f2579231f7",
+    "eval_sota/results/exp2/stage2_2d/arm2c_2d_latency_and_opt.json": "d586a1863b90c7e46c3de9d9e2e19e8cce2485a25045b32f4def98227f19125d",
+    "eval_sota/results/exp2/stage3_3d/arm3a_videomme_gated_900.json": "ccdfba49acf3c8a320a2088193a49e53b4f7603c096a85501a20959402cc9155",
+    "eval_sota/results/exp2/stage3_3d/arm3b_dense_60v.json": "accff6fc1654c1f2bf4b03b129398da8ec4478e58a32169bb18c16267eeebf10",
+    "eval_sota/results/exp2/stage3_3d/arm3c_longvideobench_val.json": "92c207eb456b86bd5fd794ea8a394337bbe2cf67220298358dd4c69af25247bc",
+    "eval_sota/results/exp2/stage3_3d/arm3d_3d_latency.json": "3eca6daa42f8e0eb2827cb74ceed8174dc37d5437c78d07b6326a584c71b7858",
+    "eval_sota/results/exp2/stage4_4d/arm4a_ultra_full.json": "fe555ad0d2d1f1806f053d9f75201fd290b43fe2517ab3938e8d54bf61db2a77",
+    "eval_sota/results/exp2/stage4_4d/arm4b_spectral_v2_sweep.json": "89bd0ce57e0cf12d8741def1d70469dd11a19bf30e2ecc595e210650101e4a4f",
+    "eval_sota/results/exp2/stage4_4d/arm4c_4d_videomme_900.json": "dbe8dfdd3bcb8c8baf7d8db3ed72b88143e15f61231f002ad93dce5ec3bc8d98",
+    "eval_sota/results/exp2/stage4_4d/arm4d_stream_128clips.json": "b35f3a0ad66d18ee5eada8e6843b5010a764b1e3fad04f4a865c9ce2848c8d2a",
+    "eval_sota/results/exp2/stage5_scaleup/arm5a_70b_single.json": "3e839842fbe88b772a89700d6a7166a8678e30eea6ecf1e680da9d2c205e386c",
+    "eval_sota/results/exp2/stage5_scaleup/arm5a_70b_tp2_ref.json": "e008f369ce3d35bb7e8a756f32a0a49a30b171843ee9bb8dfa27837daa68b72c",
+    "eval_sota/results/exp2/stage5_scaleup/arm5b_qwen3_30b_a3b.json": "0f5bc6095db6bb5ced6a60c82a3fbdded092b002fd5056ba35753e3f4cb992e1",
+    "eval_sota/results/exp2/stage6_final/stage6_exp2_significance.json": "4dee2648652e382319502150b812e910838982288b14917ea95f991667114c10",
+    "eval_sota/results/exp2/stage6_final/tables/table_1d_full.tex": "c8db00be1a63df9a36a81d0df809df7f1f6542fb29ab0012963789f4930d431b",
+    "eval_sota/results/exp2/stage6_final/tables/table_2d_3d_4d_full.tex": "528e7ed0996e20886180a8323630ac95827e69c9ba0208f5ff96d74a31840f47",
+    "eval_sota/results/exp2/stage6_final/tables/table_scaleup_moe.tex": "b4065ea7b3ea3d5808cdfb4f5b0fb4512dc5453ac9e58eec7cba1be6cd1cb481",
+    "eval_sota/results/exp2/stage6_final/tables/table_appendix_breakdown.tex": "3edb83970ac1a4512217c3eb367f6360ebe14018e590586ebe2a1e31fc74191c",
+    "eval_sota/results/exp2/stage6_final/figs/fig_1d_ruler_full_scaling.pdf": "76d1bb61a14e7eaf936dec3fb4d499ba630623c330e60aee9597003ac62b4e5c",
+    "eval_sota/results/exp2/stage6_final/figs/fig_1d_ruler_full_scaling.png": "ac6cd1faafe2d2eaa92976d7bb667f8475580cd89b031380d950720fc450f628",
+    "eval_sota/results/exp2/stage6_final/figs/fig_3d_gated_and_dense.pdf": "fe7c0c55745710d458e483a32c7d716566f54f4bba557ccc5c2bd3ccab0dd7a2",
+    "eval_sota/results/exp2/stage6_final/figs/fig_3d_gated_and_dense.png": "588d4f816e399683197f6ec8e5c8c899f4fe911d8763bc6b177f5c8be05e5e83",
+    "eval_sota/results/exp2/stage6_final/figs/fig_5_70b_single_gpu_and_moe.pdf": "9a1d10af8ca562d1359b1d5ee3985dba14a79724b3b9d718743f6ca77e37aba3",
+    "eval_sota/results/exp2/stage6_final/figs/fig_5_70b_single_gpu_and_moe.png": "f1677cfe240f273bbdbaf99ea47a17da889618bc02ae1e2e6043659deef453e4"
+  },
+  "exp2_stage6_artifact_count": 32
 }

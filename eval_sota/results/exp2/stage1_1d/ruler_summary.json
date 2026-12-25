@@ -3,7 +3,9 @@
     4096,
     8192,
     16384,
-    32768
+    32768,
+    65536,
+    131072
   ],
   "samples_per_task": 100,
   "methods": {
@@ -13,8 +15,8 @@
         "8192": 78.31,
         "16384": 81.69,
         "32768": 82.31,
-        "65536": 78.08,
-        "131072": 80.0
+        "65536": 77.92,
+        "131072": 81.85
       },
       "by_len_task": {
         "4096": {
@@ -80,30 +82,30 @@
         "65536": {
           "niah_single_1": 100.0,
           "niah_single_2": 100.0,
-          "niah_single_3": 55.0,
+          "niah_single_3": 65.0,
           "niah_multikey_1": 100.0,
-          "niah_multikey_2": 100.0,
-          "niah_multikey_3": 65.0,
-          "niah_multivalue": 40.0,
-          "niah_multiquery": 90.0,
-          "vt": 0.0,
-          "cwe": 90.0,
-          "fwe": 75.0,
+          "niah_multikey_2": 99.0,
+          "niah_multikey_3": 61.0,
+          "niah_multivalue": 42.0,
+          "niah_multiquery": 88.0,
+          "vt": 1.0,
+          "cwe": 86.0,
+          "fwe": 71.0,
           "qa_1": 100.0,
           "qa_2": 100.0
         },
         "131072": {
           "niah_single_1": 100.0,
           "niah_single_2": 100.0,
-          "niah_single_3": 50.0,
+          "niah_single_3": 63.0,
           "niah_multikey_1": 100.0,
-          "niah_multikey_2": 100.0,
-          "niah_multikey_3": 45.0,
-          "niah_multivalue": 0.0,
-          "niah_multiquery": 100.0,
-          "vt": 65.0,
+          "niah_multikey_2": 98.0,
+          "niah_multikey_3": 52.0,
+          "niah_multivalue": 1.0,
+          "niah_multiquery": 99.0,
+          "vt": 69.0,
           "cwe": 100.0,
-          "fwe": 80.0,
+          "fwe": 82.0,
           "qa_1": 100.0,
           "qa_2": 100.0
         }
@@ -115,8 +117,8 @@
         "8192": 48.0,
         "16384": 28.23,
         "32768": 20.92,
-        "65536": 10.77,
-        "131072": 7.69
+        "65536": 10.85,
+        "131072": 8.85
       },
       "by_len_task": {
         "4096": {
@@ -180,18 +182,18 @@
           "qa_2": 10.0
         },
         "65536": {
-          "niah_single_1": 0.0,
-          "niah_single_2": 0.0,
-          "niah_single_3": 0.0,
+          "niah_single_1": 3.0,
+          "niah_single_2": 4.0,
+          "niah_single_3": 2.0,
           "niah_multikey_1": 0.0,
           "niah_multikey_2": 0.0,
-          "niah_multikey_3": 10.0,
+          "niah_multikey_3": 7.0,
           "niah_multivalue": 0.0,
           "niah_multiquery": 0.0,
           "vt": 0.0,
-          "cwe": 85.0,
+          "cwe": 81.0,
           "fwe": 40.0,
-          "qa_1": 5.0,
+          "qa_1": 4.0,
           "qa_2": 0.0
         },
         "131072": {
@@ -204,8 +206,8 @@
           "niah_multivalue": 0.0,
           "niah_multiquery": 0.0,
           "vt": 0.0,
-          "cwe": 95.0,
-          "fwe": 5.0,
+          "cwe": 94.0,
+          "fwe": 21.0,
           "qa_1": 0.0,
           "qa_2": 0.0
         }
@@ -218,7 +220,7 @@
         "16384": 79.54,
         "32768": 75.69,
         "65536": 71.54,
-        "131072": 73.85
+        "131072": 74.38
       },
       "by_len_task": {
         "4096": {
@@ -284,31 +286,31 @@
         "65536": {
           "niah_single_1": 100.0,
           "niah_single_2": 100.0,
-          "niah_single_3": 25.0,
-          "niah_multikey_1": 100.0,
-          "niah_multikey_2": 100.0,
-          "niah_multikey_3": 40.0,
-          "niah_multivalue": 10.0,
-          "niah_multiquery": 95.0,
-          "vt": 0.0,
-          "cwe": 90.0,
-          "fwe": 70.0,
+          "niah_single_3": 37.0,
+          "niah_multikey_1": 99.0,
+          "niah_multikey_2": 99.0,
+          "niah_multikey_3": 25.0,
+          "niah_multivalue": 6.0,
+          "niah_multiquery": 90.0,
+          "vt": 1.0,
+          "cwe": 91.0,
+          "fwe": 82.0,
           "qa_1": 100.0,
           "qa_2": 100.0
         },
         "131072": {
-          "niah_single_1": 95.0,
+          "niah_single_1": 99.0,
           "niah_single_2": 100.0,
-          "niah_single_3": 25.0,
+          "niah_single_3": 43.0,
           "niah_multikey_1": 100.0,
           "niah_multikey_2": 100.0,
-          "niah_multikey_3": 15.0,
-          "niah_multivalue": 15.0,
-          "niah_multiquery": 85.0,
-          "vt": 30.0,
+          "niah_multikey_3": 18.0,
+          "niah_multivalue": 19.0,
+          "niah_multiquery": 93.0,
+          "vt": 19.0,
           "cwe": 100.0,
-          "fwe": 95.0,
-          "qa_1": 100.0,
+          "fwe": 80.0,
+          "qa_1": 96.0,
           "qa_2": 100.0
         }
       }
@@ -319,8 +321,8 @@
         "8192": 74.69,
         "16384": 76.92,
         "32768": 67.69,
-        "65536": 61.54,
-        "131072": 45.77
+        "65536": 61.0,
+        "131072": 48.31
       },
       "by_len_task": {
         "4096": {
@@ -384,33 +386,33 @@
           "qa_2": 100.0
         },
         "65536": {
-          "niah_single_1": 100.0,
-          "niah_single_2": 90.0,
+          "niah_single_1": 97.0,
+          "niah_single_2": 97.0,
           "niah_single_3": 0.0,
           "niah_multikey_1": 85.0,
-          "niah_multikey_2": 85.0,
+          "niah_multikey_2": 84.0,
           "niah_multikey_3": 0.0,
-          "niah_multivalue": 5.0,
-          "niah_multiquery": 55.0,
+          "niah_multivalue": 2.0,
+          "niah_multiquery": 54.0,
           "vt": 0.0,
           "cwe": 95.0,
-          "fwe": 85.0,
+          "fwe": 79.0,
           "qa_1": 100.0,
           "qa_2": 100.0
         },
         "131072": {
-          "niah_single_1": 60.0,
-          "niah_single_2": 55.0,
+          "niah_single_1": 63.0,
+          "niah_single_2": 70.0,
           "niah_single_3": 0.0,
-          "niah_multikey_1": 50.0,
-          "niah_multikey_2": 60.0,
+          "niah_multikey_1": 58.0,
+          "niah_multikey_2": 59.0,
           "niah_multikey_3": 0.0,
           "niah_multivalue": 0.0,
-          "niah_multiquery": 25.0,
-          "vt": 0.0,
-          "cwe": 80.0,
-          "fwe": 65.0,
-          "qa_1": 100.0,
+          "niah_multiquery": 19.0,
+          "vt": 2.0,
+          "cwe": 86.0,
+          "fwe": 74.0,
+          "qa_1": 97.0,
           "qa_2": 100.0
         }
       }
@@ -421,8 +423,8 @@
         "8192": 78.31,
         "16384": 78.46,
         "32768": 72.46,
-        "65536": 67.69,
-        "131072": 68.08
+        "65536": 68.23,
+        "131072": 71.46
       },
       "by_len_task": {
         "4096": {
@@ -488,31 +490,31 @@
         "65536": {
           "niah_single_1": 100.0,
           "niah_single_2": 100.0,
-          "niah_single_3": 20.0,
-          "niah_multikey_1": 100.0,
-          "niah_multikey_2": 95.0,
-          "niah_multikey_3": 10.0,
-          "niah_multivalue": 15.0,
-          "niah_multiquery": 100.0,
+          "niah_single_3": 38.0,
+          "niah_multikey_1": 89.0,
+          "niah_multikey_2": 94.0,
+          "niah_multikey_3": 9.0,
+          "niah_multivalue": 8.0,
+          "niah_multiquery": 95.0,
           "vt": 0.0,
-          "cwe": 90.0,
-          "fwe": 50.0,
+          "cwe": 89.0,
+          "fwe": 65.0,
           "qa_1": 100.0,
           "qa_2": 100.0
         },
         "131072": {
           "niah_single_1": 95.0,
-          "niah_single_2": 95.0,
-          "niah_single_3": 10.0,
-          "niah_multikey_1": 95.0,
-          "niah_multikey_2": 90.0,
-          "niah_multikey_3": 0.0,
-          "niah_multivalue": 0.0,
-          "niah_multiquery": 90.0,
-          "vt": 20.0,
+          "niah_single_2": 98.0,
+          "niah_single_3": 32.0,
+          "niah_multikey_1": 96.0,
+          "niah_multikey_2": 97.0,
+          "niah_multikey_3": 2.0,
+          "niah_multivalue": 2.0,
+          "niah_multiquery": 95.0,
+          "vt": 28.0,
           "cwe": 100.0,
-          "fwe": 90.0,
-          "qa_1": 100.0,
+          "fwe": 88.0,
+          "qa_1": 96.0,
           "qa_2": 100.0
         }
       }
@@ -523,8 +525,8 @@
         "8192": 78.31,
         "16384": 80.54,
         "32768": 76.0,
-        "65536": 73.08,
-        "131072": 75.0
+        "65536": 71.92,
+        "131072": 74.69
       },
       "by_len_task": {
         "4096": {
@@ -590,31 +592,31 @@
         "65536": {
           "niah_single_1": 100.0,
           "niah_single_2": 100.0,
-          "niah_single_3": 30.0,
-          "niah_multikey_1": 100.0,
-          "niah_multikey_2": 100.0,
-          "niah_multikey_3": 60.0,
-          "niah_multivalue": 10.0,
-          "niah_multiquery": 100.0,
+          "niah_single_3": 43.0,
+          "niah_multikey_1": 99.0,
+          "niah_multikey_2": 99.0,
+          "niah_multikey_3": 39.0,
+          "niah_multivalue": 6.0,
+          "niah_multiquery": 93.0,
           "vt": 0.0,
-          "cwe": 95.0,
-          "fwe": 55.0,
+          "cwe": 87.0,
+          "fwe": 69.0,
           "qa_1": 100.0,
           "qa_2": 100.0
         },
         "131072": {
-          "niah_single_1": 100.0,
+          "niah_single_1": 99.0,
           "niah_single_2": 100.0,
-          "niah_single_3": 40.0,
+          "niah_single_3": 45.0,
           "niah_multikey_1": 100.0,
           "niah_multikey_2": 100.0,
-          "niah_multikey_3": 10.0,
-          "niah_multivalue": 10.0,
-          "niah_multiquery": 95.0,
-          "vt": 35.0,
+          "niah_multikey_3": 13.0,
+          "niah_multivalue": 9.0,
+          "niah_multiquery": 94.0,
+          "vt": 34.0,
           "cwe": 100.0,
-          "fwe": 85.0,
-          "qa_1": 100.0,
+          "fwe": 82.0,
+          "qa_1": 95.0,
           "qa_2": 100.0
         }
       }
