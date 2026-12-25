@@ -1,0 +1,38 @@
+
+=== Stage 11-disentangle: Dual-Sector (g_vis, g_dark) Causal Ablation ===
+[PyAV Cache] Preloading 167 unique 32-frame clips into CPU RAM...
+  loaded 100/167 (7.3s)
+  loaded 167/167 (10.4s)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 17279.66it/s]
+  [bridge.spectral=FP32        ] TC=80.00% (80/100) | VG-Pair=82.50% (1x=91.25%) | CKA=(1.0000,1.0000) | 44.0s
+  [bridge.spectral=BF16        ] TC=80.00% (80/100) | VG-Pair=82.50% (1x=91.25%) | CKA=(1.0000,1.0000) | 44.3s
+
+--- Attaching DualSectorGatedLinear: scope=vision_encoder, mode=j_spec, rank=128 ---
+  [vis/j_spec/(1.0,1.0)        ] TC=80.00% (80/100) | VG-Pair=82.50% (1x=91.25%) | CKA=(1.0000,0.9998) | 52.1s
+  [vis/j_spec/(1.0,0.5)        ] TC=74.00% (74/100) | VG-Pair=67.50% (1x=82.50%) | CKA=(0.9637,0.8687) | 53.2s
+  [vis/j_spec/(1.0,0.0)        ] TC=47.00% (47/100) | VG-Pair=12.50% (1x=53.75%) | CKA=(0.9246,0.6264) | 40.1s
+  [vis/j_spec/(0.5,1.0)        ] TC=48.00% (48/100) | VG-Pair=10.00% (1x=48.75%) | CKA=(0.9246,0.6569) | 54.4s
+  [vis/j_spec/(0.0,1.0)        ] TC=44.00% (44/100) | VG-Pair= 2.50% (1x=48.75%) | CKA=(0.8395,0.5524) | 49.0s
+
+--- Attaching DualSectorGatedLinear: scope=vision_encoder, mode=j_corr_pair, rank=0 ---
+  [vis/j_corr_pair/(1.0,1.0)   ] TC=80.00% (80/100) | VG-Pair=85.00% (1x=92.50%) | CKA=(1.0000,0.9999) | 55.3s
+  [vis/j_corr_pair/(1.0,0.5)   ] TC=78.00% (78/100) | VG-Pair=80.00% (1x=90.00%) | CKA=(0.9750,0.9307) | 56.7s
+  [vis/j_corr_pair/(1.0,0.0)   ] TC=55.00% (55/100) | VG-Pair= 7.50% (1x=50.00%) | CKA=(0.8647,0.6677) | 46.6s
+  [vis/j_corr_pair/(0.5,1.0)   ] TC=65.00% (65/100) | VG-Pair=42.50% (1x=70.00%) | CKA=(0.9378,0.7871) | 56.7s
+  [vis/j_corr_pair/(0.0,1.0)   ] TC=42.00% (42/100) | VG-Pair= 2.50% (1x=48.75%) | CKA=(0.7236,0.5260) | 46.7s
+
+--- Attaching DualSectorGatedLinear: scope=language_model, mode=j_spec, rank=128 ---
+  [lan/j_spec/(1.0,1.0)        ] TC=80.00% (80/100) | VG-Pair=82.50% (1x=91.25%) | CKA=(1.0000,1.0000) | 46.1s
+  [lan/j_spec/(1.0,0.5)        ] TC=28.00% (28/100) | VG-Pair= 0.00% (1x=48.75%) | CKA=(1.0000,1.0000) | 45.7s
+  [lan/j_spec/(1.0,0.0)        ] TC=28.00% (28/100) | VG-Pair= 0.00% (1x=48.75%) | CKA=(1.0000,1.0000) | 34.9s
+  [lan/j_spec/(0.5,1.0)        ] TC=30.00% (30/100) | VG-Pair= 2.50% (1x=50.00%) | CKA=(1.0000,1.0000) | 45.3s
+  [lan/j_spec/(0.0,1.0)        ] TC=32.00% (32/100) | VG-Pair=10.00% (1x=45.00%) | CKA=(1.0000,1.0000) | 43.8s
+
+--- Attaching DualSectorGatedLinear: scope=language_model, mode=j_half, rank=0 ---
+  [lan/j_half/(1.0,1.0)        ] TC=80.00% (80/100) | VG-Pair=82.50% (1x=91.25%) | CKA=(1.0000,1.0000) | 46.8s
+  [lan/j_half/(1.0,0.5)        ] TC=74.00% (74/100) | VG-Pair=45.00% (1x=71.25%) | CKA=(1.0000,1.0000) | 76.3s
+  [lan/j_half/(1.0,0.0)        ] TC=27.00% (27/100) | VG-Pair=15.00% (1x=52.50%) | CKA=(1.0000,1.0000) | 76.1s
+  [lan/j_half/(0.5,1.0)        ] TC=77.00% (77/100) | VG-Pair=57.50% (1x=77.50%) | CKA=(1.0000,1.0000) | 77.2s
+  [lan/j_half/(0.0,1.0)        ] TC=32.00% (32/100) | VG-Pair=12.50% (1x=48.75%) | CKA=(1.0000,1.0000) | 76.0s
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir11_jepa8b_weight_split/dir11_disentangle.json

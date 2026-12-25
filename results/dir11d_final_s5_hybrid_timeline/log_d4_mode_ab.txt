@@ -1,0 +1,190 @@
+
+=== Stage 11d-D4: C3-KV J2 Scaling & Mode B Dual-C3 Low-VRAM + Rust Guard ===
+[PyAV Cache] Preloading 167 unique 32-frame clips into CPU RAM...
+  loaded 100/167 (7.7s)
+  loaded 167/167 (10.7s)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 33232.19it/s]
+  [Scale  1c ( 1024 tok)] VRAM=6.69G | C3-RAM=44.1MB | scan=102.9ms | rb=0.0049ms | h0_diff=0.0
+  [Scale  4c ( 4096 tok)] VRAM=6.84G | C3-RAM=220.4MB | scan=206.1ms | rb=0.0084ms | h0_diff=0.0
+  [Scale  8c ( 8192 tok)] VRAM=6.84G | C3-RAM=455.6MB | scan=208.1ms | rb=0.0077ms | h0_diff=0.0
+  [Scale 16c (16384 tok)] VRAM=6.84G | C3-RAM=925.8MB | scan=106.9ms | rb=0.0034ms | h0_diff=0.0
+  [Mode-A (S5+ All-VRAM)       ] TC=83.00% (83/100) | VG-Pair=85.00% (1x=92.50%) | 37.1s
+[SplitSigLIP2] Loading google/siglip2-base-patch16-384 (local_only=True) ...
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 10331.42it/s]
+[SplitSigLIP2] Ready | GPU resident=163.45 MB | CPU offloaded=552.7 MB
+  [Mode-B (S5+ Dual-C3 LowVRAM)] TC=83.00% (83/100) | VG-Pair=85.00% (1x=92.50%) | 38.6s
+D4 MODE A/B SUMMARY: {
+  "weight_info": {
+    "mode": "static",
+    "k_hot_4096": 64,
+    "k_hot_12288": 128,
+    "n_ve_fp8": 160,
+    "n_lm_ds": 252,
+    "n_head_emb": 2,
+    "n_fused_proj": 72,
+    "build_s": 4.2,
+    "converted_gb": 5.933,
+    "qwen_hot_gb": 0.191,
+    "qwen_cold_gb": 3.639,
+    "other_gb": 0.075,
+    "total_weight_gb": 6.008,
+    "ve_prot_kind": "none",
+    "ve_prot_blocks": [],
+    "n_ve_prot": 0,
+    "awq_alphas": [
+      0.0,
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.55
+    ]
+  },
+  "multiclip_scaling_mode_a": {
+    "1": {
+      "n_clips": 1,
+      "n_vis_tok": 1024,
+      "prefill_ms": 556.6,
+      "c3_scan_ms": 102.87,
+      "h0_rollback_ms": 0.0049,
+      "h0_max_diff": 0.0,
+      "c3_ram_mb": 44.09,
+      "peak_vram_mb": 6854.32
+    },
+    "4": {
+      "n_clips": 4,
+      "n_vis_tok": 4096,
+      "prefill_ms": 1011.8,
+      "c3_scan_ms": 206.11,
+      "h0_rollback_ms": 0.0084,
+      "h0_max_diff": 0.0,
+      "c3_ram_mb": 220.43,
+      "peak_vram_mb": 7004.89
+    },
+    "8": {
+      "n_clips": 8,
+      "n_vis_tok": 8192,
+      "prefill_ms": 2000.6,
+      "c3_scan_ms": 208.14,
+      "h0_rollback_ms": 0.0077,
+      "h0_max_diff": 0.0,
+      "c3_ram_mb": 455.55,
+      "peak_vram_mb": 7004.89
+    },
+    "16": {
+      "n_clips": 16,
+      "n_vis_tok": 16384,
+      "prefill_ms": 4526.3,
+      "c3_scan_ms": 106.86,
+      "h0_rollback_ms": 0.0034,
+      "h0_max_diff": 0.0,
+      "c3_ram_mb": 925.8,
+      "peak_vram_mb": 7004.89
+    }
+  },
+  "mode_a_hybrid_peak_vram_mb": 7149.88,
+  "mode_b_offload_info": {
+    "n_cold_layers": 36,
+    "max_slab_mb": 103.5,
+    "pingpong_vram_mb": 207.0,
+    "total_cold_ram_mb": 3726.0,
+    "total_hot_vram_mb": 196.08
+  },
+  "eval_mode_a_ref": {
+    "tag": "Mode-A (S5+ All-VRAM)",
+    "tempcompass": {
+      "hits": 83,
+      "total": 100,
+      "acc_pct": 83.0,
+      "by_dim": {
+        "action": 100.0,
+        "attribute_change": 100.0,
+        "direction": 60.0,
+        "order": 80.0,
+        "speed": 75.0
+      },
+      "mean_margin": 4.011
+    },
+    "vinoground": {
+      "pair_hits": 34,
+      "pairs": 40,
+      "text_pair_acc_pct": 85.0,
+      "single_acc_pct": 92.5,
+      "mean_margin": 3.194
+    },
+    "videomme_long": null,
+    "vjepa_cka": null,
+    "bridge_cka": null,
+    "vjepa_cos": null,
+    "bridge_cos": null,
+    "elapsed_s": 37.1
+  },
+  "eval_mode_b": {
+    "tag": "Mode-B (S5+ Dual-C3 LowVRAM)",
+    "tempcompass": {
+      "hits": 83,
+      "total": 100,
+      "acc_pct": 83.0,
+      "by_dim": {
+        "action": 100.0,
+        "attribute_change": 100.0,
+        "direction": 60.0,
+        "order": 80.0,
+        "speed": 75.0
+      },
+      "mean_margin": 4.011
+    },
+    "vinoground": {
+      "pair_hits": 34,
+      "pairs": 40,
+      "text_pair_acc_pct": 85.0,
+      "single_acc_pct": 92.5,
+      "mean_margin": 3.194
+    },
+    "videomme_long": null,
+    "vjepa_cka": null,
+    "bridge_cka": null,
+    "vjepa_cos": null,
+    "bridge_cos": null,
+    "elapsed_s": 38.6
+  },
+  "parity_mode_b_vs_a": {
+    "tc_hit_diff": 0,
+    "vg_pair_diff": 0,
+    "long_hyb_12_flips": 0,
+    "long_hyb_n_qas": 12
+  },
+  "speed_mode_b": {
+    "ttft_ms": 227.95,
+    "decode_tps": 14.46,
+    "peak_vram_1k_mb": 3875.68,
+    "peak_vram_hyb_mb": 3600.38,
+    "peak_vram_16c_mb": 3946.47,
+    "c3_kv_ram_16c_mb": 925.8,
+    "c3_scan_16c_ms": 148.66
+  },
+  "rust_guard": {
+    "seal": {
+      "sealed_layers": 36,
+      "stripes_per_layer": 8,
+      "total_guarded_u64_words": 18432,
+      "seal_ms": 1.72
+    },
+    "tamper_heal": {
+      "layer_idx": 0,
+      "tampered_positions": 16,
+      "corrupted_bytes_before": 16,
+      "healed_words": 16,
+      "corrupted_bytes_after": 0,
+      "bit_exact_healed": true,
+      "verify_ms": 1.774
+    },
+    "full_verify": {
+      "checked_stripes": 288,
+      "healed_words": 0,
+      "verify_ms": 1.715
+    },
+    "overhead_pct_of_ttft": 0.75
+  }
+}

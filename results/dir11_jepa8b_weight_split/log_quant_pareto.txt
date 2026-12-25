@@ -1,0 +1,50 @@
+
+=== Stage 11-quant_pareto: W0 vs U8 vs U4 vs S1 (J_pi*) vs S2 (J_spec) vs S3 (Adaptive) ===
+[PyAV Cache] Preloading 407 unique 32-frame clips into CPU RAM...
+  loaded 100/407 (8.3s)
+  loaded 200/407 (15.5s)
+  loaded 300/407 (20.0s)
+  loaded 400/407 (32.3s)
+  loaded 407/407 (35.6s)
+
+--- Building & Evaluating Arm U8 ---
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 18024.60it/s]
+  [U8 (9.92 GB)                ] TC=79.20% (198/250) | VG-Pair=78.00% (1x=88.00%) | VM=49.21% (31/63) | CKA=(1.0000,0.9999) | 165.0s
+
+--- Building & Evaluating Arm U4 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15437.64it/s]
+  [U4 (6.21 GB)                ] TC=77.60% (194/250) | VG-Pair=68.00% (1x=82.50%) | VM=49.21% (31/63) | CKA=(0.9998,0.9954) | 192.9s
+
+--- Building & Evaluating Arm S1 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15928.22it/s]
+  [S1 (8.13 GB)                ] TC=76.80% (192/250) | VG-Pair=80.00% (1x=89.50%) | VM=53.97% (34/63) | CKA=(1.0000,0.9987) | 188.1s
+
+--- Building & Evaluating Arm S2 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16548.81it/s]
+  [S2 (7.21 GB)                ] TC=77.20% (193/250) | VG-Pair=70.00% (1x=84.50%) | VM=50.79% (32/63) | CKA=(0.9999,0.9976) | 203.7s
+
+--- Building & Evaluating Arm S3 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 17476.43it/s]
+  [S3 (7.54 GB)                ] TC=78.40% (196/250) | VG-Pair=74.00% (1x=86.50%) | VM=47.62% (30/63) | CKA=(0.9999,0.9982) | 203.0s
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir11_jepa8b_weight_split/dir11_quant_pareto.json
+
+=== Stage 11-quant_pareto: W0 vs U8 vs U4 vs S1 (J_pi*) vs S2 (J_spec) vs S3 (Adaptive) vs S4 (J_pi* g=64+I8 head/emb) ===
+[PyAV Cache] Preloading 407 unique 32-frame clips into CPU RAM...
+  loaded 100/407 (8.2s)
+  loaded 200/407 (15.5s)
+  loaded 300/407 (20.2s)
+  loaded 400/407 (30.7s)
+  loaded 407/407 (34.3s)
+[Resume] Loaded existing dir11_quant_pareto.json with arms: ['W0', 'U8', 'U4', 'S1', 'S2', 'S3']
+[Skip] Arm U8 already computed in dir11_quant_pareto.json
+[Skip] Arm U4 already computed in dir11_quant_pareto.json
+[Skip] Arm S1 already computed in dir11_quant_pareto.json
+[Skip] Arm S2 already computed in dir11_quant_pareto.json
+[Skip] Arm S3 already computed in dir11_quant_pareto.json
+
+--- Building & Evaluating Arm S4 ---
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16692.18it/s]
+  [S4 (7.04 GB)                ] TC=77.20% (193/250) | VG-Pair=81.00% (1x=90.00%) | VM=52.38% (33/63) | CKA=(1.0000,0.9988) | 192.5s
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir11_jepa8b_weight_split/dir11_quant_pareto.json

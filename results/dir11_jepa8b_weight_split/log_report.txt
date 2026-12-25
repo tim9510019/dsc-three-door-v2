@@ -1,0 +1,1 @@
+[Report] Saved /home/tim9510019/special/dsc-three-door-v2/results/dir11_jepa8b_weight_split/dir11_final_report.md & 4 PNGs | Gates: G1=True G2=True G3=True G4=False G5=True

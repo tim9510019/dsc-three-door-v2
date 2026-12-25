@@ -1,0 +1,20 @@
+{
+  "rep_video": "-QuCz7kxBr8",
+  "methods": {
+    "native_bf16_32f": {
+      "ttft_ms": 29.0,
+      "decode_tps": 61.49,
+      "peak_vram_mb": 19182.6
+    },
+    "rekv_384f": {
+      "ttft_ms": 38.7,
+      "decode_tps": 59.11,
+      "peak_vram_mb": 29952.3
+    },
+    "threedoor_exact_main": {
+      "ttft_ms": 311.9,
+      "decode_tps": 93.13,
+      "peak_vram_mb": 22360.37
+    }
+  }
+}

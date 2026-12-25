@@ -1,0 +1,78 @@
+
+=== Stage 11c v2 eval_c3kv_and_modeb: Mode A C3-KV + Mode B Dual-C3 Low-VRAM ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 17073.51it/s]
+[SigLIP2] Loading google/siglip2-base-patch16-384 ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 9841.93it/s]
+[SigLIP2] Ready (0.70 GB BF16, offload=True)
+MODE A/B SUMMARY: {
+  "selected_config": {
+    "retriever_tag": "base",
+    "model_id": "google/siglip2-base-patch16-384",
+    "retriever_gb": 0.699,
+    "n_windows": 4,
+    "win_len": 8,
+    "hits": {
+      "ov": 19,
+      "ret": 24,
+      "eq": 23,
+      "gate": 21,
+      "full": 21
+    },
+    "acc_pct": {
+      "ov": 31.67,
+      "ret": 40.0,
+      "eq": 38.33,
+      "gate": 35.0,
+      "full": 35.0
+    },
+    "mean_decode_ms": 13000.8,
+    "mean_index_ms": 510.6,
+    "mean_ret_ms": 208.14,
+    "mean_qa_ms": 523.6,
+    "selected_rule": "ret",
+    "selected_acc_pct": 40.0
+  },
+  "mode_a": {
+    "peak_vram_mb": 7787.48,
+    "c3kv_16c_ram_mb": 925.8,
+    "c3kv_16c_scan_ms": 96.48,
+    "h0_rollback_ms": 0.0066,
+    "h0_max_diff": 0.0
+  },
+  "mode_b": {
+    "n_qas": 12,
+    "flips_vs_mode_a": 0,
+    "peak_vram_mb": 3520.17,
+    "offload_info": {
+      "n_cold_layers": 36,
+      "max_slab_mb": 103.5,
+      "pingpong_vram_mb": 207.0,
+      "total_cold_ram_mb": 3726.0,
+      "total_hot_vram_mb": 196.08
+    },
+    "rust_guard": {
+      "seal": {
+        "sealed_layers": 36,
+        "stripes_per_layer": 8,
+        "total_guarded_u64_words": 18432,
+        "seal_ms": 1.83
+      },
+      "tamper_heal": {
+        "layer_idx": 0,
+        "tampered_positions": 16,
+        "corrupted_bytes_before": 16,
+        "healed_words": 16,
+        "corrupted_bytes_after": 0,
+        "bit_exact_healed": true,
+        "verify_ms": 1.908
+      },
+      "full_verify": {
+        "checked_stripes": 288,
+        "healed_words": 0,
+        "verify_ms": 1.71
+      }
+    }
+  }
+}

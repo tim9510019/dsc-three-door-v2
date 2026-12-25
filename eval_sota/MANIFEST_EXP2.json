@@ -1,0 +1,72 @@
+{
+  "updated_utc": "2026-12-23T08:05:17Z",
+  "exp": "Exp2 (v5.0_Exp2_Complete)",
+  "hardware": {
+    "gpus": "2x NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB GDDR7, SM 12.0)",
+    "cpu": "AMD Ryzen Threadripper 9970X 32C/64T (AVX-512 VNNI)",
+    "host_ram": "251 GiB DDR5"
+  },
+  "models": {
+    "Meta-Llama-3.1-8B-Instruct": {
+      "path": "/home/tim9510019/special/dsc-three-door-v2/data/Meta-Llama-3.1-8B-Instruct",
+      "n_safetensors": 4,
+      "total_gb": 14.96
+    },
+    "Qwen3-VL-8B-Instruct": {
+      "path": "/home/tim9510019/special/dsc-three-door-v2/data/Qwen3-VL-8B-Instruct",
+      "n_safetensors": 4,
+      "total_gb": 16.33
+    },
+    "Llama-V-JEPA-LM-Qwen3-8B": {
+      "path": "/home/tim9510019/special/dsc-three-door-v2/data/Llama-V-JEPA-LM-Qwen3-8B",
+      "n_safetensors": 5,
+      "total_gb": 17.21
+    },
+    "Qwen3-30B-A3B": {
+      "path": "/home/tim9510019/special/dsc-three-door-v2/data/Qwen3-30B-A3B",
+      "n_safetensors": 16,
+      "total_gb": 56.87
+    },
+    "Llama-3.3-70B-Instruct": {
+      "path": "/home/tim9510019/special/dsc-three-door-v2/data/Llama-3.3-70B-Instruct",
+      "n_safetensors": 30,
+      "total_gb": 131.42
+    }
+  },
+  "datasets": {
+    "ruler_100": {
+      "lengths": [
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "n_files": 78
+    },
+    "longbench_en16": {
+      "2wikimqa": "dda279cf93a99e1e5bfa3291fb199fd55978d10a1feb31822953cf77a1742e37",
+      "gov_report": "d28112beb3a9b41d80aa390837fa1a31c9e3da84a5262009c97585cc49f597c4",
+      "hotpotqa": "a0005ab2a1bc2ac3a70352dccbf96cccc4e0aac6bb677f6a55180fa51b92ef6f",
+      "lcc": "a35809a88d899f61c116690b12f9e96d443238852cedc1a9fe48d85bff6f7aa1",
+      "multi_news": "f8817c00af317c2d7f81128f334bcfe5780c6c2a515d5c96811aa0ddf8b5ee6b",
+      "multifieldqa_en": "0aac182fd317dcf6d74f8e1e0f3e61029407435346c2e0b3ff9fb45ae49c5c3f",
+      "musique": "4ac69b91281c4ec6b21316cb7282e83fb6b4dda04fc68480bb8d8ed1e19ff7bd",
+      "narrativeqa": "0fb8d08ba5cdad4b74244224b0dc2e8b41ee6b850d954a13eb2d282621ce2f71",
+      "passage_count": "0455a8f1e8e99d63a86bdc6bdb8b943b22509e3102bbef65ce6794045e03bbcd",
+      "passage_retrieval_en": "0f34d2955bfc9bd21ccaa3f4c5aa4e41263aaf83d3fb6002ff7118c134f1eabd",
+      "qasper": "29aa07d2a63f36f4fb8e8cd200a3428ee3126d750bde6af1c8f9bc41c2366854",
+      "qmsum": "e992f5157679b0c1ca281d0da19d1a8b3496117630ae639c9683ed3dab029113",
+      "repobench-p": "919a4439e2a84ebb25bacc39ac3b3269a7641af6e02ae205ed78d8c53dfe3568",
+      "samsum": "d435a4c7a05d2006872da8dd0c44c0a48648baa1ce4f62a4084d07aa7883f0cc",
+      "trec": "20a88e14f7442f58a39082cdd7396f1093ea8162da0a4ea7ead7d6757514c8f4",
+      "triviaqa": "ed2529de2e10b12c00f49981870c23c7c51667069cdd8d0740e1423ff337d7fa"
+    },
+    "piqa_val_sha256": "6d71842d7d36cfc177bd1c7d6fa1f47501ecdba54edc56713cb11f7e04c8aa44",
+    "longvideobench": {
+      "lvb_val_sha256": "7f76c17ff81480a475960d4b70aafc050c38e0d8d72672a5be05e1fc98b62d6f",
+      "n_mp4": 753
+    }
+  }
+}

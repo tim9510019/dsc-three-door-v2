@@ -1,0 +1,40 @@
+
+=== Stage 11b-B2: Mode A (`S5_Fused_AllGPU`) TTFT & Single-CUDA-Graph Decode ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16126.01it/s]
+B2 SPEED SUMMARY: {
+  "selected_config": {
+    "tag": "static_k64_128",
+    "mode": "static",
+    "k_hot_4096": 64,
+    "k_hot_12288": 128
+  },
+  "weight_info": {
+    "mode": "static",
+    "k_hot_4096": 64,
+    "k_hot_12288": 128,
+    "n_ve_fp8": 160,
+    "n_lm_ds": 252,
+    "n_head_emb": 2,
+    "n_fused_proj": 72,
+    "build_s": 1.7,
+    "converted_gb": 5.933,
+    "qwen_hot_gb": 0.191,
+    "qwen_cold_gb": 3.639,
+    "other_gb": 0.075,
+    "total_weight_gb": 6.008
+  },
+  "speed_mode_a": {
+    "ttft_vision_bridge_ms": 156.77,
+    "ttft_llm_prefill_ms": 58.15,
+    "ttft_ms": 214.94,
+    "decode_64_sync_ms": 708.47,
+    "decode_tps_graph_sync": 90.34,
+    "decode_64_nosync_ms": 707.78,
+    "decode_tps_graph_nosync": 90.42,
+    "decode_tps_eager": 61.24,
+    "peak_vram_mb": 7560.09,
+    "prompt_len": 1050
+  },
+  "h0_reset_ms": 0.0297
+}

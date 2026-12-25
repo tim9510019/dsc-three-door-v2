@@ -1,0 +1,112 @@
+{
+  "native_bf16": {
+    "weight_gb": 56.871,
+    "wt2_ppl": 9.2447,
+    "long_32k": {
+      "seq_len": 32768,
+      "ppl": 9.0893,
+      "prefill_peak_vram_gb": 60.81,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 63.29,
+          "agg_tok_per_s": 28.11
+        },
+        {
+          "bs": 16,
+          "oom": true,
+          "err": "CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of "
+        }
+      ]
+    },
+    "ruler_32k": {
+      "seq_len": 32768,
+      "n_total": 26,
+      "acc_pct": 61.54,
+      "by_task": {
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 0.0,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 50.0,
+        "vt": 0.0,
+        "cwe": 100.0,
+        "fwe": 50.0,
+        "qa_1": 100.0,
+        "qa_2": 100.0
+      }
+    }
+  },
+  "quest_4k": {
+    "weight_gb": 56.871,
+    "ruler_32k": {
+      "seq_len": 32768,
+      "n_total": 26,
+      "acc_pct": 69.23,
+      "by_task": {
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 0.0,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 100.0,
+        "vt": 0.0,
+        "cwe": 100.0,
+        "fwe": 100.0,
+        "qa_1": 100.0,
+        "qa_2": 100.0
+      }
+    }
+  },
+  "threedoor_jpi_moe": {
+    "weight_gb": 27.517,
+    "router_topk_agreement_pct": 97.66,
+    "wt2_ppl": 9.3097,
+    "wt2_delta": 0.065,
+    "long_32k": {
+      "seq_len": 32768,
+      "ppl": 8.6748,
+      "prefill_peak_vram_gb": 29.49,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 28.65,
+          "agg_tok_per_s": 9.67
+        },
+        {
+          "bs": 16,
+          "oom": false,
+          "peak_vram_gb": 34.74,
+          "agg_tok_per_s": 34.61
+        }
+      ]
+    },
+    "ruler_32k": {
+      "seq_len": 32768,
+      "n_total": 26,
+      "acc_pct": 57.69,
+      "by_task": {
+        "niah_single_1": 50.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 0.0,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 0.0,
+        "vt": 0.0,
+        "cwe": 100.0,
+        "fwe": 100.0,
+        "qa_1": 100.0,
+        "qa_2": 100.0
+      }
+    }
+  }
+}

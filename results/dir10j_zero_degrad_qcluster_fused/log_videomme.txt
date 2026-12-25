@@ -1,0 +1,310 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:03,  6.09it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:03, 179.71it/s]Loading weights:  11%|█         | 81/750 [00:00<00:02, 270.66it/s]Loading weights:  17%|█▋        | 124/750 [00:00<00:01, 321.92it/s]Loading weights:  23%|██▎       | 169/750 [00:00<00:01, 358.15it/s]Loading weights:  28%|██▊       | 210/750 [00:00<00:01, 374.42it/s]Loading weights:  33%|███▎      | 249/750 [00:00<00:01, 374.93it/s]Loading weights:  39%|███▊      | 290/750 [00:00<00:01, 384.12it/s]Loading weights:  44%|████▍     | 330/750 [00:00<00:01, 383.70it/s]Loading weights:  49%|████▉     | 369/750 [00:01<00:01, 373.26it/s]Loading weights:  78%|███████▊  | 585/750 [00:01<00:00, 896.84it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 600.12it/s]
+
+=== Stage 10j-videomme: Video-MME Long H1 vs J2 vs J3 (J3={'r_thresh': 256, 'video_only': True, 'min_tokens': 65536, 'k_q': 32, 'top_m': 8192, 'alpha': 1.0, 'bg_sample': 1024, 'n_outliers': 4}) ===
+Qwen3VL requires frame timestamps to construct prompts, but the `fps` of the input video could not be inferred. Probably `video_metadata` was missing from inputs and you passed pre-sampled frames. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+  [384f_50k 1/21] -yWE13LbFd4 (tok=50763) | H1=2/3 (925ms) | J2=2/3 (412ms, vram=20750MB) | J3=2/3 (427ms, vram=20750MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 2/21] YEok4Ykw204 (tok=50763) | H1=1/3 (1367ms) | J2=1/3 (420ms, vram=20705MB) | J3=1/3 (483ms, vram=20705MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 3/21] YPzzGPXW8fs (tok=50763) | H1=3/3 (961ms) | J2=3/3 (474ms, vram=20493MB) | J3=3/3 (444ms, vram=20493MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 4/21] YcU9d-RPEog (tok=50763) | H1=1/3 (901ms) | J2=1/3 (378ms, vram=20387MB) | J3=1/3 (344ms, vram=20387MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 5/21] YdMCL9_UTE4 (tok=50763) | H1=2/3 (934ms) | J2=2/3 (440ms, vram=20470MB) | J3=2/3 (394ms, vram=20470MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 6/21] YtAL8y2lACs (tok=50763) | H1=2/3 (882ms) | J2=2/3 (332ms, vram=20410MB) | J3=2/3 (318ms, vram=20410MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 7/21] Z2G9bTvffAw (tok=50763) | H1=3/3 (942ms) | J2=3/3 (430ms, vram=20458MB) | J3=3/3 (428ms, vram=20458MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 8/21] Z4Ug2ONxgYw (tok=50763) | H1=3/3 (931ms) | J2=3/3 (389ms, vram=20446MB) | J3=3/3 (421ms, vram=20446MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 9/21] Z9mOrNcX4j0 (tok=50763) | H1=2/3 (935ms) | J2=2/3 (431ms, vram=20568MB) | J3=2/3 (419ms, vram=20568MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 10/21] ZLRyTFIZOIs (tok=50763) | H1=1/3 (838ms) | J2=1/3 (366ms, vram=20387MB) | J3=1/3 (368ms, vram=20387MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 11/21] ZP-Y2S750KY (tok=50763) | H1=2/3 (880ms) | J2=2/3 (343ms, vram=20354MB) | J3=2/3 (340ms, vram=20354MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 12/21] ZkhAbUGoD18 (tok=50763) | H1=3/3 (838ms) | J2=3/3 (353ms, vram=20355MB) | J3=3/3 (351ms, vram=20355MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 13/21] yG0W82PGAcQ (tok=50763) | H1=2/3 (988ms) | J2=2/3 (462ms, vram=20671MB) | J3=2/3 (468ms, vram=20671MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 14/21] yGiM3kD12cU (tok=50763) | H1=1/3 (840ms) | J2=1/3 (363ms, vram=20593MB) | J3=1/3 (324ms, vram=20593MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 15/21] yQ6VOOd73MA (tok=50763) | H1=2/3 (938ms) | J2=2/3 (434ms, vram=20478MB) | J3=2/3 (442ms, vram=20478MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 16/21] yh-EHgkFci4 (tok=50763) | H1=2/3 (831ms) | J2=2/3 (352ms, vram=20599MB) | J3=2/3 (364ms, vram=20599MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 17/21] yk4eWjYVNYg (tok=50763) | H1=2/3 (924ms) | J2=2/3 (407ms, vram=20596MB) | J3=2/3 (407ms, vram=20596MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 18/21] z7SoAIq20lA (tok=50763) | H1=3/3 (935ms) | J2=3/3 (347ms, vram=20465MB) | J3=3/3 (419ms, vram=20465MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 19/21] z9Wfy8rzwQ4 (tok=50763) | H1=2/3 (905ms) | J2=2/3 (381ms, vram=20618MB) | J3=2/3 (418ms, vram=20618MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 20/21] zAXbdzvCeV8 (tok=50763) | H1=2/3 (908ms) | J2=2/3 (363ms, vram=20608MB) | J3=2/3 (350ms, vram=20608MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [384f_50k 21/21] zxKPjD8urG4 (tok=50763) | H1=2/3 (971ms) | J2=2/3 (461ms, vram=20487MB) | J3=2/3 (468ms, vram=20487MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_384f_50k_partial.json
+  [1024f_135k 1/6] -yWE13LbFd4 (tok=135563) | H1=3/3 (1687ms) | J2=3/3 (1012ms, vram=20742MB) | J3=3/3 (395ms, vram=20742MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1024f_135k_partial.json
+  [1024f_135k 2/6] YEok4Ykw204 (tok=135563) | H1=1/3 (1712ms) | J2=1/3 (1004ms, vram=20709MB) | J3=1/3 (386ms, vram=20709MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1024f_135k_partial.json
+  [1024f_135k 3/6] YPzzGPXW8fs (tok=135563) | H1=3/3 (1742ms) | J2=3/3 (1120ms, vram=20487MB) | J3=3/3 (419ms, vram=20487MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1024f_135k_partial.json
+  [1024f_135k 4/6] YcU9d-RPEog (tok=135563) | H1=1/3 (1554ms) | J2=1/3 (726ms, vram=20393MB) | J3=1/3 (369ms, vram=20393MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1024f_135k_partial.json
+  [1024f_135k 5/6] YdMCL9_UTE4 (tok=135563) | H1=2/3 (1637ms) | J2=2/3 (977ms, vram=20480MB) | J3=2/3 (384ms, vram=20480MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1024f_135k_partial.json
+  [1024f_135k 6/6] YtAL8y2lACs (tok=135563) | H1=2/3 (1582ms) | J2=2/3 (806ms, vram=20418MB) | J3=2/3 (380ms, vram=20418MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1024f_135k_partial.json
+  [1900f_250k 1/6] -yWE13LbFd4 (tok=251633) | H1=3/3 (2707ms) | J2=3/3 (1798ms, vram=20587MB) | J3=3/3 (503ms, vram=20524MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1900f_250k_partial.json
+  [1900f_250k 2/6] YEok4Ykw204 (tok=251633) | H1=2/3 (2756ms) | J2=2/3 (1891ms, vram=20457MB) | J3=1/3 (498ms, vram=20593MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1900f_250k_partial.json
+  [1900f_250k 3/6] YPzzGPXW8fs (tok=251633) | H1=2/3 (2751ms) | J2=2/3 (1934ms, vram=20483MB) | J3=2/3 (503ms, vram=20483MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1900f_250k_partial.json
+  [1900f_250k 4/6] YcU9d-RPEog (tok=251633) | H1=1/3 (2432ms) | J2=1/3 (1429ms, vram=20389MB) | J3=1/3 (474ms, vram=20389MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1900f_250k_partial.json
+  [1900f_250k 5/6] YdMCL9_UTE4 (tok=251633) | H1=2/3 (2601ms) | J2=2/3 (1752ms, vram=20465MB) | J3=2/3 (490ms, vram=20465MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1900f_250k_partial.json
+  [1900f_250k 6/6] YtAL8y2lACs (tok=251633) | H1=2/3 (2440ms) | J2=2/3 (1591ms, vram=20419MB) | J3=2/3 (508ms, vram=20419MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme_1900f_250k_partial.json
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_videomme.json
+DIR10J VIDEOMME_SUMMARY: {
+  "dir10h_h1_ref": {
+    "384f": {
+      "hits": 43,
+      "total": 63,
+      "acc_pct": 68.25,
+      "mean_fast_tps": 93.2,
+      "max_vram_mb": 21400.73,
+      "fast_path_pct": 82.54,
+      "mean_e1_scan_ms": 905.9,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.106,
+      "branch_peak_vram_delta_mb_mean": 1150.62,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.21,
+      "max_vram_mb": 22363.71,
+      "fast_path_pct": 88.89,
+      "mean_e1_scan_ms": 1663.8,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.1068,
+      "branch_peak_vram_delta_mb_mean": 1882.27,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0
+    },
+    "1900f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.22,
+      "max_vram_mb": 23399.67,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 2605.3,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.1194,
+      "branch_peak_vram_delta_mb_mean": 2789.42,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0
+    }
+  },
+  "j3_cfg": {
+    "r_thresh": 256,
+    "video_only": true,
+    "min_tokens": 65536,
+    "k_q": 32,
+    "top_m": 8192,
+    "alpha": 1.0,
+    "bg_sample": 1024,
+    "n_outliers": 4
+  },
+  "h1": {
+    "384f": {
+      "hits": 43,
+      "total": 63,
+      "acc_pct": 68.25,
+      "mean_fast_tps": 93.1,
+      "max_vram_mb": 21398.52,
+      "fast_path_pct": 82.54,
+      "mean_e1_scan_ms": 932.1,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.1088,
+      "branch_peak_vram_delta_mb_mean": 1149.07,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 843.59,
+      "j2_dispatch_count": 0,
+      "j3_dispatch_count": 0
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.1,
+      "max_vram_mb": 22352.61,
+      "fast_path_pct": 88.89,
+      "mean_e1_scan_ms": 1652.3,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.1088,
+      "branch_peak_vram_delta_mb_mean": 1881.43,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 1561.31,
+      "j2_dispatch_count": 0,
+      "j3_dispatch_count": 0
+    },
+    "1900f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.1,
+      "max_vram_mb": 23389.48,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 2614.6,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.1017,
+      "branch_peak_vram_delta_mb_mean": 2788.15,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 2521.45,
+      "j2_dispatch_count": 0,
+      "j3_dispatch_count": 0
+    }
+  },
+  "j2": {
+    "384f": {
+      "hits": 43,
+      "total": 63,
+      "acc_pct": 68.25,
+      "mean_fast_tps": 93.1,
+      "max_vram_mb": 20750.05,
+      "fast_path_pct": 82.54,
+      "mean_e1_scan_ms": 397.1,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.1142,
+      "branch_peak_vram_delta_mb_mean": 732.75,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 308.27,
+      "j2_dispatch_count": 4085,
+      "j3_dispatch_count": 0
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.11,
+      "max_vram_mb": 20742.29,
+      "fast_path_pct": 88.89,
+      "mean_e1_scan_ms": 940.8,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.1147,
+      "branch_peak_vram_delta_mb_mean": 749.63,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 835.62,
+      "j2_dispatch_count": 1118,
+      "j3_dispatch_count": 0
+    },
+    "1900f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.1,
+      "max_vram_mb": 20587.33,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 1732.4,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.1063,
+      "branch_peak_vram_delta_mb_mean": 679.52,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 1633.86,
+      "j2_dispatch_count": 1075,
+      "j3_dispatch_count": 0
+    }
+  },
+  "j3": {
+    "384f": {
+      "hits": 43,
+      "total": 63,
+      "acc_pct": 68.25,
+      "mean_fast_tps": 93.1,
+      "max_vram_mb": 20750.05,
+      "fast_path_pct": 82.54,
+      "mean_e1_scan_ms": 399.9,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.1094,
+      "branch_peak_vram_delta_mb_mean": 732.75,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 312.1,
+      "j2_dispatch_count": 4085,
+      "j3_dispatch_count": 0
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.11,
+      "max_vram_mb": 20742.29,
+      "fast_path_pct": 83.33,
+      "mean_e1_scan_ms": 388.8,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.1029,
+      "branch_peak_vram_delta_mb_mean": 749.63,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 298.4,
+      "j2_dispatch_count": 258,
+      "j3_dispatch_count": 903
+    },
+    "1900f": {
+      "hits": 11,
+      "total": 18,
+      "acc_pct": 61.11,
+      "mean_fast_tps": 93.11,
+      "max_vram_mb": 20593.33,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 495.9,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.0994,
+      "branch_peak_vram_delta_mb_mean": 691.65,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 402.13,
+      "j2_dispatch_count": 258,
+      "j3_dispatch_count": 817
+    }
+  }
+}

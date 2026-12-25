@@ -1,0 +1,10 @@
+
+=== Stage 11c eval_long (16 clips = 512 frames) ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16616.38it/s]
+  [long]  5/21 vids (15 QAs, 119.7s) | ov=8/15 (53.3%) | st4=9/15 (60.0%) | fuse=9/15 (60.0%) | oracle=11/15 (73.3%)
+  [long] 10/21 vids (30 QAs, 209.3s) | ov=16/30 (53.3%) | st4=17/30 (56.7%) | fuse=17/30 (56.7%) | oracle=22/30 (73.3%)
+  [long] 15/21 vids (45 QAs, 313.5s) | ov=24/45 (53.3%) | st4=24/45 (53.3%) | fuse=24/45 (53.3%) | oracle=33/45 (73.3%)
+  [long] 20/21 vids (60 QAs, 406.7s) | ov=30/60 (50.0%) | st4=31/60 (51.7%) | fuse=29/60 (48.3%) | oracle=44/60 (73.3%)
+  [long] 21/21 vids (63 QAs, 426.8s) | ov=32/63 (50.8%) | st4=32/63 (50.8%) | fuse=30/63 (47.6%) | oracle=46/63 (73.0%)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir11c_cross_clip_retriever/dir11c_videomme_long.json | fuse=47.62% vs ov=50.79% (oracle=73.02%)

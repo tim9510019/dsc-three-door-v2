@@ -1,0 +1,165 @@
+{
+  "max_n": 0,
+  "tasks": [
+    "piqa",
+    "hellaswag",
+    "winogrande",
+    "arc_easy",
+    "arc_challenge",
+    "mmlu"
+  ],
+  "configs": {
+    "native": {
+      "qa_mean_pct": 61.01,
+      "total_n": 30737,
+      "by_task": {
+        "piqa": {
+          "n": 1838,
+          "acc_pct": 80.2
+        },
+        "hellaswag": {
+          "n": 10042,
+          "acc_pct": 77.47
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc_pct": 66.61
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc_pct": 67.55
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc_pct": 42.75
+        },
+        "mmlu": {
+          "n": 14042,
+          "acc_pct": 46.63
+        }
+      }
+    },
+    "awq_w4a16": {
+      "qa_mean_pct": 60.26,
+      "total_n": 30737,
+      "by_task": {
+        "piqa": {
+          "n": 1838,
+          "acc_pct": 80.14
+        },
+        "hellaswag": {
+          "n": 10042,
+          "acc_pct": 76.49
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc_pct": 66.85
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc_pct": 67.59
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc_pct": 43.52
+        },
+        "mmlu": {
+          "n": 14042,
+          "acc_pct": 45.61
+        }
+      }
+    },
+    "quarot_w4a16": {
+      "qa_mean_pct": 60.17,
+      "total_n": 30737,
+      "by_task": {
+        "piqa": {
+          "n": 1838,
+          "acc_pct": 79.87
+        },
+        "hellaswag": {
+          "n": 10042,
+          "acc_pct": 76.72
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc_pct": 65.11
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc_pct": 65.07
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc_pct": 42.15
+        },
+        "mmlu": {
+          "n": 14042,
+          "acc_pct": 45.99
+        }
+      }
+    },
+    "threedoor_jpi_weight": {
+      "qa_mean_pct": 60.28,
+      "total_n": 30737,
+      "by_task": {
+        "piqa": {
+          "n": 1838,
+          "acc_pct": 80.41
+        },
+        "hellaswag": {
+          "n": 10042,
+          "acc_pct": 76.69
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc_pct": 66.54
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc_pct": 66.37
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc_pct": 41.98
+        },
+        "mmlu": {
+          "n": 14042,
+          "acc_pct": 45.83
+        }
+      }
+    },
+    "threedoor_jpi_salient": {
+      "qa_mean_pct": 60.6,
+      "qa_macro_pct": 63.01,
+      "total_n": 30737,
+      "k_hot": 64,
+      "by_task": {
+        "piqa": {
+          "n": 1838,
+          "acc_pct": 80.03
+        },
+        "hellaswag": {
+          "n": 10042,
+          "acc_pct": 76.92
+        },
+        "winogrande": {
+          "n": 1267,
+          "acc_pct": 66.38
+        },
+        "arc_easy": {
+          "n": 2376,
+          "acc_pct": 66.46
+        },
+        "arc_challenge": {
+          "n": 1172,
+          "acc_pct": 41.81
+        },
+        "mmlu": {
+          "n": 14042,
+          "acc_pct": 46.45
+        }
+      }
+    }
+  }
+}

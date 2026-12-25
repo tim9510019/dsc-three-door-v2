@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:58, 12.75it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:03, 178.33it/s]Loading weights:  11%|█         | 82/750 [00:00<00:02, 270.93it/s]Loading weights:  16%|█▋        | 122/750 [00:00<00:01, 316.47it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:01, 333.73it/s]Loading weights:  27%|██▋       | 203/750 [00:00<00:01, 362.62it/s]Loading weights:  33%|███▎      | 245/750 [00:00<00:01, 378.78it/s]Loading weights:  38%|███▊      | 284/750 [00:00<00:01, 377.14it/s]Loading weights:  43%|████▎     | 324/750 [00:00<00:01, 376.57it/s]Loading weights:  49%|████▊     | 364/750 [00:01<00:01, 382.69it/s]Loading weights:  65%|██████▍   | 485/750 [00:01<00:00, 628.94it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 596.40it/s]
+
+=== Stage 10i-speed_niah: 64K/256K Paired H1/I1/I2 & Multi-NIAH (K64_V32) ===
+Qwen3VL requires frame timestamps to construct prompts, but the `fps` of the input video could not be inferred. Probably `video_metadata` was missing from inputs and you passed pre-sampled frames. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+  [64k H1] rb=0.2488ms | c3_scan=758.8ms (p1=51.3, p2=707.4) | total=833.4ms | GuardON=93.03 | H0=True
+  [64k I1] rb=0.3801ms | c3_scan=344.1ms (p1=23.7, p2=320.4) | total=419.6ms | GuardON=93.06 | H0=True
+  [64k I2] rb=0.4448ms | c3_scan=353.8ms (p1=30.0, p2=323.8) | total=431.2ms | GuardON=93.01 | H0=True
+  [256k H1] rb=1.8820ms | c3_scan=1808.5ms (p1=149.9, p2=1658.6) | total=1891.8ms | GuardON=93.04 | H0=True
+  [256k I1] rb=0.4347ms | c3_scan=645.0ms (p1=50.2, p2=594.9) | total=724.7ms | GuardON=93.04 | H0=True
+  [256k I2] rb=0.4595ms | c3_scan=587.3ms (p1=52.6, p2=534.7) | total=669.6ms | GuardON=93.03 | H0=True
+  [Multi-NIAH doc_2d_128k H1] 4/4 | rb=0.1313ms | c3_scan=1250.3ms | rss=32023.1MB | H0=True
+  [Multi-NIAH doc_2d_128k I1] 4/4 | rb=0.1728ms | c3_scan=723.2ms | rss=32050.2MB | H0=True
+  [Multi-NIAH doc_2d_128k I2] 4/4 | rb=0.1115ms | c3_scan=629.1ms | rss=32050.7MB | H0=True
+  [Multi-NIAH video_3d_256k H1] 4/4 | rb=0.1252ms | c3_scan=2144.5ms | rss=51423.9MB | H0=True
+  [Multi-NIAH video_3d_256k I1] 4/4 | rb=0.1440ms | c3_scan=1153.7ms | rss=51424.2MB | H0=True
+  [Multi-NIAH video_3d_256k I2] 4/4 | rb=0.1322ms | c3_scan=775.7ms | rss=51424.2MB | H0=True
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_speed_and_niah.json

@@ -1,0 +1,118 @@
+{
+  "lengths": [
+    131072
+  ],
+  "samples_per_task": 5,
+  "methods": {
+    "native": {
+      "by_length": {
+        "131072": 83.08
+      },
+      "by_len_task": {
+        "131072": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 40.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 60.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 100.0,
+          "vt": 80.0,
+          "cwe": 100.0,
+          "fwe": 100.0,
+          "qa_1": 100.0,
+          "qa_2": 100.0
+        }
+      }
+    },
+    "quest": {
+      "by_length": {
+        "131072": 72.31
+      },
+      "by_len_task": {
+        "131072": {
+          "niah_single_1": 80.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 20.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 100.0,
+          "vt": 60.0,
+          "cwe": 100.0,
+          "fwe": 80.0,
+          "qa_1": 100.0,
+          "qa_2": 100.0
+        }
+      }
+    },
+    "shadowkv": {
+      "by_length": {
+        "131072": 40.0
+      },
+      "by_len_task": {
+        "131072": {
+          "niah_single_1": 20.0,
+          "niah_single_2": 80.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 40.0,
+          "niah_multikey_2": 40.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 0.0,
+          "vt": 0.0,
+          "cwe": 80.0,
+          "fwe": 60.0,
+          "qa_1": 100.0,
+          "qa_2": 100.0
+        }
+      }
+    },
+    "threedoor_span16": {
+      "by_length": {
+        "131072": 67.69
+      },
+      "by_len_task": {
+        "131072": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 0.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 80.0,
+          "niah_multikey_3": 0.0,
+          "niah_multivalue": 0.0,
+          "niah_multiquery": 100.0,
+          "vt": 0.0,
+          "cwe": 100.0,
+          "fwe": 100.0,
+          "qa_1": 100.0,
+          "qa_2": 100.0
+        }
+      }
+    },
+    "threedoor_v2_adaptive": {
+      "by_length": {
+        "131072": 73.85
+      },
+      "by_len_task": {
+        "131072": {
+          "niah_single_1": 100.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 40.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 20.0,
+          "niah_multivalue": 20.0,
+          "niah_multiquery": 100.0,
+          "vt": 20.0,
+          "cwe": 100.0,
+          "fwe": 60.0,
+          "qa_1": 100.0,
+          "qa_2": 100.0
+        }
+      }
+    }
+  }
+}

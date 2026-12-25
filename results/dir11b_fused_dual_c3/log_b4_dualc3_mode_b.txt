@@ -1,0 +1,126 @@
+
+=== Stage 11b-B4: Mode B (`S5_DualC3_LowVRAM`) CPU C3-KV + CPU C3-Weight + Rust Guard ===
+[PyAV Cache] Preloading 167 unique 32-frame clips into CPU RAM...
+  loaded 100/167 (8.2s)
+  loaded 167/167 (11.3s)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 18620.07it/s]
+  [Mode-A (S5 All-VRAM)        ] TC=81.00% (81/100) | VG-Pair=87.50% (1x=93.75%) | 36.9s
+  [Mode-B (DualC3 LowVRAM)     ] TC=81.00% (81/100) | VG-Pair=87.50% (1x=93.75%) | 39.1s
+B4 SUMMARY: {
+  "weight_info": {
+    "mode": "static",
+    "k_hot_4096": 64,
+    "k_hot_12288": 128,
+    "n_ve_fp8": 160,
+    "n_lm_ds": 252,
+    "n_head_emb": 2,
+    "n_fused_proj": 72,
+    "build_s": 1.8,
+    "converted_gb": 5.933,
+    "qwen_hot_gb": 0.191,
+    "qwen_cold_gb": 3.639,
+    "other_gb": 0.075,
+    "total_weight_gb": 6.008
+  },
+  "offload_info": {
+    "n_cold_layers": 36,
+    "max_slab_mb": 103.5,
+    "pingpong_vram_mb": 207.0,
+    "total_cold_ram_mb": 3726.0,
+    "total_hot_vram_mb": 196.08
+  },
+  "eval_mode_a_ref": {
+    "tag": "Mode-A (S5 All-VRAM)",
+    "tempcompass": {
+      "hits": 81,
+      "total": 100,
+      "acc_pct": 81.0,
+      "by_dim": {
+        "action": 100.0,
+        "attribute_change": 100.0,
+        "direction": 60.0,
+        "order": 80.0,
+        "speed": 65.0
+      },
+      "mean_margin": 4.072
+    },
+    "vinoground": {
+      "pair_hits": 35,
+      "pairs": 40,
+      "text_pair_acc_pct": 87.5,
+      "single_acc_pct": 93.75,
+      "mean_margin": 3.192
+    },
+    "videomme_long": null,
+    "vjepa_cka": null,
+    "bridge_cka": null,
+    "vjepa_cos": null,
+    "bridge_cos": null,
+    "elapsed_s": 36.9
+  },
+  "eval_mode_b": {
+    "tag": "Mode-B (DualC3 LowVRAM)",
+    "tempcompass": {
+      "hits": 81,
+      "total": 100,
+      "acc_pct": 81.0,
+      "by_dim": {
+        "action": 100.0,
+        "attribute_change": 100.0,
+        "direction": 60.0,
+        "order": 80.0,
+        "speed": 65.0
+      },
+      "mean_margin": 4.072
+    },
+    "vinoground": {
+      "pair_hits": 35,
+      "pairs": 40,
+      "text_pair_acc_pct": 87.5,
+      "single_acc_pct": 93.75,
+      "mean_margin": 3.192
+    },
+    "videomme_long": null,
+    "vjepa_cka": null,
+    "bridge_cka": null,
+    "vjepa_cos": null,
+    "bridge_cos": null,
+    "elapsed_s": 39.1
+  },
+  "parity_mode_b_vs_a": {
+    "tc_hit_diff": 0,
+    "vg_pair_diff": 0
+  },
+  "speed_mode_b": {
+    "ttft_ms": 231.47,
+    "decode_tps": 14.0,
+    "peak_vram_1k_mb": 3829.97,
+    "peak_vram_16c_mb": 3898.02,
+    "c3_kv_ram_16c_mb": 925.8,
+    "c3_scan_16c_ms": 172.08
+  },
+  "rust_guard": {
+    "seal": {
+      "sealed_layers": 36,
+      "stripes_per_layer": 8,
+      "total_guarded_u64_words": 18432,
+      "seal_ms": 1.86
+    },
+    "tamper_heal": {
+      "layer_idx": 0,
+      "tampered_positions": 16,
+      "corrupted_bytes_before": 16,
+      "healed_words": 16,
+      "corrupted_bytes_after": 0,
+      "bit_exact_healed": true,
+      "verify_ms": 1.677
+    },
+    "full_verify": {
+      "checked_stripes": 288,
+      "healed_words": 0,
+      "verify_ms": 1.644
+    },
+    "overhead_pct_of_ttft": 0.71
+  }
+}

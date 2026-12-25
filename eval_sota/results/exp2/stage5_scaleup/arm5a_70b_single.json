@@ -1,0 +1,92 @@
+{
+  "native_single_gpu": {
+    "oom": true,
+    "err": "CUDA out of memory. Tried to allocate 448.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 204.88 MiB is free. Including non-PyTorch memory, this proces"
+  },
+  "threedoor_fp8_1x96g": {
+    "weight_gb": 68.663,
+    "wt2_ppl": 2.689,
+    "long_128k": {
+      "seq_len": 131072,
+      "ppl": 9.4006,
+      "prefill_peak_vram_gb": 84.57,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 72.49,
+          "agg_tok_per_s": 2.26
+        },
+        {
+          "bs": 4,
+          "oom": false,
+          "peak_vram_gb": 77.51,
+          "agg_tok_per_s": 8.91
+        }
+      ]
+    },
+    "ruler_128k": {
+      "seq_len": 131072,
+      "n_total": 26,
+      "acc_pct": 65.38,
+      "by_task": {
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 50.0,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 100.0,
+        "vt": 0.0,
+        "cwe": 50.0,
+        "fwe": 50.0,
+        "qa_1": 100.0,
+        "qa_2": 100.0
+      }
+    }
+  },
+  "int4_g128_1x96g": {
+    "weight_gb": 37.784,
+    "wt2_ppl": 13704.5407,
+    "long_128k": {
+      "seq_len": 131072,
+      "ppl": 15477.157,
+      "prefill_peak_vram_gb": 53.69,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 41.61,
+          "agg_tok_per_s": 1.14
+        },
+        {
+          "bs": 4,
+          "oom": false,
+          "peak_vram_gb": 46.64,
+          "agg_tok_per_s": 4.46
+        }
+      ]
+    },
+    "ruler_128k": {
+      "seq_len": 131072,
+      "n_total": 26,
+      "acc_pct": 0.0,
+      "by_task": {
+        "niah_single_1": 0.0,
+        "niah_single_2": 0.0,
+        "niah_single_3": 0.0,
+        "niah_multikey_1": 0.0,
+        "niah_multikey_2": 0.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 0.0,
+        "vt": 0.0,
+        "cwe": 0.0,
+        "fwe": 0.0,
+        "qa_1": 0.0,
+        "qa_2": 0.0
+      }
+    }
+  }
+}

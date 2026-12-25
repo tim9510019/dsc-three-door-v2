@@ -1,0 +1,456 @@
+{
+  "seq_256k_bs1": {
+    "native_bf16": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 47.97,
+      "agg_tok_per_s": 12.49,
+      "ms_per_step": 80.08
+    },
+    "streamingllm": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 15.48,
+      "agg_tok_per_s": 71.17,
+      "ms_per_step": 14.05
+    },
+    "quest": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 15.48,
+      "agg_tok_per_s": 71.72,
+      "ms_per_step": 13.94
+    },
+    "shadowkv": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 15.48,
+      "agg_tok_per_s": 71.68,
+      "ms_per_step": 13.95
+    },
+    "awq_w4a16_fused": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 5.84,
+      "agg_tok_per_s": 50.07,
+      "ms_per_step": 19.97,
+      "weight_gb": 1.958
+    },
+    "quarot_w4a16_fused": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 5.84,
+      "agg_tok_per_s": 49.95,
+      "ms_per_step": 20.02,
+      "weight_gb": 1.958
+    },
+    "threedoor_span1": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 6.6,
+      "agg_tok_per_s": 110.94,
+      "ms_per_step": 9.01,
+      "ecc_healed_words": 0,
+      "ecc_max_bit_delta": 0,
+      "weight_gb": 6.068
+    },
+    "threedoor_span16": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 6.6,
+      "agg_tok_per_s": 110.94,
+      "ms_per_step": 9.01,
+      "ecc_healed_words": 0,
+      "ecc_max_bit_delta": 0,
+      "weight_gb": 6.068
+    },
+    "threedoor_v2_adaptive": {
+      "bs": 1,
+      "oom": false,
+      "peak_vram_gb": 6.6,
+      "agg_tok_per_s": 110.94,
+      "ms_per_step": 9.01,
+      "ecc_healed_words": 0,
+      "ecc_max_bit_delta": 0,
+      "weight_gb": 6.068
+    }
+  },
+  "seq_128k_batch": {
+    "native_bf16": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 31.47,
+        "agg_tok_per_s": 22.02,
+        "ms_per_step": 45.42
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 80.98,
+        "agg_tok_per_s": 26.74,
+        "ms_per_step": 149.57
+      },
+      {
+        "bs": 8,
+        "oom": true,
+        "err": "CUDA out of memory. Tried to allocate 2.00 GiB. GPU 0 has a total capacity of 94.97 GiB of",
+        "peak_vram_gb": null,
+        "agg_tok_per_s": null
+      }
+    ],
+    "streamingllm": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 15.48,
+        "agg_tok_per_s": 71.73,
+        "ms_per_step": 13.94
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 17.04,
+        "agg_tok_per_s": 254.26,
+        "ms_per_step": 15.73
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 19.11,
+        "agg_tok_per_s": 414.33,
+        "ms_per_step": 19.31
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 23.26,
+        "agg_tok_per_s": 555.92,
+        "ms_per_step": 28.78
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 31.6,
+        "agg_tok_per_s": 680.8,
+        "ms_per_step": 47.0
+      }
+    ],
+    "quest": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 15.48,
+        "agg_tok_per_s": 71.71,
+        "ms_per_step": 13.94
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 17.04,
+        "agg_tok_per_s": 254.42,
+        "ms_per_step": 15.72
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 19.11,
+        "agg_tok_per_s": 414.27,
+        "ms_per_step": 19.31
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 23.26,
+        "agg_tok_per_s": 555.99,
+        "ms_per_step": 28.78
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 31.6,
+        "agg_tok_per_s": 680.99,
+        "ms_per_step": 46.99
+      }
+    ],
+    "shadowkv": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 15.48,
+        "agg_tok_per_s": 71.7,
+        "ms_per_step": 13.95
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 17.04,
+        "agg_tok_per_s": 254.43,
+        "ms_per_step": 15.72
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 19.11,
+        "agg_tok_per_s": 413.99,
+        "ms_per_step": 19.32
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 23.26,
+        "agg_tok_per_s": 555.66,
+        "ms_per_step": 28.79
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 31.6,
+        "agg_tok_per_s": 681.04,
+        "ms_per_step": 46.99
+      }
+    ],
+    "awq_w4a16_fused": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 5.84,
+        "agg_tok_per_s": 50.05,
+        "ms_per_step": 19.98
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 7.39,
+        "agg_tok_per_s": 67.68,
+        "ms_per_step": 59.1
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 9.46,
+        "agg_tok_per_s": 70.03,
+        "ms_per_step": 114.23
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 13.61,
+        "agg_tok_per_s": 70.47,
+        "ms_per_step": 227.04
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 21.95,
+        "agg_tok_per_s": 70.95,
+        "ms_per_step": 451.05
+      }
+    ],
+    "quarot_w4a16_fused": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 5.84,
+        "agg_tok_per_s": 49.96,
+        "ms_per_step": 20.02
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 7.39,
+        "agg_tok_per_s": 67.13,
+        "ms_per_step": 59.58
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 9.46,
+        "agg_tok_per_s": 69.61,
+        "ms_per_step": 114.92
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 13.61,
+        "agg_tok_per_s": 70.45,
+        "ms_per_step": 227.11
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 21.95,
+        "agg_tok_per_s": 70.65,
+        "ms_per_step": 452.97
+      }
+    ],
+    "threedoor_span1": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 6.6,
+        "agg_tok_per_s": 110.93,
+        "ms_per_step": 9.01,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 8.1,
+        "agg_tok_per_s": 223.35,
+        "ms_per_step": 17.91,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 10.21,
+        "agg_tok_per_s": 310.04,
+        "ms_per_step": 25.8,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 14.21,
+        "agg_tok_per_s": 414.1,
+        "ms_per_step": 38.64,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 22.22,
+        "agg_tok_per_s": 562.34,
+        "ms_per_step": 56.9,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      }
+    ],
+    "threedoor_span16": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 6.6,
+        "agg_tok_per_s": 110.93,
+        "ms_per_step": 9.01,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 8.1,
+        "agg_tok_per_s": 223.35,
+        "ms_per_step": 17.91,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 10.21,
+        "agg_tok_per_s": 310.04,
+        "ms_per_step": 25.8,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 14.21,
+        "agg_tok_per_s": 414.1,
+        "ms_per_step": 38.64,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 22.22,
+        "agg_tok_per_s": 562.34,
+        "ms_per_step": 56.9,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      }
+    ],
+    "threedoor_v2_adaptive": [
+      {
+        "bs": 1,
+        "oom": false,
+        "peak_vram_gb": 6.6,
+        "agg_tok_per_s": 110.93,
+        "ms_per_step": 9.01,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 4,
+        "oom": false,
+        "peak_vram_gb": 8.1,
+        "agg_tok_per_s": 223.35,
+        "ms_per_step": 17.91,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 8,
+        "oom": false,
+        "peak_vram_gb": 10.21,
+        "agg_tok_per_s": 310.04,
+        "ms_per_step": 25.8,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 16,
+        "oom": false,
+        "peak_vram_gb": 14.21,
+        "agg_tok_per_s": 414.1,
+        "ms_per_step": 38.64,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      },
+      {
+        "bs": 32,
+        "oom": false,
+        "peak_vram_gb": 22.22,
+        "agg_tok_per_s": 562.34,
+        "ms_per_step": 56.9,
+        "ecc_healed_words": 0,
+        "ecc_max_bit_delta": 0
+      }
+    ]
+  },
+  "bs32_ecc_check": {
+    "seal": {
+      "sealed_layers": 32,
+      "total_guarded_words": 16384,
+      "seal_ms": 1.12
+    },
+    "ecc_off": {
+      "bs": 32,
+      "oom": false,
+      "peak_vram_gb": 22.22,
+      "agg_tok_per_s": 565.16,
+      "ms_per_step": 56.62,
+      "ecc_healed_words": 0,
+      "ecc_max_bit_delta": 0
+    },
+    "ecc_on_inject_verify": {
+      "bs": 32,
+      "oom": false,
+      "peak_vram_gb": 22.22,
+      "agg_tok_per_s": 562.44,
+      "ms_per_step": 56.89,
+      "ecc_healed_words": 8,
+      "ecc_max_bit_delta": 0
+    },
+    "throughput_loss_pct": 0.481,
+    "pass": true
+  }
+}

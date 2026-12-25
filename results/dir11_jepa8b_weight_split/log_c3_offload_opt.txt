@@ -1,0 +1,14 @@
+
+=== Stage 11-c3_offload_opt: Single-GPU (GPU 1) + CPU C3-Weight Cold Archive ===
+[PyAV Cache] Preloading 167 unique 32-frame clips into CPU RAM...
+  loaded 100/167 (8.1s)
+  loaded 167/167 (11.2s)
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 20133.76it/s]
+  [Naive_BF16_Offload] TTFT=3939.4ms | TPS=0.28 | VRAM=3301MB
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 22913.36it/s]
+  [S3-GPU (All-VRAM)           ] TC=78.00% (78/100) | VG-Pair=87.50% (1x=93.75%) | 77.6s
+  [S3-C3Weight-Async           ] TC=78.00% (78/100) | VG-Pair=87.50% (1x=93.75%) | 78.2s
+  [Rust Guard] tamper_healed=True (16 words, after=0) | verify=3.21ms (0.70%)
+  [Arbiter-W] fast=15.0% | TC=76.00% | q=690.1ms
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir11_jepa8b_weight_split/dir11_c3_offload.json

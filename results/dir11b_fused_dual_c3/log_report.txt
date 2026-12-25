@@ -1,0 +1,7 @@
+[Report] Saved /home/tim9510019/special/dsc-three-door-v2/results/dir11b_fused_dual_c3/dir11b_final_report.md & 4 PNGs | 4/6 Gates PASS
+  Gate 11b-1: FAIL — TC=79.20%, VG=81.00%, VM=46.03%
+  Gate 11b-2: FAIL — dir=60.0% (W0=60.0%), spd=72.0% (W0=74.0%)
+  Gate 11b-3: PASS — weight=6.01GB, VRAM=7.38GB (-58.5%)
+  Gate 11b-4: PASS — TTFT=214.9ms (W0=258.3), Dec=90.4 tok/s (sync=90.3, W0=60.94)
+  Gate 11b-5: PASS — 16c VRAM=6.80GB, rb=0.0043ms, h0_diff=0.0
+  Gate 11b-6: PASS — VRAM=3.74GB, flips=(0,0), heal=True, ovhd=0.71%

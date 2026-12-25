@@ -1,0 +1,33 @@
+
+=== Stage 11d-D2: Disjoint Video-MME Medium (60 QAs) Hybrid-Timeline Grid ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15797.95it/s]
+[SplitSigLIP2] Loading google/siglip2-base-patch16-384 (local_only=True) ...
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 13042.96it/s]
+[SplitSigLIP2] Ready | GPU resident=163.45 MB | CPU offloaded=552.7 MB
+[SplitSigLIP2] Self-test PASS: {'gpu_resident_mb': 163.45, 'cpu_offloaded_mb': 552.72, 'parity_max_diff': 0.0, 'batch5_latency_ms': 2.95}
+  Indexed 20 Medium videos (266.5s, mean_dec=12888ms, mean_idx=227ms)
+  [G16_Z16_q_opts] ov=33.33% | always_hyb=35.00% | best_gate=replace@0.5->35.00% (b2=48.3%) | ret=4.42ms
+  [G16_Z16_q_qo  ] ov=33.33% | always_hyb=33.33% | best_gate=max_margin@0.5->33.33% (b2=48.3%) | ret=6.43ms
+  [G20_Z12_q_opts] ov=33.33% | always_hyb=35.00% | best_gate=replace@0.5->35.00% (b2=48.3%) | ret=6.80ms
+  [G20_Z12_q_qo  ] ov=33.33% | always_hyb=33.33% | best_gate=max_margin@0.5->33.33% (b2=48.3%) | ret=6.59ms
+  [G12_Z20_q_opts] ov=33.33% | always_hyb=35.00% | best_gate=fuse_eq@1.5->35.00% (b2=73.3%) | ret=7.09ms
+  [G12_Z20_q_qo  ] ov=33.33% | always_hyb=35.00% | best_gate=max_margin@1.5->38.33% (b2=73.3%) | ret=7.68ms
+
+[D2 FROZEN on Medium] {
+  "grid_key": "G12_Z20_q_qo",
+  "g_anchors": 12,
+  "z_zoom": 20,
+  "win_len": 4,
+  "query_mode": "q_qo",
+  "tau": 1.5,
+  "commit_rule": "max_margin",
+  "med_hits": 23,
+  "med_total": 60,
+  "med_acc_pct": 38.33,
+  "med_ov_hits": 20,
+  "med_ov_acc_pct": 33.33,
+  "med_always_hyb_acc_pct": 35.0,
+  "med_b2_trigger_pct": 73.3,
+  "mean_ret_ms": 7.68
+}

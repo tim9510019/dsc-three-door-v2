@@ -1,0 +1,46 @@
+
+=== Stage 11-audit: Full 910-Tensor Spectral & Module I J-Parity Anatomy ===
+  audited 150/910 tensors (52.4s)
+  audited 600/910 tensors (154.8s)
+AUDIT SUMMARY: {
+  "total_tensors": 910,
+  "n_matrices_audited": 419,
+  "max_recon_err_fp32": {
+    "j_half": 0.0,
+    "j_pair": 1.4901161193847656e-08,
+    "j_corr_pair": 7.450580596923828e-09,
+    "j_spec_r128": 7.450580596923828e-09
+  },
+  "component_summary": {
+    "vision_encoder": {
+      "n_matrices": 160,
+      "mean_htsr_alpha": 1.977,
+      "mean_stable_rank": 79.09,
+      "mean_e_j_half": 0.4998,
+      "mean_e_j_pair": 0.5027,
+      "mean_e_j_corr_pair": 0.595,
+      "corr_gain_pts": 9.23,
+      "mean_e_j_spec_128": 0.4632
+    },
+    "bridge": {
+      "n_matrices": 5,
+      "mean_htsr_alpha": 2.24,
+      "mean_stable_rank": 448.2,
+      "mean_e_j_half": 0.4955,
+      "mean_e_j_pair": 0.545,
+      "mean_e_j_corr_pair": 0.6208,
+      "corr_gain_pts": 7.57,
+      "mean_e_j_spec_128": 0.3558
+    },
+    "language_model": {
+      "n_matrices": 254,
+      "mean_htsr_alpha": 2.438,
+      "mean_stable_rank": 233.37,
+      "mean_e_j_half": 0.4999,
+      "mean_e_j_pair": 0.5001,
+      "mean_e_j_corr_pair": 0.5472,
+      "corr_gain_pts": 4.72,
+      "mean_e_j_spec_128": 0.2157
+    }
+  }
+}

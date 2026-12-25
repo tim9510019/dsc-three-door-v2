@@ -1,0 +1,13 @@
+
+=== Stage 11c v2 eval_long: Frozen Winner on Video-MME Long (63 QAs) ===
+  Using frozen Medium config: base 4x8 rule=ret
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 18231.66it/s]
+[SigLIP2] Loading google/siglip2-base-patch16-384 ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 10595.09it/s]
+[SigLIP2] Ready (0.70 GB BF16, offload=True)
+  [long]  7/21 vids (21 QAs, 92.3s) | ov=13/21 | ret=12/21 | eq=12/21 | gate=11/21 | full=10/21
+  [long] 14/21 vids (42 QAs, 206.8s) | ov=23/42 | ret=19/42 | eq=22/42 | gate=21/42 | full=20/42
+  [long] 21/21 vids (63 QAs, 330.6s) | ov=32/63 | ret=29/63 | eq=31/63 | gate=30/63 | full=30/63
+[Saved] dir11c_videomme_long.json | ov=50.79% | ret=46.03% | eq=49.21% | gate=47.62% | full=47.62% | VRAM=7.60GB

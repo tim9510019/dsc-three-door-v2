@@ -1,0 +1,12 @@
+
+=== Stage 11d-D3: Blind Evaluation on Video-MME Long (63 QAs) ===
+  Using FROZEN Medium config: {'grid_key': 'G12_Z20_q_qo', 'g_anchors': 12, 'z_zoom': 20, 'win_len': 4, 'query_mode': 'q_qo', 'tau': 1.5, 'commit_rule': 'max_margin', 'med_hits': 23, 'med_total': 60, 'med_acc_pct': 38.33, 'med_ov_hits': 20, 'med_ov_acc_pct': 33.33, 'med_always_hyb_acc_pct': 35.0, 'med_b2_trigger_pct': 73.3, 'mean_ret_ms': 7.68}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16310.07it/s]
+[SplitSigLIP2] Loading google/siglip2-base-patch16-384 (local_only=True) ...
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 8284.24it/s]
+[SplitSigLIP2] Ready | GPU resident=163.45 MB | CPU offloaded=552.7 MB
+  [long]  7/21 (21 QAs, 85.3s) | ov=13/21 | always_hyb=11/21 | gated=12/21 (b2=12/21)
+  [long] 14/21 (42 QAs, 194.1s) | ov=23/42 | always_hyb=20/42 | gated=21/42 (b2=28/42)
+  [long] 21/21 (63 QAs, 312.2s) | ov=32/63 | always_hyb=29/63 | gated=30/63 (b2=39/63)
+[Saved] dir11d_hybrid_long.json | ov=50.79% | always_hyb=46.03% | gated=47.62% | ret=4.98ms | VRAM=6.98GB

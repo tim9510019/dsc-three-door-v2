@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:00<02:10,  5.72it/s]Loading weights:   6%|▌         | 43/750 [00:00<00:03, 191.29it/s]Loading weights:  11%|█         | 83/750 [00:00<00:02, 265.79it/s]Loading weights:  17%|█▋        | 126/750 [00:00<00:01, 318.36it/s]Loading weights:  23%|██▎       | 169/750 [00:00<00:01, 353.98it/s]Loading weights:  28%|██▊       | 209/750 [00:00<00:01, 367.59it/s]Loading weights:  33%|███▎      | 248/750 [00:00<00:01, 368.30it/s]Loading weights:  39%|███▊      | 290/750 [00:00<00:01, 381.21it/s]Loading weights:  44%|████▍     | 329/750 [00:01<00:01, 377.39it/s]Loading weights:  49%|████▉     | 368/750 [00:01<00:01, 376.75it/s]Loading weights:  73%|███████▎  | 551/750 [00:01<00:00, 805.47it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 593.96it/s]
+
+=== Stage 10i-ttft_crossover: 256K End-to-End TTFT + Decode (N=8,16,64,128) ===
+Qwen3VL requires frame timestamps to construct prompts, but the `fps` of the input video could not be inferred. Probably `video_metadata` was missing from inputs and you passed pre-sampled frames. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+  [Native 256K] VRAM=66521MB | N=8: 1414.7ms | N=16: 2115.7ms | N=64: 6320.6ms | N=128: 11927.2ms
+  [H1 256K] N=8: 2069.7ms | N=16: 2091.3ms | N=64: 2615.5ms | N=128: 3299.1ms
+  [I1 256K] N=8: 940.4ms | N=16: 1031.8ms | N=64: 1549.0ms | N=128: 2234.2ms
+  [I2 256K] N=8: 814.1ms | N=16: 900.4ms | N=64: 1416.9ms | N=128: 2117.3ms
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_ttft_crossover.json

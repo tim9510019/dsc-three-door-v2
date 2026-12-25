@@ -1,0 +1,53 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:53, 14.07it/s]Loading weights:   5%|▌         | 38/750 [00:00<00:03, 187.12it/s]Loading weights:  11%|█         | 81/750 [00:00<00:02, 283.24it/s]Loading weights:  16%|█▌        | 120/750 [00:00<00:01, 320.92it/s]Loading weights:  21%|██▏       | 160/750 [00:00<00:01, 344.12it/s]Loading weights:  27%|██▋       | 203/750 [00:00<00:01, 371.94it/s]Loading weights:  33%|███▎      | 246/750 [00:00<00:01, 389.14it/s]Loading weights:  38%|███▊      | 286/750 [00:00<00:01, 384.83it/s]Loading weights:  43%|████▎     | 325/750 [00:00<00:01, 372.47it/s]Loading weights:  49%|████▉     | 368/750 [00:01<00:00, 382.89it/s]Loading weights:  74%|███████▍  | 558/750 [00:01<00:00, 826.65it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 608.67it/s]
+
+=== Stage 10j-j3_grid: Sweep (K_q, top_m, alpha) in {16,24,32} x {4096,8192} x {0.0,0.5,1.0} ===
+  [Synth256K] Kq=16 M=4096 a=0.0 | rec16= 46.31% rec64= 44.31% | t64=7.35ms (stg=[0.11, 2.25, 0.79], proj36=265ms)
+  [Synth256K] Kq=16 M=4096 a=0.5 | rec16= 44.55% rec64= 49.50% | t64=7.30ms (stg=[0.11, 2.18, 0.89], proj36=263ms)
+  [Synth256K] Kq=16 M=4096 a=1.0 | rec16= 43.98% rec64= 42.22% | t64=6.89ms (stg=[0.09, 2.1, 0.82], proj36=248ms)
+  [Synth256K] Kq=16 M=8192 a=0.0 | rec16= 48.44% rec64= 46.68% | t64=7.14ms (stg=[0.08, 2.05, 1.46], proj36=257ms)
+  [Synth256K] Kq=16 M=8192 a=0.5 | rec16= 46.16% rec64= 50.39% | t64=6.97ms (stg=[0.08, 2.03, 1.38], proj36=251ms)
+  [Synth256K] Kq=16 M=8192 a=1.0 | rec16= 46.56% rec64= 49.87% | t64=7.05ms (stg=[0.08, 2.03, 1.4], proj36=254ms)
+  [Synth256K] Kq=24 M=4096 a=0.0 | rec16= 49.10% rec64= 43.57% | t64=6.44ms (stg=[0.1, 2.13, 0.7], proj36=232ms)
+  [Synth256K] Kq=24 M=4096 a=0.5 | rec16= 48.13% rec64= 47.57% | t64=6.63ms (stg=[0.1, 2.19, 0.71], proj36=239ms)
+  [Synth256K] Kq=24 M=4096 a=1.0 | rec16= 48.67% rec64= 44.92% | t64=6.47ms (stg=[0.1, 2.16, 0.69], proj36=233ms)
+  [Synth256K] Kq=24 M=8192 a=0.0 | rec16= 51.46% rec64= 44.17% | t64=6.88ms (stg=[0.12, 2.15, 1.15], proj36=248ms)
+  [Synth256K] Kq=24 M=8192 a=0.5 | rec16= 50.29% rec64= 50.63% | t64=6.77ms (stg=[0.1, 2.11, 1.19], proj36=244ms)
+  [Synth256K] Kq=24 M=8192 a=1.0 | rec16= 50.57% rec64= 49.06% | t64=6.66ms (stg=[0.1, 2.15, 1.22], proj36=240ms)
+  [Synth256K] Kq=32 M=4096 a=0.0 | rec16= 98.76% rec64= 43.67% | t64=6.26ms (stg=[0.12, 2.27, 0.65], proj36=225ms)
+  [Synth256K] Kq=32 M=4096 a=0.5 | rec16= 98.76% rec64= 45.12% | t64=6.28ms (stg=[0.13, 2.26, 0.65], proj36=226ms)
+  [Synth256K] Kq=32 M=4096 a=1.0 | rec16= 98.76% rec64= 46.84% | t64=6.28ms (stg=[0.12, 2.28, 0.66], proj36=226ms)
+  [Synth256K] Kq=32 M=8192 a=0.0 | rec16= 98.76% rec64= 46.16% | t64=6.73ms (stg=[0.12, 2.27, 1.2], proj36=242ms)
+  [Synth256K] Kq=32 M=8192 a=0.5 | rec16= 98.76% rec64= 49.54% | t64=7.05ms (stg=[0.15, 2.3, 1.23], proj36=254ms)
+  [Synth256K] Kq=32 M=8192 a=1.0 | rec16= 98.76% rec64= 49.93% | t64=7.14ms (stg=[0.15, 2.3, 1.22], proj36=257ms)
+  [Subset Baseline] 2309.17421v2.pdf: H1=3/6 | J2=2/6 (c3=329ms)
+/home/tim9510019/special/dsc-three-door-v2/skills/dsc-llm-translate/scripts/st_c3_archive.py:1562: UserWarning: torch.searchsorted(): input value tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous input value tensor if possible. This message will only appear once per program. (Triggered internally at /pytorch/aten/src/ATen/native/BucketizationUtils.h:32.)
+  u_idx = torch.searchsorted(uniq_dev, u_c).clamp(0, num_u - 1)
+    [FullSub 2309.17421v2.pdf] Kq=16 M=4096 a=0.0: 2/6 (flips_h1=1, flips_j2=0, c3=200ms)
+    [FullSub 2309.17421v2.pdf] Kq=16 M=4096 a=0.5: 2/6 (flips_h1=1, flips_j2=2, c3=196ms)
+    [FullSub 2309.17421v2.pdf] Kq=16 M=4096 a=1.0: 2/6 (flips_h1=1, flips_j2=0, c3=201ms)
+    [FullSub 2309.17421v2.pdf] Kq=16 M=8192 a=0.5: 2/6 (flips_h1=1, flips_j2=2, c3=215ms)
+    [FullSub 2309.17421v2.pdf] Kq=24 M=4096 a=0.5: 2/6 (flips_h1=1, flips_j2=0, c3=197ms)
+    [FullSub 2309.17421v2.pdf] Kq=32 M=4096 a=0.5: 3/6 (flips_h1=0, flips_j2=1, c3=201ms)
+  [Subset Baseline] 3M_2018_10K.pdf: H1=1/4 | J2=0/4 (c3=334ms)
+    [FullSub 3M_2018_10K.pdf] Kq=16 M=4096 a=0.0: 0/4 (flips_h1=1, flips_j2=0, c3=202ms)
+    [FullSub 3M_2018_10K.pdf] Kq=16 M=4096 a=0.5: 0/4 (flips_h1=1, flips_j2=0, c3=203ms)
+    [FullSub 3M_2018_10K.pdf] Kq=16 M=4096 a=1.0: 0/4 (flips_h1=1, flips_j2=0, c3=205ms)
+    [FullSub 3M_2018_10K.pdf] Kq=16 M=8192 a=0.5: 0/4 (flips_h1=1, flips_j2=0, c3=235ms)
+    [FullSub 3M_2018_10K.pdf] Kq=24 M=4096 a=0.5: 1/4 (flips_h1=0, flips_j2=1, c3=213ms)
+    [FullSub 3M_2018_10K.pdf] Kq=32 M=4096 a=0.5: 0/4 (flips_h1=1, flips_j2=0, c3=206ms)
+  [Subset Baseline] PS_2018.01.09_STEM_FINAL.pdf: H1=4/8 | J2=4/8 (c3=298ms)
+    [FullSub PS_2018.01.09_STEM_FINAL.pdf] Kq=16 M=4096 a=0.0: 3/8 (flips_h1=1, flips_j2=1, c3=194ms)
+    [FullSub PS_2018.01.09_STEM_FINAL.pdf] Kq=16 M=4096 a=0.5: 4/8 (flips_h1=0, flips_j2=0, c3=197ms)
+    [FullSub PS_2018.01.09_STEM_FINAL.pdf] Kq=16 M=4096 a=1.0: 4/8 (flips_h1=0, flips_j2=0, c3=196ms)
+    [FullSub PS_2018.01.09_STEM_FINAL.pdf] Kq=16 M=8192 a=0.5: 3/8 (flips_h1=1, flips_j2=1, c3=219ms)
+    [FullSub PS_2018.01.09_STEM_FINAL.pdf] Kq=24 M=4096 a=0.5: 4/8 (flips_h1=0, flips_j2=0, c3=201ms)
+    [FullSub PS_2018.01.09_STEM_FINAL.pdf] Kq=32 M=4096 a=0.5: 3/8 (flips_h1=1, flips_j2=1, c3=210ms)
+  [Subset Baseline] NIKE_2021_10K.pdf: H1=5/10 | J2=5/10 (c3=260ms)
+    [FullSub NIKE_2021_10K.pdf] Kq=16 M=4096 a=0.0: 5/10 (flips_h1=0, flips_j2=0, c3=187ms)
+    [FullSub NIKE_2021_10K.pdf] Kq=16 M=4096 a=0.5: 5/10 (flips_h1=0, flips_j2=0, c3=190ms)
+    [FullSub NIKE_2021_10K.pdf] Kq=16 M=4096 a=1.0: 3/10 (flips_h1=2, flips_j2=2, c3=188ms)
+    [FullSub NIKE_2021_10K.pdf] Kq=16 M=8192 a=0.5: 5/10 (flips_h1=0, flips_j2=0, c3=207ms)
+    [FullSub NIKE_2021_10K.pdf] Kq=24 M=4096 a=0.5: 5/10 (flips_h1=0, flips_j2=0, c3=185ms)
+    [FullSub NIKE_2021_10K.pdf] Kq=32 M=4096 a=0.5: 4/10 (flips_h1=1, flips_j2=1, c3=190ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_j3_grid.json
+J3_GRID WINNER: Kq=24 M=4096 alpha=0.5 (hits=12/28, flips_j2=1, flips_h1=1, c3_mean=199.06ms, t64=6.63ms)

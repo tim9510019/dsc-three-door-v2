@@ -1,0 +1,7 @@
+[Report] Saved /home/tim9510019/special/dsc-three-door-v2/results/dir11d_final_s5_hybrid_timeline/dir11d_final_report.md & 4 PNGs | 3/6 Gates PASS
+  Gate 11d-1: FAIL — TC=79.60% (dir=62%, spd=76%), VG=80.00%
+  Gate 11d-2: FAIL — Long=47.62% (30/63, TR=37.5% [3/8]), Med=38.33%
+  Gate 11d-3: PASS — ret=4.98ms/QA (11c=193.94ms, 38.9x faster)
+  Gate 11d-4: FAIL — w=6.01G, VRAM=7.43G (hyb=6.98G), TTFT=220.9ms, Dec=91.2 tok/s
+  Gate 11d-5: PASS — 16c VRAM=6.84G, rb=0.0034ms, h0_diff=0.0
+  Gate 11d-6: PASS — VRAM=3.85G (1k=3.78G, hyb=3.52G, 16c=3.85G), flips=(0,0,0), heal=True, ovhd=0.75%

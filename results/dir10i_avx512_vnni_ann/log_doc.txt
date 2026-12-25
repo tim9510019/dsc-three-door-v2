@@ -1,0 +1,306 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:52, 14.16it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:03, 186.87it/s]Loading weights:  11%|█         | 82/750 [00:00<00:02, 279.93it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:01, 328.26it/s]Loading weights:  23%|██▎       | 169/750 [00:00<00:01, 358.66it/s]Loading weights:  28%|██▊       | 210/750 [00:00<00:01, 374.37it/s]Loading weights:  33%|███▎      | 249/750 [00:00<00:01, 375.41it/s]Loading weights:  39%|███▊      | 290/750 [00:00<00:01, 384.71it/s]Loading weights:  44%|████▍     | 329/750 [00:00<00:01, 381.20it/s]Loading weights:  49%|████▉     | 368/750 [00:01<00:01, 380.35it/s]Loading weights:  73%|███████▎  | 550/750 [00:01<00:00, 808.44it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 608.42it/s]
+
+=== Stage 10i-doc: MMLongBench-Doc Paired H1 vs I1 vs I2 @ K64_V32 ===
+  [Doc 1/17] 2309.17421v2.pdf (166p) | H1=3/6 (cum=3/6, c3=1107ms, q=1645ms) | I1=2/6 (cum=2/6, c3=738ms, q=1068ms) | I2=3/6 (cum=3/6, c3=629ms, q=1147ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 2/17] 2311.16502v3.pdf (117p) | H1=10/16 (cum=13/22, c3=788ms, q=1558ms) | I1=10/16 (cum=12/22, c3=539ms, q=1353ms) | I2=9/16 (cum=12/22, c3=474ms, q=1355ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 3/17] 3M_2018_10K.pdf (160p) | H1=1/4 (cum=14/26, c3=1112ms, q=2326ms) | I1=0/4 (cum=12/26, c3=759ms, q=2010ms) | I2=0/4 (cum=12/26, c3=675ms, q=1515ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 4/17] 52b3137455e7ca4df65021a200aef724.pdf (112p) | H1=5/6 (cum=19/32, c3=619ms, q=1399ms) | I1=5/6 (cum=17/32, c3=427ms, q=854ms) | I2=4/6 (cum=16/32, c3=380ms, q=983ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 5/17] ACTIVISIONBLIZZARD_2019_10K.pdf (198p) | H1=0/5 (cum=19/37, c3=1206ms, q=4439ms) | I1=0/5 (cum=17/37, c3=775ms, q=3425ms) | I2=0/5 (cum=16/37, c3=620ms, q=2818ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 6/17] ADOBE_2015_10K.pdf (116p) | H1=0/4 (cum=19/41, c3=910ms, q=2416ms) | I1=0/4 (cum=17/41, c3=633ms, q=2120ms) | I2=0/4 (cum=16/41, c3=552ms, q=1456ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 7/17] AMAZON_2017_10K.pdf (85p) | H1=6/15 (cum=25/56, c3=775ms, q=2452ms) | I1=6/15 (cum=23/56, c3=551ms, q=1994ms) | I2=6/15 (cum=22/56, c3=523ms, q=1971ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 8/17] Macbook_air.pdf (76p) | H1=3/7 (cum=28/63, c3=768ms, q=1346ms) | I1=3/7 (cum=26/63, c3=572ms, q=1127ms) | I2=3/7 (cum=25/63, c3=527ms, q=1078ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 9/17] NIKE_2021_10K.pdf (109p) | H1=5/10 (cum=33/73, c3=883ms, q=3149ms) | I1=5/10 (cum=31/73, c3=618ms, q=2546ms) | I2=4/10 (cum=29/73, c3=554ms, q=2383ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 10/17] PRE_2022.09.29_NSL-politics_REPORT.pdf (108p) | H1=1/5 (cum=34/78, c3=935ms, q=1527ms) | I1=1/5 (cum=32/78, c3=665ms, q=1244ms) | I2=0/5 (cum=29/78, c3=565ms, q=1375ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 11/17] PS_2018.01.09_STEM_FINAL.pdf (105p) | H1=4/8 (cum=38/86, c3=938ms, q=1522ms) | I1=3/8 (cum=35/86, c3=723ms, q=1132ms) | I2=4/8 (cum=33/86, c3=594ms, q=1140ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 12/17] User_Manual_1500S_Classic_EN.pdf (108p) | H1=8/10 (cum=46/96, c3=691ms, q=1193ms) | I1=8/10 (cum=43/96, c3=509ms, q=1004ms) | I2=8/10 (cum=41/96, c3=456ms, q=926ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 13/17] bariumswallowpresentation-090810084400-phpapp01_95.pdf (77p) | H1=3/8 (cum=49/104, c3=380ms, q=1400ms) | I1=3/8 (cum=46/104, c3=266ms, q=1283ms) | I2=2/8 (cum=43/104, c3=242ms, q=1400ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 14/17] digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf (196p) | H1=7/9 (cum=56/113, c3=919ms, q=1305ms) | I1=7/9 (cum=53/113, c3=606ms, q=991ms) | I2=7/9 (cum=50/113, c3=465ms, q=857ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 15/17] f1f5242528411b262be447e61e2eb10f.pdf (20p) | H1=4/8 (cum=60/121, c3=381ms, q=1211ms) | I1=4/8 (cum=57/121, c3=310ms, q=1147ms) | I2=4/8 (cum=54/121, c3=329ms, q=1132ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 16/17] san-francisco-11-contents.pdf (40p) | H1=4/9 (cum=64/130, c3=521ms, q=1243ms) | I1=4/9 (cum=61/130, c3=353ms, q=1067ms) | I2=4/9 (cum=58/130, c3=373ms, q=1089ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+  [Doc 17/17] t480_ug_en.pdf (170p) | H1=4/9 (cum=68/139, c3=1157ms, q=1721ms) | I1=4/9 (cum=65/139, c3=782ms, q=1255ms) | I2=3/9 (cum=61/139, c3=597ms, q=785ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc_partial.json
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_doc.json
+DIR10I DOC_SUMMARY: {
+  "dir10h_h1_ref": {
+    "hits": 68,
+    "total": 139,
+    "acc_pct": 48.92,
+    "score_pct": 50.42,
+    "none_hits": 20,
+    "none_total": 24,
+    "none_acc_pct": 83.33,
+    "buckets": {
+      "<=32K": {
+        "hits": 8,
+        "total": 17,
+        "acc_pct": 47.06
+      },
+      "32K-64K": {
+        "hits": 24,
+        "total": 48,
+        "acc_pct": 50.0
+      },
+      ">64K": {
+        "hits": 36,
+        "total": 74,
+        "acc_pct": 48.65
+      }
+    },
+    "mean_tps": 93.12,
+    "max_vram_mb": 21242.9,
+    "fast_path_pct": 43.88,
+    "zoom_trigger_pct": 46.76,
+    "b2_trigger_pct": 17.27,
+    "b2_ran": 24,
+    "b2_committed": 15,
+    "b2_commit_rate_pct": 62.5,
+    "b2_committed_hits": 7,
+    "b2_e2_direct_hits": 6,
+    "b2_committed_regressions": 0,
+    "b2_net_gain": 7,
+    "b2_skip_count": 21,
+    "b2_skip_saved_ms_total": 13095.5,
+    "b2_skip_saved_ms_mean": 94.2,
+    "b2_ortho_overlap_mean": 0.6444,
+    "trap_hit_count": 23,
+    "mean_query_ms": 1842.8,
+    "mean_e1_scan_ms": 1001.6,
+    "total_c3_kv_mb": 61466.76,
+    "path_counts": {
+      "slow_zoom": 65,
+      "fast_true_none_lock": 25,
+      "fast_semantic": 35,
+      "fast_anchor": 1,
+      "slow_ortho": 12,
+      "slow_contiguous": 1
+    },
+    "mean_rollback_ms": 0.1118,
+    "p99_rollback_ms": 0.2494,
+    "branch_peak_vram_delta_mb_mean": 1076.82,
+    "branch_peak_vram_delta_mb_max": 1461.24,
+    "c3_ram_delta_mb_max": 0.0,
+    "h0_max_diff_max": 0.0,
+    "anchor_guard_verified_count": 17,
+    "anchor_guard_total": 17,
+    "fallback_count": 0,
+    "hysteresis_escalated_count": 1
+  },
+  "h1": {
+    "hits": 68,
+    "total": 139,
+    "acc_pct": 48.92,
+    "score_pct": 50.42,
+    "none_hits": 20,
+    "none_total": 24,
+    "none_acc_pct": 83.33,
+    "buckets": {
+      "<=32K": {
+        "hits": 8,
+        "total": 17,
+        "acc_pct": 47.06
+      },
+      "32K-64K": {
+        "hits": 24,
+        "total": 48,
+        "acc_pct": 50.0
+      },
+      ">64K": {
+        "hits": 36,
+        "total": 74,
+        "acc_pct": 48.65
+      }
+    },
+    "mean_tps": 93.13,
+    "max_vram_mb": 21256.79,
+    "fast_path_pct": 43.88,
+    "zoom_trigger_pct": 46.76,
+    "b2_trigger_pct": 17.27,
+    "b2_ran": 24,
+    "b2_committed": 15,
+    "b2_commit_rate_pct": 62.5,
+    "b2_committed_hits": 7,
+    "b2_e2_direct_hits": 6,
+    "b2_committed_regressions": 0,
+    "b2_net_gain": 7,
+    "b2_skip_count": 21,
+    "b2_skip_saved_ms_total": 12551.3,
+    "b2_skip_saved_ms_mean": 90.3,
+    "b2_ortho_overlap_mean": 0.6444,
+    "trap_hit_count": 23,
+    "mean_query_ms": 1820.9,
+    "mean_e1_scan_ms": 984.4,
+    "total_c3_kv_mb": 61466.76,
+    "path_counts": {
+      "slow_zoom": 65,
+      "fast_true_none_lock": 25,
+      "fast_semantic": 35,
+      "fast_anchor": 1,
+      "slow_ortho": 12,
+      "slow_contiguous": 1
+    },
+    "mean_rollback_ms": 0.1046,
+    "p99_rollback_ms": 0.1824,
+    "branch_peak_vram_delta_mb_mean": 1077.08,
+    "branch_peak_vram_delta_mb_max": 1465.9,
+    "c3_ram_delta_mb_max": 0.0,
+    "h0_max_diff_max": 0.0,
+    "anchor_guard_verified_count": 17,
+    "anchor_guard_total": 17,
+    "fallback_count": 0,
+    "hysteresis_escalated_count": 1,
+    "mean_c3_scan_ms": 828.91
+  },
+  "i1": {
+    "hits": 65,
+    "total": 139,
+    "acc_pct": 46.76,
+    "score_pct": 48.5,
+    "none_hits": 20,
+    "none_total": 24,
+    "none_acc_pct": 83.33,
+    "buckets": {
+      "<=32K": {
+        "hits": 8,
+        "total": 17,
+        "acc_pct": 47.06
+      },
+      "32K-64K": {
+        "hits": 23,
+        "total": 48,
+        "acc_pct": 47.92
+      },
+      ">64K": {
+        "hits": 34,
+        "total": 74,
+        "acc_pct": 45.95
+      }
+    },
+    "mean_tps": 93.14,
+    "max_vram_mb": 20999.08,
+    "fast_path_pct": 46.76,
+    "zoom_trigger_pct": 43.17,
+    "b2_trigger_pct": 17.99,
+    "b2_ran": 25,
+    "b2_committed": 18,
+    "b2_commit_rate_pct": 72.0,
+    "b2_committed_hits": 7,
+    "b2_e2_direct_hits": 6,
+    "b2_committed_regressions": 1,
+    "b2_net_gain": 6,
+    "b2_skip_count": 22,
+    "b2_skip_saved_ms_total": 9266.8,
+    "b2_skip_saved_ms_mean": 66.7,
+    "b2_ortho_overlap_mean": 0.6383,
+    "trap_hit_count": 23,
+    "mean_query_ms": 1472.3,
+    "mean_e1_scan_ms": 714.3,
+    "total_c3_kv_mb": 61466.76,
+    "path_counts": {
+      "slow_zoom": 60,
+      "fast_true_none_lock": 26,
+      "fast_semantic": 38,
+      "fast_anchor": 1,
+      "slow_ortho": 13,
+      "slow_contiguous": 1
+    },
+    "mean_rollback_ms": 0.1047,
+    "p99_rollback_ms": 0.2111,
+    "branch_peak_vram_delta_mb_mean": 900.69,
+    "branch_peak_vram_delta_mb_max": 1215.25,
+    "c3_ram_delta_mb_max": 0.0,
+    "h0_max_diff_max": 0.0,
+    "anchor_guard_verified_count": 17,
+    "anchor_guard_total": 17,
+    "fallback_count": 0,
+    "hysteresis_escalated_count": 1,
+    "mean_c3_scan_ms": 577.88
+  },
+  "i2": {
+    "hits": 61,
+    "total": 139,
+    "acc_pct": 43.88,
+    "score_pct": 45.6,
+    "none_hits": 19,
+    "none_total": 24,
+    "none_acc_pct": 79.17,
+    "buckets": {
+      "<=32K": {
+        "hits": 8,
+        "total": 17,
+        "acc_pct": 47.06
+      },
+      "32K-64K": {
+        "hits": 23,
+        "total": 48,
+        "acc_pct": 47.92
+      },
+      ">64K": {
+        "hits": 30,
+        "total": 74,
+        "acc_pct": 40.54
+      }
+    },
+    "mean_tps": 93.13,
+    "max_vram_mb": 20999.08,
+    "fast_path_pct": 46.76,
+    "zoom_trigger_pct": 41.73,
+    "b2_trigger_pct": 20.14,
+    "b2_ran": 28,
+    "b2_committed": 16,
+    "b2_commit_rate_pct": 57.14,
+    "b2_committed_hits": 6,
+    "b2_e2_direct_hits": 6,
+    "b2_committed_regressions": 1,
+    "b2_net_gain": 5,
+    "b2_skip_count": 15,
+    "b2_skip_saved_ms_total": 4721.2,
+    "b2_skip_saved_ms_mean": 34.0,
+    "b2_ortho_overlap_mean": 0.6274,
+    "trap_hit_count": 22,
+    "mean_query_ms": 1377.5,
+    "mean_e1_scan_ms": 632.4,
+    "total_c3_kv_mb": 61466.76,
+    "path_counts": {
+      "slow_zoom": 58,
+      "fast_true_none_lock": 30,
+      "fast_semantic": 34,
+      "fast_anchor": 1,
+      "slow_bipolar": 1,
+      "slow_ortho": 14,
+      "slow_contiguous": 1
+    },
+    "mean_rollback_ms": 0.1081,
+    "p99_rollback_ms": 0.2045,
+    "branch_peak_vram_delta_mb_mean": 883.11,
+    "branch_peak_vram_delta_mb_max": 1215.25,
+    "c3_ram_delta_mb_max": 0.0,
+    "h0_max_diff_max": 0.0,
+    "anchor_guard_verified_count": 17,
+    "anchor_guard_total": 17,
+    "fallback_count": 0,
+    "hysteresis_escalated_count": 1,
+    "mean_c3_scan_ms": 503.16
+  },
+  "config": {
+    "int4_k_group_size": 64,
+    "int4_v_group_size": 32,
+    "lambda_neg_ortho": 0.35,
+    "ortho_tau_neg": 0.82
+  }
+}

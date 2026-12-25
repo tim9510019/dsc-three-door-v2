@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:53, 14.06it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:03, 186.02it/s]Loading weights:  11%|█         | 82/750 [00:00<00:02, 282.74it/s]Loading weights:  17%|█▋        | 125/750 [00:00<00:01, 329.06it/s]Loading weights:  22%|██▏       | 166/750 [00:00<00:01, 355.43it/s]Loading weights:  27%|██▋       | 204/750 [00:00<00:01, 358.91it/s]Loading weights:  33%|███▎      | 247/750 [00:00<00:01, 380.45it/s]Loading weights:  38%|███▊      | 286/750 [00:00<00:01, 382.68it/s]Loading weights:  43%|████▎     | 325/750 [00:00<00:01, 374.94it/s]Loading weights:  49%|████▉     | 368/750 [00:01<00:00, 383.42it/s]Loading weights:  73%|███████▎  | 549/750 [00:01<00:00, 802.46it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 606.70it/s]
+
+=== Stage 10j-speed_niah: 64K/256K Paired H1/J2/J3 & Multi-NIAH (J3={'r_thresh': 256, 'video_only': True, 'min_tokens': 65536, 'k_q': 32, 'top_m': 8192, 'alpha': 1.0, 'bg_sample': 1024, 'n_outliers': 4}) ===
+Qwen3VL requires frame timestamps to construct prompts, but the `fps` of the input video could not be inferred. Probably `video_metadata` was missing from inputs and you passed pre-sampled frames. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+  [64k H1] rb=0.0223ms | c3_scan=883.1ms (p1=61.8, p2=821.3) | direct=191.0ms | GuardON=93.04 | disp=(J2=0,J3=0) | H0=True
+  [64k J2] rb=0.0209ms | c3_scan=139.8ms (p1=14.0, p2=125.9) | direct=101.0ms | GuardON=93.02 | disp=(J2=172,J3=0) | H0=True
+  [64k J3] rb=0.0216ms | c3_scan=139.3ms (p1=13.6, p2=125.8) | direct=104.1ms | GuardON=93.08 | disp=(J2=172,J3=0) | H0=True
+  [256k H1] rb=0.0212ms | c3_scan=1959.9ms (p1=167.1, p2=1792.8) | direct=334.4ms | GuardON=93.06 | disp=(J2=0,J3=0) | H0=True
+  [256k J2] rb=0.0242ms | c3_scan=271.2ms (p1=32.1, p2=239.1) | direct=162.9ms | GuardON=93.06 | disp=(J2=172,J3=0) | H0=True
+  [256k J3] rb=0.0222ms | c3_scan=264.4ms (p1=31.8, p2=232.6) | direct=160.1ms | GuardON=93.03 | disp=(J2=172,J3=0) | H0=True
+  [Multi-NIAH doc_2d_128k H1] 4/4 | rb=0.0216ms | c3_scan=1208.1ms | disp=(J2=0,J3=0) | H0=True
+  [Multi-NIAH doc_2d_128k J2] 4/4 | rb=0.0211ms | c3_scan=388.3ms | disp=(J2=43,J3=0) | H0=True
+  [Multi-NIAH doc_2d_128k J3] 4/4 | rb=0.0215ms | c3_scan=376.2ms | disp=(J2=43,J3=0) | H0=True
+  [Multi-NIAH video_3d_256k H1] 4/4 | rb=0.0219ms | c3_scan=2028.9ms | disp=(J2=0,J3=0) | H0=True
+  [Multi-NIAH video_3d_256k J2] 4/4 | rb=0.0209ms | c3_scan=686.6ms | disp=(J2=43,J3=0) | H0=True
+  [Multi-NIAH video_3d_256k J3] 4/4 | rb=0.0212ms | c3_scan=701.5ms | disp=(J2=43,J3=0) | H0=True
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_speed_and_niah.json

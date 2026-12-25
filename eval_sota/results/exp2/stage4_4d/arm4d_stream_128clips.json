@@ -1,0 +1,112 @@
+{
+  "clip_counts": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "configs": {
+    "native_bf16": [
+      {
+        "clips": 16,
+        "vis_tokens": 16384,
+        "oom": false,
+        "peak_vram_gb": 19.924
+      },
+      {
+        "clips": 32,
+        "vis_tokens": 32768,
+        "oom": false,
+        "peak_vram_gb": 24.709
+      },
+      {
+        "clips": 64,
+        "vis_tokens": 65536,
+        "oom": false,
+        "peak_vram_gb": 32.023
+      },
+      {
+        "clips": 128,
+        "vis_tokens": 131072,
+        "oom": false,
+        "peak_vram_gb": 46.649
+      }
+    ],
+    "threedoor_spectral": {
+      "rows": [
+        {
+          "clips": 16,
+          "vis_tokens": 16384,
+          "oom": false,
+          "peak_vram_gb": 7.545,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 0
+        },
+        {
+          "clips": 32,
+          "vis_tokens": 32768,
+          "oom": false,
+          "peak_vram_gb": 7.975,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 0
+        },
+        {
+          "clips": 64,
+          "vis_tokens": 65536,
+          "oom": false,
+          "peak_vram_gb": 7.975,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 0
+        },
+        {
+          "clips": 128,
+          "vis_tokens": 131072,
+          "oom": false,
+          "peak_vram_gb": 7.975,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 0
+        }
+      ],
+      "vram_delta_16_to_128_gb": 0.43,
+      "o1_pass": false
+    },
+    "threedoor_ultra": {
+      "rows": [
+        {
+          "clips": 16,
+          "vis_tokens": 16384,
+          "oom": false,
+          "peak_vram_gb": 4.497,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 16
+        },
+        {
+          "clips": 32,
+          "vis_tokens": 32768,
+          "oom": false,
+          "peak_vram_gb": 4.497,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 16
+        },
+        {
+          "clips": 64,
+          "vis_tokens": 65536,
+          "oom": false,
+          "peak_vram_gb": 4.498,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 16
+        },
+        {
+          "clips": 128,
+          "vis_tokens": 131072,
+          "oom": false,
+          "peak_vram_gb": 4.498,
+          "ecc_heal_ok": true,
+          "ecc_healed_words": 16
+        }
+      ],
+      "vram_delta_16_to_128_gb": 0.001,
+      "o1_pass": true
+    }
+  }
+}

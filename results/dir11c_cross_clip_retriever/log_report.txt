@@ -1,0 +1,7 @@
+[Report] Saved /home/tim9510019/special/dsc-three-door-v2/results/dir11c_cross_clip_retriever/dir11c_final_report.md & 4 PNGs | 4/6 Gates PASS
+  Gate 11c-1: FAIL — SigLIP2=46.03% (29/63) vs ov=50.79%, W0=49.21%, B3=46.03%, v1=47.62%
+  Gate 11c-2: PASS — SigLIP2=40.00% (24/60) vs ov=31.67% (19/60, +8.33 pp)
+  Gate 11c-3: FAIL — ret=193.94ms/QA (total=528ms)
+  Gate 11c-4: PASS — eval_long=7.60GB, mode_a=7.60GB
+  Gate 11c-5: PASS — rb=0.0066ms, max_diff=0.0
+  Gate 11c-6: PASS — VRAM=3.44GB, flips=0/12, heal=True

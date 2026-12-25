@@ -1,0 +1,46 @@
+{
+  "rep_doc": "2021-Apple-Catalog.pdf",
+  "rep_pages": 55,
+  "rep_prefix_tokens": 33993,
+  "methods": {
+    "native_bf16": {
+      "prefix_tokens": 33993,
+      "prefill_ms": 5170.7,
+      "ttft_ms": 110.7,
+      "decode_tps": 44.45,
+      "peak_vram_mb": 29265.6
+    },
+    "streamingllm_8k": {
+      "prefix_tokens": 33993,
+      "prefill_ms": 3584.6,
+      "ttft_ms": 38.8,
+      "decode_tps": 58.88,
+      "peak_vram_mb": 21598.8
+    },
+    "vstar_zoom_only": {
+      "ttft_ms": 168.4,
+      "decode_tps": 62.96,
+      "peak_vram_mb": 17322.2
+    },
+    "quest_2d": {
+      "ttft_ms": 94.6,
+      "decode_tps": 58.88,
+      "mean_query_ms": 145.6,
+      "peak_vram_mb": 24832.3
+    },
+    "threedoor_exact_main": {
+      "ttft_ms": 297.2,
+      "decode_tps": 93.12,
+      "mean_query_ms_j2": 922.9,
+      "mean_query_ms_j3": 890.5,
+      "peak_vram_mb": 21937.7,
+      "j3_vs_j2_flips": 0,
+      "j3_vs_j2_total_qas": 53
+    },
+    "threedoor_exact_unif4": {
+      "ttft_ms": 284.9,
+      "decode_tps": 93.12,
+      "peak_vram_mb": 21963.1
+    }
+  }
+}

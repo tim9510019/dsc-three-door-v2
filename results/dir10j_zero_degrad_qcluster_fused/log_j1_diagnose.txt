@@ -1,0 +1,11 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:51, 14.40it/s]Loading weights:   5%|▌         | 38/750 [00:00<00:03, 187.44it/s]Loading weights:  11%|█         | 81/750 [00:00<00:02, 284.28it/s]Loading weights:  15%|█▌        | 116/750 [00:00<00:02, 307.59it/s]Loading weights:  21%|██        | 159/750 [00:00<00:01, 340.24it/s]Loading weights:  27%|██▋       | 203/750 [00:00<00:01, 371.12it/s]Loading weights:  33%|███▎      | 246/750 [00:00<00:01, 386.12it/s]Loading weights:  38%|███▊      | 286/750 [00:00<00:01, 376.46it/s]Loading weights:  43%|████▎     | 325/750 [00:00<00:01, 367.21it/s]Loading weights:  49%|████▉     | 367/750 [00:01<00:01, 372.58it/s]Loading weights:  72%|███████▏  | 541/750 [00:01<00:00, 767.06it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 599.05it/s]
+
+=== Stage 10j-j1_diagnose: Paired H1 vs J1 vs J2 on 5 Dir 10i Flipped QAs ===
+  [DOC 2309.17421v2.pdf:Q[5]] gold=JoooDeee | H1=True('JoooDeee', 1097ms) | J1=True('JoooDeee', 739ms) | J2=True('JoooDeee', 456ms)
+  [DOC 3M_2018_10K.pdf:Q[0]] gold=$1577.00 | H1=True('1,577', 1204ms) | J1=True('1,577', 803ms) | J2=True('1,577', 473ms)
+  [DOC PS_2018.01.09_STEM_FINAL.pdf:Q[2]] gold=14% | H1=True('14', 899ms) | J1=True('14', 695ms) | J2=True('14', 423ms)
+Qwen3VL requires frame timestamps to construct prompts, but the `fps` of the input video could not be inferred. Probably `video_metadata` was missing from inputs and you passed pre-sampled frames. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+  [VID Z9mOrNcX4j0:384f:629-3] gold=A | H1=True('A', fp=0.7768, 765ms) | J1=True('A', fp=0.7769, 490ms) | J2=True('A', fp=0.7769, 278ms)
+  [VID -yWE13LbFd4:1900f:751-1] gold=B | H1=True('B', fp=0.4773, 2377ms) | J1=True('B', fp=0.4773, 1735ms) | J2=True('B', fp=0.4773, 1248ms)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10j_zero_degrad_qcluster_fused/dir10j_j1_diagnose.json
+J1_DIAGNOSE: flips_j1=0/5, flips_j2=0/5, warmed_rb=0.0210ms (p99=0.0288ms)

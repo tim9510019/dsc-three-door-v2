@@ -1,0 +1,282 @@
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 2/750 [00:00<00:53, 14.10it/s]Loading weights:   5%|▌         | 39/750 [00:00<00:03, 186.82it/s]Loading weights:  11%|█         | 82/750 [00:00<00:02, 281.90it/s]Loading weights:  17%|█▋        | 124/750 [00:00<00:01, 325.41it/s]Loading weights:  22%|██▏       | 166/750 [00:00<00:01, 356.42it/s]Loading weights:  27%|██▋       | 204/750 [00:00<00:01, 360.28it/s]Loading weights:  33%|███▎      | 247/750 [00:00<00:01, 379.11it/s]Loading weights:  38%|███▊      | 286/750 [00:00<00:01, 381.84it/s]Loading weights:  43%|████▎     | 325/750 [00:00<00:01, 369.40it/s]Loading weights:  49%|████▉     | 366/750 [00:01<00:01, 380.64it/s]Loading weights:  70%|██████▉   | 523/750 [00:01<00:00, 732.74it/s]Loading weights: 100%|██████████| 750/750 [00:01<00:00, 604.11it/s]
+
+=== Stage 10i-videomme: Video-MME Long H1 vs I1 vs I2 ===
+Qwen3VL requires frame timestamps to construct prompts, but the `fps` of the input video could not be inferred. Probably `video_metadata` was missing from inputs and you passed pre-sampled frames. Defaulting to `fps=24`. Please provide `video_metadata` for more accurate results.
+  [384f_50k 1/21] -yWE13LbFd4 (tok=50763) | H1=2/3 (948ms) | I1=2/3 (715ms, vram=20748MB) | I2=2/3 (563ms, vram=20541MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 2/21] YEok4Ykw204 (tok=50763) | H1=1/3 (955ms) | I1=1/3 (743ms, vram=20727MB) | I2=1/3 (598ms, vram=20479MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 3/21] YPzzGPXW8fs (tok=50763) | H1=3/3 (904ms) | I1=3/3 (728ms, vram=20533MB) | I2=3/3 (612ms, vram=20502MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 4/21] YcU9d-RPEog (tok=50763) | H1=1/3 (828ms) | I1=1/3 (674ms, vram=20494MB) | I2=1/3 (545ms, vram=20463MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 5/21] YdMCL9_UTE4 (tok=50763) | H1=2/3 (928ms) | I1=2/3 (740ms, vram=20506MB) | I2=2/3 (608ms, vram=20486MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 6/21] YtAL8y2lACs (tok=50763) | H1=2/3 (852ms) | I1=2/3 (670ms, vram=20500MB) | I2=2/3 (552ms, vram=20470MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 7/21] Z2G9bTvffAw (tok=50763) | H1=3/3 (888ms) | I1=3/3 (695ms, vram=20479MB) | I2=3/3 (567ms, vram=20475MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 8/21] Z4Ug2ONxgYw (tok=50763) | H1=3/3 (942ms) | I1=3/3 (765ms, vram=20518MB) | I2=3/3 (604ms, vram=20486MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 9/21] Z9mOrNcX4j0 (tok=50763) | H1=2/3 (877ms) | I1=1/3 (708ms, vram=20512MB) | I2=1/3 (600ms, vram=20483MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 10/21] ZLRyTFIZOIs (tok=50763) | H1=1/3 (847ms) | I1=1/3 (726ms, vram=20478MB) | I2=1/3 (573ms, vram=20477MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 11/21] ZP-Y2S750KY (tok=50763) | H1=2/3 (818ms) | I1=2/3 (635ms, vram=20472MB) | I2=2/3 (558ms, vram=20456MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 12/21] ZkhAbUGoD18 (tok=50763) | H1=3/3 (817ms) | I1=3/3 (605ms, vram=20492MB) | I2=3/3 (546ms, vram=20440MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 13/21] yG0W82PGAcQ (tok=50763) | H1=2/3 (942ms) | I1=2/3 (808ms, vram=20717MB) | I2=2/3 (620ms, vram=20475MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 14/21] yGiM3kD12cU (tok=50763) | H1=1/3 (876ms) | I1=1/3 (657ms, vram=20718MB) | I2=1/3 (570ms, vram=20477MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 15/21] yQ6VOOd73MA (tok=50763) | H1=2/3 (1702ms) | I1=2/3 (882ms, vram=20516MB) | I2=2/3 (612ms, vram=20487MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 16/21] yh-EHgkFci4 (tok=50763) | H1=2/3 (817ms) | I1=2/3 (662ms, vram=20713MB) | I2=2/3 (548ms, vram=20464MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 17/21] yk4eWjYVNYg (tok=50763) | H1=2/3 (851ms) | I1=2/3 (674ms, vram=20728MB) | I2=2/3 (584ms, vram=20474MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 18/21] z7SoAIq20lA (tok=50763) | H1=3/3 (866ms) | I1=3/3 (696ms, vram=20509MB) | I2=3/3 (573ms, vram=20492MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 19/21] z9Wfy8rzwQ4 (tok=50763) | H1=2/3 (866ms) | I1=2/3 (687ms, vram=20713MB) | I2=2/3 (570ms, vram=20460MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 20/21] zAXbdzvCeV8 (tok=50763) | H1=2/3 (822ms) | I1=2/3 (624ms, vram=20695MB) | I2=2/3 (534ms, vram=20464MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [384f_50k 21/21] zxKPjD8urG4 (tok=50763) | H1=2/3 (904ms) | I1=2/3 (796ms, vram=20526MB) | I2=2/3 (628ms, vram=20508MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_384f_50k_partial.json
+  [1024f_135k 1/6] -yWE13LbFd4 (tok=135563) | H1=3/3 (1695ms) | I1=3/3 (1210ms, vram=20878MB) | I2=3/3 (817ms, vram=20547MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1024f_135k_partial.json
+  [1024f_135k 2/6] YEok4Ykw204 (tok=135563) | H1=1/3 (1666ms) | I1=1/3 (1247ms, vram=20671MB) | I2=2/3 (877ms, vram=20537MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1024f_135k_partial.json
+  [1024f_135k 3/6] YPzzGPXW8fs (tok=135563) | H1=3/3 (1776ms) | I1=3/3 (1326ms, vram=20632MB) | I2=2/3 (872ms, vram=20518MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1024f_135k_partial.json
+  [1024f_135k 4/6] YcU9d-RPEog (tok=135563) | H1=1/3 (1483ms) | I1=1/3 (1088ms, vram=20619MB) | I2=1/3 (778ms, vram=20523MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1024f_135k_partial.json
+  [1024f_135k 5/6] YdMCL9_UTE4 (tok=135563) | H1=2/3 (1637ms) | I1=2/3 (1228ms, vram=20666MB) | I2=2/3 (832ms, vram=20544MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1024f_135k_partial.json
+  [1024f_135k 6/6] YtAL8y2lACs (tok=135563) | H1=2/3 (1611ms) | I1=2/3 (1127ms, vram=20646MB) | I2=2/3 (839ms, vram=20545MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1024f_135k_partial.json
+  [1900f_250k 1/6] -yWE13LbFd4 (tok=251633) | H1=3/3 (2685ms) | I1=2/3 (1876ms, vram=21003MB) | I2=3/3 (1096ms, vram=20598MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1900f_250k_partial.json
+  [1900f_250k 2/6] YEok4Ykw204 (tok=251633) | H1=2/3 (2686ms) | I1=2/3 (1920ms, vram=20810MB) | I2=1/3 (1184ms, vram=20600MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1900f_250k_partial.json
+  [1900f_250k 3/6] YPzzGPXW8fs (tok=251633) | H1=2/3 (2708ms) | I1=2/3 (1997ms, vram=20809MB) | I2=2/3 (1169ms, vram=20617MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1900f_250k_partial.json
+  [1900f_250k 4/6] YcU9d-RPEog (tok=251633) | H1=1/3 (2339ms) | I1=1/3 (1597ms, vram=20775MB) | I2=1/3 (1040ms, vram=20565MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1900f_250k_partial.json
+  [1900f_250k 5/6] YdMCL9_UTE4 (tok=251633) | H1=2/3 (2674ms) | I1=2/3 (1879ms, vram=20818MB) | I2=2/3 (1172ms, vram=20598MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1900f_250k_partial.json
+  [1900f_250k 6/6] YtAL8y2lACs (tok=251633) | H1=2/3 (2436ms) | I1=2/3 (1710ms, vram=20799MB) | I2=2/3 (1066ms, vram=20599MB)
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme_1900f_250k_partial.json
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir10i_avx512_vnni_ann/dir10i_videomme.json
+DIR10I VIDEOMME_SUMMARY: {
+  "dir10h_h1_ref": {
+    "384f": {
+      "hits": 43,
+      "total": 63,
+      "acc_pct": 68.25,
+      "mean_fast_tps": 93.2,
+      "max_vram_mb": 21400.73,
+      "fast_path_pct": 82.54,
+      "mean_e1_scan_ms": 905.9,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.106,
+      "branch_peak_vram_delta_mb_mean": 1150.62,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.21,
+      "max_vram_mb": 22363.71,
+      "fast_path_pct": 88.89,
+      "mean_e1_scan_ms": 1663.8,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.1068,
+      "branch_peak_vram_delta_mb_mean": 1882.27,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0
+    },
+    "1900f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.22,
+      "max_vram_mb": 23399.67,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 2605.3,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.1194,
+      "branch_peak_vram_delta_mb_mean": 2789.42,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0
+    }
+  },
+  "h1": {
+    "384f": {
+      "hits": 43,
+      "total": 63,
+      "acc_pct": 68.25,
+      "mean_fast_tps": 93.17,
+      "max_vram_mb": 21398.51,
+      "fast_path_pct": 82.54,
+      "mean_e1_scan_ms": 916.7,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.0963,
+      "branch_peak_vram_delta_mb_mean": 1151.45,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 831.57
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.16,
+      "max_vram_mb": 22362.75,
+      "fast_path_pct": 88.89,
+      "mean_e1_scan_ms": 1644.3,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.094,
+      "branch_peak_vram_delta_mb_mean": 1882.53,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 1554.08
+    },
+    "1900f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.18,
+      "max_vram_mb": 23410.36,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 2588.0,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.0956,
+      "branch_peak_vram_delta_mb_mean": 2787.87,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 2497.2
+    }
+  },
+  "i1": {
+    "384f": {
+      "hits": 42,
+      "total": 63,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.17,
+      "max_vram_mb": 20748.5,
+      "fast_path_pct": 82.54,
+      "mean_e1_scan_ms": 709.0,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.0929,
+      "branch_peak_vram_delta_mb_mean": 790.77,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 622.96
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.17,
+      "max_vram_mb": 20877.57,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 1204.5,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.1023,
+      "branch_peak_vram_delta_mb_mean": 889.64,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 1115.38
+    },
+    "1900f": {
+      "hits": 11,
+      "total": 18,
+      "acc_pct": 61.11,
+      "mean_fast_tps": 93.18,
+      "max_vram_mb": 21003.32,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 1829.7,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.0949,
+      "branch_peak_vram_delta_mb_mean": 1042.49,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 1740.53
+    }
+  },
+  "i2": {
+    "384f": {
+      "hits": 42,
+      "total": 63,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.17,
+      "max_vram_mb": 20540.52,
+      "fast_path_pct": 98.41,
+      "mean_e1_scan_ms": 579.4,
+      "total_c3_kv_mb": 52463.93,
+      "mean_rollback_ms": 0.1004,
+      "branch_peak_vram_delta_mb_mean": 684.21,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 21,
+      "anchor_guard_total": 21,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 492.84
+    },
+    "1024f": {
+      "hits": 12,
+      "total": 18,
+      "acc_pct": 66.67,
+      "mean_fast_tps": 93.17,
+      "max_vram_mb": 20546.63,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 835.8,
+      "total_c3_kv_mb": 42379.93,
+      "mean_rollback_ms": 0.1052,
+      "branch_peak_vram_delta_mb_mean": 739.88,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 745.32
+    },
+    "1900f": {
+      "hits": 11,
+      "total": 18,
+      "acc_pct": 61.11,
+      "mean_fast_tps": 93.17,
+      "max_vram_mb": 20616.74,
+      "fast_path_pct": 94.44,
+      "mean_e1_scan_ms": 1121.2,
+      "total_c3_kv_mb": 79870.31,
+      "mean_rollback_ms": 0.102,
+      "branch_peak_vram_delta_mb_mean": 802.86,
+      "h0_max_diff_max": 0.0,
+      "anchor_guard_verified_count": 6,
+      "anchor_guard_total": 6,
+      "fallback_count": 0,
+      "mean_c3_scan_ms": 1028.83
+    }
+  }
+}

@@ -1,0 +1,36 @@
+
+=== Stage 11b-B1: Zero-Leakage Motion-Derivative Calibration & S5 Evaluation ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 18584.62it/s]
+[Calib] Streaming 64 disjoint unlabeled TempCompass clips through W0...
+  calib 16/64 (5.1s)
+  calib 32/64 (10.0s)
+  calib 48/64 (15.2s)
+  calib 64/64 (20.5s)
+[Calib] Saved /home/tim9510019/special/dsc-three-door-v2/results/dir11b_fused_dual_c3/s5_calib_stats.pt (21.0s total)
+[PyAV Cache] Preloading 167 unique 32-frame clips into CPU RAM...
+  loaded 100/167 (7.0s)
+  loaded 167/167 (10.2s)
+
+--- Ablating S5 config: static_k64_128 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16615.37it/s]
+  [S5-static_k64_128 (6.01G)   ] TC=81.00% (81/100) | VG-Pair=87.50% (1x=93.75%) | 36.1s
+
+--- Ablating S5 config: motion_k64_128 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15468.67it/s]
+  [S5-motion_k64_128 (6.01G)   ] TC=81.00% (81/100) | VG-Pair=85.00% (1x=92.50%) | 36.7s
+
+--- Ablating S5 config: motion_k96_192 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15657.51it/s]
+  [S5-motion_k96_192 (6.10G)   ] TC=81.00% (81/100) | VG-Pair=85.00% (1x=92.50%) | 37.2s
+
+[B1] Selected best <=6.20 GB S5 config: ('static_k64_128', 'static', 64, 128)
+[PyAV Cache] Preloading 407 unique 32-frame clips into CPU RAM...
+  loaded 100/407 (7.4s)
+  loaded 200/407 (14.2s)
+  loaded 300/407 (18.7s)
+  loaded 400/407 (29.4s)
+  loaded 407/407 (32.9s)
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 18201.41it/s]
+  [S5-FINAL (6.01G)            ] TC=79.20% (198/250) | VG-Pair=81.00% (1x=90.00%) | VM=50.79% (32/63) | CKA=(0.9999,0.9970) | 95.4s
+[Saved] /home/tim9510019/special/dsc-three-door-v2/results/dir11b_fused_dual_c3/dir11b_b1_s5.json

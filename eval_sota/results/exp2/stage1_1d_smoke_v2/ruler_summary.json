@@ -1,0 +1,30 @@
+{
+  "lengths": [
+    131072
+  ],
+  "samples_per_task": 5,
+  "methods": {
+    "threedoor_v2_adaptive": {
+      "by_length": {
+        "131072": 75.38
+      },
+      "by_len_task": {
+        "131072": {
+          "niah_single_1": 80.0,
+          "niah_single_2": 100.0,
+          "niah_single_3": 40.0,
+          "niah_multikey_1": 100.0,
+          "niah_multikey_2": 100.0,
+          "niah_multikey_3": 20.0,
+          "niah_multivalue": 20.0,
+          "niah_multiquery": 100.0,
+          "vt": 40.0,
+          "cwe": 100.0,
+          "fwe": 80.0,
+          "qa_1": 100.0,
+          "qa_2": 100.0
+        }
+      }
+    }
+  }
+}

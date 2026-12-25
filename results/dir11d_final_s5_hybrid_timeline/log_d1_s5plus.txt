@@ -1,0 +1,60 @@
+
+=== Stage 11d-D1: `S5+` Outlier-Protected V-JEPA 2.1 Calibration & Speed ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 18087.12it/s]
+[VE-Calib] Streaming 64 disjoint unlabeled TempCompass clips through V-JEPA 2.1...
+  ve-calib 16/64 (4.4s)
+  ve-calib 32/64 (8.4s)
+  ve-calib 48/64 (12.6s)
+  ve-calib 64/64 (16.9s)
+[VE-Calib] Saved /home/tim9510019/special/dsc-three-door-v2/results/dir11d_final_s5_hybrid_timeline/s5plus_ve_calib.pt | top outlier blocks: [(1, 4342.4), (3, 1936.3), (2, 1179.7), (4, 558.9), (5, 213.9), (0, 204.5), (6, 20.5), (10, 10.6)]
+[PyAV Cache] Preloading 386 unique 32-frame clips into CPU RAM...
+  loaded 100/386 (7.0s)
+  loaded 200/386 (13.8s)
+  loaded 300/386 (18.4s)
+  loaded 386/386 (23.0s)
+
+--- Evaluating S5+ recipe: s5plus_i8stem6 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16601.78it/s]
+  [s5plus_i8stem6 (6.01G)      ] TC=79.20% (198/250) | VG-Pair=79.00% (1x=89.00%) | CKA=(1.0000,0.9995) | 88.1s
+  [s5plus_i8stem6] w=6.008G | TC=79.20% (dir=60, spd=72) | VG=79.00% | bcos=0.99939 | TTFT=221.2ms | Dec=90.2 tok/s | VRAM=7.44G
+
+--- Evaluating S5+ recipe: s5plus_fp8blk128_stem6 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15016.90it/s]
+  [s5plus_fp8blk128_stem6 (6.01G)] TC=78.80% (197/250) | VG-Pair=79.00% (1x=89.00%) | CKA=(1.0000,0.9995) | 91.0s
+  [s5plus_fp8blk128_stem6] w=6.010G | TC=78.80% (dir=60, spd=72) | VG=79.00% | bcos=0.99933 | TTFT=228.6ms | Dec=91.4 tok/s | VRAM=7.45G
+
+--- Evaluating S5+ recipe: s5plus_i8stem6_fineawq ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15104.74it/s]
+  [s5plus_i8stem6_fineawq (6.01G)] TC=80.00% (200/250) | VG-Pair=77.00% (1x=87.50%) | CKA=(1.0000,0.9995) | 92.6s
+  [s5plus_i8stem6_fineawq] w=6.008G | TC=80.00% (dir=62, spd=76) | VG=77.00% | bcos=0.99939 | TTFT=226.9ms | Dec=91.1 tok/s | VRAM=7.45G
+
+[D1 Selected] s5plus_i8stem6 -> saved /home/tim9510019/special/dsc-three-door-v2/results/dir11d_final_s5_hybrid_timeline/dir11d_s5plus.json
+
+=== Stage 11d-D1: `S5+` Outlier-Protected V-JEPA 2.1 Calibration & Speed ===
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15574.97it/s]
+[VE-Calib] Loaded cached outlier stats from /home/tim9510019/special/dsc-three-door-v2/results/dir11d_final_s5_hybrid_timeline/s5plus_ve_calib.pt (64 disjoint clips)
+[D1] Loaded 3 existing recipes from /home/tim9510019/special/dsc-three-door-v2/results/dir11d_final_s5_hybrid_timeline/dir11d_s5plus.json: ['s5plus_i8stem6', 's5plus_fp8blk128_stem6', 's5plus_i8stem6_fineawq']
+[PyAV Cache] Preloading 386 unique 32-frame clips into CPU RAM...
+  loaded 100/386 (6.6s)
+  loaded 200/386 (13.4s)
+  loaded 300/386 (17.8s)
+  loaded 386/386 (22.3s)
+
+--- Evaluating S5+ recipe: s5plus_allfp8_awq55 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 17327.51it/s]
+  [s5plus_allfp8_awq55 (6.01G) ] TC=79.60% (199/250) | VG-Pair=80.00% (1x=89.50%) | CKA=(0.9999,0.9970) | 88.5s
+  [s5plus_allfp8_awq55] w=6.008G | TC=79.60% (dir=62, spd=76) | VG=80.00% | bcos=0.99766 | TTFT=220.9ms | Dec=91.2 tok/s | VRAM=7.43G
+
+--- Evaluating S5+ recipe: s5plus_allfp8_awq65 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 16250.69it/s]
+  [s5plus_allfp8_awq65 (6.01G) ] TC=79.60% (199/250) | VG-Pair=80.00% (1x=89.50%) | CKA=(0.9999,0.9970) | 89.8s
+  [s5plus_allfp8_awq65] w=6.008G | TC=79.60% (dir=62, spd=76) | VG=80.00% | bcos=0.99766 | TTFT=222.1ms | Dec=91.1 tok/s | VRAM=7.43G
+
+--- Evaluating S5+ recipe: s5plus_fc2only6_awq55 ---
+Loading weights:   0%|          | 0/910 [00:00<?, ?it/s]Loading weights: 100%|██████████| 910/910 [00:00<00:00, 15025.42it/s]
+  [s5plus_fc2only6_awq55 (6.01G)] TC=79.20% (198/250) | VG-Pair=78.00% (1x=88.50%) | CKA=(0.9999,0.9983) | 90.1s
+  [s5plus_fc2only6_awq55] w=6.008G | TC=79.20% (dir=62, spd=72) | VG=78.00% | bcos=0.99847 | TTFT=223.1ms | Dec=91.1 tok/s | VRAM=7.45G
+
+[D1 Selected] s5plus_allfp8_awq55 -> saved /home/tim9510019/special/dsc-three-door-v2/results/dir11d_final_s5_hybrid_timeline/dir11d_s5plus.json
