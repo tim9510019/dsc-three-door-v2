@@ -1,0 +1,36 @@
+{
+  "arm1_10m_patch2_rev": {
+    "n_params": 10022849,
+    "raw_bytes_seen": 50069504,
+    "active_sec": 331.89,
+    "avg_kb_s": 150.9,
+    "peak_vram_gb_per_gpu": 6.525,
+    "final_val_bpb": 3.67168,
+    "curve": [
+      {
+        "step": 100,
+        "mb": 13.1,
+        "active_s": 87.1,
+        "val_bpb": 4.11924
+      },
+      {
+        "step": 200,
+        "mb": 26.2,
+        "active_s": 173.8,
+        "val_bpb": 3.84422
+      },
+      {
+        "step": 300,
+        "mb": 39.3,
+        "active_s": 260.6,
+        "val_bpb": 3.62515
+      },
+      {
+        "step": 382,
+        "mb": 50.1,
+        "active_s": 331.9,
+        "val_bpb": 3.67168
+      }
+    ]
+  }
+}

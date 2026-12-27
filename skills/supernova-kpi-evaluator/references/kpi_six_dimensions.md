@@ -1,0 +1,8 @@
+# SUPERNOVA Six-Dimension KPI Evaluation Matrix
+
+1. **Dim 1 — Language Modeling & Generalization**: Overall & 5-domain Test BPB (masked & unmasked for byte arms), 4-byte rare CJK OOV BPB/accuracy & BPE fertility, 10,000-step autoregressive UTF-8 legal closure rate (%), same-prefix anti-confusion accuracy (台灣杉二號/三號 + 100 unseen pairs).
+2. **Dim 2 — Training Dynamics & Stability**: Equal-Bytes & Equal-Active-Wall-Clock convergence curves, Arm 2 contraction ratio $\rho$ vs $(1-\eta)$, zero-NaN survival (`no_clip`, `3x_lr`, `no_clip+3x_lr`), 100x Black Swan spike deep-layer amplitude retention & delta SNR (dB).
+3. **Dim 3 — Hardware Efficiency & Memory Wall**: Per-GPU TP=2 Peak VRAM at `1K/4K/16K` Bytes, inference state memory slope (`MB / 1K raw bytes`), Train/Infer throughput (`Raw Bytes/sec`, unfused PyTorch vs Triton fused), Dual-GPU Thermal & Power safety summary (`< 90°C`).
+4. **Dim 4 — Long-Range Memory & Dynamic Addressing**: NIAH @ `1K / 4K / 16K` × 7 depths `[0%..100%]`, length extrapolation degradation (`1K -> 4K / 8K`), Dual-Temp Switching Gain (`temp = 2.0 -> 1000.0`).
+5. **Dim 5 — Physics Conservation & Anti-Hallucination**: OOD refusal AUROC (Arm 1/2 Conjugate Resonance Margin vs Arm 0 Softmax Entropy), Krein net energy drift $|\Delta E|$, local 2-layer rewind repair latency (ms) vs full forward recompute, 320-layer deep rewind error (Theorem 10B ON vs OFF, unanchored vs Module-XI $O(M)$ segmented).
+6. **Dim 6 — Cross-Modal Zero-Modification Extension**: Unified BPB across `[Text + Code + 8-bit PCM Audio + 2D Grayscale Pixels]` + mean pairwise subspace cosine $|\cos(\mu_i, \mu_j)|$.

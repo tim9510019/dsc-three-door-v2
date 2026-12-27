@@ -15,3 +15,14 @@
 | 5 | [`dsc-benchmark-suite`](./dsc-benchmark-suite/SKILL.md) | 極值壓力掃描 ($10^0\sim 10^8$)、超深無正規化 $O(1)$ 可逆顯存測試，以及 FC / CNN / Sequence 端到端訓練對比 | `run_extreme_stress_bench.py`, `run_task_benchmark.py` |
 | 6 | [`dsc-deep-dive-report`](./dsc-deep-dive-report/SKILL.md) | 彙整上述全部 JSON，自動執行紅/黃/綠失敗模式診斷，產出優缺點評估與下一步研究假設報告 | `generate_deep_dive_report.py` |
 | 7 | [`dsc-llm-translate`](./dsc-llm-translate/SKILL.md) | 免蒸餾零樣本 LLM→DSC 代數轉換引擎（Llama 3.1 / Qwen2.5 / Qwen3：`INT4→反量化FP32→代數轉換→重打包INT4`）與 8B 長文本 128K 顯存／TPS 基準 | `llm2dsc_engine.py`, `run_dir4_llm2dsc_bench.py` |
+
+## SUPERNOVA 嚴格等參數量預訓練對照實驗 Skills（雙卡 TP=2 ＋ <90°C 主動溫控）
+
+| 順序 | Skill 名稱 | 核心任務 | 關鍵腳本 |
+| :---: | :--- | :--- | :--- |
+| 1 | [`supernova-arch-parity`](./supernova-arch-parity/SKILL.md) | Arm 0 (Llama 32K BPE) 與 Arm 1/2 (無詞表 SUPERNOVA) 雙軌等參鎖死（≤±0.1%）、三角恆等解碼、原生 TP=2 與數學驗證 | `supernova_models.py`, `verify_parity_and_math.py` |
+| 2 | [`supernova-corpus-pipeline`](./supernova-corpus-pipeline/SKILL.md) | 五大真實異質語料（40/25/10/15/10）去重切分、32K BPE 訓練、對齊 BPB Dataloader 與 5 套專項測試集 | `build_supernova_corpus.py`, `aligned_dataloader.py` |
+| 3 | [`supernova-ascent-trainer`](./supernova-ascent-trainer/SKILL.md) | 雙卡 TP=2 訓練引擎、Blackwell Triton 融合蝴蝶算子 (9.19x 加速)、Arm 2 昇度雙向夾擊＋O(M) 倒帶與 **<90°C NVML 鎖步溫控器** | `tp2_parallel.py`, `thermal_monitor.py`, `triton_supernova_ops.py`, `ascent_sandwich_engine.py`, `train_supernova_arms.py` |
+| 4 | [`supernova-kpi-evaluator`](./supernova-kpi-evaluator/SKILL.md) | Phase 3 六大維度完整 KPI 與極限壓力評估（BPB、4B OOV、UTF-8、100x 黑天鵝、VRAM/KV 斜率、NIAH 1K–16K、OOD AUROC、320 層倒帶、跨模態） | `eval_all_kpis.py` |
+| 5 | [`supernova-report-synthesis`](./supernova-report-synthesis/SKILL.md) | 自動彙整實驗結果與雙卡溫度功耗遙測，繪製 7 張出版級圖表並產出四大審稿防禦稽核報告 | `generate_supernova_report.py`, `generate_abc_report.py` |
+| 6 | [`supernova-zero-tail-symmetry`](./supernova-zero-tail-symmetry/SKILL.md) | 第七節零長尾邏輯鍊外推（S1）、結構同構遷移（S2）、長尾剔除臨界點（S3）與對稱律破壞性消融（S4） | `build_zero_tail_datasets.py`, `run_s1_s2_s4_benchmark.py`, `run_s3_longtail_pruning.py`, `generate_zero_tail_report.py` |

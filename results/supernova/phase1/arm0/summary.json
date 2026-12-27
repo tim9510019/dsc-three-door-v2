@@ -1,0 +1,53 @@
+{
+  "run_tag": "p1_10m_arm0",
+  "arm": "arm0",
+  "scale": "10m",
+  "tp_size": 2,
+  "n_params": 9999552,
+  "lr": 0.006,
+  "codec_lr": null,
+  "eta": null,
+  "alpha_seed": null,
+  "batch_size": 128,
+  "window_bytes": 1024,
+  "total_steps": 763,
+  "raw_bytes_seen": 100007936,
+  "tokens_seen": 38584269,
+  "active_compute_sec": 149.61,
+  "wall_clock_sec": 149.61,
+  "cooldown_sec": 0.0,
+  "avg_bytes_per_sec": 668469.7,
+  "peak_vram_gb_per_gpu": 47.811,
+  "final_val_bpb": 2.97956,
+  "best_val_bpb": 2.96903,
+  "final_val_bpb_by_domain": {
+    "zhtw_nl": 2.37701,
+    "code_math": 1.94179,
+    "classical_4byte": 2.75172,
+    "financial_blackswan": 6.98688,
+    "niah": 2.20106
+  },
+  "nan_count": 0,
+  "ascent_rho_overall": null,
+  "theoretical_1_minus_eta": null,
+  "krein_drift_overall": null,
+  "thermal": {
+    "run_tag": "p1_10m_arm0",
+    "max_temp_gpu0_c": 66.0,
+    "max_temp_gpu1_c": 76.0,
+    "max_power_gpu0_w": 362.02,
+    "max_power_gpu1_w": 356.63,
+    "throttle_events": 0,
+    "pause_events": 0,
+    "abort_events": 0,
+    "total_cooldown_sec": 0.0,
+    "strict_under_90c": true,
+    "thresholds": {
+      "warn_temp_c": 78.0,
+      "pause_temp_c": 83.0,
+      "resume_temp_c": 74.0,
+      "abort_temp_c": 88.0
+    }
+  },
+  "use_triton": true
+}

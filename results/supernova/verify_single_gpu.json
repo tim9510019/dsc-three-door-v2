@@ -1,0 +1,175 @@
+{
+  "device": "cuda:0",
+  "checks": {
+    "parity": {
+      "10m_arm0": {
+        "params": 9999552,
+        "target": 9999552,
+        "rel_err_pct": 0.0,
+        "cfg": {
+          "name": "arm0_10m",
+          "vocab_size": 32000,
+          "d_model": 192,
+          "n_heads": 6,
+          "n_layers": 8,
+          "d_ff": 580,
+          "rope_base": 10000.0,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      },
+      "10m_arm1": {
+        "params": 9991105,
+        "target": 9999552,
+        "rel_err_pct": 0.08447,
+        "cfg": {
+          "name": "supernova_10m_total",
+          "num_nodes": 8,
+          "node_dim": 32,
+          "num_layers": 12,
+          "ffn_hidden": 360,
+          "mirror_every": 3,
+          "init_temp": 2.0,
+          "phi_max": 0.08,
+          "theta_max": 1.2,
+          "use_norm_guard": true,
+          "use_z2_potential": true,
+          "use_triton": true,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      },
+      "10m_arm2": {
+        "params": 9991105,
+        "target": 9999552,
+        "rel_err_pct": 0.08447,
+        "cfg": {
+          "name": "supernova_10m_total",
+          "num_nodes": 8,
+          "node_dim": 32,
+          "num_layers": 12,
+          "ffn_hidden": 360,
+          "mirror_every": 3,
+          "init_temp": 2.0,
+          "phi_max": 0.08,
+          "theta_max": 1.2,
+          "use_norm_guard": true,
+          "use_z2_potential": true,
+          "use_triton": true,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      },
+      "50m_arm0": {
+        "params": 49981952,
+        "target": 49981952,
+        "rel_err_pct": 0.0,
+        "cfg": {
+          "name": "arm0_50m",
+          "vocab_size": 32000,
+          "d_model": 512,
+          "n_heads": 8,
+          "n_layers": 10,
+          "d_ff": 1504,
+          "rope_base": 10000.0,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      },
+      "50m_arm1": {
+        "params": 49966273,
+        "target": 49981952,
+        "rel_err_pct": 0.03137,
+        "cfg": {
+          "name": "supernova_50m_total",
+          "num_nodes": 8,
+          "node_dim": 64,
+          "num_layers": 12,
+          "ffn_hidden": 812,
+          "mirror_every": 3,
+          "init_temp": 2.0,
+          "phi_max": 0.08,
+          "theta_max": 1.2,
+          "use_norm_guard": true,
+          "use_z2_potential": true,
+          "use_triton": true,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      },
+      "50m_arm2": {
+        "params": 49966273,
+        "target": 49981952,
+        "rel_err_pct": 0.03137,
+        "cfg": {
+          "name": "supernova_50m_total",
+          "num_nodes": 8,
+          "node_dim": 64,
+          "num_layers": 12,
+          "ffn_hidden": 812,
+          "mirror_every": 3,
+          "init_temp": 2.0,
+          "phi_max": 0.08,
+          "theta_max": 1.2,
+          "use_norm_guard": true,
+          "use_z2_potential": true,
+          "use_triton": true,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      },
+      "50m_arm1_backbone": {
+        "params": 33623233,
+        "target": 33597952,
+        "rel_err_pct": 0.07525,
+        "cfg": {
+          "name": "supernova_33m_backbone",
+          "num_nodes": 8,
+          "node_dim": 64,
+          "num_layers": 12,
+          "ffn_hidden": 546,
+          "mirror_every": 3,
+          "init_temp": 2.0,
+          "phi_max": 0.08,
+          "theta_max": 1.2,
+          "use_norm_guard": true,
+          "use_z2_potential": true,
+          "use_triton": true,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      },
+      "50m_arm2_backbone": {
+        "params": 33623233,
+        "target": 33597952,
+        "rel_err_pct": 0.07525,
+        "cfg": {
+          "name": "supernova_33m_backbone",
+          "num_nodes": 8,
+          "node_dim": 64,
+          "num_layers": 12,
+          "ffn_hidden": 546,
+          "mirror_every": 3,
+          "init_temp": 2.0,
+          "phi_max": 0.08,
+          "theta_max": 1.2,
+          "use_norm_guard": true,
+          "use_z2_potential": true,
+          "use_triton": true,
+          "tp_size": 1,
+          "tp_rank": 0
+        }
+      }
+    },
+    "rewind_320_fp64": {
+      "guard_True": {
+        "rewind_err_320": 530910142760.5674,
+        "krein_err_320": 174734.01922917867
+      },
+      "guard_False": {
+        "rewind_err_320": 13088.31805095635,
+        "krein_err_320": 3.1905869946058374e-08
+      }
+    }
+  }
+}
