@@ -1,6 +1,6 @@
 # SUPERNOVA 選項 A ＋ B ＋ C 完整實驗總報告（雙卡 TP=2 ＋ <90°C 主動溫控）
 
-> **全程雙卡溫控總驗收（合併 v1 ＋ ABC）**：樣本數 `65,935` | GPU0 最高溫 `72.0°C` | GPU1 最高溫 `82.0°C` | 節流 `5441` | 降溫暫停 `0` | 緊急中止 `0` | **嚴格 < 90°C：`True`**
+> **全程雙卡溫控總驗收（合併 v1 ＋ ABC）**：樣本數 `75,681` | GPU0 最高溫 `72.0°C` | GPU1 最高溫 `82.0°C` | 節流 `5441` | 降溫暫停 `0` | 緊急中止 `0` | **嚴格 < 90°C：`True`**
 
 ## 一、選項 A：搶救 `Arm 2`（TP=2 精確伴隨修復 ＋ `adjoint_sandwich` 全面收斂）
 
@@ -69,9 +69,9 @@
 | `arm1_165m` | 165,676,545 | **2.7674** | 2.270 | 1.484 | 2.396 | 7.089 | 1.854 | 2.816 | 98.8% | 10.5% | 1.0000 | 4.9850 | 33.5 |
 
 ## 四、視覺化圖表索引
-- [figA_arm2_ablation_and_convergence.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_abc/figA_arm2_ablation_and_convergence.png)
-- [figB_arm1_speedup_and_vram_wall.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_abc/figB_arm1_speedup_and_vram_wall.png)
-- [figC1_deep_rewind_320_640_proof.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_abc/figC1_deep_rewind_320_640_proof.png)
-- [figC2_1b_bytes_convergence_and_kpis.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_abc/figC2_1b_bytes_convergence_and_kpis.png)
-- [figC3_scaling_law_10m_50m_165m.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_abc/figC3_scaling_law_10m_50m_165m.png)
-- [figC4_abc_thermal_power_audit.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_abc/figC4_abc_thermal_power_audit.png)
+- [figA_arm2_ablation_and_convergence.png](./figures_abc/figA_arm2_ablation_and_convergence.png)
+- [figB_arm1_speedup_and_vram_wall.png](./figures_abc/figB_arm1_speedup_and_vram_wall.png)
+- [figC1_deep_rewind_320_640_proof.png](./figures_abc/figC1_deep_rewind_320_640_proof.png)
+- [figC2_1b_bytes_convergence_and_kpis.png](./figures_abc/figC2_1b_bytes_convergence_and_kpis.png)
+- [figC3_scaling_law_10m_50m_165m.png](./figures_abc/figC3_scaling_law_10m_50m_165m.png)
+- [figC4_abc_thermal_power_audit.png](./figures_abc/figC4_abc_thermal_power_audit.png)

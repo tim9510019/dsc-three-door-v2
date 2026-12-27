@@ -1,0 +1,38 @@
+{
+  "run_tag": "dp_dyn_tau3",
+  "scale": "10m",
+  "mode": "dynamic",
+  "tau": 0.4459,
+  "is_arm2": false,
+  "use_reversible": false,
+  "n_params": 9999914,
+  "lr": 0.006,
+  "batch_size": 128,
+  "window_bytes": 1024,
+  "total_steps": 382,
+  "raw_bytes_seen": 50069504,
+  "active_compute_sec": 108.36,
+  "cooldown_sec": 12.28,
+  "avg_bytes_per_sec": 462086.1,
+  "avg_kbs": 462.1,
+  "peak_vram_gb_per_gpu": 17.086,
+  "final_val_bpb": 4.01644,
+  "best_val_bpb": 4.11667,
+  "final_val_bpb_by_domain": {
+    "zhtw_nl": 3.38635,
+    "code_math": 3.1865,
+    "classical_4byte": 3.60334,
+    "financial_blackswan": 7.85239,
+    "niah": 3.2708
+  },
+  "avg_compression_C": 4.398,
+  "compression_by_domain": {
+    "zhtw_nl": 4.133,
+    "code_math": 2.995,
+    "classical_4byte": 4.415,
+    "financial_blackswan": 5.211,
+    "niah": 3.63,
+    "overall": 4.077
+  },
+  "nan_count": 0
+}

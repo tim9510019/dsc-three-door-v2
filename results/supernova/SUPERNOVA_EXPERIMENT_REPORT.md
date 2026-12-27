@@ -74,13 +74,13 @@
 4. **Arm 2 徹底斷開跨層梯度圖**：每一層更新前皆強制 `detach()` 並 `assert grad_fn is None`（兩卡同步驗證），實測峰值顯存隨 L 增長大幅下降。
 
 ## 四、視覺化圖表索引
-- [fig1_six_dim_radar.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures/fig1_six_dim_radar.png)
-- [fig2_convergence_dual_axis.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures/fig2_convergence_dual_axis.png)
-- [fig3_vram_and_memory_wall.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures/fig3_vram_and_memory_wall.png)
-- [fig4_niah_heatmaps_and_dualtemp.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures/fig4_niah_heatmaps_and_dualtemp.png)
-- [fig5_stability_blackswan_rewind.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures/fig5_stability_blackswan_rewind.png)
-- [fig6_parity_ablation_and_crossmodal.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures/fig6_parity_ablation_and_crossmodal.png)
-- [fig7_tp2_thermal_power_telemetry.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures/fig7_tp2_thermal_power_telemetry.png)
+- [fig1_six_dim_radar.png](./figures/fig1_six_dim_radar.png)
+- [fig2_convergence_dual_axis.png](./figures/fig2_convergence_dual_axis.png)
+- [fig3_vram_and_memory_wall.png](./figures/fig3_vram_and_memory_wall.png)
+- [fig4_niah_heatmaps_and_dualtemp.png](./figures/fig4_niah_heatmaps_and_dualtemp.png)
+- [fig5_stability_blackswan_rewind.png](./figures/fig5_stability_blackswan_rewind.png)
+- [fig6_parity_ablation_and_crossmodal.png](./figures/fig6_parity_ablation_and_crossmodal.png)
+- [fig7_tp2_thermal_power_telemetry.png](./figures/fig7_tp2_thermal_power_telemetry.png)
 
 ## 五、誠實科學診斷、數值邊界與後續研究方向
 1. **Arm 0 vs Arm 1 各自真實優勢**：`arm1_50m`（`Test BPB 2.8740`）與僅 33.6M 參數的 `arm1_33m`（`2.9028`）在總 Test BPB、`code_math`（`1.606 / 1.636` vs `1.905`）、`classical_4byte`（`2.524 / 2.558` vs `2.595`）、`niah`（`1.972 / 2.014` vs `2.134`）、100× 黑天鵝振幅保留（`94.12% / 94.53%` vs `1.00%`）、KV 推論狀態斜率（`4.000` vs `8.400 MB/1K`）、NIAH 1K–16K、跨模態聯合 BPB 皆勝出；同時誠實呈現 `arm0_50m` 在 `zhtw_nl`（`2.290` vs `2.389`）、`financial_blackswan`（`6.997` vs `7.116`）、原始位元組訓練/推論吞吐（`478.5 / 2376.8 KB/s` vs `79.9 / 170.9 KB/s`）及 16K BPE 壓縮顯存（`5.07 GB`）的優勢。

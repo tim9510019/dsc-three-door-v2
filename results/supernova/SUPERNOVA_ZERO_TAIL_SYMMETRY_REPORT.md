@@ -79,7 +79,7 @@
 - **完全破解長尾預訓練悖論（三項同時滿足）**：**`False`**
 
 ## 六、視覺化圖表索引
-- [figS1_multihop_extrap_and_h50.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_zero_tail/figS1_multihop_extrap_and_h50.png)
-- [figS2_analogy_transfer_and_ood_ece.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_zero_tail/figS2_analogy_transfer_and_ood_ece.png)
-- [figS3_longtail_pruning_cost_curve.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_zero_tail/figS3_longtail_pruning_cost_curve.png)
-- [figS4_symmetry_law_ablation_matrix.png](file:///home/tim9510019/special/dsc-three-door-v2/results/supernova/figures_zero_tail/figS4_symmetry_law_ablation_matrix.png)
+- [figS1_multihop_extrap_and_h50.png](./figures_zero_tail/figS1_multihop_extrap_and_h50.png)
+- [figS2_analogy_transfer_and_ood_ece.png](./figures_zero_tail/figS2_analogy_transfer_and_ood_ece.png)
+- [figS3_longtail_pruning_cost_curve.png](./figures_zero_tail/figS3_longtail_pruning_cost_curve.png)
+- [figS4_symmetry_law_ablation_matrix.png](./figures_zero_tail/figS4_symmetry_law_ablation_matrix.png)

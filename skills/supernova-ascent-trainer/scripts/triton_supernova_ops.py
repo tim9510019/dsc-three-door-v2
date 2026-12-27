@@ -234,6 +234,12 @@ if HAS_TRITON:
         half_cols = tl.arange(0, HALF_D)
         v = tl.load(y_ptr + rows[:, None] * D + cols[None, :], mask=mask_r[:, None], other=0.0).to(tl.float32)
 
+        if S >= 8:
+            if THETA_DYNAMIC:
+                ang = tl.load(th_ptr + rows[:, None] * (S * HALF_D) + 7 * HALF_D + half_cols[None, :], mask=mask_r[:, None], other=0.0).to(tl.float32)
+            else:
+                ang = tl.load(th_ptr + 7 * HALF_D + half_cols).to(tl.float32)
+            v = _bf_step_inv(v, ang, BLOCK_ROWS, D, D // 256, 128, THETA_DYNAMIC)
         if S >= 7:
             if THETA_DYNAMIC:
                 ang = tl.load(th_ptr + rows[:, None] * (S * HALF_D) + 6 * HALF_D + half_cols[None, :], mask=mask_r[:, None], other=0.0).to(tl.float32)
@@ -306,6 +312,11 @@ if HAS_TRITON:
             v = _bf_step_fwd(v, ang, BLOCK_ROWS, D, D // (2 * (1 << s)), 1 << s, True)
 
         g = tl.load(dy_ptr + rows[:, None] * D + cols[None, :], mask=mask_r[:, None], other=0.0).to(tl.float32)
+        if S >= 8:
+            th_base = rows[:, None] * (S * HALF_D) + 7 * HALF_D + half_cols[None, :]
+            ang = tl.load(th_ptr + th_base, mask=mask_r[:, None], other=0.0).to(tl.float32)
+            v, g, dth = _bf_step_bwd(v, g, ang, BLOCK_ROWS, D, HALF_D, D // 256, 128)
+            tl.store(dth_ptr + th_base, dth, mask=mask_r[:, None])
         if S >= 7:
             th_base = rows[:, None] * (S * HALF_D) + 6 * HALF_D + half_cols[None, :]
             ang = tl.load(th_ptr + th_base, mask=mask_r[:, None], other=0.0).to(tl.float32)
@@ -376,13 +387,13 @@ if HAS_TRITON:
 def _triton_butterfly_launch(x: torch.Tensor, thetas: torch.Tensor, inverse: bool = False) -> torch.Tensor:
     D = x.shape[-1]
     S = int(round(math.log2(D)))
-    assert (1 << S) == D and D <= 128
+    assert (1 << S) == D and D <= 256
     x_2d = x.contiguous().reshape(-1, D)
     N = x_2d.shape[0]
     th_dyn = thetas.dim() >= 3
     th_flat = thetas.contiguous().reshape(N, S, D // 2) if th_dyn else thetas.contiguous().reshape(S, D // 2)
     y = torch.empty_like(x_2d, dtype=torch.float32)
-    BLOCK_ROWS = 32 if D <= 32 else 16
+    BLOCK_ROWS = 32 if D <= 32 else (16 if D <= 128 else 8)
     grid = (triton.cdiv(N, BLOCK_ROWS),)
     kernel = _butterfly_stage_kernel_inv if inverse else _butterfly_stage_kernel_fwd
     kernel[grid](
@@ -410,13 +421,12 @@ class _TritonButterflyFn(torch.autograd.Function):
         x_2d = x.reshape(-1, D)
         dy_2d = grad_y.contiguous().reshape(-1, D)
         N = x_2d.shape[0]
+        BLOCK_ROWS = 32 if D <= 32 else (16 if D <= 128 else 8)
+        grid = (triton.cdiv(N, BLOCK_ROWS),)
         if thetas.dim() == 2:
-            # Static theta path: use exact fused inverse + small PyTorch dtheta or expand
             th_exp = thetas.unsqueeze(0).expand(N, -1, -1).contiguous()
             dx = torch.empty_like(x_2d, dtype=torch.float32)
             dth_all = torch.empty((N, S, D // 2), device=x.device, dtype=torch.float32)
-            BLOCK_ROWS = 32 if D <= 32 else 16
-            grid = (triton.cdiv(N, BLOCK_ROWS),)
             _butterfly_bwd_dynamic_kernel[grid](
                 x_2d, th_exp, dy_2d, dx, dth_all,
                 N=N, D=D, S=S, HALF_D=D // 2, BLOCK_ROWS=BLOCK_ROWS, num_warps=4,
@@ -426,8 +436,6 @@ class _TritonButterflyFn(torch.autograd.Function):
         th_3d = thetas.reshape(N, S, D // 2)
         dx = torch.empty_like(x_2d, dtype=torch.float32)
         dth = torch.empty_like(th_3d, dtype=torch.float32)
-        BLOCK_ROWS = 32 if D <= 32 else 16
-        grid = (triton.cdiv(N, BLOCK_ROWS),)
         _butterfly_bwd_dynamic_kernel[grid](
             x_2d, th_3d, dy_2d, dx, dth,
             N=N, D=D, S=S, HALF_D=D // 2, BLOCK_ROWS=BLOCK_ROWS, num_warps=4,
@@ -435,16 +443,63 @@ class _TritonButterflyFn(torch.autograd.Function):
         return dx.to(ctx.orig_dtype).reshape(x.shape), dth.to(ctx.th_dtype).reshape(thetas.shape)
 
 
+class _TritonButterflyInvFn(torch.autograd.Function):
+    """Exact differentiable Lie-group adjoint for x = P(theta)^T y.
+
+    dL/dy = P(theta) dL/dx, and dL/dtheta = -dth_fwd(x, theta, dL/dy).
+    """
+
+    @staticmethod
+    def forward(ctx, y: torch.Tensor, thetas: torch.Tensor):
+        x = _triton_butterfly_launch(y, thetas, inverse=True)
+        ctx.save_for_backward(x.contiguous(), thetas.contiguous())
+        ctx.orig_dtype = y.dtype
+        ctx.th_dtype = thetas.dtype
+        return x
+
+    @staticmethod
+    def backward(ctx, grad_x: torch.Tensor):
+        x, thetas = ctx.saved_tensors
+        D = x.shape[-1]
+        S = int(round(math.log2(D)))
+        x_2d = x.reshape(-1, D)
+        gx_2d = grad_x.contiguous().reshape(-1, D)
+        N = x_2d.shape[0]
+        gy = _triton_butterfly_launch(gx_2d, thetas, inverse=False)
+        gy_2d = gy.contiguous().reshape(-1, D)
+        BLOCK_ROWS = 32 if D <= 32 else (16 if D <= 128 else 8)
+        grid = (triton.cdiv(N, BLOCK_ROWS),)
+        dummy_dx = torch.empty_like(x_2d, dtype=torch.float32)
+        if thetas.dim() == 2:
+            th_exp = thetas.unsqueeze(0).expand(N, -1, -1).contiguous()
+            dth_all = torch.empty((N, S, D // 2), device=x.device, dtype=torch.float32)
+            _butterfly_bwd_dynamic_kernel[grid](
+                x_2d, th_exp, gy_2d, dummy_dx, dth_all,
+                N=N, D=D, S=S, HALF_D=D // 2, BLOCK_ROWS=BLOCK_ROWS, num_warps=4,
+            )
+            return gy.to(ctx.orig_dtype).reshape(x.shape), (-dth_all.sum(dim=0)).to(ctx.th_dtype)
+
+        th_3d = thetas.reshape(N, S, D // 2)
+        dth = torch.empty_like(th_3d, dtype=torch.float32)
+        _butterfly_bwd_dynamic_kernel[grid](
+            x_2d, th_3d, gy_2d, dummy_dx, dth,
+            N=N, D=D, S=S, HALF_D=D // 2, BLOCK_ROWS=BLOCK_ROWS, num_warps=4,
+        )
+        return gy.to(ctx.orig_dtype).reshape(x.shape), (-dth).to(ctx.th_dtype).reshape(thetas.shape)
+
+
 def butterfly_forward(x: torch.Tensor, thetas: torch.Tensor, use_triton: bool = True) -> torch.Tensor:
-    if use_triton and HAS_TRITON and x.is_cuda and x.shape[-1] in (16, 32, 64, 128) and torch.is_grad_enabled():
+    if use_triton and HAS_TRITON and x.is_cuda and x.shape[-1] in (16, 32, 64, 128, 256) and torch.is_grad_enabled():
         return _TritonButterflyFn.apply(x, thetas)
-    if use_triton and HAS_TRITON and x.is_cuda and x.shape[-1] in (16, 32, 64, 128):
+    if use_triton and HAS_TRITON and x.is_cuda and x.shape[-1] in (16, 32, 64, 128, 256):
         return _triton_butterfly_launch(x, thetas, inverse=False)
     return pytorch_butterfly_forward(x, thetas)
 
 
 def butterfly_inverse(y: torch.Tensor, thetas: torch.Tensor, use_triton: bool = True) -> torch.Tensor:
-    if use_triton and HAS_TRITON and y.is_cuda and y.shape[-1] in (16, 32, 64, 128) and not torch.is_grad_enabled():
+    if use_triton and HAS_TRITON and y.is_cuda and y.shape[-1] in (16, 32, 64, 128, 256):
+        if torch.is_grad_enabled() and (y.requires_grad or thetas.requires_grad):
+            return _TritonButterflyInvFn.apply(y, thetas)
         return _triton_butterfly_launch(y, thetas, inverse=True)
     return pytorch_butterfly_inverse(y, thetas)
 

@@ -1,0 +1,38 @@
+{
+  "run_tag": "supernova_dp_165m",
+  "scale": "150m",
+  "mode": "dynamic",
+  "tau": 0.3315,
+  "is_arm2": false,
+  "use_reversible": false,
+  "n_params": 165700594,
+  "lr": 0.0025,
+  "batch_size": 64,
+  "window_bytes": 1024,
+  "total_steps": 3815,
+  "raw_bytes_seen": 250019840,
+  "active_compute_sec": 1772.42,
+  "cooldown_sec": 81.54,
+  "avg_bytes_per_sec": 141061.6,
+  "avg_kbs": 141.1,
+  "peak_vram_gb_per_gpu": 24.7,
+  "final_val_bpb": 2.85255,
+  "best_val_bpb": 2.88302,
+  "final_val_bpb_by_domain": {
+    "zhtw_nl": 2.28866,
+    "code_math": 1.60624,
+    "classical_4byte": 2.76471,
+    "financial_blackswan": 7.04713,
+    "niah": 2.01983
+  },
+  "avg_compression_C": 3.678,
+  "compression_by_domain": {
+    "zhtw_nl": 5.104,
+    "code_math": 2.586,
+    "classical_4byte": 5.106,
+    "financial_blackswan": 3.361,
+    "niah": 4.226,
+    "overall": 4.077
+  },
+  "nan_count": 0
+}

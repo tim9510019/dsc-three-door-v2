@@ -288,7 +288,7 @@ def main() -> None:
     lines.append("## 六、視覺化圖表索引")
     for fn in sorted(os.listdir(fig_dir)):
         if fn.endswith(".png"):
-            lines.append(f"- [{fn}](file://{os.path.abspath(os.path.join(fig_dir, fn))})")
+            lines.append(f"- [{fn}](./figures_zero_tail/{fn})")
 
     out_md = "results/supernova/SUPERNOVA_ZERO_TAIL_SYMMETRY_REPORT.md"
     with open(out_md, "w", encoding="utf-8") as f:

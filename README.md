@@ -128,3 +128,51 @@
    ```bash
    git push -u origin main
    ```
+
+---
+
+## SUPERNOVA（無詞表雙扇區超守恆引擎：Phases 1–4 與第七節對稱律）
+
+針對 **2× NVIDIA RTX PRO 6000 Blackwell Workstation Edition（`sm_120`, 97 GB VRAM/GPU, TP=2）** 與全程 **`<90°C` NVML 主動溫控守衛**，完成嚴格等參數量（`≤ ±0.10%`）三臂解耦預訓練對照實驗、第七節零長尾外推／對稱律消融（S1–S4），以及第八節 Phase 4 `SUPERNOVA-DP`（相位驚訝度動態分塊＋保範 Walsh-Hadamard 摺疊沙漏架構）。
+
+- **完整實驗報告（全部使用相對圖表連結，可於 GitHub 直接檢視）**：
+  - Phases 1–3 主報告：[`results/supernova/SUPERNOVA_EXPERIMENT_REPORT.md`](./results/supernova/SUPERNOVA_EXPERIMENT_REPORT.md)（7 張圖表於 `./results/supernova/figures/`）
+  - 選項 A / B / C（1B Bytes / 165M / 320–640 層倒帶）：[`results/supernova/SUPERNOVA_ABC_COMPLETE_REPORT.md`](./results/supernova/SUPERNOVA_ABC_COMPLETE_REPORT.md)（6 張圖表於 `./results/supernova/figures_abc/`）
+  - 第七節零長尾外推與對稱律（S0–S4）：[`results/supernova/SUPERNOVA_ZERO_TAIL_SYMMETRY_REPORT.md`](./results/supernova/SUPERNOVA_ZERO_TAIL_SYMMETRY_REPORT.md)（4 張圖表於 `./results/supernova/figures_zero_tail/`）
+  - 第八節 Phase 4 `SUPERNOVA-DP`：[`results/supernova/SUPERNOVA_PHASE4_DP_REPORT.md`](./results/supernova/SUPERNOVA_PHASE4_DP_REPORT.md)（5 張圖表於 `./results/supernova/figures_phase4_dp/`）
+  - 計畫書與語料切分統計：[`SUPERNOVA/SUPERNOVA_PHASE4_DP_PLAN.md`](./SUPERNOVA/SUPERNOVA_PHASE4_DP_PLAN.md) · [`results/supernova/corpus_manifest.json`](./results/supernova/corpus_manifest.json)（276.79 MB 五大異質語料，`ZERO_OVERLAP_VERIFIED`）
+  - 重現性自動稽核結果：[`results/supernova/phase4_dp/reproducibility_audit.json`](./results/supernova/phase4_dp/reproducibility_audit.json)
+
+- **已驗證執行環境**：
+  `Python 3.12.3` · `PyTorch 2.11.0+cu130` · `CUDA 13.0` · `Triton 3.6.0` · `NumPy 2.5.4` · `Matplotlib 3.11.2` · `Tokenizers 0.22.2` · `PyArrow 26.0.1` · `huggingface_hub 1.33.0` · `2× RTX PRO 6000 Blackwell (driver 580.95.05)`。
+
+### 完整重現步驟
+
+```bash
+# 1. 重建五大異質語料 (90/5/5 去重防洩漏) 與第七節零長尾資料集
+.venv/bin/python skills/supernova-corpus-pipeline/scripts/build_supernova_corpus.py --out-dir data/supernova_corpus --target-mb 280 --seed 42
+.venv/bin/python skills/supernova-zero-tail-symmetry/scripts/build_zero_tail_datasets.py
+.venv/bin/python skills/supernova-zero-tail-symmetry/scripts/build_s1_s2_v2.py
+
+# 2. Triton 融合核心自檢 + 架構等參數學驗證 + 自動化重現稽核
+.venv/bin/python skills/supernova-ascent-trainer/scripts/triton_supernova_ops.py --self-test
+.venv/bin/python skills/supernova-dynamic-patching/scripts/triton_dp_ops.py --self-test
+.venv/bin/python skills/supernova-arch-parity/scripts/verify_parity_and_math.py
+.venv/bin/python skills/supernova-dynamic-patching/scripts/verify_reproducibility.py
+
+# 3. Phase 4 SUPERNOVA-DP 雙卡 TP=2 數學驗證與基準 (--skip-bench 可略過覆寫 stage4b_benchmarks.json)
+.venv/bin/torchrun --nproc_per_node=2 --master_port=29701 \
+  skills/supernova-dynamic-patching/scripts/verify_dp_math_and_bench.py --skip-bench
+
+# 4. Phase 4 雙卡 TP=2 完整訓練 (Stage 4A 帕雷托掃描 + Stage 4C 50M/1B/165M/S1-S3)
+.venv/bin/torchrun --nproc_per_node=2 --master_port=29702 \
+  skills/supernova-dynamic-patching/scripts/run_phase4_dp_experiments.py --stage 4a
+.venv/bin/torchrun --nproc_per_node=2 --master_port=29703 \
+  skills/supernova-dynamic-patching/scripts/run_phase4_dp_experiments.py --stage 4c
+
+# 5. 僅由倉庫內非模型 JSON/JSONL 數據一鍵重新產出全部 4 份報告與 22 張圖表
+.venv/bin/python skills/supernova-report-synthesis/scripts/generate_supernova_report.py
+.venv/bin/python skills/supernova-report-synthesis/scripts/generate_abc_report.py
+.venv/bin/python skills/supernova-zero-tail-symmetry/scripts/generate_zero_tail_report.py
+.venv/bin/python skills/supernova-dynamic-patching/scripts/generate_phase4_dp_report.py
+```

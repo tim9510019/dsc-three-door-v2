@@ -1,11 +1,11 @@
 {
   "thermal_combined": {
-    "samples": 65935,
-    "elapsed_hours": 20.46,
+    "samples": 75681,
+    "elapsed_hours": 23.27,
     "max_temp_gpu0_c": 72.0,
     "max_temp_gpu1_c": 82.0,
-    "mean_temp_gpu0_c": 64.34,
-    "mean_temp_gpu1_c": 74.59,
+    "mean_temp_gpu0_c": 63.26,
+    "mean_temp_gpu1_c": 73.19,
     "max_power_gpu0_w": 538.0,
     "max_power_gpu1_w": 500.0,
     "throttle_events": 5441,

@@ -1,0 +1,252 @@
+{
+  "timestamp_utc": "2026-12-27T10:01:00Z",
+  "elapsed_sec": 10.29,
+  "overall_pass": true,
+  "check1_environment": {
+    "python": "3.12.3",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "triton": "3.6.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "tokenizers": "0.22.2",
+    "pyarrow": "26.0.1",
+    "huggingface_hub": "1.33.0",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "temp_c": 31.0,
+        "vram_total_mib": 97887,
+        "driver_version": "580.95.05"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "temp_c": 32.0,
+        "vram_total_mib": 97887,
+        "driver_version": "580.95.05"
+      }
+    ],
+    "all_temps_under_90c": true
+  },
+  "check2_seeded_gpu_determinism": {
+    "dp_static_10m_fp32": {
+      "pass": true,
+      "tol": 1e-05,
+      "max_loss_abs_diff": 0.0,
+      "run1_losses": [
+        4.674743,
+        4.993342,
+        4.650538
+      ],
+      "run2_losses": [
+        4.674743,
+        4.993342,
+        4.650538
+      ],
+      "run1_patches_or_bytes": [
+        341,
+        338,
+        341
+      ],
+      "run2_patches_or_bytes": [
+        341,
+        338,
+        341
+      ],
+      "same_patches_or_bytes": true
+    },
+    "dp_static_10m_bf16": {
+      "pass": true,
+      "tol": 0.0001,
+      "max_loss_abs_diff": 0.0,
+      "run1_losses": [
+        4.673179,
+        4.987519,
+        4.64688
+      ],
+      "run2_losses": [
+        4.673179,
+        4.987519,
+        4.64688
+      ],
+      "run1_patches_or_bytes": [
+        341,
+        338,
+        341
+      ],
+      "run2_patches_or_bytes": [
+        341,
+        338,
+        341
+      ],
+      "same_patches_or_bytes": true
+    },
+    "supernova_dp_10m_bf16": {
+      "pass": true,
+      "tol": 0.0001,
+      "max_loss_abs_diff": 0.0,
+      "run1_losses": [
+        4.758047,
+        5.060388,
+        4.701943
+      ],
+      "run2_losses": [
+        4.758047,
+        5.060388,
+        4.701943
+      ],
+      "run1_patches_or_bytes": [
+        255,
+        275,
+        265
+      ],
+      "run2_patches_or_bytes": [
+        255,
+        275,
+        265
+      ],
+      "same_patches_or_bytes": true
+    },
+    "supernova_dp_arm2_10m_bf16": {
+      "pass": true,
+      "tol": 0.0001,
+      "max_loss_abs_diff": 0.0,
+      "run1_losses": [
+        4.758047,
+        5.060422,
+        4.702328
+      ],
+      "run2_losses": [
+        4.758047,
+        5.060422,
+        4.702328
+      ],
+      "run1_patches_or_bytes": [
+        255,
+        275,
+        265
+      ],
+      "run2_patches_or_bytes": [
+        255,
+        275,
+        265
+      ],
+      "same_patches_or_bytes": true
+    },
+    "supernova_arm1_10m_bf16": {
+      "pass": true,
+      "tol": 0.0001,
+      "max_loss_abs_diff": 0.0,
+      "run1_losses": [
+        5.415656,
+        5.379226,
+        4.889923
+      ],
+      "run2_losses": [
+        5.415656,
+        5.379226,
+        4.889923
+      ],
+      "run1_patches_or_bytes": [
+        1024,
+        1024,
+        1024
+      ],
+      "run2_patches_or_bytes": [
+        1024,
+        1024,
+        1024
+      ],
+      "same_patches_or_bytes": true
+    }
+  },
+  "check3_cross_file_consistency": {
+    "pass": true,
+    "summaries_checked": 14,
+    "summary_errors": {},
+    "master_sync_errors": [],
+    "recounted_thermal": {
+      "samples": 20837,
+      "max_temp_gpu0_c": 73.0,
+      "max_temp_gpu1_c": 81.0,
+      "max_power_gpu0_w": 519.5,
+      "max_power_gpu1_w": 501.2,
+      "throttle_events": 3727,
+      "pause_events": 0,
+      "abort_events": 0,
+      "strict_under_90c": true
+    },
+    "thermal_errors": [],
+    "missing_master_jsons": [],
+    "figures_total": 22,
+    "figures_status": {
+      "figures": {
+        "count": 7,
+        "expected": 7,
+        "undersized_le_10kb": [],
+        "pass": true
+      },
+      "figures_abc": {
+        "count": 6,
+        "expected": 6,
+        "undersized_le_10kb": [],
+        "pass": true
+      },
+      "figures_zero_tail": {
+        "count": 4,
+        "expected": 4,
+        "undersized_le_10kb": [],
+        "pass": true
+      },
+      "figures_phase4_dp": {
+        "count": 5,
+        "expected": 5,
+        "undersized_le_10kb": [],
+        "pass": true
+      }
+    }
+  },
+  "check4_zero_leakage_and_portability": {
+    "pass": true,
+    "corpus_manifest_overlap_check": "ZERO_OVERLAP_VERIFIED",
+    "corpus_actual_total_mb": 276.79,
+    "s1_train_count": 16000,
+    "s1_train_hops": [
+      1,
+      2
+    ],
+    "s1_p_train_ge_4": 0.0,
+    "s2_train_count": 12360,
+    "s2_train_domain_hops": [
+      [
+        "A",
+        1
+      ],
+      [
+        "A",
+        2
+      ],
+      [
+        "A",
+        3
+      ],
+      [
+        "A",
+        4
+      ],
+      [
+        "FIN",
+        1
+      ],
+      [
+        "LAW",
+        1
+      ]
+    ],
+    "s2_domain_b_multihop_count": 0,
+    "files_scanned_for_home_paths": 30,
+    "home_path_hits": []
+  }
+}

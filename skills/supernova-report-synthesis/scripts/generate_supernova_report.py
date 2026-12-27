@@ -503,7 +503,7 @@ def main() -> None:
     lines.append("## 四、視覺化圖表索引")
     for fn in sorted(os.listdir(fig_dir)):
         if fn.endswith(".png"):
-            lines.append(f"- [{fn}](file://{os.path.abspath(os.path.join(fig_dir, fn))})")
+            lines.append(f"- [{fn}](./figures/{fn})")
     lines.append("")
 
     lines.append("## 五、誠實科學診斷、數值邊界與後續研究方向")

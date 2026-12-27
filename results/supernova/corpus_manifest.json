@@ -1,0 +1,115 @@
+{
+  "created_at": "2026-12-26 11:18:42",
+  "domains": {
+    "zhtw_nl": {
+      "total_bytes": 112040925,
+      "is_utf8": true,
+      "train": 100845556,
+      "val": 5690104,
+      "test": 5505265,
+      "share_pct": 40.48
+    },
+    "code_math": {
+      "total_bytes": 66711485,
+      "is_utf8": true,
+      "train": 59965851,
+      "val": 3119201,
+      "test": 3626433,
+      "share_pct": 24.1
+    },
+    "classical_4byte": {
+      "total_bytes": 28012017,
+      "is_utf8": true,
+      "train": 25382474,
+      "val": 1377390,
+      "test": 1252153,
+      "share_pct": 10.12
+    },
+    "financial_blackswan": {
+      "total_bytes": 42000384,
+      "is_utf8": false,
+      "train": 37797888,
+      "val": 2097152,
+      "test": 2105344,
+      "share_pct": 15.17
+    },
+    "niah": {
+      "total_bytes": 28022815,
+      "is_utf8": true,
+      "train": 25214170,
+      "val": 1407503,
+      "test": 1401142,
+      "share_pct": 10.12
+    }
+  },
+  "splits": {
+    "train": {
+      "zhtw_nl": {
+        "bytes": 100845556,
+        "is_utf8": true
+      },
+      "code_math": {
+        "bytes": 59965851,
+        "is_utf8": true
+      },
+      "classical_4byte": {
+        "bytes": 25382474,
+        "is_utf8": true
+      },
+      "financial_blackswan": {
+        "bytes": 37797888,
+        "is_utf8": false
+      },
+      "niah": {
+        "bytes": 25214170,
+        "is_utf8": true
+      }
+    },
+    "val": {
+      "zhtw_nl": {
+        "bytes": 5690104,
+        "is_utf8": true
+      },
+      "code_math": {
+        "bytes": 3119201,
+        "is_utf8": true
+      },
+      "classical_4byte": {
+        "bytes": 1377390,
+        "is_utf8": true
+      },
+      "financial_blackswan": {
+        "bytes": 2097152,
+        "is_utf8": false
+      },
+      "niah": {
+        "bytes": 1407503,
+        "is_utf8": true
+      }
+    },
+    "test": {
+      "zhtw_nl": {
+        "bytes": 5505265,
+        "is_utf8": true
+      },
+      "code_math": {
+        "bytes": 3626433,
+        "is_utf8": true
+      },
+      "classical_4byte": {
+        "bytes": 1252153,
+        "is_utf8": true
+      },
+      "financial_blackswan": {
+        "bytes": 2105344,
+        "is_utf8": false
+      },
+      "niah": {
+        "bytes": 1401142,
+        "is_utf8": true
+      }
+    }
+  },
+  "overlap_check": "ZERO_OVERLAP_VERIFIED",
+  "actual_total_mb": 276.79
+}

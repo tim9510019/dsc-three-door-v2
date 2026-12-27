@@ -102,21 +102,36 @@ def count_unique_global_params(model: nn.Module, tp_size: int = 1) -> int:
 
 
 def sync_replicated_grads(model: nn.Module, tp_group: Optional[dist.ProcessGroup] = None) -> None:
-    """Average gradients of replicated parameters across TP ranks."""
+    """Coalesced sync of replicated parameter gradients across TP ranks (1 all_reduce per bucket)."""
     if not dist.is_initialized():
         return
     world = dist.get_world_size(tp_group)
     if world <= 1:
         return
+    buckets: dict = {}  # (is_sum, dtype) -> list[Tensor]
     seen = set()
     for p in model.parameters():
         if not p.requires_grad or p.grad is None or id(p) in seen:
             continue
         seen.add(id(p))
         if not is_sharded(p):
-            dist.all_reduce(p.grad, op=dist.ReduceOp.SUM, group=tp_group)
-            if not getattr(p, "_tp_sum_grad", False):
-                p.grad.div_(world)
+            key = (bool(getattr(p, "_tp_sum_grad", False)), p.grad.dtype)
+            buckets.setdefault(key, []).append(p.grad)
+    for (is_sum, _dt), grads in buckets.items():
+        if len(grads) == 1:
+            dist.all_reduce(grads[0], op=dist.ReduceOp.SUM, group=tp_group)
+            if not is_sum:
+                grads[0].div_(world)
+            continue
+        flat = torch.cat([g.reshape(-1) for g in grads])
+        dist.all_reduce(flat, op=dist.ReduceOp.SUM, group=tp_group)
+        if not is_sum:
+            flat.div_(world)
+        offset = 0
+        for g in grads:
+            n = g.numel()
+            g.copy_(flat[offset:offset + n].view_as(g))
+            offset += n
 
 
 class _CopyToTP(torch.autograd.Function):
