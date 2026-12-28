@@ -1,0 +1,61 @@
+{
+  "run_tag": "seq_static_10m",
+  "kind": "arm2_dp_seq",
+  "scale": "10m",
+  "n_params": 9999914,
+  "batch_size": 128,
+  "window_bytes": 1024,
+  "lr": 0.005,
+  "ckpt_interval": 1,
+  "raw_bytes_seen": 25034752,
+  "active_compute_sec": 57.1,
+  "cooldown_sec": 8.22,
+  "avg_kbs": 438.5,
+  "peak_vram_gb": 7.509,
+  "final_val_bpb": 3.85876,
+  "best_val_bpb": 3.85876,
+  "test_bpb_overall": 4.62434,
+  "test_bpb_by_domain": {
+    "zhtw_nl": 4.07004,
+    "code_math": 3.82626,
+    "classical_4byte": 4.05771,
+    "financial_blackswan": 8.3453,
+    "niah": 3.82188
+  },
+  "nan_count": 0,
+  "autograd_cut_verified": true,
+  "traj": [
+    {
+      "step": 1,
+      "raw_bytes": 131072,
+      "active_sec": 0.44,
+      "train_bpb": 7.1828,
+      "val_bpb": 7.33992,
+      "kbs": 295.2
+    },
+    {
+      "step": 65,
+      "raw_bytes": 8519680,
+      "active_sec": 19.72,
+      "train_bpb": 4.5613,
+      "val_bpb": 4.59373,
+      "kbs": 432.0
+    },
+    {
+      "step": 130,
+      "raw_bytes": 17039360,
+      "active_sec": 39.37,
+      "train_bpb": 3.9924,
+      "val_bpb": 4.51572,
+      "kbs": 432.8
+    },
+    {
+      "step": 191,
+      "raw_bytes": 25034752,
+      "active_sec": 57.1,
+      "train_bpb": 3.9576,
+      "val_bpb": 3.85876,
+      "kbs": 438.5
+    }
+  ]
+}

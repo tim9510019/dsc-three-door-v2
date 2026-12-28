@@ -1,0 +1,142 @@
+{
+  "test1_parity_growth": {
+    "base_10m": {
+      "arm0": 9999552,
+      "arm1_2": 9991105,
+      "diff_pct": 0.0845
+    },
+    "base_50m": {
+      "arm0": 49981952,
+      "arm1_2": 49966273,
+      "diff_pct": 0.0314
+    },
+    "growth_50m_plus10pct": {
+      "arm2_grow_added": 4997888,
+      "arm0_adapter_added": 4995328,
+      "arm2_grow_pct_of_base": 10.0,
+      "diff_pct": 0.0512
+    }
+  },
+  "test2_streams_replay": {
+    "T1": {
+      "raw_bytes": 4096,
+      "bpe_tokens": 1179,
+      "bpe_bpt": 3.47
+    },
+    "T2": {
+      "raw_bytes": 4096,
+      "bpe_tokens": 1073,
+      "bpe_bpt": 3.82
+    },
+    "T3": {
+      "raw_bytes": 4096,
+      "bpe_tokens": 4096,
+      "bpe_bpt": 1.0
+    },
+    "T4": {
+      "raw_bytes": 4096,
+      "bpe_tokens": 2532,
+      "bpe_bpt": 1.62
+    },
+    "T5": {
+      "raw_bytes": 4096,
+      "bpe_tokens": 936,
+      "bpe_bpt": 4.38
+    },
+    "T6": {
+      "raw_bytes": 4096,
+      "bpe_tokens": 4096,
+      "bpe_bpt": 1.0
+    },
+    "replay_ratio_100batches": 0.05,
+    "t4_train_hops": [
+      1,
+      2
+    ]
+  },
+  "test3_tp_ewc_cl": {
+    "ewc_fisher_tp_rel_err": 1.0286345915711002e-05,
+    "arm2_cl_tp_loss_err": 4.76837158203125e-07,
+    "arm2_cl_max_rms_dtheta": 0.00010000000474974513,
+    "arm2_cl_cut_verified": true
+  },
+  "test4_krein_growth": {
+    "krein_rel_before": 4.291535333322827e-06,
+    "krein_rel_after_perturbed_bank": 4.384918611322064e-06,
+    "zero_jump_err": 0.0,
+    "auto_hook_err": 0.0,
+    "added_params": 1000704
+  },
+  "test5_edge_online_vram": {
+    "arm0_bare": {
+      "BS1": {
+        "peak_vram_gb": 1.774,
+        "step_ms": 12.77
+      },
+      "BS2": {
+        "peak_vram_gb": 2.568,
+        "step_ms": 15.1
+      },
+      "BS4": {
+        "peak_vram_gb": 4.531,
+        "step_ms": 21.73
+      }
+    },
+    "arm0_ewc": {
+      "BS1": {
+        "peak_vram_gb": 1.921,
+        "step_ms": 17.06
+      },
+      "BS2": {
+        "peak_vram_gb": 3.039,
+        "step_ms": 20.72
+      },
+      "BS4": {
+        "peak_vram_gb": 4.915,
+        "step_ms": 26.95
+      }
+    },
+    "arm1": {
+      "BS1": {
+        "peak_vram_gb": 3.727,
+        "step_ms": 40.43
+      },
+      "BS2": {
+        "peak_vram_gb": 6.219,
+        "step_ms": 56.37
+      },
+      "BS4": {
+        "peak_vram_gb": 11.749,
+        "step_ms": 99.33
+      }
+    },
+    "arm2_base": {
+      "BS1": {
+        "peak_vram_gb": 1.448,
+        "step_ms": 65.09
+      },
+      "BS2": {
+        "peak_vram_gb": 1.871,
+        "step_ms": 84.63
+      },
+      "BS4": {
+        "peak_vram_gb": 2.72,
+        "step_ms": 146.41
+      }
+    },
+    "arm2_cl": {
+      "BS1": {
+        "peak_vram_gb": 1.647,
+        "step_ms": 69.14
+      },
+      "BS2": {
+        "peak_vram_gb": 2.07,
+        "step_ms": 88.14
+      },
+      "BS4": {
+        "peak_vram_gb": 2.921,
+        "step_ms": 149.9
+      }
+    }
+  }
+}

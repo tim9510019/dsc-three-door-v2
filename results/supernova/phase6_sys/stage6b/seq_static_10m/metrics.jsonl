@@ -1,0 +1,4 @@
+{"step": 1, "raw_bytes": 131072, "active_sec": 0.44, "train_bpb": 7.1828, "val_bpb": 7.33992, "kbs": 295.2}
+{"step": 65, "raw_bytes": 8519680, "active_sec": 19.72, "train_bpb": 4.5613, "val_bpb": 4.59373, "kbs": 432.0}
+{"step": 130, "raw_bytes": 17039360, "active_sec": 39.37, "train_bpb": 3.9924, "val_bpb": 4.51572, "kbs": 432.8}
+{"step": 191, "raw_bytes": 25034752, "active_sec": 57.1, "train_bpb": 3.9576, "val_bpb": 3.85876, "kbs": 438.5}

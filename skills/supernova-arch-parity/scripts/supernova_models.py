@@ -362,8 +362,9 @@ class ConjugatePhaseMirror(nn.Module):
         self.register_buffer("inv_freq", inv_freq, persistent=False)
 
     def _rope_cos_sin(self, T: int, device: torch.device, dtype: torch.dtype) -> Tuple[torch.Tensor, torch.Tensor]:
-        t = torch.arange(T, device=device, dtype=torch.float32)
-        freqs = torch.outer(t, self.inv_freq.to(device=device, dtype=torch.float32))
+        work_dt = torch.float64 if dtype == torch.float64 else torch.float32
+        t = torch.arange(T, device=device, dtype=work_dt)
+        freqs = torch.outer(t, self.inv_freq.to(device=device, dtype=work_dt))
         return torch.cos(freqs).view(1, 1, T, -1).to(dtype=dtype), torch.sin(freqs).view(1, 1, T, -1).to(dtype=dtype)
 
     def forward(
@@ -417,7 +418,8 @@ class MetabolicCausalRecurrence(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # x: (B, H_local, T, D)
-        gamma = 0.5 + 0.4999 * torch.sigmoid(self.decay_logit.float())
+        work_dt = torch.float64 if x.dtype == torch.float64 else torch.float32
+        gamma = 0.5 + 0.4999 * torch.sigmoid(self.decay_logit.to(work_dt))
         return metabolic_scan(x, gamma, use_triton=self.use_triton, chunk_size=self.chunk_size)
 
 
@@ -513,7 +515,8 @@ class DynamicButterflyAngleController(nn.Module):
         B, T, H, D = x_local.shape
         if self.use_norm_guard:
             # Theorem 10B: bounded sensitivity guard against high-energy amplification
-            norm = x_local.float().norm(dim=-1, keepdim=True) / math.sqrt(D)
+            work_dt = torch.float64 if x_local.dtype == torch.float64 else torch.float32
+            norm = x_local.to(work_dt).norm(dim=-1, keepdim=True) / math.sqrt(D)
             z = x_local / (norm + 1.0).to(dtype=x_local.dtype)
         else:
             z = x_local
@@ -922,8 +925,9 @@ class SupernovaModel(nn.Module):
             blk.set_sym_butterfly_orth(enabled)
 
     def _get_rope_cos_sin(self, T: int, device: torch.device, dtype: torch.dtype) -> Tuple[torch.Tensor, torch.Tensor]:
-        t = torch.arange(T, device=device, dtype=torch.float32)
-        freqs = torch.outer(t, self.inv_freq.to(device=device, dtype=torch.float32))
+        work_dt = torch.float64 if dtype == torch.float64 else torch.float32
+        t = torch.arange(T, device=device, dtype=work_dt)
+        freqs = torch.outer(t, self.inv_freq.to(device=device, dtype=work_dt))
         return torch.cos(freqs).view(1, 1, T, -1).to(dtype=dtype), torch.sin(freqs).view(1, 1, T, -1).to(dtype=dtype)
 
     def encode_to_sectors(
@@ -1166,8 +1170,9 @@ class LlamaBaselineTransformer(nn.Module):
         self.register_buffer("inv_freq", inv_freq, persistent=False)
 
     def _rope_cos_sin(self, T: int, device: torch.device, dtype: torch.dtype) -> Tuple[torch.Tensor, torch.Tensor]:
-        t = torch.arange(T, device=device, dtype=torch.float32)
-        freqs = torch.outer(t, self.inv_freq.to(device=device, dtype=torch.float32))
+        work_dt = torch.float64 if dtype == torch.float64 else torch.float32
+        t = torch.arange(T, device=device, dtype=work_dt)
+        freqs = torch.outer(t, self.inv_freq.to(device=device, dtype=work_dt))
         return torch.cos(freqs).view(1, 1, T, -1).to(dtype=dtype), torch.sin(freqs).view(1, 1, T, -1).to(dtype=dtype)
 
     def forward_hidden(self, hidden: torch.Tensor) -> torch.Tensor:

@@ -552,12 +552,13 @@ def pytorch_metabolic_scan(x: torch.Tensor, gamma: torch.Tensor, chunk_size: int
     """Reference chunked exponential recurrence: h_t = g*h_{t-1} + x_t, y_t = (1-g)*h_t."""
     B, H, T, D = x.shape
     C = chunk_size
-    g = gamma.float()
+    work_dt = torch.float64 if x.dtype == torch.float64 else torch.float32
+    g = gamma.to(work_dt)
     if T <= C:
         idx = torch.arange(T, device=x.device)
         diff = idx.unsqueeze(1) - idx.unsqueeze(0)
         causal = diff >= 0
-        g_pow = torch.pow(g.view(H, 1, 1), diff.clamp_min(0).float().unsqueeze(0))
+        g_pow = torch.pow(g.view(H, 1, 1), diff.clamp_min(0).to(work_dt).unsqueeze(0))
         M = torch.where(causal.unsqueeze(0), g_pow, torch.zeros_like(g_pow)).to(dtype=x.dtype)
         norm = (1.0 - g).view(1, H, 1, 1).to(dtype=x.dtype)
         return torch.matmul(M.unsqueeze(0), x) * norm
@@ -571,18 +572,18 @@ def pytorch_metabolic_scan(x: torch.Tensor, gamma: torch.Tensor, chunk_size: int
     idx = torch.arange(C, device=x.device)
     diff = idx.unsqueeze(1) - idx.unsqueeze(0)
     causal = diff >= 0
-    g_pow = torch.pow(g.view(H, 1, 1), diff.clamp_min(0).float().unsqueeze(0))
+    g_pow = torch.pow(g.view(H, 1, 1), diff.clamp_min(0).to(work_dt).unsqueeze(0))
     M = torch.where(causal.unsqueeze(0), g_pow, torch.zeros_like(g_pow)).to(dtype=x.dtype)
     y_intra = torch.matmul(M.unsqueeze(0).unsqueeze(2), xc)
 
-    end_w = torch.pow(g.view(H, 1), (C - 1 - idx).float().unsqueeze(0)).to(dtype=x.dtype)
+    end_w = torch.pow(g.view(H, 1), (C - 1 - idx).to(work_dt).unsqueeze(0)).to(dtype=x.dtype)
     s_chunk = (xc * end_w.view(1, H, 1, C, 1)).sum(dim=3)
     g_chunk = torch.pow(g, float(C)).view(1, H, 1).to(dtype=x.dtype)
     carries = [torch.zeros((B, H, D), device=x.device, dtype=x.dtype)]
     for k in range(n_chunks - 1):
         carries.append(carries[-1] * g_chunk + s_chunk[:, :, k, :])
     carry_t = torch.stack(carries, dim=2)
-    carry_w = torch.pow(g.view(H, 1), (idx + 1).float().unsqueeze(0)).to(dtype=x.dtype)
+    carry_w = torch.pow(g.view(H, 1), (idx + 1).to(work_dt).unsqueeze(0)).to(dtype=x.dtype)
     y_inter = carry_t.unsqueeze(3) * carry_w.view(1, H, 1, C, 1)
     norm = (1.0 - g).view(1, H, 1, 1).to(dtype=x.dtype)
     return (y_intra + y_inter).reshape(B, H, T_pad, D)[:, :, :T, :] * norm
