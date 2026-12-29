@@ -1,0 +1,57 @@
+{
+  "weight_info": {
+    "quant_mode": "jpi_gptq_v1_cached",
+    "n_lm_ds": 252,
+    "n_fused": 72,
+    "n_patched": 144,
+    "n_vit_i8": 108,
+    "k_hot_4096": 128,
+    "k_hot_12288": 256,
+    "quantize_vit_int8": true,
+    "keep_vit_edge_bf16": false,
+    "build_s": 1.4,
+    "lm_hot_gb": 0.374,
+    "lm_cold_gb": 3.639,
+    "vit_gb": 0.384,
+    "merger_gb": 0.299,
+    "emb_gb": 0.58,
+    "head_gb": 0.58,
+    "other_gb": 0.009,
+    "total_weight_gb": 5.865
+  },
+  "rep_doc": "2021-Apple-Catalog.pdf",
+  "rep_prefix_tokens": 33993,
+  "decode_tps_guard_off": 149.17,
+  "decode_tps_guard_on": 148.05,
+  "mean_e1_ttft_ms": 1799.3,
+  "rep_doc_peak_vram_mb": 9486.8,
+  "rep_doc_peak_vram_gb": 9.26,
+  "warmed_rollback_ms_mean": 0.0206,
+  "warmed_rollback_ms_p99": 0.0242,
+  "h0_max_diff": 0.0,
+  "h0_bit_exact": true,
+  "multi_niah": {
+    "doc_2d_128k": {
+      "prefix_tokens": 127227,
+      "hits": 3,
+      "total": 4,
+      "peak_vram_mb": 10556.4,
+      "peak_vram_gb": 10.31,
+      "rollback_ms": 0.0214,
+      "h0_max_diff": 0.0,
+      "bit_exact": true,
+      "pred": "KEY: 770487\nKEY: 216739\nKEY: 126225\nKEY: 832567"
+    },
+    "video_3d_256k": {
+      "prefix_tokens": 251633,
+      "hits": 4,
+      "total": 4,
+      "peak_vram_mb": 13659.0,
+      "peak_vram_gb": 13.34,
+      "rollback_ms": 0.0206,
+      "h0_max_diff": 0.0,
+      "bit_exact": true,
+      "pred": "GATEWAY ALPHA: 770487\nGATEWAY BRAVO: 216739\nGATEWAY CHARLIE: 126225\nGATEWAY DELTA: 877572"
+    }
+  }
+}

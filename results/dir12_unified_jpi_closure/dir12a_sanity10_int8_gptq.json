@@ -1,0 +1,808 @@
+{
+  "weight_info": {
+    "quant_mode": "jpi_gptq_v1",
+    "n_lm_ds": 252,
+    "n_fused": 72,
+    "n_patched": 144,
+    "n_vit_i8": 108,
+    "k_hot_4096": 128,
+    "k_hot_12288": 256,
+    "quantize_vit_int8": true,
+    "keep_vit_edge_bf16": false,
+    "build_s": 147.0,
+    "lm_hot_gb": 0.374,
+    "lm_cold_gb": 3.639,
+    "vit_gb": 0.384,
+    "merger_gb": 0.299,
+    "emb_gb": 0.58,
+    "head_gb": 0.58,
+    "other_gb": 0.009,
+    "total_weight_gb": 5.865
+  },
+  "summary": {
+    "n_docs": 10,
+    "total_qas": 73,
+    "hits": 34,
+    "acc_pct": 46.58,
+    "mean_score_pct": 50.03,
+    "none_acc_pct": 78.95,
+    "none_n": 19,
+    "by_len": {
+      "<=32K": {
+        "n": 69,
+        "acc_pct": 47.83
+      },
+      "32K-64K": {
+        "n": 4,
+        "acc_pct": 25.0
+      },
+      ">64K": {
+        "n": 0,
+        "acc_pct": 0.0
+      }
+    },
+    "peak_vram_max_mb": 10302.8,
+    "peak_vram_max_gb": 10.06,
+    "mean_query_ms": 812.9,
+    "mean_rollback_ms": 0.0937
+  },
+  "docs": [
+    {
+      "doc_id": "05-03-18-political-release.pdf",
+      "pages": 17,
+      "prefix_tokens": 10509,
+      "peak_vram_mb": 10302.83,
+      "mean_rollback_ms": 0.0983,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "Among the adults conducted the survey on April 25 - May 1 2018, how many adults rated Trump's government ethical standards as poor? ",
+          "gold": "541",
+          "fmt": "Int",
+          "pred": "58",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 241.7
+        },
+        {
+          "question": "Among the adults conducted the survey on April 25 - May 1 2022, how many adults rated Trump's government ethical standards as poor? ",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 255.3
+        },
+        {
+          "question": "According to the survey on April 25 - May 1, 2018, what are the domains with the highest percentage that adults are very confident and not at all confident of Donald Trump's govenment? Please write the answer in the list format and with alphabetical order, e.g., [\"A\",\"B\"]",
+          "gold": "['Make good decisions about economic policy ', 'Make wise decisions about immigration policy ']",
+          "fmt": "List",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1874.2
+        },
+        {
+          "question": "According to the survey on April 25 - May 1, 2018, what are the domains with the highest percentage that adults are very confident and not at all confident of  Joe Biden's govenment? Please write the answer in the list format and with alphabetical order, e.g., [\"A\",\"B\"]",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 254.6
+        },
+        {
+          "question": "What percentage of the party that holds the highest total percentage of good policy ideas and high ethical standards reported that they followed the news about congressional elections in their state very closely in the survey of U.S. adults conducted from April 25 to May 1, 2018?",
+          "gold": "21%",
+          "fmt": "Int",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 252.6
+        },
+        {
+          "question": "What percentage of the party that holds the highest total percentage of good policy ideas and high ethical standards reported that they followed the news about congressional elections in their state very closely in the survey of U.S. adults conducted from April 25 to May 1, 2022?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 256.0
+        },
+        {
+          "question": "What is the percentage of registered voters who support or lean toward the candidate from the party with the higher total percentage of good policy ideas and high ethical standards and closely follow congressional elections in their district in the survey of U.S. adults conducted April 25 - May 1, 2018?",
+          "gold": "92%",
+          "fmt": "Float",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 271.6
+        },
+        {
+          "question": "What is the percentage of registered voters who support or lean toward the candidate from the party with the higher total percentage of good policy ideas and high ethical standards and closely follow congressional elections in their district in the survey of Chinese adults conducted April 25 - May 1, 2018?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 258.9
+        },
+        {
+          "question": "What is the percentage gap between the youngest age group and the oldest age group that strongly disapproves of the way the president, who started his job in 2018, was handling his job in the survey of U.S. adults conducted April 25-May 1, 2018? Please write the answer in float format",
+          "gold": "7.0",
+          "fmt": "Float",
+          "pred": "18.0",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1694.7
+        },
+        {
+          "question": "What is the percentage gap between the youngest age group and the oldest age group that strongly disapproves of the way the president, who started his job in 2018, was handling his job in the survey of Chinese adults conducted April 25-May 1, 2018?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 258.4
+        },
+        {
+          "question": "How many Demoncratic people in the survey of U.S. adults conducted April 25- May 1, 2019 said neither the Republican Party nor the Democratic Party  has \u2018high ethical standards'?",
+          "gold": "128",
+          "fmt": "Int",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 241.4
+        },
+        {
+          "question": "How many non-partisan people in the survey  of U.S. adults conducted April 25- May 1, 2019 said neither the Republican Party nor the Democratic Party  has \u2018high ethical standards'?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 243.8
+        }
+      ]
+    },
+    {
+      "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "pages": 16,
+      "prefix_tokens": 9891,
+      "peak_vram_mb": 10267.23,
+      "mean_rollback_ms": 0.1061,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "Who is the commanding officer in the first figure on the second page?",
+          "gold": "Capt. John W. Sanders",
+          "fmt": "Str",
+          "pred": "John W. Sanders",
+          "hit": 1,
+          "score": 0.857,
+          "latency_ms": 239.6
+        },
+        {
+          "question": "Who is the commanding officer at the last page?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1161.3
+        },
+        {
+          "question": "Who Visited the U.S. Naval Medical Research centre on November 29, 2012 in the document?",
+          "gold": "Tim Ziemer",
+          "fmt": "Str",
+          "pred": "Rear Adm. (Ret.) Tim Ziemer, the U.S. Global Malaria Coordinator, President's Malaria Initiative.",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 392.5
+        },
+        {
+          "question": "Who Visited the U.S. Naval Medical Research centre on November 29, 2020?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 226.7
+        },
+        {
+          "question": "With whom did the NAMRU-3 team visit Monrovia, Liberia, in November 2012? Enumerate their names within a list.",
+          "gold": "['Walter Gwenigale', 'Fatorma Bolay', 'Vernon Graham']",
+          "fmt": "List",
+          "pred": "- Lt. Cmdr. Jennifer Curry\n- Capt. Buhari Oyofo\n- Dr. Walter T. Gwenigale\n- Dr. Fatorma Bolay\n- Col. Vernon Graham\n- Lt. Joseph",
+          "hit": 0,
+          "score": 0.667,
+          "latency_ms": 542.0
+        },
+        {
+          "question": "Among all the pictures, how many of them contain only one person?",
+          "gold": "6",
+          "fmt": "Int",
+          "pred": "1",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1328.5
+        },
+        {
+          "question": "Among all the pictures, in which page the picture contains the most number of people? Give me the page no. as an integer.",
+          "gold": "9",
+          "fmt": "Int",
+          "pred": "9",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1663.3
+        }
+      ]
+    },
+    {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "pages": 15,
+      "prefix_tokens": 6753,
+      "peak_vram_mb": 9076.01,
+      "mean_rollback_ms": 0.0769,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "Where was Gestalt psychology concieved?",
+          "gold": "Berlin School of Experimental Psychology",
+          "fmt": "Str",
+          "pred": "Berlin School of Experimental Psychology",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 105.6
+        },
+        {
+          "question": "According to the chart on page 14 how much time was spent with family and friends in 2010?",
+          "gold": "21%",
+          "fmt": "Float",
+          "pred": "21%",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 860.8
+        },
+        {
+          "question": "What range does red color represents in approximate distance from the Mississippi River in the chart that tracks the West NIle Virus in Europe?",
+          "gold": "0-375 miles",
+          "fmt": "Str",
+          "pred": "0 - 375 miles",
+          "hit": 0,
+          "score": 0.333,
+          "latency_ms": 122.7
+        },
+        {
+          "question": "How does this document define the law of good gestalt?",
+          "gold": "Elements of objects tend to be perceptually grouped together if they form a pattern that is regular, simple, and orderly.",
+          "fmt": "Str",
+          "pred": "Elements of objects tend to be perceptually grouped together if they form a pattern that is regular, simple, and orderly. This law implies that as individuals perceive the world, they eliminate complexity and unfamiliarity so they can observe a reality in its",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 402.3
+        },
+        {
+          "question": "Which category has the most increase from 2005 to 2010 for time spent on weedends?",
+          "gold": "Eating out",
+          "fmt": "Str",
+          "pred": "With family and friends",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 102.7
+        },
+        {
+          "question": "Which continent has the most number of registered participant for advanced science course in CTBTO?",
+          "gold": "Europe",
+          "fmt": "Str",
+          "pred": "Asia",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 79.7
+        },
+        {
+          "question": "Which shapes does the slide use to illustrate the closure aspect of Gestalt Principle of Visual Perception?",
+          "gold": "['Circle', 'Rectangle']",
+          "fmt": "List",
+          "pred": "Incomplete circles and squares",
+          "hit": 0,
+          "score": 0.5,
+          "latency_ms": 100.5
+        }
+      ]
+    },
+    {
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "pages": 45,
+      "prefix_tokens": 27813,
+      "peak_vram_mb": 10260.63,
+      "mean_rollback_ms": 0.0912,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "What is the highest point of % of voters who say there was more mudslinging than in past elections?",
+          "gold": "92",
+          "fmt": "List",
+          "pred": "92",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 278.4
+        },
+        {
+          "question": "Do more men or women (in %) think a female president will be elected in a lifetime?",
+          "gold": "men",
+          "fmt": "Str",
+          "pred": "Men",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 265.8
+        },
+        {
+          "question": "Do more White or Black Americans (in %) think a female president will be elected in a lifetime?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 298.2
+        },
+        {
+          "question": "How many line plots are there in the report?",
+          "gold": "8",
+          "fmt": "Int",
+          "pred": "1",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1829.7
+        },
+        {
+          "question": "Who has a higher median campaign grade? Trump or Clinton?",
+          "gold": "Clinton",
+          "fmt": "Str",
+          "pred": "Clinton",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 265.6
+        },
+        {
+          "question": "How many charts are related to mudslinging?",
+          "gold": "3",
+          "fmt": "Int",
+          "pred": "2",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1670.9
+        },
+        {
+          "question": "How many % of voters reactions are \"uneasy\" and \"excited\" about Trump's victory?",
+          "gold": "[53, 1.4]",
+          "fmt": "List",
+          "pred": "53% and 16%",
+          "hit": 0,
+          "score": 0.5,
+          "latency_ms": 1740.2
+        },
+        {
+          "question": "How many % of voters reactions are \"angry\" about Trump's victory?",
+          "gold": "31%",
+          "fmt": "Float",
+          "pred": "31",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 274.2
+        }
+      ]
+    },
+    {
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "pages": 28,
+      "prefix_tokens": 17307,
+      "peak_vram_mb": 10298.16,
+      "mean_rollback_ms": 0.0915,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "In 2015, how many percentage of surveyed adults, Republicans, and Democrats believed that the goverment was doing very/fairly well in reducing the threat of terrorism? Please write the answer in list format, e.g., [\"3\",\"2\"]",
+          "gold": "['46', '27', '64']",
+          "fmt": "List",
+          "pred": "[\"27\",\"64\"]",
+          "hit": 0,
+          "score": 0.667,
+          "latency_ms": 1797.8
+        },
+        {
+          "question": "In 2020, how many percentage of surveyed adults, Republicans, and Democrats believed that the goverment was doing very/fairly well in reducing the threat of terrorism? Please write the answer in list format, e.g., [\"3\",\"2\"]",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 286.5
+        },
+        {
+          "question": "In 2015, among all those that are considered as bigger threats to well-being of the United States compared to August 2014, which one has the biggest R-D difference? ",
+          "gold": "Iran's nuclear program",
+          "fmt": "Str",
+          "pred": "Iran's nuclear program",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 288.5
+        },
+        {
+          "question": "In 2015, among all those that are considered as bigger threats to well-being of the China compared to August 2014, which one has the biggest R-D difference? ",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Global climate change",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 293.4
+        },
+        {
+          "question": "How many bar charts are in the report?Please write the answer in float format.",
+          "gold": "1",
+          "fmt": "Int",
+          "pred": "2.0",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1675.1
+        },
+        {
+          "question": "although few says that current military effort in Iraq and Syria is going well,  what are the more people's attitude in still believe that the U.S. and its allies in the ISIS flight in the end in 2015?",
+          "gold": "will definitely/probably succeed",
+          "fmt": "Str",
+          "pred": "66%",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1733.8
+        }
+      ]
+    },
+    {
+      "doc_id": "2005.12872v3.pdf",
+      "pages": 26,
+      "prefix_tokens": 13887,
+      "peak_vram_mb": 10173.64,
+      "mean_rollback_ms": 0.0935,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "According to the DETR PyTorch inference code, what is the output dimension of the linear_class layer?",
+          "gold": "92",
+          "fmt": "Int",
+          "pred": "num_classes",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 256.3
+        },
+        {
+          "question": "When number of visible instances = 60, which category has the largest proportion of missed instances?",
+          "gold": "Person",
+          "fmt": "Str",
+          "pred": "person",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1407.3
+        },
+        {
+          "question": "What's the AP50 value of DETR with L1 loss and without GIoU loss on the COCO validation set?",
+          "gold": "57.3",
+          "fmt": "Float",
+          "pred": "35.8",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1411.5
+        },
+        {
+          "question": "What's the AP50 value of DETR without L1 loss and without GIoU loss on the COCO validation set?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "35.8",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 249.2
+        },
+        {
+          "question": "According to Fig 10 architecture of DETR\u2019s transformer, what is the colour of the Multi-Head Self-Attention layer?",
+          "gold": "Red",
+          "fmt": "Str",
+          "pred": "Red",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 231.6
+        },
+        {
+          "question": "How many multi-head self-attention layers does DETR's default structure have?",
+          "gold": "36",
+          "fmt": "Int",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1130.6
+        }
+      ]
+    },
+    {
+      "doc_id": "2021-Apple-Catalog.pdf",
+      "pages": 55,
+      "prefix_tokens": 33993,
+      "peak_vram_mb": 10266.0,
+      "mean_rollback_ms": 0.091,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "How many different iPad solutions are shown in the document?",
+          "gold": "4",
+          "fmt": "Int",
+          "pred": "2",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1760.5
+        },
+        {
+          "question": "Are there 11 different iPad solutions shown in the document?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "No",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1700.3
+        },
+        {
+          "question": "Regarding macbook high security solution, which numbers of features are not presented in the illustration?",
+          "gold": "4",
+          "fmt": "Int",
+          "pred": "4, 6",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1951.8
+        },
+        {
+          "question": "One40 can only be used for Apple Watch, is that true? Please directly answer 'yes' or 'no'.",
+          "gold": "Yes",
+          "fmt": "Str",
+          "pred": "no",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1709.5
+        }
+      ]
+    },
+    {
+      "doc_id": "2023.acl-long.386.pdf",
+      "pages": 24,
+      "prefix_tokens": 13491,
+      "peak_vram_mb": 10238.9,
+      "mean_rollback_ms": 0.0927,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "What are the program execution function names with blue background in our proposed model in the first figure in the paper?  Please write down the answer in a list format with ascending alphabetical order, e.g., [\"a\",\"b\"]",
+          "gold": "['Fact Checker']",
+          "fmt": "List",
+          "pred": "[\"Fact Checker\", \"Logical Reasoner\", \"QA Model\"]",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1684.3
+        },
+        {
+          "question": "What are the program execution function names with grey background in our proposed model in the first figure in the paper?  Please write down the answer in a list format with ascending alphabetical order, e.g., [\"a\",\"b\"]",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "[\"Fact Checker\", \"Logical Reasoner\", \"QA Model\"]",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 327.2
+        },
+        {
+          "question": "How many prompts examples are shown in the paper's main body?",
+          "gold": "2",
+          "fmt": "Int",
+          "pred": "4",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1498.3
+        },
+        {
+          "question": "How many complete in-context examples are shown in the figure at the top of page 6985? Please write down the answer with integer format.",
+          "gold": "1",
+          "fmt": "Int",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1632.8
+        },
+        {
+          "question": "How many complete in-context examples are shown in the figure at the bottom of page 6985? Please write down the answer with float format.",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 248.9
+        },
+        {
+          "question": "Which type of semantic errors has the lowest total percentages in HOVER dataset?",
+          "gold": "Subtask",
+          "fmt": "Str",
+          "pred": "Token",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 223.8
+        },
+        {
+          "question": "Which type of semantic errors has the lowest total percentages in FEVER dataset?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 242.6
+        },
+        {
+          "question": "What is the performance of the InstructGPT model with Self-Ask in the closed-book setting on the dataset with the highest ProgramFC retrieval recall at 10? Please write down the answer in float format with 1 decimal.",
+          "gold": "56.8",
+          "fmt": "Float",
+          "pred": "56.2",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1543.6
+        },
+        {
+          "question": "Please list the F1 scores for ProgramFC on different datasets with gold evidence in relation to Flan-T5-small, in descending order, with one decimal place. For example: [\"3.0\", \"2.0\"].",
+          "gold": "['64.3', '62.4', '62.2']",
+          "fmt": "List",
+          "pred": "[\"77.62\", \"76.11\", \"75.65\", \"75.65\"]",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1838.3
+        }
+      ]
+    },
+    {
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "pages": 19,
+      "prefix_tokens": 10681,
+      "peak_vram_mb": 10209.06,
+      "mean_rollback_ms": 0.0929,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "For the dataset that uses Prover9 as the symbolic solver, how many examples in this dataset are used for evaluation?",
+          "gold": "204",
+          "fmt": "Int",
+          "pred": "204",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1529.4
+        },
+        {
+          "question": "For the dataset that uses HOVER as the symbolic solver, how many examples in this dataset are used for evaluation?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 237.8
+        },
+        {
+          "question": "For all the examples given in Figure 5 and Figure 6, how many of them Logic-LM predicted the correct answer?",
+          "gold": "2",
+          "fmt": "Int",
+          "pred": "3",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 221.2
+        },
+        {
+          "question": "For all the examples given in Figure 7 and Figure 8, how many of them Logic-LM predicted the correct answer?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1341.8
+        },
+        {
+          "question": "How many prompt examples are given in the Appendix? ",
+          "gold": "15",
+          "fmt": "Int",
+          "pred": "5",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1492.4
+        },
+        {
+          "question": "When using GPT-4 as the base language model, how many datasets does Logic-LM (without self-refinement) outperform the two baseline models in? ",
+          "gold": "4",
+          "fmt": "Int",
+          "pred": "5",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 228.5
+        },
+        {
+          "question": "In this paper, what symbolic solver is used to implement the logic programming module shown in Figure 1?",
+          "gold": "Pyke",
+          "fmt": "Str",
+          "pred": "Pyke",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 230.2
+        },
+        {
+          "question": "Which dataset used in this paper was proposed in 2022 and all of its logical reasoning problems are multiple-choice questions with 5 options?",
+          "gold": "ProofWriter",
+          "fmt": "Str",
+          "pred": "AR-LSAT",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 239.2
+        }
+      ]
+    },
+    {
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "pages": 27,
+      "prefix_tokens": 15177,
+      "peak_vram_mb": 10230.16,
+      "mean_rollback_ms": 0.1032,
+      "h0_max_diff": 0.0,
+      "qas": [
+        {
+          "question": "Which groups of applicants have the lastest end of application period according to this brochure?",
+          "gold": "[\"Singapore-Cambridge GCE 'A' Level\", 'International Baccalaureate (IB) Diploma']",
+          "fmt": "List",
+          "pred": "Tuition Fee Loan, Study Loan, CPF Education Loan Scheme, Mendaki Tertiary Tuition Fees Subsidy, Post Secondary Education Account, Overseas Student Programme Loan",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1897.7
+        },
+        {
+          "question": "Among the top 10 reasons why NTU smart campus is for you, which is the reason that does not include any person in the corresponding figure?",
+          "gold": "Most Beautiful Campus",
+          "fmt": "Str",
+          "pred": "ALL-IN-ONE CONVENIENCE",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1560.6
+        },
+        {
+          "question": "Student from which major has a picture of playing badminton in this brochure?",
+          "gold": "Medicine",
+          "fmt": "Str",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 243.0
+        },
+        {
+          "question": "Student from which major has a picture of playing tennis in this brochure?",
+          "gold": "Not answerable",
+          "fmt": "None",
+          "pred": "Not answerable",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 239.9
+        },
+        {
+          "question": "Which colleges/schools/institutes from NTU use year 3 students as cover page student model?",
+          "gold": "['College of Engineering', 'Nanyang Business School', 'National Institute of Education']",
+          "fmt": "List",
+          "pred": "Not answerable",
+          "hit": 0,
+          "score": 0.0,
+          "latency_ms": 1154.7
+        },
+        {
+          "question": "How many schools from College of Humanities, Arts, and Social Sciences are not individually introduced in detail?",
+          "gold": "3",
+          "fmt": "Int",
+          "pred": "3",
+          "hit": 1,
+          "score": 1.0,
+          "latency_ms": 1544.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "weight_info": {
+    "quant_mode": "jpi_gptq_v1",
+    "n_lm_ds": 252,
+    "n_fused": 72,
+    "n_patched": 144,
+    "n_vit_i8": 108,
+    "k_hot_4096": 128,
+    "k_hot_12288": 256,
+    "quantize_vit_int8": true,
+    "keep_vit_edge_bf16": false,
+    "build_s": 147.0,
+    "lm_hot_gb": 0.374,
+    "lm_cold_gb": 3.639,
+    "vit_gb": 0.384,
+    "merger_gb": 0.299,
+    "emb_gb": 0.58,
+    "head_gb": 0.58,
+    "other_gb": 0.009,
+    "total_weight_gb": 5.865
+  },
+  "summary": {
+    "n_docs": 6,
+    "total_qas": 66,
+    "hits": 26,
+    "acc_pct": 39.39,
+    "mean_score_pct": 42.31,
+    "none_acc_pct": 55.56,
+    "none_n": 9,
+    "by_len": {
+      "<=32K": {
+        "n": 13,
+        "acc_pct": 53.85
+      },
+      "32K-64K": {
+        "n": 31,
+        "acc_pct": 29.03
+      },
+      ">64K": {
+        "n": 22,
+        "acc_pct": 45.45
+      }
+    },
+    "peak_vram_max_mb": 10539.0,
+    "peak_vram_max_gb": 10.29,
+    "mean_query_ms": 1350.0,
+    "mean_rollback_ms": 0.1064
+  },
+  "comparison": [
+    {
+      "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "n": 7,
+      "e1_bf16": 5,
+      "old_rtn": 3,
+      "new_gptq": 5,
+      "peak_vram_mb": 10267.05
+    },
+    {
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "n": 6,
+      "e1_bf16": 3,
+      "old_rtn": 1,
+      "new_gptq": 2,
+      "peak_vram_mb": 10290.47
+    },
+    {
+      "doc_id": "2309.17421v2.pdf",
+      "n": 6,
+      "e1_bf16": 3,
+      "old_rtn": 2,
+      "new_gptq": 3,
+      "peak_vram_mb": 10267.95
+    },
+    {
+      "doc_id": "2311.16502v3.pdf",
+      "n": 16,
+      "e1_bf16": 10,
+      "old_rtn": 9,
+      "new_gptq": 7,
+      "peak_vram_mb": 10538.95
+    },
+    {
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "n": 15,
+      "e1_bf16": 6,
+      "old_rtn": 3,
+      "new_gptq": 3,
+      "peak_vram_mb": 10300.43
+    },
+    {
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "n": 16,
+      "e1_bf16": 5,
+      "old_rtn": 4,
+      "new_gptq": 6,
+      "peak_vram_mb": 10286.66
+    }
+  ],
+  "totals": {
+    "n": 66,
+    "e1_bf16": 32,
+    "old_rtn": 22,
+    "new_gptq": 26
+  }
+}

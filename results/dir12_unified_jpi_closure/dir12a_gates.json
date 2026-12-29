@@ -1,0 +1,39 @@
+{
+  "Gate_12A_1_weight_and_vram": {
+    "weight_gb": 5.865,
+    "weight_pass": true,
+    "vram_256k_gb": 13.34,
+    "vram_256k_pass": false,
+    "doc_peak_vram_gb": 9.54,
+    "doc_vram_pass": true,
+    "pass": false
+  },
+  "Gate_12A_2_mmlongbench_doc": {
+    "exact_acc_pct": 45.46,
+    "exact_pass": false,
+    "official_score_pct": 48.87,
+    "score_pass": false,
+    "none_acc_pct": 75.41,
+    "none_pass": true,
+    "pass": false
+  },
+  "Gate_12A_3_videomme_and_multiniah": {
+    "vmme_384f": 63.49,
+    "vmme_1024f": 66.67,
+    "vmme_1900f": 61.11,
+    "doc_2d_128k": "3/4",
+    "video_3d_256k": "4/4",
+    "pass": false
+  },
+  "Gate_12A_4_blackwell_decode_tps": {
+    "decode_tps_guard_off": 149.17,
+    "decode_tps_guard_on": 148.05,
+    "pass": true
+  },
+  "Gate_12A_5_reversible_rollback": {
+    "h0_max_diff": 0.0,
+    "warmed_rollback_ms_mean": 0.0206,
+    "pass": true
+  },
+  "all_pass": false
+}
