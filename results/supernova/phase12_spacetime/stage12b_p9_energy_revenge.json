@@ -1,0 +1,112 @@
+{
+  "runs": {
+    "seed42": {
+      "seed": 42,
+      "notes_ingested": 262,
+      "total_elapsed_s": 4.154,
+      "avg_power_w": 147.92,
+      "power_samples": 42,
+      "sec_per_note": 0.0159,
+      "joules_per_note": 2.345,
+      "day1_recall_pct": 68.18,
+      "syllogism": {
+        "2": 50.0,
+        "3": 50.0,
+        "4": 31.25,
+        "overall_pct": 43.75,
+        "h3_4_pct": 40.62
+      },
+      "compositional_pct": 93.75,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 6.67,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "save_load_max_err": 0.0
+    },
+    "seed137": {
+      "seed": 137,
+      "notes_ingested": 262,
+      "total_elapsed_s": 4.142,
+      "avg_power_w": 157.79,
+      "power_samples": 40,
+      "sec_per_note": 0.0158,
+      "joules_per_note": 2.494,
+      "day1_recall_pct": 40.91,
+      "syllogism": {
+        "2": 50.0,
+        "3": 37.5,
+        "4": 25.0,
+        "overall_pct": 37.5,
+        "h3_4_pct": 31.25
+      },
+      "compositional_pct": 95.83,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 7.5,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "save_load_max_err": 0.0
+    },
+    "seed2026": {
+      "seed": 2026,
+      "notes_ingested": 262,
+      "total_elapsed_s": 4.109,
+      "avg_power_w": 159.11,
+      "power_samples": 42,
+      "sec_per_note": 0.0157,
+      "joules_per_note": 2.495,
+      "day1_recall_pct": 59.09,
+      "syllogism": {
+        "2": 56.25,
+        "3": 43.75,
+        "4": 31.25,
+        "overall_pct": 43.75,
+        "h3_4_pct": 37.5
+      },
+      "compositional_pct": 95.83,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 3.33,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "save_load_max_err": 0.0
+    }
+  },
+  "mean_joules_per_note": 2.445,
+  "mean_sec_per_note": 0.0158,
+  "mean_day1_recall_pct": 56.06,
+  "mean_syl_overall_pct": 41.67,
+  "mean_comp_pct": 95.14,
+  "mean_niah_16k_pct": 100.0,
+  "mean_true_refusal_pct": 100.0,
+  "mean_false_refusal_pct": 5.83,
+  "mean_ood_refusal_pct": 100.0,
+  "max_save_load_err": 0.0,
+  "comparison": {
+    "old_p9_eager_joules": 51.401,
+    "old_p9_eager_s": 0.329,
+    "baseline_lora_joules": 20.0133,
+    "speedup_vs_old_p9": 20.82,
+    "energy_ratio_vs_lora": 8.19
+  },
+  "gate_pass": false
+}

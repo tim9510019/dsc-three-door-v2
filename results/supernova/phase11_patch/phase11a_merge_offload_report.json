@@ -1,0 +1,1699 @@
+{
+  "phase8c_revenge": {
+    "arm1_ood_lifecycle_seed42": {
+      "arm": "arm1_ood_lifecycle",
+      "seed": 42,
+      "pre_avg_bpb": 2.80502,
+      "post_avg_bpb": 2.80499,
+      "pre_by_task": {
+        "T1": 1.77256,
+        "T2": 2.82388,
+        "T3": 7.04829,
+        "T4": 0.95438,
+        "T5": 4.77081,
+        "T6": 4.59546,
+        "T8": 0.39869,
+        "T9": 0.07612
+      },
+      "post_by_task": {
+        "T1": 1.77256,
+        "T2": 2.82396,
+        "T3": 7.0484,
+        "T4": 0.95412,
+        "T5": 4.7707,
+        "T6": 4.59536,
+        "T8": 0.39869,
+        "T9": 0.07614
+      },
+      "merge_avg_bpb_delta": -3e-05,
+      "max_single_action_delta_bpb": 0.0,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 3,
+        "forced_low_merge": 0
+      },
+      "actions": [
+        {
+          "pair": [
+            "T4",
+            "T6"
+          ],
+          "ov": 0.8012,
+          "action": "ESCALATED_TO_DDR5_OFFLOAD",
+          "tier1_kl_bpb": [
+            0.1144,
+            0.2823
+          ],
+          "delta_bpb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "evicted_domain": "T2",
+          "ov_max": 0.6272,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T3",
+          "ov_max": 0.6067,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        }
+      ],
+      "active_gpu_budget_post": 55724829,
+      "cold_ddr5_params_post": 19209255,
+      "arena_b_blind_acc_pct": 98.98,
+      "route_overhead_pct": 74.1,
+      "wake_overhead_pct": 1.73,
+      "total_switch_overhead_pct": 75.83,
+      "ddr5_wake_stats": {
+        "n_wakes": 43,
+        "p50_ms": 0.5819,
+        "p95_ms": 0.676,
+        "max_ms": 0.8093
+      },
+      "old_p8c_delta_bpb": 0.7974
+    },
+    "arm1_ood_lifecycle_seed137": {
+      "arm": "arm1_ood_lifecycle",
+      "seed": 137,
+      "pre_avg_bpb": 2.71514,
+      "post_avg_bpb": 2.7149,
+      "pre_by_task": {
+        "T1": 1.74983,
+        "T2": 2.82331,
+        "T3": 7.04082,
+        "T4": 0.58956,
+        "T5": 4.74741,
+        "T6": 4.34038,
+        "T8": 0.34598,
+        "T9": 0.0838
+      },
+      "post_by_task": {
+        "T1": 1.74983,
+        "T2": 2.82334,
+        "T3": 7.04084,
+        "T4": 0.58927,
+        "T5": 4.74746,
+        "T6": 4.33889,
+        "T8": 0.3458,
+        "T9": 0.08375
+      },
+      "merge_avg_bpb_delta": -0.00024,
+      "max_single_action_delta_bpb": 0.0,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 3,
+        "forced_low_merge": 0
+      },
+      "actions": [
+        {
+          "pair": [
+            "T4",
+            "T6"
+          ],
+          "ov": 0.7985,
+          "action": "ESCALATED_TO_DDR5_OFFLOAD",
+          "tier1_kl_bpb": [
+            0.0818,
+            0.2353
+          ],
+          "delta_bpb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "evicted_domain": "T2",
+          "ov_max": 0.7088,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T3",
+          "ov_max": 0.6788,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        }
+      ],
+      "active_gpu_budget_post": 55724829,
+      "cold_ddr5_params_post": 19209255,
+      "arena_b_blind_acc_pct": 98.98,
+      "route_overhead_pct": 6.07,
+      "wake_overhead_pct": 1.85,
+      "total_switch_overhead_pct": 7.92,
+      "ddr5_wake_stats": {
+        "n_wakes": 43,
+        "p50_ms": 0.6441,
+        "p95_ms": 0.845,
+        "max_ms": 0.9776
+      },
+      "old_p8c_delta_bpb": 0.91983
+    },
+    "arm1_ood_lifecycle_seed2026": {
+      "arm": "arm1_ood_lifecycle",
+      "seed": 2026,
+      "pre_avg_bpb": 2.87682,
+      "post_avg_bpb": 2.8769,
+      "pre_by_task": {
+        "T1": 1.76129,
+        "T2": 2.82361,
+        "T3": 7.05335,
+        "T4": 1.16816,
+        "T5": 4.7878,
+        "T6": 4.9705,
+        "T8": 0.37094,
+        "T9": 0.07889
+      },
+      "post_by_task": {
+        "T1": 1.76129,
+        "T2": 2.82365,
+        "T3": 7.05345,
+        "T4": 1.16869,
+        "T5": 4.78768,
+        "T6": 4.97058,
+        "T8": 0.37092,
+        "T9": 0.07892
+      },
+      "merge_avg_bpb_delta": 8e-05,
+      "max_single_action_delta_bpb": 0.0,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 3,
+        "forced_low_merge": 0
+      },
+      "actions": [
+        {
+          "evicted_domain": "T2",
+          "ov_max": 0.7751,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T3",
+          "ov_max": 0.7751,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T4",
+          "ov_max": 0.7751,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        }
+      ],
+      "active_gpu_budget_post": 55724829,
+      "cold_ddr5_params_post": 19209255,
+      "arena_b_blind_acc_pct": 98.98,
+      "route_overhead_pct": 4.98,
+      "wake_overhead_pct": 1.59,
+      "total_switch_overhead_pct": 6.57,
+      "ddr5_wake_stats": {
+        "n_wakes": 41,
+        "p50_ms": 0.543,
+        "p95_ms": 0.6452,
+        "max_ms": 0.6581
+      },
+      "old_p8c_delta_bpb": 0.8132
+    },
+    "arm2_ood_lifecycle_seed42": {
+      "arm": "arm2_ood_lifecycle",
+      "seed": 42,
+      "pre_avg_bpb": 2.82745,
+      "post_avg_bpb": 2.82752,
+      "pre_by_task": {
+        "T1": 1.83688,
+        "T2": 2.87171,
+        "T3": 7.09163,
+        "T4": 1.39238,
+        "T5": 5.09223,
+        "T6": 3.90721,
+        "T8": 0.35237,
+        "T9": 0.0752
+      },
+      "post_by_task": {
+        "T1": 1.83688,
+        "T2": 2.87169,
+        "T3": 7.09198,
+        "T4": 1.39292,
+        "T5": 5.0917,
+        "T6": 3.90732,
+        "T8": 0.35247,
+        "T9": 0.07517
+      },
+      "merge_avg_bpb_delta": 7e-05,
+      "max_single_action_delta_bpb": 0.0,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 3,
+        "forced_low_merge": 0
+      },
+      "actions": [
+        {
+          "pair": [
+            "T4",
+            "T6"
+          ],
+          "ov": 0.8012,
+          "action": "ESCALATED_TO_DDR5_OFFLOAD",
+          "tier1_kl_bpb": [
+            0.1089,
+            0.2673
+          ],
+          "delta_bpb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "evicted_domain": "T2",
+          "ov_max": 0.6272,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T3",
+          "ov_max": 0.6067,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        }
+      ],
+      "active_gpu_budget_post": 55724829,
+      "cold_ddr5_params_post": 19209255,
+      "arena_b_blind_acc_pct": 98.98,
+      "route_overhead_pct": 5.23,
+      "wake_overhead_pct": 1.71,
+      "total_switch_overhead_pct": 6.94,
+      "ddr5_wake_stats": {
+        "n_wakes": 43,
+        "p50_ms": 0.5604,
+        "p95_ms": 0.6645,
+        "max_ms": 0.6847
+      },
+      "old_p8c_delta_bpb": 0.91207
+    },
+    "arm2_ood_lifecycle_seed137": {
+      "arm": "arm2_ood_lifecycle",
+      "seed": 137,
+      "pre_avg_bpb": 2.79247,
+      "post_avg_bpb": 2.79261,
+      "pre_by_task": {
+        "T1": 1.82,
+        "T2": 2.87633,
+        "T3": 7.10499,
+        "T4": 1.06136,
+        "T5": 5.08359,
+        "T6": 3.96932,
+        "T8": 0.3504,
+        "T9": 0.07378
+      },
+      "post_by_task": {
+        "T1": 1.82,
+        "T2": 2.87651,
+        "T3": 7.10482,
+        "T4": 1.062,
+        "T5": 5.0838,
+        "T6": 3.96955,
+        "T8": 0.35041,
+        "T9": 0.07375
+      },
+      "merge_avg_bpb_delta": 0.00013,
+      "max_single_action_delta_bpb": 0.0,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 3,
+        "forced_low_merge": 0
+      },
+      "actions": [
+        {
+          "pair": [
+            "T4",
+            "T6"
+          ],
+          "ov": 0.7985,
+          "action": "ESCALATED_TO_DDR5_OFFLOAD",
+          "tier1_kl_bpb": [
+            0.069,
+            0.1924
+          ],
+          "delta_bpb": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "evicted_domain": "T2",
+          "ov_max": 0.7088,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T3",
+          "ov_max": 0.6788,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        }
+      ],
+      "active_gpu_budget_post": 55724829,
+      "cold_ddr5_params_post": 19209255,
+      "arena_b_blind_acc_pct": 98.98,
+      "route_overhead_pct": 6.97,
+      "wake_overhead_pct": 1.83,
+      "total_switch_overhead_pct": 8.8,
+      "ddr5_wake_stats": {
+        "n_wakes": 43,
+        "p50_ms": 0.6337,
+        "p95_ms": 0.7084,
+        "max_ms": 1.127
+      },
+      "old_p8c_delta_bpb": 0.96639
+    },
+    "arm2_ood_lifecycle_seed2026": {
+      "arm": "arm2_ood_lifecycle",
+      "seed": 2026,
+      "pre_avg_bpb": 2.82651,
+      "post_avg_bpb": 2.8265,
+      "pre_by_task": {
+        "T1": 1.817,
+        "T2": 2.86696,
+        "T3": 7.10277,
+        "T4": 1.19522,
+        "T5": 5.01166,
+        "T6": 4.17882,
+        "T8": 0.36563,
+        "T9": 0.07401
+      },
+      "post_by_task": {
+        "T1": 1.817,
+        "T2": 2.86711,
+        "T3": 7.10253,
+        "T4": 1.19527,
+        "T5": 5.01144,
+        "T6": 4.17896,
+        "T8": 0.36572,
+        "T9": 0.07397
+      },
+      "merge_avg_bpb_delta": -1e-05,
+      "max_single_action_delta_bpb": 0.0,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 3,
+        "forced_low_merge": 0
+      },
+      "actions": [
+        {
+          "evicted_domain": "T2",
+          "ov_max": 0.7751,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T3",
+          "ov_max": 0.7751,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        },
+        {
+          "evicted_domain": "T4",
+          "ov_max": 0.7751,
+          "action": "LOW_OVERLAP_STRICT_OFFLOAD",
+          "delta_bpb": 0.0
+        }
+      ],
+      "active_gpu_budget_post": 55724829,
+      "cold_ddr5_params_post": 19209255,
+      "arena_b_blind_acc_pct": 98.98,
+      "route_overhead_pct": 4.94,
+      "wake_overhead_pct": 1.58,
+      "total_switch_overhead_pct": 6.52,
+      "ddr5_wake_stats": {
+        "n_wakes": 41,
+        "p50_ms": 0.5402,
+        "p95_ms": 0.6541,
+        "max_ms": 0.6675
+      },
+      "old_p8c_delta_bpb": 0.95214
+    }
+  },
+  "marathon_12task": {
+    "p10_unpatched_seed42": {
+      "arm": "p10_unpatched",
+      "seed": 42,
+      "source": "phase10b_exact_baseline:arm4_supernova_p10_seed42",
+      "bwt": 1.26102,
+      "avg_final_bpb": 5.25112,
+      "max_single_action_delta_bpb": 1.26102,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 2.583,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 0,
+        "forced_low_merge": 2
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M08",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M12",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        }
+      ],
+      "arena_b_blind_acc_pct": null,
+      "ddr5_wake_stats": {
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "total_switch_overhead_pct": 0.0,
+      "route_overhead_pct": 0.0,
+      "wake_overhead_pct": 0.0
+    },
+    "p10_unpatched_seed137": {
+      "arm": "p10_unpatched",
+      "seed": 137,
+      "source": "phase10b_exact_baseline:arm4_supernova_p10_seed137",
+      "bwt": 1.3968,
+      "avg_final_bpb": 5.52368,
+      "max_single_action_delta_bpb": 1.3968,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 2.583,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 0,
+        "forced_low_merge": 2
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M08",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M12",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        }
+      ],
+      "arena_b_blind_acc_pct": null,
+      "ddr5_wake_stats": {
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "total_switch_overhead_pct": 0.0,
+      "route_overhead_pct": 0.0,
+      "wake_overhead_pct": 0.0
+    },
+    "p10_unpatched_seed2026": {
+      "arm": "p10_unpatched",
+      "seed": 2026,
+      "source": "phase10b_exact_baseline:arm4_supernova_p10_seed2026",
+      "bwt": 1.11065,
+      "avg_final_bpb": 5.15036,
+      "max_single_action_delta_bpb": 1.11065,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 2.583,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 0,
+        "forced_low_merge": 2
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M08",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M12",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        }
+      ],
+      "arena_b_blind_acc_pct": null,
+      "ddr5_wake_stats": {
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "total_switch_overhead_pct": 0.0,
+      "route_overhead_pct": 0.0,
+      "wake_overhead_pct": 0.0
+    },
+    "p11_patch2_only_seed42": {
+      "arm": "p11_patch2_only",
+      "seed": 42,
+      "source": "phase10b_exact_baseline:arm2_wake_nrem_seed42",
+      "bwt": 1.24489,
+      "avg_final_bpb": 5.24064,
+      "max_single_action_delta_bpb": 1.24489,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 2.583,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 0,
+        "forced_low_merge": 2
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M08",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M12",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        }
+      ],
+      "arena_b_blind_acc_pct": null,
+      "ddr5_wake_stats": {
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "total_switch_overhead_pct": 0.0,
+      "route_overhead_pct": 0.0,
+      "wake_overhead_pct": 0.0
+    },
+    "p11_patch2_only_seed137": {
+      "arm": "p11_patch2_only",
+      "seed": 137,
+      "source": "phase10b_exact_baseline:arm2_wake_nrem_seed137",
+      "bwt": 1.41771,
+      "avg_final_bpb": 5.54879,
+      "max_single_action_delta_bpb": 1.41771,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 2.583,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 0,
+        "forced_low_merge": 2
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M08",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M12",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        }
+      ],
+      "arena_b_blind_acc_pct": null,
+      "ddr5_wake_stats": {
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "total_switch_overhead_pct": 0.0,
+      "route_overhead_pct": 0.0,
+      "wake_overhead_pct": 0.0
+    },
+    "p11_patch2_only_seed2026": {
+      "arm": "p11_patch2_only",
+      "seed": 2026,
+      "source": "phase10b_exact_baseline:arm2_wake_nrem_seed2026",
+      "bwt": 1.12339,
+      "avg_final_bpb": 5.15529,
+      "max_single_action_delta_bpb": 1.12339,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 2.583,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 0,
+        "forced_low_merge": 2
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M08",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "NREM_M12",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        }
+      ],
+      "arena_b_blind_acc_pct": null,
+      "ddr5_wake_stats": {
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      },
+      "total_switch_overhead_pct": 0.0,
+      "route_overhead_pct": 0.0,
+      "wake_overhead_pct": 0.0
+    },
+    "supernova_p11_seed42": {
+      "arm": "supernova_p11",
+      "seed": 42,
+      "bwt": -0.00011,
+      "avg_final_bpb": 4.03242,
+      "max_single_action_delta_bpb": 1e-05,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 5.728,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 10,
+        "forced_low_merge": 0
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M11_M09",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11_M10",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11_M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M11_M12",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 60.08,
+          "cold_ddr5_m": 24.95
+        }
+      ],
+      "arena_b_blind_acc_pct": 100.0,
+      "ddr5_wake_stats": {
+        "n_wakes": 35,
+        "p50_ms": 0.5642,
+        "p95_ms": 0.6433,
+        "max_ms": 0.6556
+      },
+      "total_switch_overhead_pct": 6.79,
+      "route_overhead_pct": 5.15,
+      "wake_overhead_pct": 1.64
+    },
+    "p11_patch1_only_seed42": {
+      "arm": "p11_patch1_only",
+      "seed": 42,
+      "bwt": -0.00011,
+      "avg_final_bpb": 4.03242,
+      "max_single_action_delta_bpb": 1e-05,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 5.728,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 10,
+        "forced_low_merge": 0
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M11_M09",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11_M10",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11_M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M11_M12",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 60.08,
+          "cold_ddr5_m": 24.95
+        }
+      ],
+      "arena_b_blind_acc_pct": 100.0,
+      "ddr5_wake_stats": {
+        "n_wakes": 35,
+        "p50_ms": 0.5642,
+        "p95_ms": 0.6433,
+        "max_ms": 0.6556
+      },
+      "total_switch_overhead_pct": 6.79,
+      "route_overhead_pct": 5.15,
+      "wake_overhead_pct": 1.64,
+      "source": "shared_identical_m11_1_config:supernova_p11_seed42"
+    },
+    "supernova_p11_seed137": {
+      "arm": "supernova_p11",
+      "seed": 137,
+      "bwt": 0.00628,
+      "avg_final_bpb": 4.06722,
+      "max_single_action_delta_bpb": 0.06738,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 5.817,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 1,
+        "low_ddr5_offload": 9,
+        "forced_low_merge": 0
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M08",
+          "active_gpu_m": 55.25,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 60.25,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M09",
+          "active_gpu_m": 60.25,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M11_M10",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11_M11",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.27,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11_M12",
+          "active_gpu_m": 60.27,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 60.28,
+          "cold_ddr5_m": 19.96
+        }
+      ],
+      "arena_b_blind_acc_pct": 100.0,
+      "ddr5_wake_stats": {
+        "n_wakes": 38,
+        "p50_ms": 0.5823,
+        "p95_ms": 0.6459,
+        "max_ms": 0.6753
+      },
+      "total_switch_overhead_pct": 7.21,
+      "route_overhead_pct": 5.4,
+      "wake_overhead_pct": 1.8
+    },
+    "p11_patch1_only_seed137": {
+      "arm": "p11_patch1_only",
+      "seed": 137,
+      "bwt": 0.00628,
+      "avg_final_bpb": 4.06722,
+      "max_single_action_delta_bpb": 0.06738,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 5.817,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 1,
+        "low_ddr5_offload": 9,
+        "forced_low_merge": 0
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M08",
+          "active_gpu_m": 55.25,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 60.25,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M09",
+          "active_gpu_m": 60.25,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M11_M10",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11_M11",
+          "active_gpu_m": 60.26,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.27,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11_M12",
+          "active_gpu_m": 60.27,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 60.28,
+          "cold_ddr5_m": 19.96
+        }
+      ],
+      "arena_b_blind_acc_pct": 100.0,
+      "ddr5_wake_stats": {
+        "n_wakes": 38,
+        "p50_ms": 0.5823,
+        "p95_ms": 0.6459,
+        "max_ms": 0.6753
+      },
+      "total_switch_overhead_pct": 7.21,
+      "route_overhead_pct": 5.4,
+      "wake_overhead_pct": 1.8,
+      "source": "shared_identical_m11_1_config:supernova_p11_seed137"
+    },
+    "supernova_p11_seed2026": {
+      "arm": "supernova_p11",
+      "seed": 2026,
+      "bwt": 7e-05,
+      "avg_final_bpb": 4.04702,
+      "max_single_action_delta_bpb": 3e-05,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 5.728,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 10,
+        "forced_low_merge": 0
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M11_M09",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11_M10",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11_M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M11_M12",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 60.08,
+          "cold_ddr5_m": 24.95
+        }
+      ],
+      "arena_b_blind_acc_pct": 100.0,
+      "ddr5_wake_stats": {
+        "n_wakes": 37,
+        "p50_ms": 0.5081,
+        "p95_ms": 0.6381,
+        "max_ms": 0.6667
+      },
+      "total_switch_overhead_pct": 6.41,
+      "route_overhead_pct": 4.68,
+      "wake_overhead_pct": 1.73
+    },
+    "p11_patch1_only_seed2026": {
+      "arm": "p11_patch1_only",
+      "seed": 2026,
+      "bwt": 7e-05,
+      "avg_final_bpb": 4.04702,
+      "max_single_action_delta_bpb": 3e-05,
+      "black_swan_pct": 100.0,
+      "peak_vram_gb": 5.728,
+      "tier_counts": {
+        "high_merge": 0,
+        "med_givens_fold": 0,
+        "low_ddr5_offload": 10,
+        "forced_low_merge": 0
+      },
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "active_gpu_m": 30.07,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M02",
+          "active_gpu_m": 35.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M03",
+          "active_gpu_m": 40.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M04",
+          "active_gpu_m": 45.06,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M05",
+          "active_gpu_m": 50.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M06",
+          "active_gpu_m": 55.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M07",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M11_M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 0.0
+        },
+        {
+          "step": "M08",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M11_M09",
+          "active_gpu_m": 60.05,
+          "cold_ddr5_m": 4.99
+        },
+        {
+          "step": "M09",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M11_M10",
+          "active_gpu_m": 60.06,
+          "cold_ddr5_m": 9.98
+        },
+        {
+          "step": "M10",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11_M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 14.97
+        },
+        {
+          "step": "M11",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M11_M12",
+          "active_gpu_m": 60.07,
+          "cold_ddr5_m": 19.96
+        },
+        {
+          "step": "M12",
+          "active_gpu_m": 60.08,
+          "cold_ddr5_m": 24.95
+        }
+      ],
+      "arena_b_blind_acc_pct": 100.0,
+      "ddr5_wake_stats": {
+        "n_wakes": 37,
+        "p50_ms": 0.5081,
+        "p95_ms": 0.6381,
+        "max_ms": 0.6667
+      },
+      "total_switch_overhead_pct": 6.41,
+      "route_overhead_pct": 4.68,
+      "wake_overhead_pct": 1.73,
+      "source": "shared_identical_m11_1_config:supernova_p11_seed2026"
+    }
+  }
+}

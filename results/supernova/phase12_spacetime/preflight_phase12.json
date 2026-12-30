@@ -1,0 +1,63 @@
+{
+  "closure_leak_by_topology": {
+    "1d_causal": 0.0,
+    "2d_grid": 0.0,
+    "3d_spatiotemporal": 0.0,
+    "4d_spatial_hash": 0.0
+  },
+  "max_closure_leak": 0.0,
+  "grad_errors_by_topology": {
+    "1d_causal": {
+      "kappa": 0.0,
+      "bias": 0.0,
+      "omega_a": 0.0,
+      "omega_b": 0.0,
+      "gamma": 0.0,
+      "decay": 0.0,
+      "up": 0.0,
+      "um": 0.0
+    },
+    "2d_grid": {
+      "kappa": 0.0,
+      "bias": 0.0,
+      "omega_a": 0.0,
+      "omega_b": 0.0,
+      "gamma": 0.0,
+      "decay": 0.0,
+      "up": 0.0,
+      "um": 0.0
+    },
+    "3d_spatiotemporal": {
+      "kappa": 0.0,
+      "bias": 0.0,
+      "omega_a": 0.0,
+      "omega_b": 0.0,
+      "gamma": 1e-08,
+      "decay": 0.0,
+      "up": 0.0,
+      "um": 0.0
+    },
+    "4d_spatial_hash": {
+      "kappa": 0.0,
+      "bias": 0.0,
+      "omega_a": 0.0,
+      "omega_b": 0.0,
+      "gamma": 1e-08,
+      "decay": 0.0,
+      "up": 0.0,
+      "um": 0.0
+    }
+  },
+  "max_grad_err": 1e-08,
+  "rewind_500L_fp32": 0.0008587136399000883,
+  "rewind_500L_fp32_p99": 0.0001309514045715332,
+  "rewind_500L_fp32_median": 0.0,
+  "phi_scale_500L": 0.0019199999999999998,
+  "leak_500L_2d": 0.0,
+  "action_ctrl_shift": 47.60740401681673,
+  "speedup_triton_vs_pytorch": 21.05,
+  "triton_ms": 2.503,
+  "pytorch_ms": 52.696,
+  "vram_32k_gb": 1.081,
+  "all_pass": false
+}
