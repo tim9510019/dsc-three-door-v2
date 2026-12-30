@@ -1,0 +1,34 @@
+{
+  "Gate_12B_1_weight_and_prefill_vram": {
+    "weight_gb": 41.793,
+    "weight_pass": true,
+    "prefill_128k_peak_vram_gb": 59.93,
+    "prefill_pass": false,
+    "pass": false
+  },
+  "Gate_12B_2_ppl_recovery": {
+    "wt2_ppl": 3.2501,
+    "wt2_pass": false,
+    "long_128k_ppl": 9.5946,
+    "long_pass": true,
+    "pass": false
+  },
+  "Gate_12B_3_ruler_128k": {
+    "acc_pct": 69.23,
+    "n_total": 26,
+    "pass": true
+  },
+  "Gate_12B_4_decode_and_batch": {
+    "bs1_tps": 14.71,
+    "bs4_peak_vram_gb": 48.26,
+    "bs8_oom": false,
+    "bs16_oom": false,
+    "pass": true
+  },
+  "Gate_12B_5_door3_reversible_ecc": {
+    "h0_max_diff": 0.0,
+    "ecc_residual_bit_errors": 0,
+    "pass": true
+  },
+  "all_pass": false
+}

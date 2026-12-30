@@ -1,0 +1,231 @@
+{
+  "B0_native_1x96g": {
+    "oom": true,
+    "err": "CUDA out of memory. Tried to allocate 448.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 204.88 MiB is free. Including non-PyTorch memory, this proces"
+  },
+  "B0_tp2_ref": {
+    "wt2_ppl": 2.6517,
+    "long_128k": {
+      "seq_len": 131072,
+      "ppl": 8.5608,
+      "prefill_peak_vram_gb": 86.12,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 82.03,
+          "agg_tok_per_s": 5.57
+        }
+      ]
+    },
+    "mem_gb_gpu0": 62.52,
+    "mem_gb_gpu1": 66.94,
+    "ruler_128k": {
+      "seq_len": 131072,
+      "n_total": 26,
+      "acc_pct": 65.38,
+      "by_task": {
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 50.0,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 0.0,
+        "vt": 0.0,
+        "cwe": 100.0,
+        "fwe": 100.0,
+        "qa_1": 100.0,
+        "qa_2": 100.0
+      }
+    }
+  },
+  "B1_int4_g128_1x96g": {
+    "weight_gb": 37.784,
+    "wt2_ppl": 13704.5407,
+    "long_128k": {
+      "seq_len": 131072,
+      "ppl": 15477.157,
+      "prefill_peak_vram_gb": 53.69,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 41.61,
+          "agg_tok_per_s": 1.14
+        },
+        {
+          "bs": 4,
+          "oom": false,
+          "peak_vram_gb": 46.64,
+          "agg_tok_per_s": 4.46
+        }
+      ]
+    },
+    "ruler_128k": {
+      "seq_len": 131072,
+      "n_total": 26,
+      "acc_pct": 0.0,
+      "by_task": {
+        "niah_single_1": 0.0,
+        "niah_single_2": 0.0,
+        "niah_single_3": 0.0,
+        "niah_multikey_1": 0.0,
+        "niah_multikey_2": 0.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 0.0,
+        "vt": 0.0,
+        "cwe": 0.0,
+        "fwe": 0.0,
+        "qa_1": 0.0,
+        "qa_2": 0.0
+      }
+    }
+  },
+  "B2_threedoor_fp8_1x96g": {
+    "weight_gb": 68.663,
+    "wt2_ppl": 2.689,
+    "long_128k": {
+      "seq_len": 131072,
+      "ppl": 9.4006,
+      "prefill_peak_vram_gb": 84.57,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 72.49,
+          "agg_tok_per_s": 2.26
+        },
+        {
+          "bs": 4,
+          "oom": false,
+          "peak_vram_gb": 77.51,
+          "agg_tok_per_s": 8.91
+        }
+      ]
+    },
+    "ruler_128k": {
+      "seq_len": 131072,
+      "n_total": 26,
+      "acc_pct": 65.38,
+      "by_task": {
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 50.0,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 100.0,
+        "vt": 0.0,
+        "cwe": 50.0,
+        "fwe": 50.0,
+        "qa_1": 100.0,
+        "qa_2": 100.0
+      }
+    }
+  },
+  "B3_dir12b_jpi_1x96g": {
+    "build_info": {
+      "quant_mode": "jpi_gptq_v1",
+      "k_hot_8192": 192,
+      "k_hot_28672": 384,
+      "fp8_edge_layers": 2,
+      "n_calib": 128,
+      "seq_len": 512,
+      "build_s": 973.3,
+      "lm_hot_gb": 2.529,
+      "lm_cold_gb": 34.066,
+      "edge_fp8_gb": 3.237,
+      "emb_u8_gb": 0.979,
+      "head_fp8_gb": 0.979,
+      "other_gb": 0.002,
+      "total_weight_gb": 41.793
+    },
+    "escalations": [
+      {
+        "cfg": {
+          "quant_mode": "jpi_gptq_v1",
+          "k_hot_8192": 128,
+          "k_hot_28672": 256,
+          "fp8_edge_layers": 0,
+          "n_calib": 128,
+          "seq_len": 512,
+          "build_s": 1021.7,
+          "lm_hot_gb": 1.783,
+          "lm_cold_gb": 35.859,
+          "edge_fp8_gb": 0.0,
+          "emb_u8_gb": 0.979,
+          "head_fp8_gb": 0.979,
+          "other_gb": 0.002,
+          "total_weight_gb": 39.603
+        },
+        "wt2_ppl": 3.3345
+      }
+    ],
+    "wt2_ppl": 3.2501,
+    "long_128k": {
+      "seq_len": 131072,
+      "ppl": 9.5946,
+      "prefill_peak_vram_gb": 59.93,
+      "batch_bench": [
+        {
+          "bs": 1,
+          "oom": false,
+          "peak_vram_gb": 44.47,
+          "agg_tok_per_s": 14.71
+        },
+        {
+          "bs": 4,
+          "oom": false,
+          "peak_vram_gb": 48.26,
+          "agg_tok_per_s": 26.66
+        },
+        {
+          "bs": 8,
+          "oom": false,
+          "peak_vram_gb": 53.33,
+          "agg_tok_per_s": 28.28
+        },
+        {
+          "bs": 16,
+          "oom": false,
+          "peak_vram_gb": 63.45,
+          "agg_tok_per_s": 35.65
+        }
+      ]
+    },
+    "ruler_128k": {
+      "seq_len": 131072,
+      "n_total": 26,
+      "acc_pct": 69.23,
+      "by_task": {
+        "niah_single_1": 100.0,
+        "niah_single_2": 100.0,
+        "niah_single_3": 100.0,
+        "niah_multikey_1": 100.0,
+        "niah_multikey_2": 100.0,
+        "niah_multikey_3": 0.0,
+        "niah_multivalue": 0.0,
+        "niah_multiquery": 0.0,
+        "vt": 0.0,
+        "cwe": 100.0,
+        "fwe": 100.0,
+        "qa_1": 100.0,
+        "qa_2": 100.0
+      }
+    },
+    "door3_integrity": {
+      "n_layers_checked": 80,
+      "h0_rollback_ms": 0.2244,
+      "h0_max_diff": 0.0,
+      "ecc_corrupted_u16_before": 80,
+      "ecc_healed_words": 80,
+      "ecc_residual_bit_errors": 0,
+      "ecc_verify_ms": 2.91,
+      "pass": true
+    }
+  }
+}

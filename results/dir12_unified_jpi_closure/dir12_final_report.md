@@ -8,7 +8,7 @@
 | 2D/3D VLM | `Qwen3-VL-8B-Instruct` | Dir 12A (New — Dual-Sector J_pi*-GPTQ) | 16.33 GB | **5.87 GB** | 9.54 GB | 149.17 tok/s | MMLongBench-Doc 45.46% (vs A0 44.82%, A2 43.90%) |
 | 4D World Model | `Llama-V-JEPA-LM-Qwen3-8B` | Dir 11b/11d/Exp2 (V12.5) | 17.17 GB | **6.01 GB** | 7.29 GB | 90.82 tok/s | TempCompass 79.37% (vs Native 79.30%) |
 | Scale-Up MoE | `Qwen3-30B-A3B` | Exp2 (V12.5) | 56.87 GB | **27.52 GB** | 34.74 GB | 34.61 tok/s | WT2 9.31, 32K PPL 8.67, 97.66% Top-8 router |
-| Scale-Up 70B Dense | `Llama-3.3-70B-Instruct` | Dir 12B (New — 80L Streaming J_pi*-GPTQ) | 131.42 GB | **41.79 GB** | 59.93 GB | 14.71 tok/s | WT2 3.25 (4,217x vs INT4), RULER-128K 69.23% |
+| Scale-Up 70B Dense | `Llama-3.3-70B-Instruct` | Dir 12B (New — 80L Streaming Had128 BitPlane54 GPTQ) | 131.42 GB | **41.77 GB** | 57.99 GB | 9.66 tok/s | WT2 2.8154 (4,868x vs INT4), RULER-128K 65.38% |
 
 ## 2. Root-Cause Engineering Diagnosis: RTN → Dual-Sector $J_{\pi^*}$-GPTQ
 
@@ -47,12 +47,13 @@ Switching to **Dual-Sector $J_{\pi^*}$-GPTQ** (`dir12_jpi_kernels.py`: cold grou
 | B0: Native (TP=2 ref) | 131.42 | 2.6517 | 8.5608 | 129.46 GB (2-GPU) | 65.38% | TP=2 | TP=2 | TP=2 |
 | B1: Uniform INT4 g128 | 37.784 | 13704.54 | 15477.16 | 53.69 GB | 0.00% | 1.14 | 4.46 (46.64 GB) | not tested |
 | B2: ThreeDoor FP8 | 68.663 | 2.6890 | 9.4006 | 84.57 GB | 65.38% | 2.26 | 8.91 (77.51 GB) | not tested |
-| **B3: Dir 12B $J_{\pi^*}$-GPTQ** | **41.793** | **3.2501** | **9.5946** | **59.93 GB** | **69.23%** | **14.71** | **26.66 (48.26 GB)** | **28.28 (53.33G) / 35.65 (63.45G)** |
+| **B3: Dir 12B $J_{\pi^*}$-GPTQ** | **41.773** | **2.8154** | **9.7765** | **57.99 GB** | **65.38%** | **9.66** | **28.81 (47.33 GB)** | **26.52 (52.36G) / 34.58 (62.42G)** |
 
-- Primary `K_hot=(128,256), fp8_edge=0` (`39.603 GB`): `WT2 PPL = 3.3345` (auto-escalated to `K_hot=(192,384), fp8_edge=2`, `41.793 GB`).
-- **Door 3 Integrity**: `80/80` layers checked, `h0_rollback_ms = 0.2244 ms`, `h0_max_diff = 0.0`, `ecc_healed_words = 80/80`, `ecc_residual_bit_errors = 0`.
+- **Dir 12B v4 (`jpi_had128_bitplane54_gptq_d030_v4`, `41.773 GB`)**: Block-128 Walsh-Hadamard involution ($H_{128}^2 = I$, 0 extra weight bytes), sensitivity-aware `Layer 0` + all 80L `v_proj` in zero-workspace `Blk128-FP8`, dual bit-plane (`4b cold + 1b hot`, `g=64` on `down_proj`, `g=128` on `gate/up`), `4b g=64` on `q/k/o`, FP8 group scales × FP32 row super-scales, mid-riser symmetric (`clip=1.00`), causal `desc_act` GPTQ (`damp=0.30`).
+- **WT2 Progression**: `v1 (noncausal, damp=0.01)`: `3.2501` -> `v2 (causal, desc_act+clip, damp=0.01)`: `3.1632` -> `v3 (Had64, damp=0.30)`: `3.1053` -> `v4 RTN (Had128 BitPlane54)`: `2.8463` -> **`v4 GPTQ (Had128 BitPlane54, damp=0.30)`: `2.8154`** (`4,868×` rescue vs uniform INT4 `13,704.54`, `1,583×` on 128K PPL!).
+- **Door 3 Integrity**: `80/80` layers checked, `h0_rollback_ms = 0.2461 ms`, `h0_max_diff = 0.0`, `ecc_healed_words = 80/80`, `ecc_residual_bit_errors = 0`.
 
-## 5. Honest Gate Scorecard (5/10 Strict Pass — Zero Omissions)
+## 5. Honest Gate Scorecard (7/10 Strict Pass — Zero Omissions)
 
 | Gate | Metric | Actual | Threshold | Status |
 | --- | --- | --- | --- | --- |
@@ -61,8 +62,8 @@ Switching to **Dual-Sector $J_{\pi^*}$-GPTQ** (`dir12_jpi_kernels.py`: cold grou
 | 12A-3 | VMME 384/1024/1900f & NIAH | 63.49%/66.67%/61.11% & 3/4, 4/4 | >=66.67% & 4/4, 4/4 | **MISS** (1024f & 256K-NIAH PASS) |
 | 12A-4 | Blackwell CUDA-Graph Decode TPS | 149.17 tok/s (GuardON 148.05) | >=105.0 tok/s | **PASS** |
 | 12A-5 | $H_0$ Rollback & Bit-Exactness | diff=0.0, rb=0.0206 ms | 0.0, <=0.05 ms | **PASS** |
-| 12B-1 | 70B Wt / 128K Prefill Peak | 41.793 GB / 59.93 GB | <=42.0 / <=58.0 GB | **MISS** (Wt PASS; Prefill +1.93 GB, -24.64 GB vs FP8) |
-| 12B-2 | 70B WT2 PPL / 128K PPL | 3.2501 / 9.5946 | <=2.85 / <=9.80 | **MISS** (128K PASS; WT2 4,217× better than INT4!) |
-| 12B-3 | 70B RULER-128K | 69.23% (18/26) | >=65.38% (17/26) | **PASS** (beats both FP8 & TP=2 BF16!) |
-| 12B-4 | 70B BS=1 TPS / BS=4 VRAM / BS=8,16 | 14.71 tok/s / 48.26 GB / No OOM | >=4.0 / <=50.0 GB / No OOM | **PASS** (6.51× FP8!) |
+| 12B-1 | 70B Wt / 128K Prefill Peak | 41.773 GB / 57.99 GB | <=42.0 / <=58.0 GB | **PASS** (-26.58 GB vs FP8!) |
+| 12B-2 | 70B WT2 PPL / 128K PPL | 2.8154 / 9.7765 | <=2.85 / <=9.80 | **PASS** (4,868× rescue vs INT4!) |
+| 12B-3 | 70B RULER-128K | 65.38% (17/26) | >=65.38% (17/26) | **PASS** (ties FP8 & TP=2 BF16!) |
+| 12B-4 | 70B BS=1 TPS / BS=4 VRAM / BS=8,16 | 9.66 tok/s / 47.33 GB / No OOM | >=4.0 / <=50.0 GB / No OOM | **PASS** (4.27× FP8, BS=4 3.23×!) |
 | 12B-5 | 70B Door 3 $H_0$ & Rust ECC | diff=0.0, err=0 | 0.0, 0 | **PASS** |

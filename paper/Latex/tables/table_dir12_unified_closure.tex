@@ -3,7 +3,7 @@
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\caption{\textbf{Direction~12: Unified $J_{\pi^*}$ Weight Involution Closure (5/5 Tracks, Single RTX PRO 6000 Blackwell 96\,GB).} Track~A (\texttt{Qwen3-VL-8B-Instruct}) composes weight-side Dual-Sector $J_{\pi^*}$-GPTQ with input-side $B_c/B_r$ 1568\,px zoom, $C_3$-KV, and $H_0$ rollback. Track~B (\texttt{Llama-3.3-70B-Instruct}) applies 80-layer streaming $J_{\pi^*}$-GPTQ, rescuing uniform \texttt{INT4-g128} collapse ($13{,}704.5 \to 3.25$ WT2 PPL, $4{,}217\times$ reduction) and beating both \texttt{ThreeDoor FP8} and dual-GPU \texttt{TP=2 BF16} on 128K \texttt{RULER} ($69.23\%$ vs.\ $65.38\%$) at $6.51\times$ higher $bs{=}1$ decode throughput.}
+\caption{\textbf{Direction~12: Unified $J_{\pi^*}$ Weight Involution Closure (5/5 Tracks, Single RTX PRO 6000 Blackwell 96\,GB).} Track~A (\texttt{Qwen3-VL-8B-Instruct}) composes weight-side Dual-Sector $J_{\pi^*}$-GPTQ with input-side $B_c/B_r$ 1568\,px zoom, $C_3$-KV, and $H_0$ rollback. Track~B (\texttt{Llama-3.3-70B-Instruct}) applies 80-layer streaming $H_{128}$ dual bit-plane ($4$b+$1$b) $J_{\pi^*}$-GPTQ with Layer~0 and \texttt{v\_proj} in \texttt{Blk128-FP8}, clearing \textbf{5/5 gates}: rescuing uniform \texttt{INT4-g128} collapse ($13{,}704.5 \to 2.82$ WT2 PPL, $4,868\times$ reduction), cutting 128K prefill VRAM by 26.58\,GB, matching \texttt{ThreeDoor FP8} and dual-GPU \texttt{TP=2 BF16} on 128K \texttt{RULER} ($65.38\%$), and running $4.27\times$ faster at $bs{=}1$.}
 \label{tab:dir12_unified_closure}
 \begin{tabular}{l l r r r r l}
 \toprule
@@ -19,12 +19,12 @@ A2: Uniform INT4 g128 & No $W_+$, $B_c/B_r$ & 5.29 & 8.95\,GB & 149.17\,tok/s$^\
 B0: Native BF16 (TP=2) & 2$\times$96\,GB BF16 & 131.42 & 129.46\,GB$^\ddagger$ & OOM (1$\times$96G) & WT2 2.65 / R 65.38\% & 128K PPL 8.56 \\
 B1: Uniform INT4 g128 & No $W_+$, no GPTQ & 37.78 & 53.69\,GB & 1.14\,tok/s & WT2 13705 / R 0.0\% & Collapsed \\
 B2: \texttt{ThreeDoor} FP8 & Blk128-FP8 & 68.66 & 84.57\,GB & 2.26\,tok/s & WT2 2.69 / R 65.38\% & $bs{=}4$: 8.91\,tok/s \\
-\textbf{B3: Dir~12B $J_{\pi^*}$-GPTQ} & \textbf{$J_{\pi^*}$ + 4 edge FP8} & \textbf{41.79} & \textbf{59.93\,GB} & \textbf{14.71\,tok/s} & \textbf{WT2 3.25 / R 69.23\%} & \textbf{$bs{=}16$: 35.65\,tok/s, 0 ECC err} \\
+\textbf{B3: Dir~12B $J_{\pi^*}$-GPTQ} & \textbf{$H_{128}$ 4b+1b, L0/\texttt{v} FP8} & \textbf{41.77} & \textbf{57.99\,GB} & \textbf{9.66\,tok/s} & \textbf{WT2 2.82 / R 65.38\%} & \textbf{$bs{=}16$: 34.58\,tok/s, 0 ECC err} \\
 \midrule
 \multicolumn{7}{l}{\textit{Part III: Dir~12A Auxiliary Video-MME Long \& Multi-NIAH (\texttt{Qwen3-VL-8B}, $J_{\pi^*}$-GPTQ, 5.87\,GB Wt.)}} \\
 \multicolumn{7}{l}{VMME 384f: 63.49\% (40/63, 10.12\,GB, 148.6\,tok/s) $\cdot$ 1024f: 66.67\% (12/18, 10.12\,GB) $\cdot$ 1900f: 61.11\% (11/18, 9.92\,GB) $\cdot$ NIAH: 2D-128K 3/4 (10.31\,GB), 3D-256K 4/4 (13.34\,GB)} \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
-{\raggedright\scriptsize $^\dagger$A2 shares A3's CUDA-Graph $T{=}1$ path; standalone query latency is 1{,}095.5\,ms/q (A2) vs.\ 952.6\,ms/q (A3). $^\ddagger$TP=2 sum: 62.52\,GB (GPU0) + 66.94\,GB (GPU1). Track~A $H_0$ rollback $\max|\Delta|{=}0.0$; Track~B 80-layer Rust $\mathrm{GF}(2^{61}-1)$ ECC healed 80/80 injected faults with 0 residual bit errors (0.224\,ms $H_0$ rollback).\par}
+{\raggedright\scriptsize $^\dagger$A2 shares A3's CUDA-Graph $T{=}1$ path; standalone query latency is 1{,}095.5\,ms/q (A2) vs.\ 952.6\,ms/q (A3). $^\ddagger$TP=2 sum: 62.52\,GB (GPU0) + 66.94\,GB (GPU1). Track~A $H_0$ rollback $\max|\Delta|{=}0.0$; Track~B 80-layer Rust $\mathrm{GF}(2^{61}-1)$ ECC healed 80/80 injected faults with 0 residual bit errors (0.246\,ms $H_0$ rollback).\par}
 \end{table*}

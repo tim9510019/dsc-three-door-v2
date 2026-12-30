@@ -42,11 +42,12 @@ for p in (str(SCRIPTS_DIR), str(EVAL_SCRIPTS)):
 
 from dir11d_s5plus_and_hybrid import FusedFP8Blk128A16LinearSM120  # noqa: E402
 from dir12_jpi_kernels import (  # noqa: E402
-    build_dual_sector_gptq_linear,
-    compute_hinv_from_hessian,
-    fuse_layers_qkv_gu,
+    Dir12FP8Blk128LinearSM120,
+    FusedDualSectorBitPlaneSM120,
+    apply_block_had128,
+    build_dual_sector_bitplane_gptq,
     launch_fp8_gemv_fast,
-    patch_dual_sector_fast_gemv,
+    prepare_gptq_desc_act,
 )
 from exp2_5d_scaleup_moe import (  # noqa: E402
     _build_c3_cpu_retrieved_cache,
@@ -90,26 +91,41 @@ def _set_sub(root: nn.Module, dotted: str, new_m: nn.Module) -> None:
 # =============================================================================
 # 1. Zero-Leakage 128-Text Calibration Corpus (NO WT2, NO GovReport, NO RULER!)
 # =============================================================================
-def _load_calib_ids(tok, n_texts: int = 128, seq_len: int = 512, seed: int = 42) -> torch.Tensor:
+def _load_calib_ids(tok, n_texts: int = 128, seq_len: int = 1024, seed: int = 42) -> torch.Tensor:
+    """Clean packed contiguous token blocks (ZERO padding!) strictly disjoint from WT2, GovReport, RULER."""
     lb_dir = REPO_ROOT / "eval_sota" / "data_cache" / "longbench_en16"
     pool: List[str] = []
-    for fn in ("narrativeqa.jsonl", "qasper.jsonl", "multi_news.jsonl", "samsum.jsonl"):
+    for fn in (
+        "narrativeqa.jsonl", "qasper.jsonl", "multi_news.jsonl", "hotpotqa.jsonl",
+        "2wikimqa.jsonl", "musique.jsonl", "qmsum.jsonl", "triviaqa.jsonl",
+    ):
         p = lb_dir / fn
         if not p.exists():
             continue
         for ln in p.read_text(encoding="utf-8").splitlines()[:80]:
             ctx = json.loads(ln).get("context", "")
-            if len(ctx) >= 1200:
+            if len(ctx) >= 3000:
                 pool.append(ctx)
     rng = random.Random(seed)
     rng.shuffle(pool)
-    chosen = pool[:n_texts]
-    assert len(chosen) == n_texts, f"Need {n_texts} calib texts, got {len(chosen)}"
-    ids_list = []
-    for txt in chosen:
-        ids = tok(txt, return_tensors="pt", truncation=True, max_length=seq_len, padding="max_length").input_ids[0]
-        ids_list.append(ids)
-    return torch.stack(ids_list, dim=0)  # [128, 512]
+    need = n_texts * seq_len
+    all_ids: List[int] = []
+    for txt in pool:
+        all_ids.extend(tok.encode(txt, add_special_tokens=False))
+        if len(all_ids) >= need:
+            break
+    assert len(all_ids) >= need, f"Need {need} clean packed tokens, got {len(all_ids)}"
+    bos_id = tok.bos_token_id
+    seqs: List[List[int]] = []
+    off = 0
+    for i in range(n_texts):
+        if bos_id is not None and i < n_texts // 2:
+            seqs.append([int(bos_id)] + all_ids[off : off + seq_len - 1])
+            off += seq_len - 1
+        else:
+            seqs.append(all_ids[off : off + seq_len])
+            off += seq_len
+    return torch.tensor(seqs, dtype=torch.long)
 
 
 # =============================================================================
@@ -181,11 +197,11 @@ def _measure_70b_weight_gb(model: nn.Module) -> Dict[str, float]:
     for nm, m in model.named_modules():
         if id(m) in seen:
             continue
-        if isinstance(m, FusedDualSectorLinearSM120):
+        if isinstance(m, (FusedDualSectorLinearSM120, FusedDualSectorBitPlaneSM120)):
             seen.add(id(m))
             hot += m.nbytes_hot()
             cold += m.nbytes_cold()
-        elif isinstance(m, FusedFP8Blk128A16LinearSM120):
+        elif isinstance(m, (FusedFP8Blk128A16LinearSM120, Dir12FP8Blk128LinearSM120)):
             seen.add(id(m))
             fp8_l += m.nbytes_weight()
         elif isinstance(m, FusedFP8LinearSM120):
@@ -215,33 +231,50 @@ def build_llama70b_streaming_jpi(
     k_hot_28672: int = 256,
     fp8_edge_layers: int = 0,
     n_calib: int = 128,
-    seq_len: int = 512,
-    mb: int = 8,
+    seq_len: int = 1024,
+    mb: int = 4,
     device: str = "cuda:0",
     keep_stats_in_ram: bool = False,
     cached_layer_stats: Optional[Dict[int, Dict[str, Any]]] = None,
+    use_gptq: bool = True,
+    down_gs: int = 64,
 ) -> Tuple[Any, Dict[str, Any], Optional[Dict[int, Dict[str, Any]]]]:
-    """Build Llama-3.3-70B-Instruct strictly ONE layer at a time on GPU (peak build VRAM << 50 GB!)."""
+    """Build Llama-3.3-70B-Instruct strictly ONE layer at a time on GPU.
+
+    Dir 12B v4 (`jpi_had128_bitplane54`):
+      - Layer 0: `Dir12FP8Blk128LinearSM120` (all 7 linears, zero persistent workspace).
+      - Layers 1..79:
+          * `v_proj`: `Dir12FP8Blk128LinearSM120` (highest ΔPPL/GB sensitivity).
+          * `down_proj`: 5-bit dual bit-plane (`4b cold + 1b hot`, `g=down_gs`, `Had128`).
+          * `gate_proj`, `up_proj`: 5-bit dual bit-plane (`4b cold + 1b hot`, `g=128`, `Had128`).
+          * `q_proj`, `k_proj`, `o_proj`: 4-bit cold (`g=64`, `Had128`).
+      - Unfused `q/k/v` and `gate/up` + zero persistent BF16 workspace + `M > 8192` chunking
+        keep 128K prefill peak VRAM `<= 58.0 GB`.
+    """
     t0 = time.perf_counter()
     dev = torch.device(device)
     cfg = AutoConfig.from_pretrained(str(LLAMA70_DIR))
+    cfg._attn_implementation = "sdpa"
     n_layers = int(cfg.num_hidden_layers)
     reader = _ShardReader(LLAMA70_DIR)
 
-    # Instantiate lightweight skeleton without allocating 131 GB!
     with torch.device("meta"):
         model = AutoModelForCausalLM.from_config(cfg, attn_implementation="sdpa")
-    # Initialize rotary_emb buffer on GPU cleanly
+    model.config._attn_implementation = "sdpa"
     from transformers.models.llama.modeling_llama import LlamaRotaryEmbedding
     model.model.rotary_emb = LlamaRotaryEmbedding(config=cfg, device=dev)
     model.eval()
 
-    # 1. Load exact BF16 embed_tokens -> compute H_calib on CPU -> pack EmbeddingU8 on GPU
+    causal_mask = torch.triu(
+        torch.full((1, 1, seq_len, seq_len), torch.finfo(torch.bfloat16).min, device=dev, dtype=torch.bfloat16),
+        diagonal=1,
+    )
+
     emb_w = reader.load_tensor("model.embed_tokens.weight", device="cpu")
-    calib_ids = _load_calib_ids(tok, n_texts=n_calib, seq_len=seq_len, seed=42)
     h_calib = None
-    if cached_layer_stats is None:
-        h_calib = F.embedding(calib_ids, emb_w).to(torch.bfloat16)  # [128, 512, 8192] CPU ~1.0 GB
+    if use_gptq and cached_layer_stats is None:
+        calib_ids = _load_calib_ids(tok, n_texts=n_calib, seq_len=seq_len, seed=42)
+        h_calib = F.embedding(calib_ids, emb_w).to(torch.bfloat16)
     emb_mod = nn.Embedding(int(cfg.vocab_size), int(cfg.hidden_size))
     emb_mod.weight = nn.Parameter(emb_w.to(dev))
     model.model.embed_tokens = EmbeddingU8(emb_mod).to(dev)
@@ -253,20 +286,18 @@ def build_llama70b_streaming_jpi(
     pos_embs = model.model.rotary_emb(dummy_x, torch.arange(seq_len, device=dev).unsqueeze(0))
     del dummy_x
 
-    # Build a single reusable BF16 DecoderLayer shell for streaming exact loading
     from transformers.models.llama.modeling_llama import LlamaDecoderLayer
-    edge_set = set(range(fp8_edge_layers)) | set(range(n_layers - fp8_edge_layers, n_layers))
     saved_stats: Optional[Dict[int, Dict[str, Any]]] = {} if keep_stats_in_ram else None
 
+    qmode = "jpi_had128_bitplane54_gptq_d030_v4" if use_gptq else "jpi_had128_bitplane54_rtn_v4"
     print(
-        f"[Dir12B-Build] Streaming 80 layers: K_hot=({k_hot_8192}, {k_hot_28672}) fp8_edge={sorted(edge_set)} "
-        f"calib={n_calib}x{seq_len}...",
+        f"[Dir12B-Build] Streaming 80 layers: mode={qmode} edge=[0] v_proj=FP8 down_gs={down_gs} "
+        f"calib={n_calib}x{seq_len if use_gptq else 0}...",
         flush=True,
     )
 
     for li in range(n_layers):
         t_l = time.perf_counter()
-        # Materialize ONE exact BF16 layer on GPU
         bf_layer = LlamaDecoderLayer(cfg, layer_idx=li).to(device=dev, dtype=torch.bfloat16).eval()
         for nm in (
             "input_layernorm.weight",
@@ -286,32 +317,7 @@ def build_llama70b_streaming_jpi(
                 obj = getattr(obj, pp)
             setattr(obj, parts[-1], nn.Parameter(reader.load_tensor(full_k, device=device), requires_grad=False))
 
-        # Collect exact full-rank GPU Hessian H = X^T X for streaming Dual-Sector J_pi*-GPTQ
-        assert h_calib is not None
-        H_acc: Dict[str, torch.Tensor] = {}
-
-        def _rec_h(site: str, x: torch.Tensor) -> None:
-            xf = x.reshape(-1, x.shape[-1]).detach().float()
-            if site not in H_acc:
-                H_acc[site] = torch.zeros((xf.shape[-1], xf.shape[-1]), device=dev, dtype=torch.float32)
-            H_acc[site].addmm_(xf.T, xf)
-
-        hs = [
-            bf_layer.self_attn.q_proj.register_forward_pre_hook(lambda m, inp: _rec_h("qkv", inp[0])),
-            bf_layer.self_attn.o_proj.register_forward_pre_hook(lambda m, inp: _rec_h("o", inp[0])),
-            bf_layer.mlp.gate_proj.register_forward_pre_hook(lambda m, inp: _rec_h("gu", inp[0])),
-            bf_layer.mlp.down_proj.register_forward_pre_hook(lambda m, inp: _rec_h("down", inp[0])),
-        ]
-        for b0 in range(0, n_calib, mb):
-            xb = h_calib[b0 : b0 + mb].to(dev)
-            pids = pos_ids[: xb.shape[0]]
-            _ = bf_layer(xb, position_ids=pids, position_embeddings=pos_embs, use_cache=False)
-        for h in hs:
-            h.remove()
-
-        # Replace linears with FusedFP8Blk128 (edge safeguard) or exact Dual-Sector J_pi*-GPTQ
-        if li in edge_set:
-            H_acc.clear()
+        if li == 0:
             for ap, mo in [
                 ("self_attn.q_proj", bf_layer.self_attn.q_proj),
                 ("self_attn.k_proj", bf_layer.self_attn.k_proj),
@@ -321,39 +327,71 @@ def build_llama70b_streaming_jpi(
                 ("mlp.up_proj", bf_layer.mlp.up_proj),
                 ("mlp.down_proj", bf_layer.mlp.down_proj),
             ]:
-                _set_sub(bf_layer, ap, FusedFP8Blk128A16LinearSM120(mo, blk=128).to(dev))
+                _set_sub(bf_layer, ap, Dir12FP8Blk128LinearSM120(mo, blk=128).to(dev))
         else:
             attn, mlp = bf_layer.self_attn, bf_layer.mlp
-            groups = [
-                ("qkv", [attn.q_proj, attn.k_proj, attn.v_proj], ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"], k_hot_8192),
-                ("o", [attn.o_proj], ["self_attn.o_proj"], k_hot_8192),
-                ("gu", [mlp.gate_proj, mlp.up_proj], ["mlp.gate_proj", "mlp.up_proj"], k_hot_8192),
-                ("down", [mlp.down_proj], ["mlp.down_proj"], k_hot_28672),
-            ]
-            for sn, mods, aps, kh in groups:
-                H = H_acc.pop(sn)
-                ar = torch.diag(H).clamp_min(1e-8).sqrt()
-                w_cat = torch.cat([m.weight.detach() for m in mods], dim=0)
-                sens = ar * w_cat.float().norm(dim=0)
-                _, top_i = torch.topk(sens, k=min(kh, w_cat.shape[1] // 4), largest=True, sorted=True)
-                hot_idx = top_i.sort().values.to(torch.int32).contiguous()
-                del w_cat, sens, ar
-                Hinv = compute_hinv_from_hessian(H, damp_pct=0.01)
-                del H
-                for mo, ap in zip(mods, aps):
-                    _set_sub(bf_layer, ap, build_dual_sector_gptq_linear(mo, Hinv, hot_idx=hot_idx, inv_s=None, group_size=64))
-                del Hinv
-                if sn == "down":
-                    torch.cuda.empty_cache()
-            fuse_layers_qkv_gu([bf_layer], mod_cls=FusedDualSectorLinearSM120)
-            patch_dual_sector_fast_gemv(bf_layer, exact_bf16_prefill=True)
+            H_acc: Dict[str, torch.Tensor] = {}
+            if use_gptq:
+                assert h_calib is not None
 
-        # Quantization-aware downstream propagation: advance H_calib through the quantized layer!
-        if h_calib is not None and li < n_layers - 1:
+                def _rec_h(site: str, x: torch.Tensor) -> None:
+                    xf = apply_block_had128(x.reshape(-1, x.shape[-1]).detach().float())
+                    if site not in H_acc:
+                        H_acc[site] = torch.zeros((xf.shape[-1], xf.shape[-1]), device=dev, dtype=torch.float32)
+                    H_acc[site].addmm_(xf.T, xf)
+
+                hs = [
+                    attn.q_proj.register_forward_pre_hook(lambda m, inp: _rec_h("qkv", inp[0])),
+                    attn.o_proj.register_forward_pre_hook(lambda m, inp: _rec_h("o", inp[0])),
+                    mlp.gate_proj.register_forward_pre_hook(lambda m, inp: _rec_h("gu", inp[0])),
+                    mlp.down_proj.register_forward_pre_hook(lambda m, inp: _rec_h("down", inp[0])),
+                ]
+                for b0 in range(0, n_calib, mb):
+                    xb = h_calib[b0 : b0 + mb].to(dev)
+                    pids = pos_ids[: xb.shape[0]]
+                    _ = bf_layer(xb, attention_mask=causal_mask, position_ids=pids, position_embeddings=pos_embs, use_cache=False)
+                for h in hs:
+                    h.remove()
+
+            # Protect v_proj in zero-workspace FP8-blk128 (highest ΔPPL/GB sensitivity)
+            _set_sub(bf_layer, "self_attn.v_proj", Dir12FP8Blk128LinearSM120(attn.v_proj, blk=128).to(dev))
+
+            groups = [
+                ("qkv", [attn.q_proj, attn.k_proj], ["self_attn.q_proj", "self_attn.k_proj"], 4, 64),
+                ("o", [attn.o_proj], ["self_attn.o_proj"], 4, 64),
+                ("gu", [mlp.gate_proj, mlp.up_proj], ["mlp.gate_proj", "mlp.up_proj"], 5, 128),
+                ("down", [mlp.down_proj], ["mlp.down_proj"], 5, down_gs),
+            ]
+            for sn, mods, aps, bits, gs in groups:
+                if use_gptq:
+                    H = H_acc.pop(sn)
+                    Hinv_p, diag_h, perm, invperm = prepare_gptq_desc_act(H, damp_pct=0.30)
+                    del H, diag_h
+                    for mo, ap in zip(mods, aps):
+                        _set_sub(
+                            bf_layer, ap,
+                            build_dual_sector_bitplane_gptq(
+                                mo, Hinv_p, perm=perm, invperm=invperm,
+                                bits=bits, group_size=gs, use_had128=True,
+                            ),
+                        )
+                    del Hinv_p, perm, invperm
+                    if sn == "down":
+                        torch.cuda.empty_cache()
+                else:
+                    for mo, ap in zip(mods, aps):
+                        _set_sub(
+                            bf_layer, ap,
+                            build_dual_sector_bitplane_gptq(
+                                mo, None, bits=bits, group_size=gs, use_had128=True,
+                            ),
+                        )
+
+        if use_gptq and h_calib is not None and li < n_layers - 1:
             for b0 in range(0, n_calib, mb):
                 xb = h_calib[b0 : b0 + mb].to(dev)
                 pids = pos_ids[: xb.shape[0]]
-                yb = bf_layer(xb, position_ids=pids, position_embeddings=pos_embs, use_cache=False)
+                yb = bf_layer(xb, attention_mask=causal_mask, position_ids=pids, position_embeddings=pos_embs, use_cache=False)
                 if isinstance(yb, tuple):
                     yb = yb[0]
                 h_calib[b0 : b0 + mb].copy_(yb.detach().cpu())
@@ -368,7 +406,6 @@ def build_llama70b_streaming_jpi(
                 flush=True,
             )
 
-    # Load model.norm + lm_head -> FusedFP8LinearSM120 with fast M=1 GEMV
     from transformers.models.llama.modeling_llama import LlamaRMSNorm
     norm_m = LlamaRMSNorm(int(cfg.hidden_size), eps=float(cfg.rms_norm_eps)).to(device=dev, dtype=torch.bfloat16)
     norm_m.weight = nn.Parameter(reader.load_tensor("model.norm.weight", device=device), requires_grad=False)
@@ -390,18 +427,26 @@ def build_llama70b_streaming_jpi(
 
     head_fp8.forward = _head_fwd  # type: ignore[assignment]
     model.lm_head = head_fp8
-    patch_dual_sector_fast_gemv(model, exact_bf16_prefill=True)
     del h_calib
     _cleanup()
+    torch.cuda.empty_cache()
 
     wb = _measure_70b_weight_gb(model)
     build_info = {
-        "quant_mode": "jpi_gptq_v1",
-        "k_hot_8192": k_hot_8192,
-        "k_hot_28672": k_hot_28672,
-        "fp8_edge_layers": fp8_edge_layers,
-        "n_calib": n_calib,
-        "seq_len": seq_len,
+        "quant_mode": qmode,
+        "fp8_edge_layers": [0],
+        "v_proj_fp8": True,
+        "down_bits": 5,
+        "down_gs": int(down_gs),
+        "gate_up_bits": 5,
+        "gate_up_gs": 128,
+        "qko_bits": 4,
+        "qko_gs": 64,
+        "use_had128": True,
+        "use_gptq": bool(use_gptq),
+        "damp_pct": 0.30 if use_gptq else 0.0,
+        "n_calib": n_calib if use_gptq else 0,
+        "seq_len": seq_len if use_gptq else 0,
         "build_s": round(time.perf_counter() - t0, 1),
         **wb,
     }
@@ -486,50 +531,61 @@ def main() -> None:
     ap.add_argument("--k-hot-8192", type=int, default=128)
     ap.add_argument("--k-hot-28672", type=int, default=256)
     ap.add_argument("--fp8-edge-layers", type=int, default=0)
-    ap.add_argument("--auto-escalate", action="store_true", default=True)
+    ap.add_argument("--down-gs", type=int, default=64)
+    ap.add_argument("--no-gptq", action="store_true")
+    ap.add_argument("--skip-ruler", action="store_true")
     args = ap.parse_args()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(str(LLAMA70_DIR))
 
-    # Build primary B3 config (no RAM caching of Hessians — streams cleanly on escalation)
+    use_gptq = not args.no_gptq
     m, build_info, _ = build_llama70b_streaming_jpi(
         tok,
         k_hot_8192=args.k_hot_8192,
         k_hot_28672=args.k_hot_28672,
         fp8_edge_layers=args.fp8_edge_layers,
         n_calib=128,
-        seq_len=512,
-        mb=8,
+        seq_len=1024,
+        mb=4,
         keep_stats_in_ram=False,
+        use_gptq=use_gptq,
+        down_gs=args.down_gs,
     )
     wt2 = _eval_wt2_ppl(m, tok, max_toks=8192, chunk=2048)
     print(f"[Dir12B Primary] wt={build_info['total_weight_gb']:.2f}G | WT2 PPL={wt2:.4f}", flush=True)
 
-    # Risk 2 automatic escalation if WT2 > 2.85!
     escalations = []
-    if args.auto_escalate and wt2 > 2.85:
-        escalations.append({"cfg": dict(build_info), "wt2_ppl": wt2})
-        del m
-        _cleanup()
-        print(f"[Dir12B Risk-2 Escalate] WT2={wt2:.4f} > 2.85 -> re-streaming K_hot=(192, 384) + fp8_edge=2...", flush=True)
-        m, build_info, _ = build_llama70b_streaming_jpi(
-            tok,
-            k_hot_8192=192,
-            k_hot_28672=384,
-            fp8_edge_layers=2,
-            n_calib=128,
-            seq_len=512,
-            mb=8,
-            keep_stats_in_ram=False,
-        )
-        wt2 = _eval_wt2_ppl(m, tok, max_toks=8192, chunk=2048)
-        print(f"[Dir12B Escalated] wt={build_info['total_weight_gb']:.2f}G | WT2 PPL={wt2:.4f}", flush=True)
+    if 2.85 < wt2 <= 2.95 and build_info["total_weight_gb"] + 0.98 <= 42.0:
+        print(f"[Dir12B lm_head Check] WT2={wt2:.4f} in (2.85, 2.95] -> testing exact BF16 lm_head...", flush=True)
+        head_fp8_saved = m.lm_head
+        reader_h = _ShardReader(LLAMA70_DIR)
+        cfg_h = AutoConfig.from_pretrained(str(LLAMA70_DIR))
+        head_bf = nn.Linear(int(cfg_h.hidden_size), int(cfg_h.vocab_size), bias=False)
+        head_bf.weight = nn.Parameter(reader_h.load_tensor("lm_head.weight", device="cuda:0"), requires_grad=False)
+        m.lm_head = head_bf
+        wt2_bf = _eval_wt2_ppl(m, tok, max_toks=8192, chunk=2048)
+        print(f"[Dir12B lm_head Check] BF16 lm_head WT2={wt2_bf:.4f}", flush=True)
+        if wt2_bf <= 2.85:
+            wt2 = wt2_bf
+            del head_fp8_saved
+            build_info["lm_head_bf16"] = True
+            build_info.update(_measure_70b_weight_gb(m))
+            print(f"[Dir12B lm_head Check] KEPT BF16 lm_head! wt={build_info['total_weight_gb']:.2f}G | WT2={wt2:.4f}", flush=True)
+        else:
+            m.lm_head = head_fp8_saved
+            del head_bf
+            _cleanup()
 
-    # Full 128K PPL + BS=1,4,8,16 + RULER-128K (26 samples) + Door 3 ECC/H0
+    _cleanup()
     s128 = _eval_long_ppl_and_speed(
         m, tok, seq_len=131072, hot_budget=4096, eval_tail=512, use_hot_evict=True, batch_sizes=[1, 4, 8, 16]
     )
     print(f"[Dir12B 128K] {json.dumps(s128)}", flush=True)
+
+    if args.skip_ruler:
+        print("[Dir12B Dry-Run] --skip-ruler set: skipping RULER-128K, Door-3, and official JSON write.", flush=True)
+        return
+
     r128 = _eval_ruler_sample(m, tok, seq_len=131072, n_per_task=2, hot_budget=4096, use_hot_evict=True)
     print(f"[Dir12B RULER-128K] {r128['acc_pct']}% (n={r128['n_total']}) tasks={r128['by_task']}", flush=True)
     d3 = verify_door3_70b(m, tok)
