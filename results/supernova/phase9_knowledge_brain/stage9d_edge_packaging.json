@@ -1,0 +1,43 @@
+{
+  "pt_size_mb": 0.446,
+  "peak_vram_gb": 0.033,
+  "add_batch1_s": 7.0967,
+  "add_batch2_s": 6.2211,
+  "reload_max_err": 0.0,
+  "num_cells": 2,
+  "transcript": [
+    {
+      "query": "【公理01】",
+      "refused": false,
+      "cell_idx": 0,
+      "avg_margin": 0.2574,
+      "fp_margin": 0.5182,
+      "text": "【公理01】theorem krein_inv : cosh phi ^ 2 - sinh phi ^ 2 = 1 := by ring"
+    },
+    {
+      "query": "【古籍00】",
+      "refused": false,
+      "cell_idx": 1,
+      "avg_margin": 0.3484,
+      "fp_margin": 0.5658,
+      "text": "【古籍00】費馬質數257無損編碼罕見古漢字：𪜀𪜁𪜂𪜃𪜄𪜅（條目02"
+    },
+    {
+      "query": "【今日天氣】請問明天台北會下雨嗎？",
+      "refused": true,
+      "cell_idx": 0,
+      "avg_margin": 0.0924,
+      "fp_margin": -6.6421,
+      "text": ""
+    },
+    {
+      "query": "【股市預測】請問台積電明天股價多少？",
+      "refused": true,
+      "cell_idx": 0,
+      "avg_margin": 0.0872,
+      "fp_margin": -5.7604,
+      "text": ""
+    }
+  ],
+  "gate_pass": true
+}

@@ -1,0 +1,41 @@
+{
+  "parity": {
+    "arm0_ewc": 49981952,
+    "arm0_overprov": 99979008,
+    "overprov_delta_pct": -0.021,
+    "ll_init": 49982468,
+    "ll_cap": 74934304,
+    "ll_adapter_dim": 174,
+    "sn_init": 30066282,
+    "sn_cap": 74934084,
+    "sn_branch_ffn": 103,
+    "sn_router_bufs": 52552,
+    "cap_delta_pct": -0.0003,
+    "fp_kb_per_node": 25.66
+  },
+  "spawn_dE": 0.0005576843001335874,
+  "ddr5_wake_ms": {
+    "n_wakes": 10,
+    "p50_ms": 1.7438,
+    "p95_ms": 2.3544,
+    "max_ms": 2.3756
+  },
+  "merge_smoke": {
+    "merged_pair_nodes": [
+      1,
+      2
+    ],
+    "params_freed": 6403069,
+    "new_num_nodes": 4,
+    "new_budget_total": 49295244,
+    "krein_dE_after_merge": 0.0005576843001335874,
+    "distill_steps": 10,
+    "used_teacher_dreams": false,
+    "kl_start": -2e-05,
+    "kl_end": 0.00188
+  },
+  "vram_32k_bs2_gb": {
+    "arm2_lifecycle_75m_offload": 2.583,
+    "arm0_overprov_100m": 21.768
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "metabolism": {
+    "with_metabolism_p9": {
+      "short_term_active": 0,
+      "long_term_count": 262,
+      "promoted_count": 262,
+      "evicted_count": 80,
+      "evicted_noise_count": 80,
+      "promoted_noise_count": 0,
+      "total_noise_seen": 80,
+      "total_persist_seen": 262,
+      "noise_eviction_pct": 100.0,
+      "persist_retention_pct": 100.0
+    },
+    "no_metabolism_abl3": {
+      "short_term_active": 0,
+      "long_term_count": 342,
+      "promoted_count": 0,
+      "evicted_count": 0,
+      "evicted_noise_count": 0,
+      "promoted_noise_count": 80,
+      "total_noise_seen": 80,
+      "total_persist_seen": 262,
+      "noise_eviction_pct": 0.0,
+      "persist_retention_pct": 100.0
+    }
+  },
+  "red_light_rescue_1p5x": {
+    "n_cases": 20,
+    "restored_exact_pct": 100.0,
+    "latency_mean_ms": 12.853,
+    "latency_p95_ms": 13.422,
+    "cpu_latency_mean_ms": 4.669,
+    "cpu_latency_p95_ms": 4.888,
+    "max_err_vs_clean": 0.0
+  },
+  "gate_pass": true
+}

@@ -1,0 +1,149 @@
+{
+  "nrem_compression": {
+    "pre_budget": 60045862,
+    "post_budget": 40059550,
+    "compression_pct": 33.29,
+    "pre_nodes": 7,
+    "post_nodes": 3,
+    "pruned_entries": 4608,
+    "merges": [
+      {
+        "merged_pair_nodes": [
+          1,
+          2
+        ],
+        "params_freed": 4989949,
+        "new_num_nodes": 6,
+        "new_budget_total": 55049248,
+        "krein_dE_after_merge": 0.00040030902545140634,
+        "krein_dE_pre_distill": 0.0005347690815256101,
+        "cayley_ortho_err": 4.4754429895377257e-07,
+        "distill_steps": 40,
+        "used_teacher_dreams": true,
+        "kl_start": -1e-05,
+        "kl_end": 0.00012,
+        "overlap_cos": 1.0
+      },
+      {
+        "merged_pair_nodes": [
+          2,
+          3
+        ],
+        "params_freed": 4989973,
+        "new_num_nodes": 5,
+        "new_budget_total": 50052658,
+        "krein_dE_after_merge": 0.0004928419897112235,
+        "krein_dE_pre_distill": 0.0005347690815256101,
+        "cayley_ortho_err": 3.105548758153276e-07,
+        "distill_steps": 40,
+        "used_teacher_dreams": true,
+        "kl_start": -1e-05,
+        "kl_end": 0.00047,
+        "overlap_cos": 1.0
+      },
+      {
+        "merged_pair_nodes": [
+          3,
+          4
+        ],
+        "params_freed": 4989997,
+        "new_num_nodes": 4,
+        "new_budget_total": 45056092,
+        "krein_dE_after_merge": 0.00046930587149063285,
+        "krein_dE_pre_distill": 0.0005347690815256101,
+        "cayley_ortho_err": 5.008816130747107e-07,
+        "distill_steps": 40,
+        "used_teacher_dreams": true,
+        "kl_start": -1e-05,
+        "kl_end": 7e-05,
+        "overlap_cos": 1.0
+      },
+      {
+        "merged_pair_nodes": [
+          1,
+          2
+        ],
+        "params_freed": 4989949,
+        "new_num_nodes": 3,
+        "new_budget_total": 40059550,
+        "krein_dE_after_merge": 0.00047876415717951204,
+        "krein_dE_pre_distill": 0.00033655393320941585,
+        "cayley_ortho_err": 3.50020729067424e-07,
+        "distill_steps": 40,
+        "used_teacher_dreams": true,
+        "kl_start": 0.00092,
+        "kl_end": 0.00401,
+        "overlap_cos": 1.0
+      }
+    ],
+    "elapsed_s": 16.89
+  },
+  "rem_verified_audit": {
+    "n_dreams": 256,
+    "accepted": 170,
+    "rejected": 86,
+    "verified_logical_acc_pct": 100.0,
+    "per_band_krein_drift_pct": 4.3452848801943717e-13,
+    "cycle_rewind_err": 3.2424063434177697e-13,
+    "o1_extra_vram_mb": 3.683,
+    "elapsed_s": 0.359
+  },
+  "rem_unfiltered_audit": {
+    "n_dreams": 256,
+    "accepted": 256,
+    "rejected": 0,
+    "verified_logical_acc_pct": 62.11,
+    "per_band_krein_drift_pct": 4.613326086969943e-13,
+    "cycle_rewind_err": 4.4209080840573733e-13,
+    "o1_extra_vram_mb": 1.683,
+    "elapsed_s": 0.355
+  },
+  "arms": {
+    "arm1_wake_only": {
+      "t0_params": 197520,
+      "t1_params": 197520,
+      "compression_pct": 0.0,
+      "t0_syn_4_16h_pct": 0.0,
+      "t1_syn_4_16h_pct": 0.0,
+      "delta_syn_overnight_pct": 0.0,
+      "t0_real_sci_pct": 8.33,
+      "t1_real_sci_pct": 8.33,
+      "delta_real_sci_overnight_pct": 0.0
+    },
+    "arm2_wake_nrem": {
+      "t0_params": 197520,
+      "t1_params": 131765,
+      "compression_pct": 33.29,
+      "t0_syn_4_16h_pct": 0.0,
+      "t1_syn_4_16h_pct": 0.0,
+      "delta_syn_overnight_pct": 0.0,
+      "t0_real_sci_pct": 8.33,
+      "t1_real_sci_pct": 8.33,
+      "delta_real_sci_overnight_pct": 0.0
+    },
+    "arm3_rem_unfiltered": {
+      "t0_params": 197520,
+      "t1_params": 131765,
+      "compression_pct": 33.29,
+      "t0_syn_4_16h_pct": 0.0,
+      "t1_syn_4_16h_pct": 2.0,
+      "delta_syn_overnight_pct": 2.0,
+      "t0_real_sci_pct": 8.33,
+      "t1_real_sci_pct": 8.33,
+      "delta_real_sci_overnight_pct": 0.0
+    },
+    "arm4_supernova_p10": {
+      "t0_params": 197520,
+      "t1_params": 131765,
+      "compression_pct": 33.29,
+      "t0_syn_4_16h_pct": 0.0,
+      "t1_syn_4_16h_pct": 33.0,
+      "delta_syn_overnight_pct": 33.0,
+      "t0_real_sci_pct": 8.33,
+      "t1_real_sci_pct": 8.33,
+      "delta_real_sci_overnight_pct": 0.0
+    }
+  },
+  "falsification_1_real_sci_lt_5pct": true,
+  "gate_pass": true
+}

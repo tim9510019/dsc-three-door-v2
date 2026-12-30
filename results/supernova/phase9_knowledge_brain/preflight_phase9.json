@@ -1,0 +1,24 @@
+{
+  "parity": {
+    "baseline_rag_50m": 49981952,
+    "baseline_lora_cap": 74872832,
+    "lora_r": 81,
+    "supernova_p9_cap": 74869488,
+    "p9_ffn": 8870,
+    "p9_fp_bufs": 105104,
+    "cap_delta_pct": -0.0045
+  },
+  "fp64_cross_device": {
+    "fwd_err": 8.43769498715119e-15,
+    "rew_err": 1.9317880628477724e-14,
+    "pass": true
+  },
+  "o1_stress_2000": {
+    "grad_err_w": 5.1181281435219717e-14,
+    "grad_err_x": 4.440892098500626e-15,
+    "extra_vram_mb": 7.765,
+    "elapsed_s": 60.45,
+    "pass": true
+  },
+  "vram_16cell_75m_gb": 0.317
+}

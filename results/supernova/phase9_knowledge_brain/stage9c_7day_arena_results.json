@@ -1,0 +1,700 @@
+{
+  "runs": {
+    "baseline_rag_seed42": {
+      "arm": "baseline_rag",
+      "seed": 42,
+      "day1_recall_pct": 77.27,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 6.25,
+        "3": 6.25,
+        "4": 6.25,
+        "overall_pct": 6.25,
+        "h3_4_pct": 6.25
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 1.67,
+        "false_refusal_pct": 0.0
+      },
+      "external_index_kb": 276.12,
+      "noise_eviction_pct": 0.0,
+      "s_per_note": 0.002,
+      "joules_per_note": 0.05
+    },
+    "baseline_rag_seed137": {
+      "arm": "baseline_rag",
+      "seed": 137,
+      "day1_recall_pct": 77.27,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 6.25,
+        "3": 6.25,
+        "4": 6.25,
+        "overall_pct": 6.25,
+        "h3_4_pct": 6.25
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 1.67,
+        "false_refusal_pct": 0.0
+      },
+      "external_index_kb": 276.12,
+      "noise_eviction_pct": 0.0,
+      "s_per_note": 0.002,
+      "joules_per_note": 0.05
+    },
+    "baseline_rag_seed2026": {
+      "arm": "baseline_rag",
+      "seed": 2026,
+      "day1_recall_pct": 77.27,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 6.25,
+        "3": 6.25,
+        "4": 6.25,
+        "overall_pct": 6.25,
+        "h3_4_pct": 6.25
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 1.67,
+        "false_refusal_pct": 0.0
+      },
+      "external_index_kb": 276.12,
+      "noise_eviction_pct": 0.0,
+      "s_per_note": 0.002,
+      "joules_per_note": 0.05
+    },
+    "baseline_lora_seed42": {
+      "arm": "baseline_lora",
+      "seed": 42,
+      "day1_recall_pct": 0.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "overall_pct": 0.0,
+        "h3_4_pct": 0.0
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 0.0,
+        "16384": 0.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 82.5,
+        "false_refusal_pct": 0.0
+      },
+      "noise_eviction_pct": 0.0,
+      "s_per_note": 0.053,
+      "joules_per_note": 19.916,
+      "total_ingest_s": 13.9
+    },
+    "baseline_lora_seed137": {
+      "arm": "baseline_lora",
+      "seed": 137,
+      "day1_recall_pct": 0.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "overall_pct": 0.0,
+        "h3_4_pct": 0.0
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 0.0,
+        "16384": 0.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 18.33
+      },
+      "noise_eviction_pct": 0.0,
+      "s_per_note": 0.0526,
+      "joules_per_note": 19.936,
+      "total_ingest_s": 13.78
+    },
+    "baseline_lora_seed2026": {
+      "arm": "baseline_lora",
+      "seed": 2026,
+      "day1_recall_pct": 0.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "overall_pct": 0.0,
+        "h3_4_pct": 0.0
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 0.0,
+        "16384": 0.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 36.67,
+        "false_refusal_pct": 7.5
+      },
+      "noise_eviction_pct": 0.0,
+      "s_per_note": 0.0529,
+      "joules_per_note": 20.188,
+      "total_ingest_s": 13.86
+    },
+    "supernova_p8_seed42": {
+      "arm": "supernova_p8",
+      "seed": 42,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 89.58,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 0.0,
+      "promoted_noise_count": 80,
+      "s_per_note": 0.3671,
+      "joules_per_note": 57.99,
+      "total_ingest_s": 125.56,
+      "total_notes_ingested": 342
+    },
+    "supernova_p8_seed137": {
+      "arm": "supernova_p8",
+      "seed": 137,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 89.58,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 0.0,
+      "promoted_noise_count": 80,
+      "s_per_note": 0.3669,
+      "joules_per_note": 55.797,
+      "total_ingest_s": 125.49,
+      "total_notes_ingested": 342
+    },
+    "supernova_p8_seed2026": {
+      "arm": "supernova_p8",
+      "seed": 2026,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 95.83,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 0.0,
+      "promoted_noise_count": 80,
+      "s_per_note": 0.3659,
+      "joules_per_note": 55.902,
+      "total_ingest_s": 125.13,
+      "total_notes_ingested": 342
+    },
+    "supernova_p9_seed42": {
+      "arm": "supernova_p9",
+      "seed": 42,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 97.92,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.3297,
+      "joules_per_note": 51.552,
+      "total_ingest_s": 86.39,
+      "total_notes_ingested": 262
+    },
+    "supernova_p9_seed137": {
+      "arm": "supernova_p9",
+      "seed": 137,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 95.83,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.3294,
+      "joules_per_note": 51.336,
+      "total_ingest_s": 86.29,
+      "total_notes_ingested": 262
+    },
+    "supernova_p9_seed2026": {
+      "arm": "supernova_p9",
+      "seed": 2026,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 97.92,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.3279,
+      "joules_per_note": 51.315,
+      "total_ingest_s": 85.91,
+      "total_notes_ingested": 262
+    },
+    "abl1_no_strang16_seed42": {
+      "arm": "abl1_no_strang16",
+      "seed": 42,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 95.83,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.4786,
+      "joules_per_note": 69.826,
+      "total_ingest_s": 125.4,
+      "total_notes_ingested": 262
+    },
+    "abl1_no_strang16_seed137": {
+      "arm": "abl1_no_strang16",
+      "seed": 137,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 97.92,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.4805,
+      "joules_per_note": 69.925,
+      "total_ingest_s": 125.88,
+      "total_notes_ingested": 262
+    },
+    "abl1_no_strang16_seed2026": {
+      "arm": "abl1_no_strang16",
+      "seed": 2026,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 93.75,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.478,
+      "joules_per_note": 69.741,
+      "total_ingest_s": 125.24,
+      "total_notes_ingested": 262
+    },
+    "abl2_fixed_alibi_seed42": {
+      "arm": "abl2_fixed_alibi",
+      "seed": 42,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 100.0,
+      "niah_pct": {
+        "4096": 0.0,
+        "16384": 0.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.3286,
+      "joules_per_note": 51.079,
+      "total_ingest_s": 86.09,
+      "total_notes_ingested": 262
+    },
+    "abl2_fixed_alibi_seed137": {
+      "arm": "abl2_fixed_alibi",
+      "seed": 137,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 100.0,
+      "niah_pct": {
+        "4096": 0.0,
+        "16384": 0.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.3287,
+      "joules_per_note": 51.383,
+      "total_ingest_s": 86.12,
+      "total_notes_ingested": 262
+    },
+    "abl2_fixed_alibi_seed2026": {
+      "arm": "abl2_fixed_alibi",
+      "seed": 2026,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 100.0,
+      "niah_pct": {
+        "4096": 0.0,
+        "16384": 0.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.3289,
+      "joules_per_note": 51.43,
+      "total_ingest_s": 86.16,
+      "total_notes_ingested": 262
+    },
+    "abl3_no_metabolism_seed42": {
+      "arm": "abl3_no_metabolism",
+      "seed": 42,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 97.92,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 0.0,
+      "promoted_noise_count": 80,
+      "s_per_note": 0.2527,
+      "joules_per_note": 42.156,
+      "total_ingest_s": 86.43,
+      "total_notes_ingested": 342
+    },
+    "abl3_no_metabolism_seed137": {
+      "arm": "abl3_no_metabolism",
+      "seed": 137,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 95.83,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 0.0,
+      "promoted_noise_count": 80,
+      "s_per_note": 0.2533,
+      "joules_per_note": 42.133,
+      "total_ingest_s": 86.63,
+      "total_notes_ingested": 342
+    },
+    "abl3_no_metabolism_seed2026": {
+      "arm": "abl3_no_metabolism",
+      "seed": 2026,
+      "day1_recall_pct": 100.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 100.0,
+        "3": 100.0,
+        "4": 100.0,
+        "overall_pct": 100.0,
+        "h3_4_pct": 100.0
+      },
+      "compositional_pct": 97.92,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 100.0,
+        "false_refusal_pct": 0.0,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 0.0,
+      "promoted_noise_count": 80,
+      "s_per_note": 0.2518,
+      "joules_per_note": 42.068,
+      "total_ingest_s": 86.11,
+      "total_notes_ingested": 342
+    },
+    "abl4_static_gates_seed42": {
+      "arm": "abl4_static_gates",
+      "seed": 42,
+      "day1_recall_pct": 0.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "overall_pct": 0.0,
+        "h3_4_pct": 0.0
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 5.83,
+        "false_refusal_pct": 95.83,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.5637,
+      "joules_per_note": 87.722,
+      "total_ingest_s": 147.69,
+      "total_notes_ingested": 262
+    },
+    "abl4_static_gates_seed137": {
+      "arm": "abl4_static_gates",
+      "seed": 137,
+      "day1_recall_pct": 0.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "overall_pct": 0.0,
+        "h3_4_pct": 0.0
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 60.0,
+        "false_refusal_pct": 88.33,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.5642,
+      "joules_per_note": 87.874,
+      "total_ingest_s": 147.83,
+      "total_notes_ingested": 262
+    },
+    "abl4_static_gates_seed2026": {
+      "arm": "abl4_static_gates",
+      "seed": 2026,
+      "day1_recall_pct": 0.0,
+      "save_load_max_err": 0.0,
+      "syllogism": {
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "overall_pct": 0.0,
+        "h3_4_pct": 0.0
+      },
+      "compositional_pct": 0.0,
+      "niah_pct": {
+        "4096": 100.0,
+        "16384": 100.0
+      },
+      "dual_refusal": {
+        "true_refusal_pct": 48.33,
+        "false_refusal_pct": 93.33,
+        "n_ood": 120,
+        "n_id": 120
+      },
+      "noise_eviction_pct": 100.0,
+      "promoted_noise_count": 0,
+      "s_per_note": 0.5645,
+      "joules_per_note": 88.471,
+      "total_ingest_s": 147.89,
+      "total_notes_ingested": 262
+    }
+  }
+}

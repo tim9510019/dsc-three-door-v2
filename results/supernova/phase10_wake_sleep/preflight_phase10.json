@@ -1,0 +1,99 @@
+{
+  "parity": {
+    "arm0_llama_60m": 60054336,
+    "d_ll_pct": 0.0906,
+    "ws_init": 30066538,
+    "ws_cap": 60045862,
+    "ws_ffn": 80,
+    "d_ws_pct": -0.0141
+  },
+  "rem_smoke": {
+    "n_dreams": 64,
+    "accepted": 45,
+    "rejected": 19,
+    "verified_logical_acc_pct": 100.0,
+    "per_band_krein_drift_pct": 4.700477393909337e-13,
+    "cycle_rewind_err": 8.986977828584486e-13,
+    "o1_extra_vram_mb": 19.933,
+    "elapsed_s": 0.686
+  },
+  "nrem_smoke": {
+    "pre_budget": 60045862,
+    "post_budget": 40059550,
+    "compression_pct": 33.29,
+    "pre_nodes": 7,
+    "post_nodes": 3,
+    "pruned_entries": 4608,
+    "merges": [
+      {
+        "merged_pair_nodes": [
+          1,
+          2
+        ],
+        "params_freed": 4989949,
+        "new_num_nodes": 6,
+        "new_budget_total": 55049248,
+        "krein_dE_after_merge": 0.0006126882261696665,
+        "krein_dE_pre_distill": 0.0005347690815256101,
+        "cayley_ortho_err": 5.729139869181665e-07,
+        "distill_steps": 10,
+        "used_teacher_dreams": true,
+        "kl_start": -1e-05,
+        "kl_end": 0.00177,
+        "overlap_cos": 0.7906
+      },
+      {
+        "merged_pair_nodes": [
+          2,
+          3
+        ],
+        "params_freed": 4989973,
+        "new_num_nodes": 5,
+        "new_budget_total": 50052658,
+        "krein_dE_after_merge": 0.00045424229355717216,
+        "krein_dE_pre_distill": 0.0005347690815256101,
+        "cayley_ortho_err": 3.9928817652246096e-07,
+        "distill_steps": 10,
+        "used_teacher_dreams": true,
+        "kl_start": -1e-05,
+        "kl_end": 0.00129,
+        "overlap_cos": 0.7906
+      },
+      {
+        "merged_pair_nodes": [
+          3,
+          4
+        ],
+        "params_freed": 4989997,
+        "new_num_nodes": 4,
+        "new_budget_total": 45056092,
+        "krein_dE_after_merge": 0.0010595238757389325,
+        "krein_dE_pre_distill": 0.0005347690815256101,
+        "cayley_ortho_err": 3.55556461828499e-07,
+        "distill_steps": 10,
+        "used_teacher_dreams": true,
+        "kl_start": -1e-05,
+        "kl_end": 0.00303,
+        "overlap_cos": 0.7906
+      },
+      {
+        "merged_pair_nodes": [
+          1,
+          2
+        ],
+        "params_freed": 4989949,
+        "new_num_nodes": 3,
+        "new_budget_total": 40059550,
+        "krein_dE_after_merge": 0.0005737249390733723,
+        "krein_dE_pre_distill": 0.0004807228334300362,
+        "cayley_ortho_err": 3.119082843117127e-07,
+        "distill_steps": 10,
+        "used_teacher_dreams": true,
+        "kl_start": 0.0051,
+        "kl_end": 0.00179,
+        "overlap_cos": 0.7906
+      }
+    ],
+    "elapsed_s": 12.36
+  }
+}

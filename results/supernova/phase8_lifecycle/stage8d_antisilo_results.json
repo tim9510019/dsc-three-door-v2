@@ -1,0 +1,346 @@
+{
+  "runs": {
+    "arm1_ood_lifecycle_seed42": {
+      "hard_top1_island": {
+        "t6_bpb": 3.95544,
+        "t6_b2to4_pct": 61.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "t9_bpb": 0.07913,
+        "t9_qa_acc_pct": 95.0,
+        "t9_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "soft_multinode_resonance": {
+        "t6_bpb": 4.16182,
+        "t6_b2to4_pct": 59.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.05744,
+          0.0
+        ],
+        "t9_bpb": 0.07871,
+        "t9_qa_acc_pct": 96.0,
+        "t9_bridges": [
+          0.06286,
+          0.05529,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "random_router": {
+        "routed_nodes": {
+          "t6": 0,
+          "t9": 3
+        },
+        "t6_bpb": 7.20974,
+        "t6_b2to4_pct": 0.0,
+        "t9_bpb": 7.15662,
+        "t9_qa_acc_pct": 0.0
+      },
+      "max_t1_t8_drift_bpb": 0.0
+    },
+    "arm1_ood_lifecycle_seed137": {
+      "hard_top1_island": {
+        "t6_bpb": 3.79711,
+        "t6_b2to4_pct": 76.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "t9_bpb": 0.08173,
+        "t9_qa_acc_pct": 92.0,
+        "t9_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "soft_multinode_resonance": {
+        "t6_bpb": 3.79859,
+        "t6_b2to4_pct": 80.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.07237,
+          0.0
+        ],
+        "t9_bpb": 0.0792,
+        "t9_qa_acc_pct": 94.0,
+        "t9_bridges": [
+          0.05217,
+          0.05181,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "random_router": {
+        "routed_nodes": {
+          "t6": 2,
+          "t9": 4
+        },
+        "t6_bpb": 7.8314,
+        "t6_b2to4_pct": 0.0,
+        "t9_bpb": 8.2389,
+        "t9_qa_acc_pct": 0.0
+      },
+      "max_t1_t8_drift_bpb": 0.0
+    },
+    "arm1_ood_lifecycle_seed2026": {
+      "hard_top1_island": {
+        "t6_bpb": 3.64527,
+        "t6_b2to4_pct": 65.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "t9_bpb": 0.08262,
+        "t9_qa_acc_pct": 94.0,
+        "t9_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "soft_multinode_resonance": {
+        "t6_bpb": 4.20606,
+        "t6_b2to4_pct": 67.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.06598,
+          0.0
+        ],
+        "t9_bpb": 0.08266,
+        "t9_qa_acc_pct": 93.0,
+        "t9_bridges": [
+          0.05732,
+          0.04554,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "random_router": {
+        "routed_nodes": {
+          "t6": 4,
+          "t9": 4
+        },
+        "t6_bpb": 9.23406,
+        "t6_b2to4_pct": 0.0,
+        "t9_bpb": 8.07654,
+        "t9_qa_acc_pct": 0.0
+      },
+      "max_t1_t8_drift_bpb": 0.0
+    },
+    "arm2_ood_lifecycle_seed42": {
+      "hard_top1_island": {
+        "t6_bpb": 3.40293,
+        "t6_b2to4_pct": 60.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "t9_bpb": 0.09064,
+        "t9_qa_acc_pct": 60.0,
+        "t9_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "soft_multinode_resonance": {
+        "t6_bpb": 3.28983,
+        "t6_b2to4_pct": 60.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.06125,
+          0.0
+        ],
+        "t9_bpb": 0.09075,
+        "t9_qa_acc_pct": 61.0,
+        "t9_bridges": [
+          0.0,
+          0.04047,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "random_router": {
+        "routed_nodes": {
+          "t6": 0,
+          "t9": 3
+        },
+        "t6_bpb": 7.05116,
+        "t6_b2to4_pct": 0.0,
+        "t9_bpb": 7.13524,
+        "t9_qa_acc_pct": 0.0
+      },
+      "max_t1_t8_drift_bpb": 0.0
+    },
+    "arm2_ood_lifecycle_seed137": {
+      "hard_top1_island": {
+        "t6_bpb": 3.68453,
+        "t6_b2to4_pct": 79.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "t9_bpb": 0.09068,
+        "t9_qa_acc_pct": 74.0,
+        "t9_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "soft_multinode_resonance": {
+        "t6_bpb": 3.47758,
+        "t6_b2to4_pct": 73.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.07811,
+          0.0
+        ],
+        "t9_bpb": 0.09065,
+        "t9_qa_acc_pct": 72.0,
+        "t9_bridges": [
+          0.0,
+          0.05054,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "random_router": {
+        "routed_nodes": {
+          "t6": 2,
+          "t9": 4
+        },
+        "t6_bpb": 8.0932,
+        "t6_b2to4_pct": 0.0,
+        "t9_bpb": 7.79332,
+        "t9_qa_acc_pct": 0.0
+      },
+      "max_t1_t8_drift_bpb": 0.0
+    },
+    "arm2_ood_lifecycle_seed2026": {
+      "hard_top1_island": {
+        "t6_bpb": 3.55213,
+        "t6_b2to4_pct": 66.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "t9_bpb": 0.09168,
+        "t9_qa_acc_pct": 52.0,
+        "t9_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "soft_multinode_resonance": {
+        "t6_bpb": 3.60894,
+        "t6_b2to4_pct": 66.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0583,
+          0.0
+        ],
+        "t9_bpb": 0.09185,
+        "t9_qa_acc_pct": 53.0,
+        "t9_bridges": [
+          0.0,
+          0.04416,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "random_router": {
+        "routed_nodes": {
+          "t6": 4,
+          "t9": 4
+        },
+        "t6_bpb": 8.56751,
+        "t6_b2to4_pct": 0.0,
+        "t9_bpb": 7.75188,
+        "t9_qa_acc_pct": 0.0
+      },
+      "max_t1_t8_drift_bpb": 0.0
+    }
+  }
+}

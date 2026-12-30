@@ -1,0 +1,46 @@
+{
+  "single_band_cold": {
+    "rel_err_pct": 82.025,
+    "cosine_30step": 0.57299,
+    "per_band_krein_drift_pct": 1.5476157712226656e-09,
+    "rewind_err_30step": 7.273491212964645e-06
+  },
+  "multiband_16_strang_pro": {
+    "rel_err_pct": 52.064,
+    "cosine_30step": 0.97615,
+    "per_band_krein_drift_pct": 8.898833487916389e-10,
+    "rewind_err_30step": 8.425159834437947e-07
+  },
+  "alibi_niah_retention": {
+    "multiscale_alibi": {
+      "slopes": [
+        0.053,
+        0.298,
+        0.0,
+        0.0
+      ],
+      "needle_mass_pct": {
+        "4096": 42.12,
+        "16384": 15.39
+      }
+    },
+    "fixed_alibi_m0p15": {
+      "slopes": [
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "needle_mass_pct": {
+        "4096": 0.0,
+        "16384": 0.0
+      }
+    }
+  },
+  "routing_16cell": {
+    "input_conditioned_acc_pct": 100.0,
+    "static_gate_max_weight": 0.1237,
+    "static_gate_dilution_factor": 16.0
+  },
+  "gate_pass": true
+}

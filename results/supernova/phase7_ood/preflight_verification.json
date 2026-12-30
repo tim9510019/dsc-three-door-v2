@@ -1,0 +1,102 @@
+{
+  "parity": {
+    "10m": {
+      "k1_sn": {
+        "trainable": 9990081,
+        "frozen": 1024,
+        "params_total": 9991105,
+        "router_buffers": 6569,
+        "budget_total": 9997674
+      },
+      "k1_ll": {
+        "trainable": 9999552,
+        "frozen": 0,
+        "params_total": 9999552,
+        "router_buffers": 196,
+        "budget_total": 9999748
+      },
+      "k1_delta_pct": -0.0207,
+      "k6_sn": {
+        "trainable": 976965,
+        "frozen": 13898725,
+        "params_total": 14875690,
+        "router_buffers": 39414,
+        "budget_total": 14915104
+      },
+      "k6_ll": {
+        "trainable": 983232,
+        "frozen": 13932480,
+        "params_total": 14915712,
+        "router_buffers": 1176,
+        "budget_total": 14916888
+      },
+      "k6_delta_pct": -0.012,
+      "sn_branch_ffn_hidden": 34,
+      "ll_adapter_dim": 160
+    },
+    "50m": {
+      "k1_sn": {
+        "trainable": 49963969,
+        "frozen": 2304,
+        "params_total": 49966273,
+        "router_buffers": 6569,
+        "budget_total": 49972842
+      },
+      "k1_ll": {
+        "trainable": 49981952,
+        "frozen": 0,
+        "params_total": 49981952,
+        "router_buffers": 516,
+        "budget_total": 49982468
+      },
+      "k1_delta_pct": -0.0193,
+      "k6_sn": {
+        "trainable": 4990021,
+        "frozen": 69926117,
+        "params_total": 74916138,
+        "router_buffers": 39414,
+        "budget_total": 74955552
+      },
+      "k6_ll": {
+        "trainable": 4997632,
+        "frozen": 69972480,
+        "params_total": 74970112,
+        "router_buffers": 3096,
+        "budget_total": 74973208
+      },
+      "k6_delta_pct": -0.0235,
+      "sn_branch_ffn_hidden": 80,
+      "ll_adapter_dim": 244
+    }
+  },
+  "spawn_zero_jump": {
+    "dE_spawn_fp32": 0.0002501815323370238,
+    "dE_spawn_fp64": 1.1510792319313623e-12,
+    "max_output_jump_fp32": 1.049041748046875e-05,
+    "max_output_jump_fp64": 5.3290705182007514e-14,
+    "step2_down_proj_norm": 0.5966622829437256,
+    "step2_gate_grad_norm": 9.827806479734136e-07,
+    "step2_bridge_gamma_abs": 0.24315596408996498
+  },
+  "reversibility_fp32": {
+    "hard_top1": 2.86102294921875e-06,
+    "soft_resonance": 2.86102294921875e-06
+  },
+  "routing_latency_k6": {
+    "B16_W128": {
+      "route_ms": 0.6824,
+      "fwd_ms": 10.9329,
+      "overhead_pct": 6.241
+    },
+    "B16_W1024": {
+      "route_ms": 0.6926,
+      "fwd_ms": 26.4656,
+      "overhead_pct": 2.617
+    }
+  },
+  "vram_32k_bs2_gb": {
+    "arm2_75m_active_branch5": 2.742,
+    "arm2_75m_active_node0": 3.305,
+    "llama_75m_active_adapter5": 12.525
+  }
+}

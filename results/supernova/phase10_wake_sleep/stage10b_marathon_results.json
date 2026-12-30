@@ -1,0 +1,991 @@
+{
+  "runs": {
+    "arm0_llama_selftrain_seed42": {
+      "arm": "arm0_llama_selftrain",
+      "seed": 42,
+      "tasks_completed": 12,
+      "bwt": 9.18787,
+      "avg_final_bpb": 11.36909,
+      "black_swan_pct": 1.0,
+      "per_band_krein_drift_pct": -1.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 60.05
+        },
+        {
+          "step": "M02",
+          "params_m": 60.05
+        },
+        {
+          "step": "M03",
+          "params_m": 60.05
+        },
+        {
+          "step": "M04",
+          "params_m": 60.05
+        },
+        {
+          "step": "M05",
+          "params_m": 60.05
+        },
+        {
+          "step": "M06",
+          "params_m": 60.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "M08",
+          "params_m": 60.05
+        },
+        {
+          "step": "M09",
+          "params_m": 60.05
+        },
+        {
+          "step": "M10",
+          "params_m": 60.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "M12",
+          "params_m": 60.05
+        }
+      ],
+      "sleep_time_mean_s": 0.0,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm0_llama_selftrain_seed137": {
+      "arm": "arm0_llama_selftrain",
+      "seed": 137,
+      "tasks_completed": 12,
+      "bwt": 5.20521,
+      "avg_final_bpb": 7.93931,
+      "black_swan_pct": 1.0,
+      "per_band_krein_drift_pct": -1.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 60.05
+        },
+        {
+          "step": "M02",
+          "params_m": 60.05
+        },
+        {
+          "step": "M03",
+          "params_m": 60.05
+        },
+        {
+          "step": "M04",
+          "params_m": 60.05
+        },
+        {
+          "step": "M05",
+          "params_m": 60.05
+        },
+        {
+          "step": "M06",
+          "params_m": 60.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "M08",
+          "params_m": 60.05
+        },
+        {
+          "step": "M09",
+          "params_m": 60.05
+        },
+        {
+          "step": "M10",
+          "params_m": 60.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "M12",
+          "params_m": 60.05
+        }
+      ],
+      "sleep_time_mean_s": 0.0,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm0_llama_selftrain_seed2026": {
+      "arm": "arm0_llama_selftrain",
+      "seed": 2026,
+      "tasks_completed": 12,
+      "bwt": 9.54706,
+      "avg_final_bpb": 11.64529,
+      "black_swan_pct": 1.0,
+      "per_band_krein_drift_pct": -1.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 60.05
+        },
+        {
+          "step": "M02",
+          "params_m": 60.05
+        },
+        {
+          "step": "M03",
+          "params_m": 60.05
+        },
+        {
+          "step": "M04",
+          "params_m": 60.05
+        },
+        {
+          "step": "M05",
+          "params_m": 60.05
+        },
+        {
+          "step": "M06",
+          "params_m": 60.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "M08",
+          "params_m": 60.05
+        },
+        {
+          "step": "M09",
+          "params_m": 60.05
+        },
+        {
+          "step": "M10",
+          "params_m": 60.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "M12",
+          "params_m": 60.05
+        }
+      ],
+      "sleep_time_mean_s": 0.0,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm1_wake_only_seed42": {
+      "arm": "arm1_wake_only",
+      "seed": 42,
+      "tasks_completed": 7,
+      "bwt": 0.0,
+      "avg_final_bpb": 4.23563,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 0.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M08",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M09",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M10",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M12",
+          "params_m": 60.05
+        }
+      ],
+      "sleep_time_mean_s": 0.0,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm1_wake_only_seed137": {
+      "arm": "arm1_wake_only",
+      "seed": 137,
+      "tasks_completed": 7,
+      "bwt": 0.0,
+      "avg_final_bpb": 4.23618,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 0.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M08",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M09",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M10",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M12",
+          "params_m": 60.05
+        }
+      ],
+      "sleep_time_mean_s": 0.0,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm1_wake_only_seed2026": {
+      "arm": "arm1_wake_only",
+      "seed": 2026,
+      "tasks_completed": 7,
+      "bwt": 0.0,
+      "avg_final_bpb": 4.25804,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 0.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M08",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M09",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M10",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "STALL_M12",
+          "params_m": 60.05
+        }
+      ],
+      "sleep_time_mean_s": 0.0,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm2_wake_nrem_seed42": {
+      "arm": "arm2_wake_nrem",
+      "seed": 42,
+      "tasks_completed": 12,
+      "bwt": 1.24489,
+      "avg_final_bpb": 5.24064,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 0.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.59,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm2_wake_nrem_seed137": {
+      "arm": "arm2_wake_nrem",
+      "seed": 137,
+      "tasks_completed": 12,
+      "bwt": 1.41771,
+      "avg_final_bpb": 5.54879,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 0.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.57,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm2_wake_nrem_seed2026": {
+      "arm": "arm2_wake_nrem",
+      "seed": 2026,
+      "tasks_completed": 12,
+      "bwt": 1.12339,
+      "avg_final_bpb": 5.15529,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 0.0,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.55,
+      "sleep_extra_vram_max_mb": 0.0
+    },
+    "arm3_rem_unfiltered_seed42": {
+      "arm": "arm3_rem_unfiltered",
+      "seed": 42,
+      "tasks_completed": 12,
+      "bwt": 1.25572,
+      "avg_final_bpb": 5.24008,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 4.596806439493161e-13,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.63,
+      "sleep_extra_vram_max_mb": 3.683
+    },
+    "arm3_rem_unfiltered_seed137": {
+      "arm": "arm3_rem_unfiltered",
+      "seed": 137,
+      "tasks_completed": 12,
+      "bwt": 1.40608,
+      "avg_final_bpb": 5.54993,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 4.787917744412744e-13,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.48,
+      "sleep_extra_vram_max_mb": 1.683
+    },
+    "arm3_rem_unfiltered_seed2026": {
+      "arm": "arm3_rem_unfiltered",
+      "seed": 2026,
+      "tasks_completed": 12,
+      "bwt": 1.10395,
+      "avg_final_bpb": 5.1428,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 4.505133828610759e-13,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.72,
+      "sleep_extra_vram_max_mb": 1.683
+    },
+    "arm4_supernova_p10_seed42": {
+      "arm": "arm4_supernova_p10",
+      "seed": 42,
+      "tasks_completed": 12,
+      "bwt": 1.26102,
+      "avg_final_bpb": 5.25112,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 4.596806439493161e-13,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.65,
+      "sleep_extra_vram_max_mb": 1.683
+    },
+    "arm4_supernova_p10_seed137": {
+      "arm": "arm4_supernova_p10",
+      "seed": 137,
+      "tasks_completed": 12,
+      "bwt": 1.3968,
+      "avg_final_bpb": 5.52368,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 4.787917744412744e-13,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.52,
+      "sleep_extra_vram_max_mb": 1.683
+    },
+    "arm4_supernova_p10_seed2026": {
+      "arm": "arm4_supernova_p10",
+      "seed": 2026,
+      "tasks_completed": 12,
+      "bwt": 1.11065,
+      "avg_final_bpb": 5.15036,
+      "black_swan_pct": 100.0,
+      "per_band_krein_drift_pct": 4.505133828610759e-13,
+      "sawtooth_curve": [
+        {
+          "step": "M01",
+          "params_m": 30.07
+        },
+        {
+          "step": "M02",
+          "params_m": 35.06
+        },
+        {
+          "step": "M03",
+          "params_m": 40.06
+        },
+        {
+          "step": "M04",
+          "params_m": 45.06
+        },
+        {
+          "step": "M05",
+          "params_m": 50.05
+        },
+        {
+          "step": "M06",
+          "params_m": 55.05
+        },
+        {
+          "step": "M07",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M08",
+          "params_m": 40.06
+        },
+        {
+          "step": "M08",
+          "params_m": 45.06
+        },
+        {
+          "step": "M09",
+          "params_m": 50.05
+        },
+        {
+          "step": "M10",
+          "params_m": 55.05
+        },
+        {
+          "step": "M11",
+          "params_m": 60.05
+        },
+        {
+          "step": "NREM_M12",
+          "params_m": 40.06
+        },
+        {
+          "step": "M12",
+          "params_m": 45.06
+        }
+      ],
+      "sleep_time_mean_s": 23.52,
+      "sleep_extra_vram_max_mb": 1.683
+    }
+  }
+}
