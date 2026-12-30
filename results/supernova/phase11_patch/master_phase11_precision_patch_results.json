@@ -366,8 +366,8 @@
         0.0
       ],
       "overnight_jump_pct": [
-        24.0,
-        9.9331
+        11.6667,
+        5.4365
       ],
       "verified_dream_acc_pct": [
         100.0,
@@ -410,8 +410,8 @@
         0.0
       ],
       "overnight_jump_pct": [
-        24.0,
-        9.9331
+        11.6667,
+        5.4365
       ],
       "verified_dream_acc_pct": [
         100.0,
@@ -447,7 +447,7 @@
     "dream_budget_exact_match": true
   },
   "thermal": {
-    "samples": 10436,
+    "samples": 12242,
     "gpu0_max_c": 84.0,
     "gpu1_max_c": 53.0,
     "aborts": 0,
@@ -476,7 +476,7 @@
     },
     "G5_overnight_jump_ge_30": {
       "target": ">= +30.0% & ver=100.0%",
-      "metric": "jump=+24.00%, ver=100.00%, intercept=100.0%",
+      "metric": "jump=+11.67%, ver=100.00%, intercept=100.0%",
       "pass": false
     },
     "G6_physics_vram_thermal": {

@@ -1,0 +1,81 @@
+{
+  "runs": {
+    "arm2_ood_lifecycle_seed42": {
+      "hard_top1_island": {
+        "t6_bpb": 3.84114,
+        "t6_b2to4_pct": 66.0,
+        "t6_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "t9_bpb": 0.08571,
+        "t9_qa_acc_pct": 78.0,
+        "t9_bridges": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "random_bridge_control": {
+        "t6_bpb": 3.17661,
+        "t6_b2to4_pct": 64.0,
+        "t6_bridges": [
+          0.59785,
+          0.59517,
+          0.57539,
+          0.58353,
+          0.58019
+        ],
+        "t9_bpb": 0.099,
+        "t9_qa_acc_pct": 24.0,
+        "t9_bridges": [
+          0.46655,
+          0.46889,
+          0.4606,
+          0.4779,
+          0.46068,
+          0.41922,
+          0.46817
+        ]
+      },
+      "soft_multinode_resonance": {
+        "t6_bpb": 2.77319,
+        "t6_b2to4_pct": 78.0,
+        "t6_bridges": [
+          0.63521,
+          0.14889,
+          0.14889,
+          0.62734,
+          0.14889
+        ],
+        "t9_bpb": 0.09782,
+        "t9_qa_acc_pct": 33.0,
+        "t9_bridges": [
+          0.47457,
+          0.47649,
+          0.14889,
+          0.14889,
+          0.14889,
+          0.14889,
+          0.47925
+        ]
+      },
+      "delta_soft_minus_hard_t6_pct": 12.0,
+      "delta_soft_minus_hard_t9_pct": -45.0,
+      "delta_soft_minus_rnd_t6_pct": 14.0,
+      "delta_soft_minus_rnd_t9_pct": 9.0,
+      "max_t1_t8_drift_bpb": 0.0
+    }
+  },
+  "mean_delta_t6_pct": 12.0,
+  "mean_delta_t9_pct": -45.0,
+  "max_t1_t8_drift_bpb": 0.0,
+  "gate_pass": false
+}

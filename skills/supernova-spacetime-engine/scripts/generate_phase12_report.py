@@ -107,9 +107,9 @@ def main() -> None:
             "pass": bool(a2_e2 <= 5.0 and a2_e3 <= 5.0),
         },
         "G5_p9_g7_energy_revenge": {
-            "target": "<=10J, <=0.08s, Day1>=95%, NIAH16K>=95%, TrueRef>=95%",
+            "target": "<=8J, <=0.08s, Day1>=95%, Syl>=90%, NIAH16K>=95%, TrueRef>=95%, FalseRef<=2%",
             "metric": f"{g5_j:.2f} J/note, {g5_s:.4f} s/note | Day1={g5_d1:.1f}%, Syl={g5_syl:.1f}%, Comp={g5_comp:.1f}%, NIAH16K={g5_niah16:.1f}%, TrueRef={g5_tref:.1f}%, FalseRef={g5_fref:.1f}%, reload={g5_sl_err:.1e}",
-            "pass": bool(g5_j <= 10.0 and g5_s <= 0.08 and g5_d1 >= 95.0 and g5_niah16 >= 95.0 and g5_tref >= 95.0),
+            "pass": bool(g5_j <= 8.0 and g5_s <= 0.08 and g5_d1 >= 95.0 and g5_syl >= 90.0 and g5_niah16 >= 95.0 and g5_tref >= 95.0 and g5_fref <= 2.0),
         },
         "G6_physics_bs_krein": {
             "target": "BS>=95% & Krein<1e-4%",

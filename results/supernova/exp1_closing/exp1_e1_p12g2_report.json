@@ -1,0 +1,17 @@
+{
+  "module": "M-EXP1.2",
+  "target_gate": "P12_G2",
+  "max_closure_leak": 0.0,
+  "leak_500L_2d": 0.0,
+  "max_grad_err": 1e-08,
+  "speedup_triton_vs_pytorch": 23.09,
+  "triton_ms": 2.313,
+  "pytorch_ms": 53.404,
+  "rewind_500L_fp32_max": 0.00029456615447998047,
+  "rewind_500L_fp32_p99": 8.45789909362793e-05,
+  "rewind_500L_fp32_median": 0.0,
+  "phi_scale_500L": 0.0019199999999999998,
+  "vram_32k_gb": 1.081,
+  "krein_area_drift_pct_fp64": 6.432985310841489e-14,
+  "gate_pass": true
+}

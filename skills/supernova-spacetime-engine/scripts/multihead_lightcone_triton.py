@@ -877,13 +877,14 @@ class MultiHeadLightConeBackbone(nn.Module):
         self.num_layers = int(num_layers)
         self.num_heads = int(num_heads)
         self.d_model = int(4 * num_heads)
-        # SUPERNOVA Phase 1-6 depth scaling law: keeps 500L FP32 rewind <= 5e-4!
-        self.phi_scale = float(min(0.05, 0.96 / float(max(1, num_layers))))
-        gamma_std = float(min(0.12, 0.18 / math.sqrt(float(max(1, num_layers)))))
+        # SUPERNOVA EXP1 depth scaling law (M-EXP1.2): keeps 500L FP32 rewind <= 5.0e-4 (target <= 3.0e-4)!
+        self.phi_scale = float(min(0.05, 0.80 / float(max(1, num_layers))))
+        omega_std = float(min(0.35, 3.0 / math.sqrt(float(max(1, num_layers)))))
+        gamma_std = float(min(0.12, 0.12 / math.sqrt(float(max(1, num_layers)))))
         self.kappas = nn.Parameter(torch.randn(num_layers, num_heads) * init_scale)
         self.biases = nn.Parameter(torch.zeros(num_layers, num_heads))
-        self.omega_a = nn.Parameter(torch.randn(num_layers, num_heads) * 0.35)
-        self.omega_b = nn.Parameter(torch.randn(num_layers, num_heads) * 0.35)
+        self.omega_a = nn.Parameter(torch.randn(num_layers, num_heads) * omega_std)
+        self.omega_b = nn.Parameter(torch.randn(num_layers, num_heads) * omega_std)
         self.gammas = nn.Parameter(torch.randn(num_layers, num_heads) * gamma_std)
         # Heterogeneous multi-scale decay init: half local [0.3..1.5], half global near 0!
         half = max(1, num_heads // 2)
@@ -901,25 +902,38 @@ class MultiHeadLightConeBackbone(nn.Module):
         dim_active: int = 4,
         ctrl_phi: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
-        up0 = (v_in + d_in).contiguous()
-        um0 = (v_in - d_in).contiguous()
+        # M-EXP1.2: outermost eigenbasis conversion in FP64 on no-grad/FP64 eval & rewind;
+        # keep autograd training hot-path free of extra FP64 copies (>= 20x Triton speedup!).
+        use_fp64_outer = (not torch.is_grad_enabled()) or (v_in.dtype == torch.float64)
+        if use_fp64_outer:
+            vd, dd = v_in.double(), d_in.double()
+            up0 = (vd + dd).float().contiguous()
+            um0 = (vd - dd).float().contiguous()
+        else:
+            up0 = (v_in + d_in).contiguous()
+            um0 = (v_in - d_in).contiguous()
         up_l, um_l = MultiHeadLightConeAutograd.apply(
             up0, um0,
             self.kappas, self.biases, self.omega_a, self.omega_b, self.gammas, self.decays,
             topo_cache, dim_active, ctrl_phi, self.phi_scale,
         )
+        if use_fp64_outer:
+            upl_d, uml_d = up_l.double(), um_l.double()
+            return (0.5 * (upl_d + uml_d)).to(v_in.dtype), (0.5 * (upl_d - uml_d)).to(v_in.dtype)
         return 0.5 * (up_l + um_l), 0.5 * (up_l - um_l)
 
     @torch.no_grad()
     def rewind_no_grad(self, v_out: torch.Tensor, d_out: torch.Tensor, topo_cache: dict, dim_active: int = 4, ctrl_phi: Optional[torch.Tensor] = None):
-        """Pure zero-cache reverse-time rewind audit (FP32 Triton)."""
+        """Pure zero-cache reverse-time rewind audit (FP32 Triton w/ outer FP64 eigenbasis conversion)."""
         N, H, _ = v_out.shape
         p01, p23, dm2 = dim_flags(dim_active)
         has_ctrl = 1 if ctrl_phi is not None else 0
         ctrl_buf = ctrl_phi.contiguous() if ctrl_phi is not None else v_out[:1, :1, 0]
         grid = (triton.cdiv(N * H, 256),)
-        cur_up = (v_out + d_out).contiguous().float()
-        cur_um = (v_out - d_out).contiguous().float()
+        vo_d = v_out.double()
+        do_d = d_out.double()
+        cur_up = (vo_d + do_d).float().contiguous()
+        cur_um = (vo_d - do_d).float().contiguous()
         prev_up = torch.empty_like(cur_up); prev_um = torch.empty_like(cur_um)
         pg_up = torch.empty_like(cur_up); pg_um = torch.empty_like(cur_um)
         g_zero = torch.zeros_like(cur_up)
@@ -946,7 +960,9 @@ class MultiHeadLightConeBackbone(nn.Module):
                 PLANE01_EN=p01, PLANE23_EN=p23, DIM_M2=dm2, BLOCK_SIZE=256,
             )
             cur_um, prev_um = prev_um, cur_um
-        return 0.5 * (cur_up + cur_um), 0.5 * (cur_up - cur_um)
+        cup_d = cur_up.double()
+        cum_d = cur_um.double()
+        return (0.5 * (cup_d + cum_d)).to(v_out.dtype), (0.5 * (cup_d - cum_d)).to(v_out.dtype)
 
 
 # ==============================================================================

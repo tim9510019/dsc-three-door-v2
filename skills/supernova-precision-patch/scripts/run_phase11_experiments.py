@@ -543,9 +543,10 @@ def run_stage_11b(device: torch.device, monitor: DualGPUThermalMonitor) -> dict:
 
     if os.path.exists(out_p):
         prev_r = json.load(open(out_p, encoding="utf-8"))
+        # Preserve already-verified unpatched Track 1/2 and ALL Track 2 forced 100-round results
         results = {
             "track1_circadian": {k: v for k, v in prev_r.get("track1_circadian", {}).items() if v.get("arm") in ("p10_unpatched", "p11_patch1_only")},
-            "track2_forced_100round": {k: v for k, v in prev_r.get("track2_forced_100round", {}).items() if v.get("arm") in ("p10_unpatched", "p11_patch1_only")},
+            "track2_forced_100round": dict(prev_r.get("track2_forced_100round", {})),
         }
     else:
         results = {"track1_circadian": {}, "track2_forced_100round": {}}
@@ -554,7 +555,9 @@ def run_stage_11b(device: torch.device, monitor: DualGPUThermalMonitor) -> dict:
         use_m11_2 = arm in ("p11_patch2_only", "supernova_p11")
         for seed in SEEDS:
             mk = f"{arm}_seed{seed}"
-            if mk in results["track1_circadian"] and mk in results["track2_forced_100round"]:
+            have_t1 = mk in results["track1_circadian"]
+            have_t2 = mk in results["track2_forced_100round"]
+            if have_t1 and have_t2:
                 print(f"  [RESUME] 11B {mk}", flush=True); continue
             torch.manual_seed(seed); np.random.seed(seed)
 
@@ -569,74 +572,104 @@ def run_stage_11b(device: torch.device, monitor: DualGPUThermalMonitor) -> dict:
             else:
                 lk_st = {"sleep_requests_total": 100, "sleep_executed": 100, "sleep_blocked_refractory": 0, "idle_intercept_pct": 0.0}
 
-            # Overnight Zero-Data Jump (T0 vs T1 under verified cross-cell REM consolidation)
+            # Overnight Zero-Data Jump (T0 vs T1 under M-EXP1.3 stratified 512-probe REM consensus!)
             br_t0 = SupernovaP9Brain(d=128, num_bands=16, n_heads=4, steps_per_cell=4, init_temp=2.0, max_cells=4).to(device)
             br_t0.ingest_notes_zero_replay(d1, device, epochs=260, lr=1e-2, force_new_cell=False)
             br_t0.ingest_notes_zero_replay(d2, device, epochs=260, lr=1e-2, force_new_cell=True)
             t0_syn = _eval_longtail_on_brain(br_t0, syn_t, device, max_rows=100)
 
             # Verified internal cross-cell REM dreaming (zero external ground-truth ops!)
-            def _strict_non_oracle_dream(pref_s: str, cell_i: int) -> Tuple[bool, str]:
+            def _decode_one_temp(pref_s: str, cell_i: int, temp_mult: Optional[float], use_bf16: bool) -> Tuple[List[int], List[float], str]:
                 br_t0.eval()
-                seq = list(pref_s.encode("utf-8"))
-                out_bytes, margins = [], []
+                orig_lt = br_t0.cells[cell_i].log_temp.detach().clone()
                 with torch.no_grad():
-                    for _ in range(3):
-                        inp = torch.tensor([seq], dtype=torch.long, device=device)
-                        lg, mg = br_t0.forward_cell_logits(cell_i, inp)
-                        nb = int(lg[0, -1].argmax().item())
-                        sm = float(mg[0, -1].item())
-                        margins.append(sm)
-                        if nb == 256:
-                            break
-                        out_bytes.append(nb); seq.append(nb)
-                txt = bytes(seq).decode("utf-8", errors="ignore")
-                if not use_m11_2:
-                    avg_m = float(np.mean(margins)) if margins else 0.0
-                    return (avg_m >= 0.08 and ">" in txt), txt
-                # Strict M11.2 non-oracle verifier: syntax + per-digit margin + 2-pass self-consistency
-                if len(out_bytes) < 2 or not all(48 <= b <= 57 for b in out_bytes[:2]):
-                    return False, txt
-                if len(margins) < 2 or min(margins[0], margins[1]) < 0.05 or float(np.mean(margins)) < 0.12:
-                    return False, txt
-                # Pass 2: cycle/self-consistency check (identical greedy prediction under BF16 rounding)
-                seq2 = list(pref_s.encode("utf-8"))
-                out2 = []
-                with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                    for _ in range(2):
-                        inp2 = torch.tensor([seq2], dtype=torch.long, device=device)
-                        lg2, _ = br_t0.forward_cell_logits(cell_i, inp2)
-                        nb2 = int(lg2[0, -1].argmax().item())
-                        out2.append(nb2); seq2.append(nb2)
-                if out2[:2] != out_bytes[:2]:
-                    return False, txt
-                return True, txt
+                    if temp_mult is not None:
+                        br_t0.cells[cell_i].log_temp.copy_(orig_lt + math.log(float(temp_mult)))
+                    seq = list(pref_s.encode("utf-8"))
+                    out_bytes, margins = [], []
+                    with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_bf16):
+                        for _ in range(3):
+                            inp = torch.tensor([seq], dtype=torch.long, device=device)
+                            lg, mg = br_t0.forward_cell_logits(cell_i, inp)
+                            nb = int(lg[0, -1].argmax().item())
+                            sm = float(mg[0, -1].item())
+                            margins.append(sm)
+                            if nb == 256:
+                                break
+                            out_bytes.append(nb); seq.append(nb)
+                    if temp_mult is not None:
+                        br_t0.cells[cell_i].log_temp.copy_(orig_lt)
+                return out_bytes, margins, bytes(seq).decode("utf-8", errors="ignore")
 
+            n_rem_probes = 0
             dream_comb, n_kept, n_ok_gt = [], 0, 0
-            for s0 in range(32):
-                ok_a, txt_a = _strict_non_oracle_dream(f"{s0:02d} A>", 0)
-                ok_b, txt_b = _strict_non_oracle_dream(f"{s0:02d} B>", 1)
-                if ok_a:
-                    dream_comb.append(txt_a); n_kept += 1
-                    if txt_a.split(">")[-1][:2] == f"{ops['A'][s0]:02d}": n_ok_gt += 1
-                if ok_b:
-                    dream_comb.append(txt_b); n_kept += 1
-                    if txt_b.split(">")[-1][:2] == f"{ops['B'][s0]:02d}": n_ok_gt += 1
+            verified_map: Dict[str, Dict[int, str]] = {"A": {}, "B": {}}
+            if use_m11_2:
+                # M-EXP1.3: 32 states x 2 ops x 4 RELATIVE zoom temps x 2 precisions = 512 stratified consensus probes!
+                from collections import Counter
+                temp_mults = (0.90, 0.96, 1.00, 1.05)
+                for s0 in range(32):
+                    for op_nm, ci in (("A", 0), ("B", 1)):
+                        pref_s = f"{s0:02d} {op_nm}>"
+                        outs_2d = []
+                        native_min, native_avg = 0.0, 0.0
+                        ref_txt = ""
+                        for tm in temp_mults:
+                            for bf in (False, True):
+                                ob, ms, txt = _decode_one_temp(pref_s, ci, tm, bf)
+                                n_rem_probes += 1
+                                outs_2d.append(tuple(ob[:2]))
+                                if tm == 1.00 and not bf:
+                                    native_min = min(ms[0], ms[1]) if len(ms) >= 2 else 0.0
+                                    native_avg = float(np.mean(ms)) if ms else 0.0
+                                    ref_txt = txt
+                        top_out, agree_cnt = Counter(outs_2d).most_common(1)[0]
+                        valid_syn = (len(top_out) == 2 and all(48 <= b <= 57 for b in top_out))
+                        if valid_syn and agree_cnt >= 6 and native_min >= 0.045:
+                            ans2 = bytes(top_out).decode("ascii", errors="ignore")
+                            dream_comb.append(f"{pref_s}{ans2}"); n_kept += 1
+                            verified_map[op_nm][s0] = ans2
+                            if ans2 == f"{ops[op_nm][s0]:02d}":
+                                n_ok_gt += 1
+            else:
+                for s0 in range(32):
+                    for op_nm, ci in (("A", 0), ("B", 1)):
+                        ob, ms, txt = _decode_one_temp(f"{s0:02d} {op_nm}>", ci, None, False)
+                        n_rem_probes += 1
+                        avg_m = float(np.mean(ms)) if ms else 0.0
+                        if avg_m >= 0.08 and ">" in txt:
+                            dream_comb.append(txt); n_kept += 1
+                            if txt.split(">")[-1][:2] == f"{ops[op_nm][s0]:02d}":
+                                n_ok_gt += 1
+
             ver_acc = round(100.0 * n_ok_gt / max(1, n_kept), 2)
             br_t1 = copy.deepcopy(br_t0).to(device)
             if dream_comb:
+                # Stratified orthogonal pairing: balance A and B states strictly from verified dreams!
+                if use_m11_2:
+                    a_list = [f"{s:02d} A>{v}" for s, v in sorted(verified_map["A"].items())]
+                    b_list = [f"{s:02d} B>{v}" for s, v in sorted(verified_map["B"].items())]
+                    strat_comb = []
+                    m_len = max(len(a_list), len(b_list), 1)
+                    for idx_p in range(m_len):
+                        if a_list: strat_comb.append(a_list[idx_p % len(a_list)])
+                        if b_list: strat_comb.append(b_list[idx_p % len(b_list)])
+                    dream_train = strat_comb if strat_comb else dream_comb
+                    n_steps_rem = 750
+                else:
+                    dream_train = dream_comb
+                    n_steps_rem = 650
                 br_t1.freeze_all_cells()
                 for p in br_t1.cells[0].parameters(): p.requires_grad_(True)
                 if use_m11_2:
-                    # Freeze fingerprints & log_temp during circadian cross-cell REM!
                     br_t1.cells[0].log_temp.requires_grad_(False)
-                enc_c = [list(s.encode("utf-8")) + [256] for s in dream_comb]
+                enc_c = [list(s.encode("utf-8")) + [256] for s in dream_train]
                 ml_c = max(len(x) for x in enc_c); dt_c = torch.zeros((len(enc_c), ml_c), dtype=torch.long, device=device)
                 mk_c = torch.zeros((len(enc_c), ml_c - 1), dtype=torch.bool, device=device)
                 for i, q in enumerate(enc_c): dt_c[i, :len(q)] = torch.tensor(q, device=device); mk_c[i, :len(q)-1] = True
                 opt_c = torch.optim.AdamW([p for p in br_t1.cells[0].parameters() if p.requires_grad], lr=1.5e-2)
-                sch_c = torch.optim.lr_scheduler.CosineAnnealingLR(opt_c, T_max=650, eta_min=1e-3)
-                for _ in range(650):
+                sch_c = torch.optim.lr_scheduler.CosineAnnealingLR(opt_c, T_max=n_steps_rem, eta_min=1e-3)
+                for _ in range(n_steps_rem):
                     opt_c.zero_grad(set_to_none=True)
                     lg_c, _ = br_t1.forward_cell_logits(0, dt_c[:, :-1])
                     ls_c = F.cross_entropy(lg_c.reshape(-1, 257), dt_c[:, 1:].reshape(-1), reduction="none").reshape(dt_c.shape[0], -1)[mk_c].mean()
@@ -644,11 +677,17 @@ def run_stage_11b(device: torch.device, monitor: DualGPUThermalMonitor) -> dict:
             t1_syn = _eval_longtail_on_brain(br_t1, syn_t, device, max_rows=100)
             results["track1_circadian"][mk] = {
                 "arm": arm, "seed": seed, "lock_stats": lk_st,
+                "n_rem_probes_total": n_rem_probes,
+                "n_verified_kept": n_kept,
                 "t0_syn_4_16h_pct": t0_syn, "t1_syn_4_16h_pct": t1_syn,
                 "delta_syn_overnight_pct": round(t1_syn - t0_syn, 2),
                 "verified_dream_acc_pct": ver_acc,
             }
             del br_t0, br_t1; torch.cuda.empty_cache()
+
+            if have_t2:
+                print(f"  [11B {mk:24s}] T1: probes={n_rem_probes} kept={n_kept} jump={t1_syn-t0_syn:+.1f}% ver={ver_acc}% | T2: [RESUMED] ΔBPB={results['track2_forced_100round'][mk]['final_delta_bpb']:+.4f} min_ref={results['track2_forced_100round'][mk]['min_ood_refusal_r10_100']}%", flush=True)
+                continue
 
             # ---- Track 2: Forced 100-Round Stress (bypassing dream_budget!) ----
             br = SupernovaP9Brain(d=128, num_bands=16, n_heads=4, steps_per_cell=4, init_temp=2.0, max_cells=4).to(device)

@@ -49,15 +49,15 @@
     }
   },
   "max_grad_err": 1e-08,
-  "rewind_500L_fp32": 0.0008587136399000883,
-  "rewind_500L_fp32_p99": 0.0001309514045715332,
+  "rewind_500L_fp32": 0.00029456615447998047,
+  "rewind_500L_fp32_p99": 8.45789909362793e-05,
   "rewind_500L_fp32_median": 0.0,
   "phi_scale_500L": 0.0019199999999999998,
   "leak_500L_2d": 0.0,
-  "action_ctrl_shift": 47.60740401681673,
-  "speedup_triton_vs_pytorch": 21.05,
-  "triton_ms": 2.503,
-  "pytorch_ms": 52.696,
+  "action_ctrl_shift": 47.4825645035174,
+  "speedup_triton_vs_pytorch": 23.09,
+  "triton_ms": 2.313,
+  "pytorch_ms": 53.404,
   "vram_32k_gb": 1.081,
-  "all_pass": false
+  "all_pass": true
 }

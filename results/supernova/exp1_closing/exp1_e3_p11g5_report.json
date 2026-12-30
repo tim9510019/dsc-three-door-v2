@@ -1,0 +1,31 @@
+{
+  "module": "M-EXP1.3",
+  "target_gate": "P11_G5",
+  "overnight_jump_mean_std": [
+    11.6667,
+    5.4365
+  ],
+  "verified_dream_acc_mean_std": [
+    100.0,
+    0.0
+  ],
+  "idle_intercept_mean_std": [
+    100.0,
+    0.0
+  ],
+  "t2_final_delta_bpb_mean_std": [
+    0.0,
+    0.0
+  ],
+  "t2_min_ood_refusal_mean_std": [
+    100.0,
+    0.0
+  ],
+  "t2_min_ascii_refusal_mean_std": [
+    100.0,
+    0.0
+  ],
+  "f2_collapse_resolved": true,
+  "p11_gates_passed": 5,
+  "gate_pass": false
+}

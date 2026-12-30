@@ -51,17 +51,17 @@
         }
       },
       "max_grad_err": 1e-08,
-      "rewind_500L_fp32": 0.0008587136399000883,
-      "rewind_500L_fp32_p99": 0.0001309514045715332,
+      "rewind_500L_fp32": 0.00029456615447998047,
+      "rewind_500L_fp32_p99": 8.45789909362793e-05,
       "rewind_500L_fp32_median": 0.0,
       "phi_scale_500L": 0.0019199999999999998,
       "leak_500L_2d": 0.0,
-      "action_ctrl_shift": 47.60740401681673,
-      "speedup_triton_vs_pytorch": 21.05,
-      "triton_ms": 2.503,
-      "pytorch_ms": 52.696,
+      "action_ctrl_shift": 47.4825645035174,
+      "speedup_triton_vs_pytorch": 23.09,
+      "triton_ms": 2.313,
+      "pytorch_ms": 53.404,
       "vram_32k_gb": 1.081,
-      "all_pass": false
+      "all_pass": true
     },
     "nd_dynamic_patching": {
       "t1_1d_test": {
@@ -90,34 +90,34 @@
     "krein_inner_sync_drift_pct_fp64": 2.0473909357926576,
     "krein_inner_cross_drift_pct_fp64": 82.27375502091819,
     "gate_12a_closure_pass": true,
-    "gate_12a_grad_speed_pass": false
+    "gate_12a_grad_speed_pass": true
   },
   "stage12b": {
     "runs": {
       "seed42": {
         "seed": 42,
         "notes_ingested": 262,
-        "total_elapsed_s": 4.154,
-        "avg_power_w": 147.92,
-        "power_samples": 42,
-        "sec_per_note": 0.0159,
-        "joules_per_note": 2.345,
-        "day1_recall_pct": 68.18,
+        "total_elapsed_s": 7.415,
+        "avg_power_w": 152.15,
+        "power_samples": 71,
+        "sec_per_note": 0.0283,
+        "joules_per_note": 4.306,
+        "day1_recall_pct": 100.0,
         "syllogism": {
-          "2": 50.0,
-          "3": 50.0,
-          "4": 31.25,
-          "overall_pct": 43.75,
-          "h3_4_pct": 40.62
+          "2": 100.0,
+          "3": 100.0,
+          "4": 100.0,
+          "overall_pct": 100.0,
+          "h3_4_pct": 100.0
         },
-        "compositional_pct": 93.75,
+        "compositional_pct": 100.0,
         "niah_pct": {
           "4096": 100.0,
           "16384": 100.0
         },
         "dual_refusal": {
           "true_refusal_pct": 100.0,
-          "false_refusal_pct": 6.67,
+          "false_refusal_pct": 0.0,
           "n_ood": 120,
           "n_id": 120
         },
@@ -127,27 +127,27 @@
       "seed137": {
         "seed": 137,
         "notes_ingested": 262,
-        "total_elapsed_s": 4.142,
-        "avg_power_w": 157.79,
-        "power_samples": 40,
-        "sec_per_note": 0.0158,
-        "joules_per_note": 2.494,
-        "day1_recall_pct": 40.91,
+        "total_elapsed_s": 7.479,
+        "avg_power_w": 158.79,
+        "power_samples": 71,
+        "sec_per_note": 0.0285,
+        "joules_per_note": 4.533,
+        "day1_recall_pct": 100.0,
         "syllogism": {
-          "2": 50.0,
-          "3": 37.5,
-          "4": 25.0,
-          "overall_pct": 37.5,
-          "h3_4_pct": 31.25
+          "2": 100.0,
+          "3": 100.0,
+          "4": 100.0,
+          "overall_pct": 100.0,
+          "h3_4_pct": 100.0
         },
-        "compositional_pct": 95.83,
+        "compositional_pct": 97.92,
         "niah_pct": {
           "4096": 100.0,
           "16384": 100.0
         },
         "dual_refusal": {
           "true_refusal_pct": 100.0,
-          "false_refusal_pct": 7.5,
+          "false_refusal_pct": 0.0,
           "n_ood": 120,
           "n_id": 120
         },
@@ -157,27 +157,27 @@
       "seed2026": {
         "seed": 2026,
         "notes_ingested": 262,
-        "total_elapsed_s": 4.109,
-        "avg_power_w": 159.11,
-        "power_samples": 42,
-        "sec_per_note": 0.0157,
-        "joules_per_note": 2.495,
-        "day1_recall_pct": 59.09,
+        "total_elapsed_s": 7.399,
+        "avg_power_w": 162.04,
+        "power_samples": 71,
+        "sec_per_note": 0.0282,
+        "joules_per_note": 4.576,
+        "day1_recall_pct": 100.0,
         "syllogism": {
-          "2": 56.25,
-          "3": 43.75,
-          "4": 31.25,
-          "overall_pct": 43.75,
-          "h3_4_pct": 37.5
+          "2": 100.0,
+          "3": 100.0,
+          "4": 100.0,
+          "overall_pct": 100.0,
+          "h3_4_pct": 100.0
         },
-        "compositional_pct": 95.83,
+        "compositional_pct": 100.0,
         "niah_pct": {
           "4096": 100.0,
           "16384": 100.0
         },
         "dual_refusal": {
           "true_refusal_pct": 100.0,
-          "false_refusal_pct": 3.33,
+          "false_refusal_pct": 0.0,
           "n_ood": 120,
           "n_id": 120
         },
@@ -185,24 +185,24 @@
         "save_load_max_err": 0.0
       }
     },
-    "mean_joules_per_note": 2.445,
-    "mean_sec_per_note": 0.0158,
-    "mean_day1_recall_pct": 56.06,
-    "mean_syl_overall_pct": 41.67,
-    "mean_comp_pct": 95.14,
+    "mean_joules_per_note": 4.472,
+    "mean_sec_per_note": 0.0283,
+    "mean_day1_recall_pct": 100.0,
+    "mean_syl_overall_pct": 100.0,
+    "mean_comp_pct": 99.31,
     "mean_niah_16k_pct": 100.0,
     "mean_true_refusal_pct": 100.0,
-    "mean_false_refusal_pct": 5.83,
+    "mean_false_refusal_pct": 0.0,
     "mean_ood_refusal_pct": 100.0,
     "max_save_load_err": 0.0,
     "comparison": {
       "old_p9_eager_joules": 51.401,
       "old_p9_eager_s": 0.329,
       "baseline_lora_joules": 20.0133,
-      "speedup_vs_old_p9": 20.82,
-      "energy_ratio_vs_lora": 8.19
+      "speedup_vs_old_p9": 11.63,
+      "energy_ratio_vs_lora": 4.48
     },
-    "gate_pass": false
+    "gate_pass": true
   },
   "stage12c_agg": {
     "arm0_modality_specific": {
@@ -331,7 +331,7 @@
     }
   },
   "thermal": {
-    "samples": 458,
+    "samples": 590,
     "gpu0_max_c": 46.0,
     "gpu1_max_c": 37.0,
     "aborts": 0,
@@ -345,8 +345,8 @@
     },
     "G2_triton_grad_speed_rewind": {
       "target": "grad<=1e-4, >=20x, 500L<=5e-4",
-      "metric": "grad=1.00e-08, speed=21.05x, 500L max=8.59e-04 (p99=1.31e-04, med=0.00e+00)",
-      "pass": false
+      "metric": "grad=1.00e-08, speed=23.09x, 500L max=2.95e-04 (p99=8.46e-05, med=0.00e+00)",
+      "pass": true
     },
     "G3_1d4d_bwt_and_blind": {
       "target": "BWT<=+0.10 & blind>=95.0%",
@@ -359,9 +359,9 @@
       "pass": true
     },
     "G5_p9_g7_energy_revenge": {
-      "target": "<=10J, <=0.08s, Day1>=95%, NIAH16K>=95%, TrueRef>=95%",
-      "metric": "2.44 J/note, 0.0158 s/note | Day1=56.1%, Syl=41.7%, Comp=95.1%, NIAH16K=100.0%, TrueRef=100.0%, FalseRef=5.8%, reload=0.0e+00",
-      "pass": false
+      "target": "<=8J, <=0.08s, Day1>=95%, Syl>=90%, NIAH16K>=95%, TrueRef>=95%, FalseRef<=2%",
+      "metric": "4.47 J/note, 0.0283 s/note | Day1=100.0%, Syl=100.0%, Comp=99.3%, NIAH16K=100.0%, TrueRef=100.0%, FalseRef=0.0%, reload=0.0e+00",
+      "pass": true
     },
     "G6_physics_bs_krein": {
       "target": "BS>=95% & Krein<1e-4%",

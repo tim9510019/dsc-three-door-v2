@@ -565,13 +565,30 @@ class TritonLightConeKnowledgeBrain(SupernovaP9Brain):
         self.cell_gates.append(nn.Parameter(torch.tensor(0.25, device=device)))
         return idx
 
+    def utf8_4byte_subspace_coverage(self, prompt: str) -> float:
+        """Measure projection energy coverage of a UTF-8 sequence (incl. 4-Byte rare chars)
+        onto the frozen Fermat prime-hopping Base Codec harmonic basis (zero extra params!).
+        """
+        raw = list(prompt.encode("utf-8"))
+        if not raw:
+            return 0.0
+        dev = self.codec.psi_table.device
+        idx = torch.tensor(raw[:128], dtype=torch.long, device=dev)
+        psi = self.codec.psi_table[idx]  # (L, D)
+        cov = float(psi.pow(2).sum(dim=-1).mean().item() / max(1e-8, float(self.d) * 0.5))
+        return min(1.0, cov)
+
     def ingest_notes_zero_replay(
         self,
         notes: List[str],
         device: torch.device,
-        epochs: int = 180,
-        lr: float = 1.5e-2,
+        epochs: int = 460,
+        lr: float = 1.6e-2,
         force_new_cell: bool = True,
+        early_stop_loss: Optional[float] = 0.055,
+        early_stop_margin: Optional[float] = 0.14,
+        min_epochs: int = 160,
+        check_every: int = 20,
     ) -> dict:
         t0 = time.perf_counter()
         if force_new_cell and self.seen_note_count > 0 and len(self.cells) < self.max_cells:
@@ -598,9 +615,10 @@ class TritonLightConeKnowledgeBrain(SupernovaP9Brain):
         sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, epochs), eta_min=lr * 0.1)
         self.train()
         final_loss = 0.0
-        for _ in range(epochs):
+        epochs_run = 0
+        for ep in range(epochs):
             opt.zero_grad(set_to_none=True)
-            lg, _ = self.forward_cell_logits(cell_idx, inp, ns)
+            lg, mg = self.forward_cell_logits(cell_idx, inp, ns)
             lp = F.cross_entropy(lg.reshape(-1, 257), tgt.reshape(-1), reduction="none").reshape(inp.shape)
             loss = lp[mask].mean()
             loss.backward()
@@ -608,12 +626,21 @@ class TritonLightConeKnowledgeBrain(SupernovaP9Brain):
             opt.step()
             sch.step()
             final_loss = float(loss.detach().item())
+            epochs_run = ep + 1
+            if (
+                early_stop_loss is not None
+                and epochs_run >= min_epochs
+                and (epochs_run % check_every == 0)
+            ):
+                cur_mg = float(mg.detach()[mask].mean().item())
+                if final_loss <= early_stop_loss and (early_stop_margin is None or cur_mg >= early_stop_margin):
+                    break
 
         self.fit_cell_fingerprint(cell_idx, notes, device)
         self.seen_note_count += len(notes)
         if device.type == "cuda":
             torch.cuda.synchronize()
-        return {"cell_idx": cell_idx, "elapsed_s": round(time.perf_counter() - t0, 4), "final_loss": round(final_loss, 5)}
+        return {"cell_idx": cell_idx, "elapsed_s": round(time.perf_counter() - t0, 4), "final_loss": round(final_loss, 5), "epochs_run": epochs_run}
 
     def save_brain(self, filepath: str) -> None:
         torch.save({
