@@ -1,0 +1,73 @@
+# EXP2 Four Open-Source Teachers Manifest (Distillation-Free, Zero Logits Stored)
+
+trajectory_quota_per_teacher: 2000
+train_split_ratio: 0.90
+val_test_split_ratio: 0.10
+max_prompt_bytes: 512
+max_target_bytes: 512
+store_logits: false
+
+teachers:
+  qwen3:
+    display_name: "Qwen3-8B"
+    hf_repo: "Qwen/Qwen3-8B"
+    local_dir: "data/Qwen3-8B"
+    auto_download: true
+    modality: "1d_zhtw_logic"
+    coords_mode: "1d_causal"
+    routing_mode: "hard_exact"
+    verifier_type: "none_text"
+    dim_mask: [1, 0, 0, 0]
+    order_index: 0
+    focus: "Traditional Chinese NL, 4-Byte rare ancient chars, causal commonsense"
+    max_new_tokens: 96
+    batch_size: 16
+    num_live_prompts: 200
+
+  llama31:
+    display_name: "Llama-3.1-8B-Instruct"
+    hf_repo: "NousResearch/Meta-Llama-3.1-8B-Instruct"
+    local_dir: "data/Meta-Llama-3.1-8B-Instruct"
+    auto_download: false
+    modality: "1d_code_python"
+    coords_mode: "1d_causal"
+    routing_mode: "hard_exact"
+    verifier_type: "python"
+    dim_mask: [1, 0, 0, 0]
+    order_index: 1
+    focus: "Python algorithms, syntax correctness, unit-testable functions"
+    max_new_tokens: 128
+    batch_size: 16
+    num_live_prompts: 200
+
+  deepseek_r1:
+    display_name: "DeepSeek-R1-Distill-Qwen-7B"
+    hf_repo: "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+    local_dir: "data/DeepSeek-R1-Distill-Qwen-7B"
+    auto_download: true
+    modality: "1d_logic_math"
+    coords_mode: "1d_causal"
+    routing_mode: "hard_exact"
+    verifier_type: "lean4_or_sympy"
+    dim_mask: [1, 0, 0, 0]
+    order_index: 2
+    focus: "Multi-hop deductive logic, SymPy algebra, Lean 4 proof skeletons"
+    max_new_tokens: 128
+    batch_size: 16
+    num_live_prompts: 200
+
+  qwen3_vl:
+    display_name: "Qwen3-VL-8B-Instruct"
+    hf_repo: "Qwen/Qwen3-VL-8B-Instruct"
+    local_dir: "data/Qwen3-VL-8B-Instruct"
+    auto_download: false
+    modality: "2d_3d_spacetime_geom"
+    coords_mode: "2d_grid_and_3d_spatiotemporal"
+    routing_mode: "soft_analogical"
+    verifier_type: "geom_coords"
+    dim_mask: [0, 1, 1, 0]
+    order_index: 3
+    focus: "2D (0,x,y,0) & 3D (t,x,y,0) rendered geometric PIL grids"
+    max_new_tokens: 96
+    batch_size: 8
+    num_live_prompts: 160

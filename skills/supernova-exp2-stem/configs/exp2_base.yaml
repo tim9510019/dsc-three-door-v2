@@ -1,0 +1,103 @@
+# SUPERNOVA EXP2 Global Hyperparameters (Locked from EXP1 Verified Winners)
+
+hardware:
+  cuda_visible_devices: "0"
+  tp_size: 1
+  vram_total_gb: 96.0
+  stage12_max_active_vram_gb: 3.5
+  stage3_max_active_vram_gb: 6.0
+  thermal:
+    warn_temp_c: 78.0
+    pause_temp_c: 84.0
+    resume_temp_c: 74.0
+    abort_temp_c: 88.5
+    hard_redline_c: 90.0
+    sample_interval_sec: 0.5
+    log_path: "results/supernova/exp2_stem/thermal_log_exp2.jsonl"
+
+seeds: [42, 137, 2026]
+parity_tolerance_pct: 0.1
+
+architecture:
+  d_model: 512
+  num_lc_heads: 128          # H = D / 4 (4D light-cone spinors)
+  num_planes: 4              # (t, x, y, z) exact subspace-closure planes
+  plane_dim: 128             # D / 4
+  n_attn_heads: 8            # 4 local learnable Alibi [0.05..0.30] + 4 global 0.0
+  init_temp: 2.0
+  radius_1d: 3
+  seed_backbone:
+    num_layers: 24
+    ffn_hidden: 1951         # Exact 49,997,945 trainable params (50.00M, -0.004%)
+    phi_scale_override: 0.03333333333333333  # 0.80 / 24
+    target_params: 50000000
+  fractal_branch:
+    num_layers: 10
+    ffn_hidden: 1866         # Exact 20,000,307 trainable params (20.00M, +0.002%)
+    phi_scale_override: 0.03333333333333333  # matched to 0.80 / 24 depth law
+    target_params: 20000000
+    bf16_dma_size_mb: 40.0
+
+writer:
+  max_local_steps: 3
+  margin_early_stop: 0.85
+  loss_early_stop: 0.18
+  learning_rate: 0.0018
+  weight_decay: 0.01
+  max_energy_j_per_note: 6.0
+
+routing:
+  hard_exact_mode: "hard_exact"
+  soft_analogical_mode: "soft_analogical"
+  bridge_gamma_init: 0.15
+  bridge_top_k: 2
+  sub_win: 32
+  stride: 16
+  tau_d: 0.25
+
+lifecycle:
+  ood_fsm:
+    hyst_window: 4
+    tau_known: 0.72
+    tau_ood: 0.45
+    tau_struct: 0.60
+  m11_1:
+    active_param_cap: 150000000  # N0 (50M) + up to 5 hot 20M branches (100M) = 150M
+    max_hot_branches: 5
+    tau_merge_high: 0.78
+    tau_merge_med: 0.65
+    givens_rank: 4
+    cold_pool_dir: "results/supernova/exp2_stem/ckpts/cold_ddr5_pool"
+    max_dma_wake_ms: 1.0
+  m11_2:
+    entropy_early_stop_ratio: 0.92
+    freeze_fingerprints_during_rem: true
+    freeze_tau_ood_during_rem: true
+
+gates:
+  G1_max_j_per_note: 6.0
+  G1_min_savings_vs_kl_pct: 80.0
+  G2_max_bwt_bpb: 0.05
+  G2_min_ood_auroc: 0.98
+  G3_max_diff_seconds: 300.0
+  G3_min_diff_recall_pct: 95.0
+  G3_max_bwt_bpb: 0.05
+  G3_min_true_refusal_pct: 98.0
+  G3_max_false_refusal_4b_pct: 2.0
+  G4_min_delta_acc_pct: 20.0
+  G5_black_swan_pct: 100.0
+  G5_max_leak: 0.0
+  G5_min_niah_16k_pct: 98.0
+  G5_max_rewind_500l_fp32: 0.0005
+  G6_max_active_vram_gb: 6.0
+  G6_max_ddr5_wake_ms: 1.0
+  G6_max_temp_c: 90.0
+
+paths:
+  results_dir: "results/supernova/exp2_stem"
+  ckpts_dir: "results/supernova/exp2_stem/ckpts"
+  trajectories_dir: "results/supernova/exp2_stem/trajectories"
+  figures_dir: "results/supernova/exp2_stem/figures_exp2_stem"
+  master_json: "results/supernova/exp2_stem/master_exp2_results.json"
+  report_md: "results/supernova/exp2_stem/SUPERNOVA_EXP2_STEM_REPORT.md"
+  master_docx: "SUPERNOVA/SUPERNOVA_等參數量預訓練對照實驗計畫.docx"

@@ -1,0 +1,388 @@
+{
+  "stage": "2B_ALL_4_TEACHERS",
+  "teachers": [
+    "qwen3",
+    "llama31",
+    "deepseek_r1",
+    "qwen3_vl"
+  ],
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "kl_baseline": {
+    "teacher_vocab": 151936,
+    "batch_size": 8,
+    "seq_len": 28,
+    "measured_avg_power_w": 119.66,
+    "measured_1ep_s_per_note": 0.0226,
+    "measured_1ep_j_per_note": 2.71,
+    "kl_4t_3ep_s_per_note": 0.2717,
+    "kl_4t_3ep_j_per_note": 32.516,
+    "kl_peak_vram_gb": 16.41
+  },
+  "runs": {
+    "seed42": {
+      "seed": 42,
+      "teacher_keys": [
+        "qwen3",
+        "llama31",
+        "deepseek_r1",
+        "qwen3_vl"
+      ],
+      "bpb_matrix": [
+        [
+          5.53363,
+          5.53363,
+          5.53363,
+          5.53363
+        ],
+        [
+          0.0,
+          2.12857,
+          2.12857,
+          2.12857
+        ],
+        [
+          0.0,
+          0.0,
+          2.32677,
+          2.32677
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.66438
+        ]
+      ],
+      "final_avg_bpb": 2.91334,
+      "bwt_bpb": 0.0,
+      "ood_auroc": 1.0,
+      "spurious_noise_expansions": 0,
+      "avg_power_w": 371.04,
+      "notes_ingested": 7200,
+      "total_elapsed_s": 45.85,
+      "sec_per_note": 0.00637,
+      "joules_per_note": 2.3628,
+      "peak_vram_gb": 11.239,
+      "param_counts": {
+        "codec_trainable": 0,
+        "seed_base_n0": 49997969,
+        "branch_counts": [
+          20000317,
+          20000317,
+          20000317
+        ],
+        "adapters_total": 0,
+        "bridge_total": 262160,
+        "total_in_module": 110261080
+      },
+      "ood_events": [
+        {
+          "teacher": "qwen3",
+          "action": "SEED_BASE",
+          "vnode": 0,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "llama31",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 1,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "deepseek_r1",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 2,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "qwen3_vl",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 3,
+          "krein_jump_abs_dE": 0.0
+        }
+      ],
+      "ddr5": {
+        "offload_count": 6,
+        "wake_count": 6,
+        "n_hot": 3,
+        "n_cold": 0,
+        "cold_params": 0,
+        "wake_ms_median": 0.7184,
+        "wake_ms_p95": 0.7508,
+        "wake_ms_max": 0.7508
+      },
+      "idle_sleep_blocked": true
+    },
+    "seed137": {
+      "seed": 137,
+      "teacher_keys": [
+        "qwen3",
+        "llama31",
+        "deepseek_r1",
+        "qwen3_vl"
+      ],
+      "bpb_matrix": [
+        [
+          5.64628,
+          5.64628,
+          5.64628,
+          5.64628
+        ],
+        [
+          0.0,
+          2.26479,
+          2.26479,
+          2.26479
+        ],
+        [
+          0.0,
+          0.0,
+          2.37335,
+          2.37335
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.65921
+        ]
+      ],
+      "final_avg_bpb": 2.98591,
+      "bwt_bpb": 0.0,
+      "ood_auroc": 1.0,
+      "spurious_noise_expansions": 0,
+      "avg_power_w": 395.62,
+      "notes_ingested": 7200,
+      "total_elapsed_s": 44.979,
+      "sec_per_note": 0.00625,
+      "joules_per_note": 2.4715,
+      "peak_vram_gb": 11.24,
+      "param_counts": {
+        "codec_trainable": 0,
+        "seed_base_n0": 49997969,
+        "branch_counts": [
+          20000317,
+          20000317,
+          20000317
+        ],
+        "adapters_total": 0,
+        "bridge_total": 262160,
+        "total_in_module": 110261080
+      },
+      "ood_events": [
+        {
+          "teacher": "qwen3",
+          "action": "SEED_BASE",
+          "vnode": 0,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "llama31",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 1,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "deepseek_r1",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 2,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "qwen3_vl",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 3,
+          "krein_jump_abs_dE": 0.0
+        }
+      ],
+      "ddr5": {
+        "offload_count": 6,
+        "wake_count": 6,
+        "n_hot": 3,
+        "n_cold": 0,
+        "cold_params": 0,
+        "wake_ms_median": 0.7161,
+        "wake_ms_p95": 0.7541,
+        "wake_ms_max": 0.7541
+      },
+      "idle_sleep_blocked": true
+    },
+    "seed2026": {
+      "seed": 2026,
+      "teacher_keys": [
+        "qwen3",
+        "llama31",
+        "deepseek_r1",
+        "qwen3_vl"
+      ],
+      "bpb_matrix": [
+        [
+          5.51022,
+          5.51022,
+          5.51022,
+          5.51022
+        ],
+        [
+          0.0,
+          2.11477,
+          2.11477,
+          2.11477
+        ],
+        [
+          0.0,
+          0.0,
+          2.33997,
+          2.33997
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.68295
+        ]
+      ],
+      "final_avg_bpb": 2.91198,
+      "bwt_bpb": 0.0,
+      "ood_auroc": 1.0,
+      "spurious_noise_expansions": 0,
+      "avg_power_w": 404.79,
+      "notes_ingested": 7200,
+      "total_elapsed_s": 45.146,
+      "sec_per_note": 0.00627,
+      "joules_per_note": 2.5381,
+      "peak_vram_gb": 11.234,
+      "param_counts": {
+        "codec_trainable": 0,
+        "seed_base_n0": 49997969,
+        "branch_counts": [
+          20000317,
+          20000317,
+          20000317
+        ],
+        "adapters_total": 0,
+        "bridge_total": 262160,
+        "total_in_module": 110261080
+      },
+      "ood_events": [
+        {
+          "teacher": "qwen3",
+          "action": "SEED_BASE",
+          "vnode": 0,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "llama31",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 1,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "deepseek_r1",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 2,
+          "krein_jump_abs_dE": 0.0
+        },
+        {
+          "teacher": "qwen3_vl",
+          "fsm_actions": [
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "PENDING_OOD",
+            "FRACTAL_EXPAND"
+          ],
+          "action": "FRACTAL_EXPAND",
+          "vnode": 3,
+          "krein_jump_abs_dE": 0.0
+        }
+      ],
+      "ddr5": {
+        "offload_count": 6,
+        "wake_count": 6,
+        "n_hot": 3,
+        "n_cold": 0,
+        "cold_params": 0,
+        "wake_ms_median": 0.7165,
+        "wake_ms_p95": 0.7503,
+        "wake_ms_max": 0.7503
+      },
+      "idle_sleep_blocked": true
+    }
+  },
+  "agg": {
+    "joules_per_note_mean_std": [
+      2.4575,
+      0.0723
+    ],
+    "savings_vs_kl_pct": 92.44,
+    "bwt_bpb_mean_std": [
+      0.0,
+      0.0
+    ],
+    "ood_auroc_mean_std": [
+      1.0,
+      0.0
+    ],
+    "final_avg_bpb_mean_std": [
+      2.93708,
+      0.03453
+    ],
+    "ddr5_wake_ms_median": 0.717,
+    "max_spurious_noise_expansions": 0
+  },
+  "gates": {
+    "G1_TRANSFER_EFF": true,
+    "G2_ZERO_CONFLICT": true
+  }
+}

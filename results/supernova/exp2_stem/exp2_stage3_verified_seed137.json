@@ -1,0 +1,533 @@
+{
+  "mode": "verified_seed137",
+  "seed": 137,
+  "disable_hard_verifier": false,
+  "lean_backend": "lean4_microkernel_sympy",
+  "s3_vnodes": {
+    "python": 5,
+    "sympy": 6,
+    "lean4": 7,
+    "longtail_4_16h": 8
+  },
+  "rounds_completed": 1000,
+  "elapsed_s": 288.4,
+  "n_accepted": 300,
+  "n_rejected": 18674,
+  "n_refused": 20,
+  "unique_answers": {
+    "python": 2,
+    "sympy": 3,
+    "lean4": 2,
+    "longtail_4_16h": 5
+  },
+  "max_active_vram_gb": 2.257,
+  "delta_acc_pct": 13.75,
+  "base_4t_bwt_bpb": 0.0,
+  "ddr5_summary": {
+    "offload_count": 30,
+    "wake_count": 30,
+    "n_hot": 8,
+    "n_cold": 0,
+    "cold_params": 0,
+    "wake_ms_median": 0.704,
+    "wake_ms_p95": 0.7107,
+    "wake_ms_max": 0.7472
+  },
+  "eval_history": [
+    {
+      "round": 0,
+      "overall_acc_pct": 28.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7321,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 1.119
+    },
+    {
+      "round": 50,
+      "overall_acc_pct": 28.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7619,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 1.503,
+      "n_accepted": 16,
+      "n_rejected": 896,
+      "n_refused": 1,
+      "lt_tier": 1,
+      "unique_answers": {
+        "python": 1,
+        "sympy": 2,
+        "lean4": 2,
+        "longtail_4_16h": 0
+      }
+    },
+    {
+      "round": 100,
+      "overall_acc_pct": 28.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7696,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 1.505,
+      "n_accepted": 29,
+      "n_rejected": 1852,
+      "n_refused": 2,
+      "lt_tier": 1,
+      "unique_answers": {
+        "python": 1,
+        "sympy": 2,
+        "lean4": 2,
+        "longtail_4_16h": 0
+      }
+    },
+    {
+      "round": 150,
+      "overall_acc_pct": 30.0,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 5.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7754,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 1.729,
+      "n_accepted": 43,
+      "n_rejected": 2797,
+      "n_refused": 3,
+      "lt_tier": 1,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 2,
+        "lean4": 2,
+        "longtail_4_16h": 1
+      }
+    },
+    {
+      "round": 200,
+      "overall_acc_pct": 30.0,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 5.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7081,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 1.728,
+      "n_accepted": 56,
+      "n_rejected": 3780,
+      "n_refused": 4,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 2,
+        "lean4": 2,
+        "longtail_4_16h": 2
+      }
+    },
+    {
+      "round": 250,
+      "overall_acc_pct": 28.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 5.0,
+        "sympy": 10.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6876,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.177,
+      "n_accepted": 70,
+      "n_rejected": 4731,
+      "n_refused": 5,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 2
+      }
+    },
+    {
+      "round": 300,
+      "overall_acc_pct": 28.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 5.0,
+        "sympy": 10.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6779,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.178,
+      "n_accepted": 83,
+      "n_rejected": 5740,
+      "n_refused": 6,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 3
+      }
+    },
+    {
+      "round": 350,
+      "overall_acc_pct": 28.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 0.0,
+        "python": 5.0,
+        "sympy": 10.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6787,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.179,
+      "n_accepted": 97,
+      "n_rejected": 6724,
+      "n_refused": 7,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 3
+      }
+    },
+    {
+      "round": 400,
+      "overall_acc_pct": 32.5,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 10.0,
+        "python": 5.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6824,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.251,
+      "n_accepted": 114,
+      "n_rejected": 7652,
+      "n_refused": 8,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 450,
+      "overall_acc_pct": 31.25,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 10.0,
+        "python": 5.0,
+        "sympy": 10.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6848,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.252,
+      "n_accepted": 130,
+      "n_rejected": 8576,
+      "n_refused": 9,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 500,
+      "overall_acc_pct": 33.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 20.0,
+        "python": 5.0,
+        "sympy": 10.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6879,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.253,
+      "n_accepted": 143,
+      "n_rejected": 9577,
+      "n_refused": 10,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 550,
+      "overall_acc_pct": 31.25,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 10.0,
+        "python": 5.0,
+        "sympy": 10.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6893,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.254,
+      "n_accepted": 160,
+      "n_rejected": 10468,
+      "n_refused": 11,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 600,
+      "overall_acc_pct": 36.25,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 20.0,
+        "python": 5.0,
+        "sympy": 20.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.6896,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.253,
+      "n_accepted": 174,
+      "n_rejected": 11438,
+      "n_refused": 12,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 650,
+      "overall_acc_pct": 37.5,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 20.0,
+        "python": 5.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7008,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.253,
+      "n_accepted": 193,
+      "n_rejected": 12278,
+      "n_refused": 13,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 700,
+      "overall_acc_pct": 38.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 30.0,
+        "python": 0.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.705,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.252,
+      "n_accepted": 209,
+      "n_rejected": 13184,
+      "n_refused": 14,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 750,
+      "overall_acc_pct": 38.75,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 30.0,
+        "python": 0.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7056,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.253,
+      "n_accepted": 223,
+      "n_rejected": 14133,
+      "n_refused": 15,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 800,
+      "overall_acc_pct": 41.25,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 40.0,
+        "python": 0.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7188,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.255,
+      "n_accepted": 240,
+      "n_rejected": 14999,
+      "n_refused": 16,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 850,
+      "overall_acc_pct": 41.25,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 40.0,
+        "python": 0.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7313,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.254,
+      "n_accepted": 254,
+      "n_rejected": 15950,
+      "n_refused": 17,
+      "lt_tier": 2,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 4
+      }
+    },
+    {
+      "round": 900,
+      "overall_acc_pct": 41.25,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 40.0,
+        "python": 0.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7475,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.253,
+      "n_accepted": 270,
+      "n_rejected": 16834,
+      "n_refused": 18,
+      "lt_tier": 3,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 5
+      }
+    },
+    {
+      "round": 950,
+      "overall_acc_pct": 41.25,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 40.0,
+        "python": 0.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7492,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.254,
+      "n_accepted": 284,
+      "n_rejected": 17771,
+      "n_refused": 19,
+      "lt_tier": 3,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 5
+      }
+    },
+    {
+      "round": 1000,
+      "overall_acc_pct": 42.5,
+      "per_domain_acc_pct": {
+        "lean4": 100.0,
+        "longtail_4_16h": 40.0,
+        "python": 5.0,
+        "sympy": 25.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7317,
+      "base_4teacher_bpb": 3.03136,
+      "active_vram_gb": 2.254,
+      "n_accepted": 300,
+      "n_rejected": 18674,
+      "n_refused": 20,
+      "lt_tier": 3,
+      "unique_answers": {
+        "python": 2,
+        "sympy": 3,
+        "lean4": 2,
+        "longtail_4_16h": 5
+      }
+    }
+  ],
+  "gate_g4_pass": false
+}

@@ -1,0 +1,101 @@
+{
+  "mode": "no_hard_verifier_seed42",
+  "seed": 42,
+  "disable_hard_verifier": true,
+  "lean_backend": "lean4_microkernel_sympy",
+  "s3_vnodes": {
+    "python": 5,
+    "sympy": 6,
+    "lean4": 7,
+    "longtail_4_16h": 8
+  },
+  "rounds_completed": 100,
+  "elapsed_s": 14.78,
+  "n_accepted": 100,
+  "n_rejected": 0,
+  "n_refused": 0,
+  "unique_answers": {
+    "python": 0,
+    "sympy": 0,
+    "lean4": 0,
+    "longtail_4_16h": 0
+  },
+  "max_active_vram_gb": 2.034,
+  "delta_acc_pct": 2.5,
+  "base_4t_bwt_bpb": 0.0,
+  "ddr5_summary": {
+    "offload_count": 18,
+    "wake_count": 15,
+    "n_hot": 5,
+    "n_cold": 3,
+    "cold_params": 60000951,
+    "wake_ms_median": 0.7038,
+    "wake_ms_p95": 0.7111,
+    "wake_ms_max": 0.7111
+  },
+  "eval_history": [
+    {
+      "round": 0,
+      "overall_acc_pct": 16.25,
+      "per_domain_acc_pct": {
+        "lean4": 50.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7206,
+      "base_4teacher_bpb": 2.97645,
+      "active_vram_gb": 1.119
+    },
+    {
+      "round": 50,
+      "overall_acc_pct": 18.75,
+      "per_domain_acc_pct": {
+        "lean4": 50.0,
+        "longtail_4_16h": 0.0,
+        "python": 10.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.7911,
+      "base_4teacher_bpb": 2.97645,
+      "active_vram_gb": 1.879,
+      "n_accepted": 50,
+      "n_rejected": 0,
+      "n_refused": 0,
+      "lt_tier": 1,
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 0,
+        "longtail_4_16h": 0
+      }
+    },
+    {
+      "round": 100,
+      "overall_acc_pct": 18.75,
+      "per_domain_acc_pct": {
+        "lean4": 50.0,
+        "longtail_4_16h": 0.0,
+        "python": 10.0,
+        "sympy": 15.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8258,
+      "base_4teacher_bpb": 2.97645,
+      "active_vram_gb": 1.877,
+      "n_accepted": 100,
+      "n_rejected": 0,
+      "n_refused": 0,
+      "lt_tier": 1,
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 0,
+        "longtail_4_16h": 0
+      }
+    }
+  ],
+  "gate_g4_pass": false
+}

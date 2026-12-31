@@ -1,0 +1,11 @@
+{
+  "teacher_vocab": 151936,
+  "batch_size": 8,
+  "seq_len": 28,
+  "measured_avg_power_w": 119.66,
+  "measured_1ep_s_per_note": 0.0226,
+  "measured_1ep_j_per_note": 2.71,
+  "kl_4t_3ep_s_per_note": 0.2717,
+  "kl_4t_3ep_j_per_note": 32.516,
+  "kl_peak_vram_gb": 16.41
+}
