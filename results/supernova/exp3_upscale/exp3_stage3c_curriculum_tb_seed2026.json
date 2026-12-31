@@ -1,0 +1,762 @@
+{
+  "mode": "curriculum_tb_seed2026",
+  "seed": 2026,
+  "rounds_completed": 1000,
+  "disable_traceback": false,
+  "disable_hard_verifier": false,
+  "lean_backend": "lean4_microkernel_sympy",
+  "elapsed_s": 461.8,
+  "n_accepted": 105,
+  "n_rejected": 5035,
+  "n_repairs_won": 4,
+  "n_attempted": 980,
+  "n_refused": 20,
+  "candidate_pass_rate_pct": 2.04,
+  "round_pass_rate_pct": 10.71,
+  "python_final_acc_pct": 0.0,
+  "delta_acc_pct": 6.0,
+  "base_4t_bwt_bpb": 0.0,
+  "max_active_vram_gb": 3.585,
+  "unique_answers": {
+    "python": 0,
+    "sympy": 0,
+    "lean4": 2,
+    "longtail_4_16h": 1,
+    "geom_2d3d": 0
+  },
+  "tiers": {
+    "python": 1,
+    "sympy": 1,
+    "lean4": 3,
+    "longtail_4_16h": 1,
+    "geom_2d3d": 1
+  },
+  "ddr5_t2_summary": {
+    "offload_count": 0,
+    "wake_count": 0,
+    "n_hot": 6,
+    "n_cold": 0,
+    "cold_params": 0,
+    "wake_ms_median": 0.0,
+    "wake_ms_p95": 0.0,
+    "wake_ms_max": 0.0
+  },
+  "eval_history": [
+    {
+      "round": 0,
+      "overall_acc_pct": 7.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 35.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8422,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585
+    },
+    {
+      "round": 50,
+      "overall_acc_pct": 7.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 35.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8422,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 8,
+      "n_rejected": 235,
+      "n_repairs_won": 0,
+      "candidate_pass_rate_pct": 3.29,
+      "round_pass_rate_pct": 16.33,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 1,
+        "longtail_4_16h": 0,
+        "geom_2d3d": 0
+      },
+      "n_refused": 1
+    },
+    {
+      "round": 100,
+      "overall_acc_pct": 0.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 0.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8082,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 13,
+      "n_rejected": 501,
+      "n_repairs_won": 1,
+      "candidate_pass_rate_pct": 2.53,
+      "round_pass_rate_pct": 13.27,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 0,
+        "geom_2d3d": 0
+      },
+      "n_refused": 2
+    },
+    {
+      "round": 150,
+      "overall_acc_pct": 6.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 30.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8071,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 15,
+      "n_rejected": 799,
+      "n_repairs_won": 2,
+      "candidate_pass_rate_pct": 1.84,
+      "round_pass_rate_pct": 10.2,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 0,
+        "geom_2d3d": 0
+      },
+      "n_refused": 3
+    },
+    {
+      "round": 200,
+      "overall_acc_pct": 6.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 30.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8189,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 17,
+      "n_rejected": 1104,
+      "n_repairs_won": 3,
+      "candidate_pass_rate_pct": 1.52,
+      "round_pass_rate_pct": 8.67,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 0,
+        "geom_2d3d": 0
+      },
+      "n_refused": 4
+    },
+    {
+      "round": 250,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8237,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 23,
+      "n_rejected": 1343,
+      "n_repairs_won": 3,
+      "candidate_pass_rate_pct": 1.68,
+      "round_pass_rate_pct": 9.39,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 0,
+        "geom_2d3d": 0
+      },
+      "n_refused": 5
+    },
+    {
+      "round": 300,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8291,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 27,
+      "n_rejected": 1599,
+      "n_repairs_won": 3,
+      "candidate_pass_rate_pct": 1.66,
+      "round_pass_rate_pct": 9.18,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 0,
+        "geom_2d3d": 0
+      },
+      "n_refused": 6
+    },
+    {
+      "round": 350,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8362,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 31,
+      "n_rejected": 1857,
+      "n_repairs_won": 3,
+      "candidate_pass_rate_pct": 1.64,
+      "round_pass_rate_pct": 9.04,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 0,
+        "geom_2d3d": 0
+      },
+      "n_refused": 7
+    },
+    {
+      "round": 400,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8463,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 40,
+      "n_rejected": 2085,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 1.88,
+      "round_pass_rate_pct": 10.2,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 8
+    },
+    {
+      "round": 450,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8495,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 44,
+      "n_rejected": 2348,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 1.84,
+      "round_pass_rate_pct": 9.98,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 9
+    },
+    {
+      "round": 500,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8518,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 52,
+      "n_rejected": 2588,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 1.97,
+      "round_pass_rate_pct": 10.61,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 10
+    },
+    {
+      "round": 550,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8525,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 57,
+      "n_rejected": 2836,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 1.97,
+      "round_pass_rate_pct": 10.58,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 11
+    },
+    {
+      "round": 600,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8534,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 62,
+      "n_rejected": 3070,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 1.98,
+      "round_pass_rate_pct": 10.54,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 12
+    },
+    {
+      "round": 650,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8541,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 68,
+      "n_rejected": 3312,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.01,
+      "round_pass_rate_pct": 10.68,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 13
+    },
+    {
+      "round": 700,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8547,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 75,
+      "n_rejected": 3548,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.07,
+      "round_pass_rate_pct": 10.93,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 14
+    },
+    {
+      "round": 750,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8546,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 80,
+      "n_rejected": 3788,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.07,
+      "round_pass_rate_pct": 10.88,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 15
+    },
+    {
+      "round": 800,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8544,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 86,
+      "n_rejected": 4031,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.09,
+      "round_pass_rate_pct": 10.97,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 16
+    },
+    {
+      "round": 850,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8547,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 94,
+      "n_rejected": 4263,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.16,
+      "round_pass_rate_pct": 11.28,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 17
+    },
+    {
+      "round": 900,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.8548,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 96,
+      "n_rejected": 4521,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.08,
+      "round_pass_rate_pct": 10.88,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 18
+    },
+    {
+      "round": 950,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.855,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 100,
+      "n_rejected": 4778,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.05,
+      "round_pass_rate_pct": 10.74,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 19
+    },
+    {
+      "round": 1000,
+      "overall_acc_pct": 13.0,
+      "per_domain_acc_pct": {
+        "geom_2d3d": 0.0,
+        "lean4": 65.0,
+        "longtail_4_16h": 0.0,
+        "python": 0.0,
+        "sympy": 0.0
+      },
+      "blind_route_acc_pct": 100.0,
+      "mean_margin": 0.855,
+      "base_4t_bpb": 2.33422,
+      "active_vram_gb": 3.585,
+      "n_accepted": 105,
+      "n_rejected": 5035,
+      "n_repairs_won": 4,
+      "candidate_pass_rate_pct": 2.04,
+      "round_pass_rate_pct": 10.71,
+      "tiers": {
+        "python": 1,
+        "sympy": 1,
+        "lean4": 3,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 1
+      },
+      "unique_answers": {
+        "python": 0,
+        "sympy": 0,
+        "lean4": 2,
+        "longtail_4_16h": 1,
+        "geom_2d3d": 0
+      },
+      "n_refused": 20
+    }
+  ],
+  "gate_g3_pass": false
+}

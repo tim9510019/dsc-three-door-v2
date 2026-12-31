@@ -1,0 +1,98 @@
+# SUPERNOVA EXP3 Global Hyperparameters (Tier 1 -> Tier 2 Isometric Upscaling)
+
+hardware:
+  cuda_visible_devices: "0"
+  tp_size: 1
+  vram_total_gb: 96.0
+  max_active_vram_32k_gb: 6.0
+  thermal:
+    warn_temp_c: 78.0
+    pause_temp_c: 84.0
+    resume_temp_c: 74.0
+    abort_temp_c: 88.5
+    hard_redline_c: 90.0
+    sample_interval_sec: 0.5
+    log_path: "results/supernova/exp3_upscale/thermal_log_exp3.jsonl"
+
+seeds: [42, 137, 2026]
+parity_tolerance_pct: 0.1
+
+codec:
+  d_max: 2048
+  h_max: 512
+  num_planes: 4
+  tier1_d: 512
+  tier1_h: 128
+  tier2_d: 1024
+  tier2_h: 256
+  tier3_d: 2048
+  tier3_h: 512
+  fermat_primes: [131, 137, 149, 157]
+
+architecture:
+  num_lc_heads: 256
+  n_attn_heads: 16
+  head_dim: 16
+  qk_dim: 128
+  init_temp: 2.0
+  radius_1d: 3
+  phi_scale_override: 0.03333333333333333  # 0.80 / 24.0
+  gamma_init_warmstart: 0.10
+  seed_backbone_t2:
+    num_layers: 24
+    ffn_hidden: 2275          # Exact 119,984,370 trainable params (-0.013%)
+    target_params: 120000000
+  fractal_branch_t2:
+    num_layers: 10
+    ffn_hidden: 1047          # Exact 24,996,966 trainable params (-0.012%)
+    target_params: 25000000
+    bf16_dma_size_mb: 50.0
+  active_param_cap: 500000000
+  max_hot_t2_branches: 8
+
+stage3b_duel:
+  target_budget_joules: 36000.0
+  arm_a_qwen_share: 0.60
+  arm_a_t2_adv_share: 0.40
+  old_slice_grad_scale: 0.25
+  new_slice_lr: 0.0020
+  theta_read_lr: 0.025
+  joule_match_tolerance_pct: 1.5
+
+stage3c_evolution:
+  rounds: 1000
+  attempt1_temps: [0.0, 0.25, 0.5, 0.75, 1.0, 1.3, 1.6, 2.0]
+  repair_temps: [0.0, 0.3, 0.6, 0.9, 1.2, 1.6]
+  max_repair_attempts: 2
+  lr: 0.0015
+  entropy_bonus: 0.02
+
+gates:
+  G1_max_wave_diff: 1.0e-5
+  G1_max_logit_diff: 1.0e-5
+  G1_max_abs_dE: 0.0
+  G1_max_abs_bwt: 0.0
+  G2_min_acc_advantage_pct: 10.0
+  G3_min_python_acc_pct: 35.0
+  G3_min_delta_acc_pct: 25.0
+  G3_min_pass_rate_pct: 15.0
+  G4_min_new_head_util_pct: 35.0
+  G5_black_swan_pct: 100.0
+  G5_max_leak: 0.0
+  G5_min_niah_16k_pct: 98.0
+  G5_max_rewind_500l_fp32: 0.0005
+  G5_min_qwen3_bpb_drop: 0.5
+  G6_max_active_vram_gb: 6.0
+  G6_max_ddr5_wake_ms: 1.0
+  G6_max_temp_c: 90.0
+
+paths:
+  exp2_results_dir: "results/supernova/exp2_stem"
+  results_dir: "results/supernova/exp3_upscale"
+  ckpts_dir: "results/supernova/exp3_upscale/ckpts"
+  cold_pool_dir: "results/supernova/exp3_upscale/ckpts/cold_ddr5_pool_t2"
+  trajectories_dir: "results/supernova/exp3_upscale/trajectories"
+  figures_dir: "results/supernova/exp3_upscale/figures_exp3_upscale"
+  master_json: "results/supernova/exp3_upscale/master_exp3_results.json"
+  report_md: "results/supernova/exp3_upscale/SUPERNOVA_EXP3_UPSCALE_REPORT.md"
+  master_docx: "SUPERNOVA/SUPERNOVA_等參數量預訓練對照實驗計畫.docx"

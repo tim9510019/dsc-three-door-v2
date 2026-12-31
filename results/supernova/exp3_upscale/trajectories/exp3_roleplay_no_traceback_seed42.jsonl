@@ -1,0 +1,19 @@
+{"round": 3, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 5, "domain": "geom_2d3d", "tier": 4, "attempt": 1, "subkey": "gm:s_1_2_1_3", "cand": "1", "repaired": false}
+{"round": 13, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 23, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 53, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 68, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 88, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 93, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 98, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 113, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 118, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 120, "domain": "geom_2d3d", "tier": 4, "attempt": 1, "subkey": "gm:s_4_1_3_2", "cand": "2", "repaired": false}
+{"round": 140, "domain": "geom_2d3d", "tier": 4, "attempt": 1, "subkey": "gm:s_3_1_4_2", "cand": "2", "repaired": false}
+{"round": 148, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 155, "domain": "geom_2d3d", "tier": 4, "attempt": 1, "subkey": "gm:s_2_3_1_2", "cand": "2", "repaired": false}
+{"round": 168, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 173, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 179, "domain": "longtail_4_16h", "tier": 4, "attempt": 1, "subkey": "lt:7", "cand": "N7", "repaired": false}
+{"round": 193, "domain": "lean4", "tier": 4, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}

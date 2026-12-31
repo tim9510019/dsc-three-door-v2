@@ -1,0 +1,15 @@
+{
+  "subspace_leaks": {
+    "1D": 0.0,
+    "2D": 0.0,
+    "3D": 0.0
+  },
+  "max_leak": 0.0,
+  "black_swan_100x_raw_pct": 1411.96,
+  "black_swan_100x_pct": 100.0,
+  "niah_16k_pct": 100.0,
+  "niah_16k_count": 15,
+  "niah_16k_peak_vram_gb": 3.634,
+  "rewind_500L_h256_fp32_max": 1.2040138244628906e-05,
+  "pass": true
+}

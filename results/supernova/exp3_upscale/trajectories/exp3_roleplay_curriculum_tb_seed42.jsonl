@@ -1,0 +1,112 @@
+{"round": 3, "domain": "lean4", "tier": 1, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 8, "domain": "lean4", "tier": 2, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 13, "domain": "lean4", "tier": 2, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 29, "domain": "longtail_4_16h", "tier": 1, "attempt": 3, "subkey": "lt:6", "cand": "N6", "repaired": true}
+{"round": 33, "domain": "lean4", "tier": 2, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 38, "domain": "lean4", "tier": 2, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 43, "domain": "lean4", "tier": 2, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 48, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 63, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 78, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 93, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 98, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 103, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 108, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 148, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 153, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 158, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 163, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 173, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 178, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 183, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 188, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 193, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 205, "domain": "geom_2d3d", "tier": 1, "attempt": 2, "subkey": "gm:d_4_3_2_1", "cand": "11", "repaired": true}
+{"round": 208, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 213, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 238, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 243, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 258, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 268, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 273, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 283, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 288, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 303, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 308, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 313, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 318, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 323, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 338, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 343, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 348, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 353, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 363, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 368, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 373, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 378, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 383, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 388, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 393, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 398, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 413, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 428, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 453, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 458, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 468, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 483, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 488, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 493, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 503, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 508, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 518, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 553, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 563, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 568, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 573, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 578, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 583, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 588, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 603, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 608, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 638, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 643, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 653, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 658, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 673, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:omega", "cand": " H exact h", "repaired": false}
+{"round": 678, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 683, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 688, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 693, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 703, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 713, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 723, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 728, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 733, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 768, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 773, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 778, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 783, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 788, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 793, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 798, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 808, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 823, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 828, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 833, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 848, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 863, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 883, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 888, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 893, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 898, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 903, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 914, "domain": "longtail_4_16h", "tier": 2, "attempt": 2, "subkey": "lt:4", "cand": "N4", "repaired": true}
+{"round": 923, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_3", "cand": " ring", "repaired": false}
+{"round": 928, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 938, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_4", "cand": " ring", "repaired": false}
+{"round": 948, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_8", "cand": " ring", "repaired": false}
+{"round": 953, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_7", "cand": " ring", "repaired": false}
+{"round": 958, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
+{"round": 978, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_2", "cand": " ring", "repaired": false}
+{"round": 993, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_6", "cand": " ring", "repaired": false}
+{"round": 998, "domain": "lean4", "tier": 3, "attempt": 1, "subkey": "lean:ring_5", "cand": " ring", "repaired": false}
