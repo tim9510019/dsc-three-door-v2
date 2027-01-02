@@ -1,0 +1,29 @@
+{
+  "schema": "exp3-manifest-v2.0",
+  "generated_utc": "2027-01-02T07:40:07.847293+00:00",
+  "repo_head": "8b1afe7946ae043d525baa795f1c39557a22ecc1",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "artifacts": {
+    "track_a_occworld_nuscenes.json": {
+      "sha256": "75150e431e7c67b895506c0e3580c0b1ee10baa74fa1d4b22712eebd31452cae",
+      "bytes": 113958,
+      "mirror_verified": true
+    },
+    "track_b_hynomas_8b_bench4_spatial_memory.json": {
+      "sha256": "67420f99c663b9c5befba329976fbec4b39a4e47197d09b9fd58b611a27fdf6a",
+      "bytes": 371822,
+      "mirror_verified": true
+    },
+    "track_b_hynomas_8b_bench1_bench3_multiturn.json": {
+      "sha256": "0480a34aa891da2df983d6354af1e9e6cb2df07787c54359e300c707490bac7b",
+      "bytes": 15220,
+      "mirror_verified": true
+    }
+  },
+  "tables": {
+    "table_exp3_world_models.tex": "a5fdd75dd6738bd09016cb4599216800254b3de19502c505c411bf68e80a0154",
+    "table_exp3_appendix.tex": "e3e81c1575e99413ba37b15da54f511b86ac6a9f0b75498677b89bffd0113013"
+  },
+  "zero_gap_lint": "PASSED"
+}

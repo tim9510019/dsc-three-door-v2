@@ -1,0 +1,359 @@
+{
+  "smoke_results": {
+    "native_bf16_720p_8s": {
+      "wall_sec": 190.0,
+      "gen_fps": 2.021,
+      "peak_vram_gb": 81.751,
+      "finite_uint8": true,
+      "revisit_metrics": {
+        "psnr": 12.2136,
+        "lpips": 0.5389,
+        "dinov2_cos": 0.816,
+        "clip_i_cos": 0.9459,
+        "loop_drift_norm": 0.1087
+      },
+      "origin_to_final": {
+        "psnr": 10.2279,
+        "lpips": 0.6474,
+        "dinov2_cos": 0.2802,
+        "clip_i_cos": 0.8694,
+        "loop_drift_norm": 0.242
+      },
+      "source": "task-5913"
+    },
+    "native_bf16_720p_4s": {
+      "wall_sec": 146.522,
+      "gen_fps": 2.6208,
+      "peak_vram_gb": 81.753,
+      "finite_uint8": true,
+      "revisit_metrics": {
+        "psnr": 15.6278,
+        "lpips": 0.3964,
+        "dinov2_cos": 0.7983,
+        "clip_i_cos": 0.9368,
+        "loop_drift_norm": 0.0788
+      },
+      "origin_to_final": {
+        "psnr": 11.7347,
+        "lpips": 0.5824,
+        "dinov2_cos": 0.8748,
+        "clip_i_cos": 0.8677,
+        "loop_drift_norm": 0.1455
+      },
+      "source": "task-5913"
+    },
+    "native_bf16_480p_8s": {
+      "wall_sec": 98.855,
+      "gen_fps": 3.8845,
+      "peak_vram_gb": 48.31,
+      "finite_uint8": true,
+      "revisit_metrics": {
+        "psnr": 14.2901,
+        "lpips": 0.4979,
+        "dinov2_cos": 0.6446,
+        "clip_i_cos": 0.9011,
+        "loop_drift_norm": 0.1262
+      },
+      "origin_to_final": {
+        "psnr": 12.3742,
+        "lpips": 0.5246,
+        "dinov2_cos": 0.8254,
+        "clip_i_cos": 0.8565,
+        "loop_drift_norm": 0.091
+      },
+      "source": "task-5913"
+    },
+    "official_lowmem_int8_480p_8s": {
+      "wall_sec": 100.839,
+      "gen_fps": 3.808,
+      "peak_vram_gb": 18.183,
+      "finite_uint8": true,
+      "revisit_metrics": {
+        "psnr": 13.8228,
+        "lpips": 0.5072,
+        "dinov2_cos": 0.7137,
+        "clip_i_cos": 0.9072,
+        "loop_drift_norm": 0.1325
+      },
+      "origin_to_final": {
+        "psnr": 11.193,
+        "lpips": 0.5804,
+        "dinov2_cos": 0.8612,
+        "clip_i_cos": 0.8701,
+        "loop_drift_norm": 0.0993
+      },
+      "source": "task-5913"
+    },
+    "threedoor_full_480p_8s": {
+      "test_id": "Hy-Nomas-B4-0001",
+      "num_frames": 384,
+      "num_segments": 8,
+      "height": 480,
+      "width": 832,
+      "wall_sec": 95.795,
+      "gen_fps": 4.0085,
+      "peak_vram_gb": 18.171,
+      "cpu_archive_mb": 0.0,
+      "finite_uint8": true,
+      "door2_selection_log": [
+        {
+          "total_frames": 36,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "has_pose": true,
+          "has_key": true,
+          "n_retrieved_from_old": 12
+        },
+        {
+          "total_frames": 42,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "has_pose": true,
+          "has_key": true,
+          "n_retrieved_from_old": 12
+        },
+        {
+          "total_frames": 48,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            3,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "has_pose": true,
+          "has_key": true,
+          "n_retrieved_from_old": 12
+        },
+        {
+          "total_frames": 54,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            37,
+            38,
+            39,
+            40,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ],
+          "has_pose": true,
+          "has_key": true,
+          "n_retrieved_from_old": 12
+        },
+        {
+          "total_frames": 60,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            33,
+            34,
+            36,
+            38,
+            45,
+            46,
+            47,
+            50,
+            51,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
+          ],
+          "has_pose": true,
+          "has_key": true,
+          "n_retrieved_from_old": 12
+        },
+        {
+          "total_frames": 78,
+          "selected_ids": [
+            0,
+            1,
+            2,
+            38,
+            39,
+            50,
+            51,
+            52,
+            63,
+            64,
+            69,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "has_pose": true,
+          "has_key": true,
+          "n_retrieved_from_old": 12
+        }
+      ],
+      "door3_rollback_k4": {
+        "k_branches": 4,
+        "n_rollbacks_verified": 3,
+        "prefix_segments": 2,
+        "branch_num_frames": 21,
+        "branch_wall_secs": [
+          8.08,
+          7.703,
+          7.797,
+          7.746
+        ],
+        "mean_rollback_ms": 931.998,
+        "max_rollback_ms": 954.529,
+        "max_diff": 0.0,
+        "total_sha256_mismatches": 0,
+        "n_layers_verified": 54,
+        "pass": true
+      },
+      "door3_ecc": {
+        "n_stripes": 8,
+        "stripe_words_u64": 64,
+        "corrupted_words_injected": 8,
+        "healed_words": 8,
+        "recovery_rate_pct": 100.0,
+        "residual_bit_errors": 0,
+        "seal_ms": 0.042,
+        "verify_heal_ms": 0.026,
+        "parity_overhead_pct_of_stripe": 6.25,
+        "total_archive_mb": 488.83,
+        "pass": true,
+        "stripes": [
+          {
+            "stripe": 0,
+            "injected_u16_idx": 3,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          },
+          {
+            "stripe": 1,
+            "injected_u16_idx": 10,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          },
+          {
+            "stripe": 2,
+            "injected_u16_idx": 17,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          },
+          {
+            "stripe": 3,
+            "injected_u16_idx": 24,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          },
+          {
+            "stripe": 4,
+            "injected_u16_idx": 31,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          },
+          {
+            "stripe": 5,
+            "injected_u16_idx": 38,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          },
+          {
+            "stripe": 6,
+            "injected_u16_idx": 45,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          },
+          {
+            "stripe": 7,
+            "injected_u16_idx": 52,
+            "healed_words": 1,
+            "residual_bit_errors": 0
+          }
+        ]
+      },
+      "revisit_metrics": {
+        "psnr": 15.0327,
+        "ssim": 0.3285,
+        "pixel_l1": 0.1274,
+        "lpips": 0.4375,
+        "dinov2_cos": 0.6318,
+        "clip_i_cos": 0.9192,
+        "loop_drift_norm": 0.128
+      },
+      "origin_to_final": {
+        "psnr": 11.216,
+        "ssim": 0.2709,
+        "pixel_l1": 0.2178,
+        "lpips": 0.534,
+        "dinov2_cos": 0.8347,
+        "clip_i_cos": 0.907,
+        "loop_drift_norm": 0.0538
+      },
+      "door1_weight_gb": 5.424,
+      "door1_n_layers": 756
+    }
+  }
+}

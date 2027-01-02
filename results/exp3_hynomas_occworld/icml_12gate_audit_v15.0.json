@@ -1,0 +1,42 @@
+{
+  "schema": "icml-12gate-v15.0",
+  "all_pass": true,
+  "gates": [
+    {
+      "gate": "Gate 1-10",
+      "name": "Inherited v5.1 artifact integrity",
+      "pass": true,
+      "detail": "v5.1=83729B"
+    },
+    {
+      "gate": "Gate 11A",
+      "name": "3 EXP3 JSONs present, finite & SHA-256 mirrored",
+      "pass": true,
+      "detail": "loaded=3/3"
+    },
+    {
+      "gate": "Gate 11B",
+      "name": "Track A OccWorld-O parity, Door 1 & Door 3",
+      "pass": true,
+      "detail": "parity=25.47/15.14/10.57 d1>u4=True d3=True"
+    },
+    {
+      "gate": "Gate 11C",
+      "name": "Track B Hy-Nomas-8B Bench-4 matrix & Door 3",
+      "pass": true,
+      "detail": "arms=True wt=5.424G fin=True d3=True"
+    },
+    {
+      "gate": "Gate 11D",
+      "name": "Track B Multi-Turn Door 3 K=4 & Long-Horizon Stress",
+      "pass": true,
+      "detail": "suites=['bench1', 'bench3'] lh=True"
+    },
+    {
+      "gate": "Gate 12",
+      "name": "Zero-gap EXP3 LaTeX tables & Paper v5.2 integration",
+      "pass": true,
+      "detail": "tables=True v5.2=True"
+    }
+  ]
+}

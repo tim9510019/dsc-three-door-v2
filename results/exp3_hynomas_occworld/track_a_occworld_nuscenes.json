@@ -1,0 +1,4817 @@
+{
+  "track": "Track A — OccWorld-O (4D Semantic Occupancy World Model)",
+  "dataset": "Occ3D-nuScenes (val 150 scenes, zero RGB download)",
+  "checkpoint": "Munaza10/world-to-policy-distillation occworld/world.pt (Apache-2.0)",
+  "checkpoint_sha256": "e8d8ba0ec542d3a1db7bdcdaa1c3d33ac0c384b2667006703c1f2b525608aedb",
+  "seed": 42,
+  "full_val_parity_4219": {
+    "miou_1s": 25.47,
+    "miou_2s": 15.14,
+    "miou_3s": 10.57,
+    "iou_1s": 34.48,
+    "iou_2s": 25.27,
+    "iou_3s": 20.5,
+    "n_windows": 4219,
+    "elapsed_s": 881.3,
+    "source_task": "task-5850",
+    "published_ref": {
+      "miou_1s": 25.47,
+      "miou_2s": 15.14,
+      "miou_3s": 10.58,
+      "iou_1s": 34.48,
+      "iou_2s": 25.27,
+      "iou_3s": 20.51
+    }
+  },
+  "htsr_spectral_audit": {
+    "n_layers_audited": 157,
+    "alpha_min": 1.4763,
+    "alpha_p25": 2.2017,
+    "alpha_median": 3.0866,
+    "alpha_mean": 3.1213,
+    "alpha_p75": 3.8727,
+    "alpha_max": 5.695,
+    "heavy_tail_frac_lt_2p5": 0.3312,
+    "heavy_tail_frac_lt_3p0": 0.4777,
+    "layers": [
+      {
+        "name": "transformer.temporal_attentions_en.0.0.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 1.7709,
+        "lambda_max": 107.731102,
+        "xmin": 0.470398,
+        "stable_rank": 4.97
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.0.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.7818,
+        "lambda_max": 74.761345,
+        "xmin": 0.13688,
+        "stable_rank": 1.9
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.0.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 1.8886,
+        "lambda_max": 145.898849,
+        "xmin": 0.437405,
+        "stable_rank": 3.16
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.0.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 1.7196,
+        "lambda_max": 178.122818,
+        "xmin": 0.202074,
+        "stable_rank": 2.16
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.1.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 1.7978,
+        "lambda_max": 92.159477,
+        "xmin": 0.524408,
+        "stable_rank": 5.15
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.1.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.8545,
+        "lambda_max": 68.633072,
+        "xmin": 0.142297,
+        "stable_rank": 1.87
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.1.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 1.955,
+        "lambda_max": 160.551254,
+        "xmin": 0.498472,
+        "stable_rank": 2.73
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.1.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 1.7564,
+        "lambda_max": 160.977905,
+        "xmin": 0.193106,
+        "stable_rank": 2.03
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.2.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 1.8207,
+        "lambda_max": 134.769302,
+        "xmin": 0.557407,
+        "stable_rank": 3.58
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.2.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.8403,
+        "lambda_max": 79.811211,
+        "xmin": 0.100287,
+        "stable_rank": 1.59
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.2.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 1.9314,
+        "lambda_max": 205.529434,
+        "xmin": 0.454877,
+        "stable_rank": 2.32
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.2.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 1.7789,
+        "lambda_max": 267.078461,
+        "xmin": 0.186217,
+        "stable_rank": 1.61
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.3.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 1.7137,
+        "lambda_max": 181.124771,
+        "xmin": 0.459486,
+        "stable_rank": 4.1
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.3.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.6115,
+        "lambda_max": 48.075054,
+        "xmin": 0.120582,
+        "stable_rank": 3.76
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.3.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 1.7851,
+        "lambda_max": 367.306335,
+        "xmin": 0.507608,
+        "stable_rank": 2.45
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.3.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 1.7889,
+        "lambda_max": 108.986839,
+        "xmin": 1.49639,
+        "stable_rank": 4.56
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.4.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 1.6689,
+        "lambda_max": 216.184402,
+        "xmin": 0.467951,
+        "stable_rank": 3.58
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.4.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.4891,
+        "lambda_max": 16.440577,
+        "xmin": 0.092986,
+        "stable_rank": 10.75
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.4.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 1.6634,
+        "lambda_max": 384.333282,
+        "xmin": 0.45897,
+        "stable_rank": 2.76
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.4.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 1.6404,
+        "lambda_max": 65.350266,
+        "xmin": 0.793107,
+        "stable_rank": 10.85
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.5.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 1.6085,
+        "lambda_max": 64.732384,
+        "xmin": 0.429372,
+        "stable_rank": 10.86
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.5.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.4763,
+        "lambda_max": 12.01023,
+        "xmin": 0.070485,
+        "stable_rank": 12.69
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.5.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 1.6493,
+        "lambda_max": 289.69458,
+        "xmin": 0.285767,
+        "stable_rank": 2.85
+      },
+      {
+        "name": "transformer.temporal_attentions_en.0.5.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 2.5901,
+        "lambda_max": 29.797558,
+        "xmin": 4.362563,
+        "stable_rank": 20.85
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.0.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.2894,
+        "lambda_max": 1.53053,
+        "xmin": 0.700054,
+        "stable_rank": 47.06
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.0.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 2.3541,
+        "lambda_max": 0.527766,
+        "xmin": 0.109461,
+        "stable_rank": 30.74
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.0.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 5.1983,
+        "lambda_max": 1.419926,
+        "xmin": 0.678424,
+        "stable_rank": 45.57
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.0.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 3.2128,
+        "lambda_max": 1.576165,
+        "xmin": 0.116249,
+        "stable_rank": 11.47
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.1.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.7306,
+        "lambda_max": 1.927549,
+        "xmin": 0.792568,
+        "stable_rank": 38.13
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.1.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.1802,
+        "lambda_max": 1.440404,
+        "xmin": 0.204569,
+        "stable_rank": 12.21
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.1.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 5.2737,
+        "lambda_max": 1.541112,
+        "xmin": 0.677636,
+        "stable_rank": 41.98
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.1.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 3.4969,
+        "lambda_max": 1.903963,
+        "xmin": 0.132147,
+        "stable_rank": 9.66
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.2.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.9912,
+        "lambda_max": 1.992005,
+        "xmin": 0.788106,
+        "stable_rank": 36.38
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.2.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.2761,
+        "lambda_max": 1.34445,
+        "xmin": 0.203015,
+        "stable_rank": 12.85
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.2.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 5.2841,
+        "lambda_max": 1.728502,
+        "xmin": 0.677344,
+        "stable_rank": 37.24
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.2.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 2.9682,
+        "lambda_max": 2.302458,
+        "xmin": 0.10608,
+        "stable_rank": 8.22
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.3.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 3.6133,
+        "lambda_max": 2.431334,
+        "xmin": 0.612157,
+        "stable_rank": 30.1
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.3.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.0576,
+        "lambda_max": 1.735856,
+        "xmin": 0.183112,
+        "stable_rank": 10.19
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.3.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 4.5633,
+        "lambda_max": 2.201461,
+        "xmin": 0.618562,
+        "stable_rank": 29.71
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.3.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 3.1705,
+        "lambda_max": 3.137285,
+        "xmin": 0.119528,
+        "stable_rank": 6.34
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.4.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.6374,
+        "lambda_max": 2.767848,
+        "xmin": 0.805422,
+        "stable_rank": 26.96
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.4.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.0788,
+        "lambda_max": 2.407888,
+        "xmin": 0.206894,
+        "stable_rank": 7.82
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.4.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 4.6523,
+        "lambda_max": 2.471771,
+        "xmin": 0.642706,
+        "stable_rank": 26.6
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.4.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 2.9135,
+        "lambda_max": 3.155239,
+        "xmin": 0.110783,
+        "stable_rank": 6.5
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.5.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.3097,
+        "lambda_max": 3.751638,
+        "xmin": 0.795412,
+        "stable_rank": 20.28
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.5.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 2.875,
+        "lambda_max": 2.782423,
+        "xmin": 0.194447,
+        "stable_rank": 7.13
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.5.2.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 3.6549,
+        "lambda_max": 3.023537,
+        "xmin": 0.528592,
+        "stable_rank": 22.32
+      },
+      {
+        "name": "transformer.temporal_attentions_en.1.5.2.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 2.6999,
+        "lambda_max": 3.616768,
+        "xmin": 0.102232,
+        "stable_rank": 6.21
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.0.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 5.1501,
+        "lambda_max": 5.412357,
+        "xmin": 0.851742,
+        "stable_rank": 54.26
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.0.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 3.3542,
+        "lambda_max": 25.940159,
+        "xmin": 0.217022,
+        "stable_rank": 3.54
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.0.2.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 3.8796,
+        "lambda_max": 16.106186,
+        "xmin": 0.535822,
+        "stable_rank": 17.07
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.0.2.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 3.5183,
+        "lambda_max": 21.741743,
+        "xmin": 0.129397,
+        "stable_rank": 4.18
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.1.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 3.834,
+        "lambda_max": 7.579155,
+        "xmin": 0.687554,
+        "stable_rank": 40.28
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.1.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 2.8024,
+        "lambda_max": 18.041029,
+        "xmin": 0.171104,
+        "stable_rank": 4.95
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.1.2.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 4.5041,
+        "lambda_max": 12.285883,
+        "xmin": 0.621192,
+        "stable_rank": 21.86
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.1.2.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 3.2827,
+        "lambda_max": 14.961205,
+        "xmin": 0.119944,
+        "stable_rank": 5.73
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.2.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 3.4,
+        "lambda_max": 17.154305,
+        "xmin": 0.608608,
+        "stable_rank": 18.84
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.2.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 2.6988,
+        "lambda_max": 15.857941,
+        "xmin": 0.170415,
+        "stable_rank": 6.23
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.2.2.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 3.9917,
+        "lambda_max": 6.845784,
+        "xmin": 0.558834,
+        "stable_rank": 39.23
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.2.2.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 2.9507,
+        "lambda_max": 26.544445,
+        "xmin": 0.107017,
+        "stable_rank": 4.06
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.3.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 3.148,
+        "lambda_max": 35.852768,
+        "xmin": 0.584953,
+        "stable_rank": 10.12
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.3.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 2.4837,
+        "lambda_max": 24.646259,
+        "xmin": 0.148482,
+        "stable_rank": 4.92
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.3.2.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 3.4619,
+        "lambda_max": 50.280437,
+        "xmin": 0.49649,
+        "stable_rank": 6.36
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.3.2.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 2.6165,
+        "lambda_max": 113.743996,
+        "xmin": 0.090488,
+        "stable_rank": 1.87
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.4.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 2.8536,
+        "lambda_max": 43.120472,
+        "xmin": 0.5456,
+        "stable_rank": 9.72
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.4.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 2.3419,
+        "lambda_max": 66.470024,
+        "xmin": 0.139828,
+        "stable_rank": 2.74
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.4.2.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 2.9573,
+        "lambda_max": 197.48111,
+        "xmin": 0.427554,
+        "stable_rank": 2.81
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.4.2.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 2.5568,
+        "lambda_max": 214.590408,
+        "xmin": 0.096,
+        "stable_rank": 1.84
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.5.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 2.4166,
+        "lambda_max": 73.594719,
+        "xmin": 0.436138,
+        "stable_rank": 7.89
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.5.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 2.2522,
+        "lambda_max": 92.576477,
+        "xmin": 0.128363,
+        "stable_rank": 2.52
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.5.2.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 2.6486,
+        "lambda_max": 278.381775,
+        "xmin": 0.381542,
+        "stable_rank": 2.65
+      },
+      {
+        "name": "transformer.temporal_attentions_de.0.5.2.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 2.2239,
+        "lambda_max": 425.337677,
+        "xmin": 0.078113,
+        "stable_rank": 1.68
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.0.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 2.4411,
+        "lambda_max": 184.153168,
+        "xmin": 12.477141,
+        "stable_rank": 9.22
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.0.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 1.674,
+        "lambda_max": 24.73505,
+        "xmin": 0.531253,
+        "stable_rank": 18.57
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.0.2.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 2.6621,
+        "lambda_max": 617.134888,
+        "xmin": 25.183369,
+        "stable_rank": 7.51
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.0.2.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 4.4535,
+        "lambda_max": 84.716805,
+        "xmin": 24.411045,
+        "stable_rank": 43.26
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.1.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 3.2985,
+        "lambda_max": 52.467896,
+        "xmin": 14.249281,
+        "stable_rank": 38.28
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.1.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 4.3358,
+        "lambda_max": 7.157791,
+        "xmin": 3.302451,
+        "stable_rank": 43.14
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.1.2.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 3.2489,
+        "lambda_max": 397.511353,
+        "xmin": 18.737682,
+        "stable_rank": 10.74
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.1.2.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 4.3878,
+        "lambda_max": 73.718307,
+        "xmin": 20.4027,
+        "stable_rank": 47.21
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.2.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 3.7597,
+        "lambda_max": 62.682293,
+        "xmin": 15.621346,
+        "stable_rank": 29.97
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.2.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 3.7591,
+        "lambda_max": 6.077598,
+        "xmin": 2.117265,
+        "stable_rank": 33.06
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.2.2.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 3.9256,
+        "lambda_max": 349.32254,
+        "xmin": 22.654774,
+        "stable_rank": 12.0
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.2.2.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 5.3783,
+        "lambda_max": 64.260323,
+        "xmin": 25.07173,
+        "stable_rank": 54.16
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.3.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 3.6997,
+        "lambda_max": 64.60865,
+        "xmin": 14.414522,
+        "stable_rank": 29.28
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.3.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 3.8113,
+        "lambda_max": 6.271881,
+        "xmin": 2.585424,
+        "stable_rank": 43.67
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.3.2.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 3.7188,
+        "lambda_max": 365.76358,
+        "xmin": 19.361403,
+        "stable_rank": 10.44
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.3.2.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 4.5398,
+        "lambda_max": 61.318882,
+        "xmin": 23.948582,
+        "stable_rank": 54.36
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.4.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 3.4689,
+        "lambda_max": 70.84269,
+        "xmin": 14.182063,
+        "stable_rank": 26.96
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.4.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 4.292,
+        "lambda_max": 5.6922,
+        "xmin": 2.433689,
+        "stable_rank": 40.84
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.4.2.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 3.8727,
+        "lambda_max": 282.977325,
+        "xmin": 20.78793,
+        "stable_rank": 12.2
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.4.2.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 4.07,
+        "lambda_max": 49.419815,
+        "xmin": 18.693516,
+        "stable_rank": 59.9
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.5.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 3.3624,
+        "lambda_max": 71.657501,
+        "xmin": 13.23978,
+        "stable_rank": 25.24
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.5.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 2.8838,
+        "lambda_max": 5.367396,
+        "xmin": 1.387773,
+        "stable_rank": 39.6
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.5.2.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 3.128,
+        "lambda_max": 329.729401,
+        "xmin": 18.471684,
+        "stable_rank": 10.73
+      },
+      {
+        "name": "transformer.temporal_attentions_de.1.5.2.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 3.7927,
+        "lambda_max": 78.205147,
+        "xmin": 18.141745,
+        "stable_rank": 35.64
+      },
+      {
+        "name": "transformer.pose_attn_en.0.0.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 3.8455,
+        "lambda_max": 4.821353,
+        "xmin": 0.720074,
+        "stable_rank": 16.21
+      },
+      {
+        "name": "transformer.pose_attn_en.0.0.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 2.811,
+        "lambda_max": 3.187295,
+        "xmin": 0.167132,
+        "stable_rank": 6.05
+      },
+      {
+        "name": "transformer.pose_attn_en.0.0.2.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 3.7853,
+        "lambda_max": 4.785948,
+        "xmin": 0.712013,
+        "stable_rank": 16.38
+      },
+      {
+        "name": "transformer.pose_attn_en.0.0.2.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.0866,
+        "lambda_max": 3.007385,
+        "xmin": 0.204887,
+        "stable_rank": 6.39
+      },
+      {
+        "name": "transformer.pose_attn_en.0.0.4.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 4.1545,
+        "lambda_max": 4.497342,
+        "xmin": 0.587946,
+        "stable_rank": 15.11
+      },
+      {
+        "name": "transformer.pose_attn_en.0.0.4.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 2.9759,
+        "lambda_max": 5.971665,
+        "xmin": 0.118089,
+        "stable_rank": 3.98
+      },
+      {
+        "name": "transformer.pose_attn_en.0.1.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 2.621,
+        "lambda_max": 16.271297,
+        "xmin": 0.459216,
+        "stable_rank": 6.14
+      },
+      {
+        "name": "transformer.pose_attn_en.0.1.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 2.2904,
+        "lambda_max": 12.015525,
+        "xmin": 0.118817,
+        "stable_rank": 2.43
+      },
+      {
+        "name": "transformer.pose_attn_en.0.1.2.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 3.5163,
+        "lambda_max": 6.563901,
+        "xmin": 0.674253,
+        "stable_rank": 12.41
+      },
+      {
+        "name": "transformer.pose_attn_en.0.1.2.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 2.4293,
+        "lambda_max": 6.950493,
+        "xmin": 0.1404,
+        "stable_rank": 3.54
+      },
+      {
+        "name": "transformer.pose_attn_en.0.1.4.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 2.8699,
+        "lambda_max": 24.808432,
+        "xmin": 0.424751,
+        "stable_rank": 3.78
+      },
+      {
+        "name": "transformer.pose_attn_en.0.1.4.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 2.2166,
+        "lambda_max": 53.298832,
+        "xmin": 0.081182,
+        "stable_rank": 1.59
+      },
+      {
+        "name": "transformer.pose_attn_en.1.0.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 5.1074,
+        "lambda_max": 1.374419,
+        "xmin": 0.778149,
+        "stable_rank": 51.47
+      },
+      {
+        "name": "transformer.pose_attn_en.1.0.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.1808,
+        "lambda_max": 0.473907,
+        "xmin": 0.176178,
+        "stable_rank": 33.52
+      },
+      {
+        "name": "transformer.pose_attn_en.1.0.2.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.8118,
+        "lambda_max": 1.402782,
+        "xmin": 0.762928,
+        "stable_rank": 51.65
+      },
+      {
+        "name": "transformer.pose_attn_en.1.0.2.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.4973,
+        "lambda_max": 0.49013,
+        "xmin": 0.198864,
+        "stable_rank": 32.33
+      },
+      {
+        "name": "transformer.pose_attn_en.1.0.4.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 5.3311,
+        "lambda_max": 1.065121,
+        "xmin": 0.636831,
+        "stable_rank": 59.61
+      },
+      {
+        "name": "transformer.pose_attn_en.1.0.4.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 3.8922,
+        "lambda_max": 0.303889,
+        "xmin": 0.1284,
+        "stable_rank": 52.34
+      },
+      {
+        "name": "transformer.pose_attn_en.1.1.0.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.4102,
+        "lambda_max": 1.361225,
+        "xmin": 0.698645,
+        "stable_rank": 52.06
+      },
+      {
+        "name": "transformer.pose_attn_en.1.1.0.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.4045,
+        "lambda_max": 0.473589,
+        "xmin": 0.189248,
+        "stable_rank": 33.47
+      },
+      {
+        "name": "transformer.pose_attn_en.1.1.2.qkv_proj",
+        "shape": [
+          384,
+          128
+        ],
+        "alpha": 4.2215,
+        "lambda_max": 1.410044,
+        "xmin": 0.688339,
+        "stable_rank": 50.6
+      },
+      {
+        "name": "transformer.pose_attn_en.1.1.2.out_proj",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 3.1934,
+        "lambda_max": 0.511982,
+        "xmin": 0.174063,
+        "stable_rank": 30.84
+      },
+      {
+        "name": "transformer.pose_attn_en.1.1.4.fc1",
+        "shape": [
+          512,
+          128
+        ],
+        "alpha": 4.6102,
+        "lambda_max": 1.089822,
+        "xmin": 0.570517,
+        "stable_rank": 58.06
+      },
+      {
+        "name": "transformer.pose_attn_en.1.1.4.fc2",
+        "shape": [
+          128,
+          512
+        ],
+        "alpha": 5.1945,
+        "lambda_max": 0.379252,
+        "xmin": 0.16698,
+        "stable_rank": 42.17
+      },
+      {
+        "name": "transformer.pose_en.0.0",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.6157,
+        "lambda_max": 65.177437,
+        "xmin": 0.103863,
+        "stable_rank": 3.53
+      },
+      {
+        "name": "transformer.pose_en.0.2",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 1.7654,
+        "lambda_max": 35.940388,
+        "xmin": 0.25176,
+        "stable_rank": 4.4
+      },
+      {
+        "name": "transformer.pose_en.1.0",
+        "shape": [
+          256,
+          128
+        ],
+        "alpha": 3.2987,
+        "lambda_max": 8.605651,
+        "xmin": 0.382924,
+        "stable_rank": 5.2
+      },
+      {
+        "name": "transformer.pose_en.1.2",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 3.1799,
+        "lambda_max": 8.03482,
+        "xmin": 0.279465,
+        "stable_rank": 6.06
+      },
+      {
+        "name": "transformer.pose_attn_de.0.0.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 5.695,
+        "lambda_max": 3.14739,
+        "xmin": 0.848672,
+        "stable_rank": 90.76
+      },
+      {
+        "name": "transformer.pose_attn_de.0.0.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 4.7763,
+        "lambda_max": 3.464864,
+        "xmin": 0.285616,
+        "stable_rank": 19.1
+      },
+      {
+        "name": "transformer.pose_attn_de.0.0.2.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 4.1779,
+        "lambda_max": 5.33922,
+        "xmin": 0.714443,
+        "stable_rank": 55.2
+      },
+      {
+        "name": "transformer.pose_attn_de.0.0.2.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 4.8282,
+        "lambda_max": 3.184573,
+        "xmin": 0.286622,
+        "stable_rank": 20.75
+      },
+      {
+        "name": "transformer.pose_attn_de.0.0.4.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 4.3756,
+        "lambda_max": 17.359898,
+        "xmin": 0.598227,
+        "stable_rank": 15.65
+      },
+      {
+        "name": "transformer.pose_attn_de.0.0.4.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 3.5891,
+        "lambda_max": 11.988123,
+        "xmin": 0.12906,
+        "stable_rank": 6.52
+      },
+      {
+        "name": "transformer.pose_attn_de.0.1.0.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 5.4792,
+        "lambda_max": 5.688345,
+        "xmin": 0.849914,
+        "stable_rank": 50.83
+      },
+      {
+        "name": "transformer.pose_attn_de.0.1.0.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 3.8737,
+        "lambda_max": 7.335724,
+        "xmin": 0.246157,
+        "stable_rank": 9.69
+      },
+      {
+        "name": "transformer.pose_attn_de.0.1.2.qkv_proj",
+        "shape": [
+          1536,
+          512
+        ],
+        "alpha": 4.4165,
+        "lambda_max": 8.955476,
+        "xmin": 0.779331,
+        "stable_rank": 33.57
+      },
+      {
+        "name": "transformer.pose_attn_de.0.1.2.out_proj",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 2.9819,
+        "lambda_max": 14.840262,
+        "xmin": 0.180263,
+        "stable_rank": 5.52
+      },
+      {
+        "name": "transformer.pose_attn_de.0.1.4.fc1",
+        "shape": [
+          2048,
+          512
+        ],
+        "alpha": 3.5883,
+        "lambda_max": 32.673252,
+        "xmin": 0.516132,
+        "stable_rank": 9.2
+      },
+      {
+        "name": "transformer.pose_attn_de.0.1.4.fc2",
+        "shape": [
+          512,
+          2048
+        ],
+        "alpha": 2.6396,
+        "lambda_max": 80.591156,
+        "xmin": 0.090186,
+        "stable_rank": 2.09
+      },
+      {
+        "name": "transformer.pose_attn_de.1.0.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 2.0619,
+        "lambda_max": 149.9702,
+        "xmin": 0.426811,
+        "stable_rank": 3.96
+      },
+      {
+        "name": "transformer.pose_attn_de.1.0.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 1.8953,
+        "lambda_max": 169.636673,
+        "xmin": 0.126051,
+        "stable_rank": 2.06
+      },
+      {
+        "name": "transformer.pose_attn_de.1.0.2.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 1.7207,
+        "lambda_max": 149.530945,
+        "xmin": 0.621329,
+        "stable_rank": 8.23
+      },
+      {
+        "name": "transformer.pose_attn_de.1.0.2.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 1.872,
+        "lambda_max": 324.199921,
+        "xmin": 0.10923,
+        "stable_rank": 1.47
+      },
+      {
+        "name": "transformer.pose_attn_de.1.0.4.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 2.2017,
+        "lambda_max": 407.278748,
+        "xmin": 0.364993,
+        "stable_rank": 2.13
+      },
+      {
+        "name": "transformer.pose_attn_de.1.0.4.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 1.8209,
+        "lambda_max": 410.654968,
+        "xmin": 0.077735,
+        "stable_rank": 1.8
+      },
+      {
+        "name": "transformer.pose_attn_de.1.1.0.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 1.6889,
+        "lambda_max": 618.708618,
+        "xmin": 2.072743,
+        "stable_rank": 3.31
+      },
+      {
+        "name": "transformer.pose_attn_de.1.1.0.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 1.6568,
+        "lambda_max": 304.894928,
+        "xmin": 0.092204,
+        "stable_rank": 2.37
+      },
+      {
+        "name": "transformer.pose_attn_de.1.1.2.qkv_proj",
+        "shape": [
+          768,
+          256
+        ],
+        "alpha": 1.7689,
+        "lambda_max": 228.455399,
+        "xmin": 1.639309,
+        "stable_rank": 7.65
+      },
+      {
+        "name": "transformer.pose_attn_de.1.1.2.out_proj",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 1.6574,
+        "lambda_max": 119.362175,
+        "xmin": 0.14108,
+        "stable_rank": 3.85
+      },
+      {
+        "name": "transformer.pose_attn_de.1.1.4.fc1",
+        "shape": [
+          1024,
+          256
+        ],
+        "alpha": 1.6085,
+        "lambda_max": 2084.890381,
+        "xmin": 1.927688,
+        "stable_rank": 1.46
+      },
+      {
+        "name": "transformer.pose_attn_de.1.1.4.fc2",
+        "shape": [
+          256,
+          1024
+        ],
+        "alpha": 1.5806,
+        "lambda_max": 260.174103,
+        "xmin": 0.788302,
+        "stable_rank": 3.34
+      },
+      {
+        "name": "transformer.pose_de.0.0",
+        "shape": [
+          256,
+          512
+        ],
+        "alpha": 2.1429,
+        "lambda_max": 80.232819,
+        "xmin": 0.183387,
+        "stable_rank": 2.14
+      },
+      {
+        "name": "transformer.pose_de.0.2",
+        "shape": [
+          256,
+          256
+        ],
+        "alpha": 3.1414,
+        "lambda_max": 6.618676,
+        "xmin": 0.288308,
+        "stable_rank": 7.15
+      },
+      {
+        "name": "transformer.pose_de.1.0",
+        "shape": [
+          128,
+          256
+        ],
+        "alpha": 2.0347,
+        "lambda_max": 26.156023,
+        "xmin": 0.16869,
+        "stable_rank": 2.63
+      },
+      {
+        "name": "transformer.pose_de.1.2",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 2.7518,
+        "lambda_max": 3.511168,
+        "xmin": 0.200366,
+        "stable_rank": 6.42
+      },
+      {
+        "name": "transformer.pose_up.0",
+        "shape": [
+          256,
+          512
+        ],
+        "alpha": 2.5141,
+        "lambda_max": 8.662192,
+        "xmin": 0.202614,
+        "stable_rank": 7.24
+      },
+      {
+        "name": "transformer.pose_up.1",
+        "shape": [
+          128,
+          256
+        ],
+        "alpha": 2.4447,
+        "lambda_max": 4.423812,
+        "xmin": 0.143668,
+        "stable_rank": 6.47
+      },
+      {
+        "name": "transformer.pose_mid.0",
+        "shape": [
+          512,
+          256
+        ],
+        "alpha": 3.1061,
+        "lambda_max": 13.075445,
+        "xmin": 0.487923,
+        "stable_rank": 8.1
+      },
+      {
+        "name": "transformer.pose_mid.2",
+        "shape": [
+          512,
+          512
+        ],
+        "alpha": 3.0256,
+        "lambda_max": 13.47671,
+        "xmin": 0.347758,
+        "stable_rank": 7.92
+      },
+      {
+        "name": "transformer.pose_out",
+        "shape": [
+          128,
+          128
+        ],
+        "alpha": 2.2567,
+        "lambda_max": 6.068514,
+        "xmin": 0.17207,
+        "stable_rank": 5.17
+      }
+    ]
+  },
+  "arms": {
+    "arm1_native_bf16": {
+      "weight_info": {
+        "n_jpi_layers": 0,
+        "n_uniform_int4_layers": 0,
+        "n_unquant_linear_layers": 121,
+        "hot_gb": 0.0,
+        "cold_gb": 0.0,
+        "unquant_linear_gb": 0.1032,
+        "other_gb": 0.1664,
+        "total_gb": 0.2697,
+        "total_mb": 276.13
+      },
+      "eval": {
+        "3s_6f": {
+          "future_steps": 6,
+          "miou_per_step": [
+            37.7762,
+            25.9519,
+            19.2109,
+            14.9183,
+            12.0381,
+            10.0558
+          ],
+          "iou_per_step": [
+            42.5002,
+            34.2881,
+            28.7224,
+            25.0999,
+            22.3716,
+            20.4395
+          ],
+          "miou_avg": 19.9919,
+          "iou_avg": 28.9036,
+          "miou_1s": 25.9519,
+          "miou_2s": 14.9183,
+          "miou_3s": 10.0558,
+          "miou_123s_avg": 16.9753,
+          "iou_1s": 34.2881,
+          "iou_2s": 25.0999,
+          "iou_3s": 20.4395,
+          "iou_123s_avg": 26.6092,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.146,
+          "ms_per_frame": 33.724
+        },
+        "6s_12f": {
+          "future_steps": 12,
+          "miou_per_step": [
+            37.7762,
+            25.9519,
+            19.2109,
+            14.9183,
+            12.0381,
+            10.0558,
+            8.5169,
+            7.3432,
+            6.4275,
+            5.6092,
+            5.1799,
+            4.7733
+          ],
+          "iou_per_step": [
+            42.5002,
+            34.2881,
+            28.7224,
+            25.0999,
+            22.3716,
+            20.4395,
+            18.8949,
+            17.7114,
+            16.3553,
+            15.4407,
+            14.7795,
+            14.245
+          ],
+          "miou_avg": 13.1501,
+          "iou_avg": 22.5707,
+          "miou_1s": 25.9519,
+          "miou_2s": 14.9183,
+          "miou_3s": 10.0558,
+          "miou_123s_avg": 16.9753,
+          "iou_1s": 34.2881,
+          "iou_2s": 25.0999,
+          "iou_3s": 20.4395,
+          "iou_123s_avg": 26.6092,
+          "miou_6s": 4.7733,
+          "iou_6s": 14.245,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.211,
+          "ms_per_frame": 40.313
+        },
+        "10s_20f": {
+          "future_steps": 20,
+          "miou_per_step": [
+            37.7762,
+            25.9519,
+            19.2109,
+            14.9183,
+            12.0381,
+            10.0558,
+            8.5169,
+            7.3432,
+            6.4275,
+            5.6092,
+            5.1799,
+            4.7733,
+            4.4898,
+            4.3133,
+            3.992,
+            3.7938,
+            3.553,
+            3.3551,
+            3.28,
+            3.112
+          ],
+          "iou_per_step": [
+            42.5002,
+            34.2881,
+            28.7224,
+            25.0999,
+            22.3716,
+            20.4395,
+            18.8949,
+            17.7114,
+            16.3553,
+            15.4407,
+            14.7795,
+            14.245,
+            13.6547,
+            13.2961,
+            12.8578,
+            12.3489,
+            11.7897,
+            11.4201,
+            11.2331,
+            10.9178
+          ],
+          "miou_avg": 9.3845,
+          "iou_avg": 18.4183,
+          "miou_1s": 25.9519,
+          "miou_2s": 14.9183,
+          "miou_3s": 10.0558,
+          "miou_123s_avg": 16.9753,
+          "iou_1s": 34.2881,
+          "iou_2s": 25.0999,
+          "iou_3s": 20.4395,
+          "iou_123s_avg": 26.6092,
+          "miou_6s": 4.7733,
+          "iou_6s": 14.245,
+          "miou_10s": 3.112,
+          "iou_10s": 10.9178,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.259,
+          "ms_per_frame": 43.928
+        }
+      },
+      "batch_3s": [
+        {
+          "bs": 1,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 1.005,
+          "total_ms": 174.77,
+          "ms_per_frame": 29.128,
+          "gpu_history_mb": 13.433,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 8,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 3.926,
+          "total_ms": 1172.01,
+          "ms_per_frame": 24.417,
+          "gpu_history_mb": 107.465,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 16,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 7.238,
+          "total_ms": 2409.61,
+          "ms_per_frame": 25.1,
+          "gpu_history_mb": 214.93,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 32,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 13.864,
+          "total_ms": 4865.64,
+          "ms_per_frame": 25.342,
+          "gpu_history_mb": 429.859,
+          "archive_mb": 0.0
+        }
+      ],
+      "batch_10s": [
+        {
+          "bs": 1,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 1.101,
+          "total_ms": 754.85,
+          "ms_per_frame": 37.743,
+          "gpu_history_mb": 30.53,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 8,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 4.669,
+          "total_ms": 5677.49,
+          "ms_per_frame": 35.484,
+          "gpu_history_mb": 244.238,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 16,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 8.721,
+          "total_ms": 11323.72,
+          "ms_per_frame": 35.387,
+          "gpu_history_mb": 488.477,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 32,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 16.83,
+          "total_ms": 23422.16,
+          "ms_per_frame": 36.597,
+          "gpu_history_mb": 976.953,
+          "archive_mb": 0.0
+        }
+      ]
+    },
+    "arm2_uniform_int4_g128": {
+      "weight_info": {
+        "n_jpi_layers": 0,
+        "n_uniform_int4_layers": 157,
+        "n_unquant_linear_layers": 4,
+        "hot_gb": 0.0,
+        "cold_gb": 0.0192,
+        "unquant_linear_gb": 0.0001,
+        "other_gb": 0.126,
+        "total_gb": 0.1453,
+        "total_mb": 148.82
+      },
+      "eval": {
+        "3s_6f": {
+          "future_steps": 6,
+          "miou_per_step": [
+            36.9277,
+            24.8786,
+            17.8686,
+            13.8334,
+            11.1246,
+            9.3264
+          ],
+          "iou_per_step": [
+            42.1924,
+            34.0131,
+            28.4006,
+            24.7874,
+            22.0668,
+            20.1602
+          ],
+          "miou_avg": 18.9932,
+          "iou_avg": 28.6034,
+          "miou_1s": 24.8786,
+          "miou_2s": 13.8334,
+          "miou_3s": 9.3264,
+          "miou_123s_avg": 16.0128,
+          "iou_1s": 34.0131,
+          "iou_2s": 24.7874,
+          "iou_3s": 20.1602,
+          "iou_123s_avg": 26.3202,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.018,
+          "ms_per_frame": 44.889
+        },
+        "6s_12f": {
+          "future_steps": 12,
+          "miou_per_step": [
+            36.9277,
+            24.8786,
+            17.8686,
+            13.8334,
+            11.1246,
+            9.3264,
+            7.8617,
+            6.815,
+            5.9772,
+            5.2982,
+            4.8313,
+            4.525
+          ],
+          "iou_per_step": [
+            42.1924,
+            34.0131,
+            28.4006,
+            24.7874,
+            22.0668,
+            20.1602,
+            18.6164,
+            17.3162,
+            16.0773,
+            15.2493,
+            14.5538,
+            14.1462
+          ],
+          "miou_avg": 12.439,
+          "iou_avg": 22.2983,
+          "miou_1s": 24.8786,
+          "miou_2s": 13.8334,
+          "miou_3s": 9.3264,
+          "miou_123s_avg": 16.0128,
+          "iou_1s": 34.0131,
+          "iou_2s": 24.7874,
+          "iou_3s": 20.1602,
+          "iou_123s_avg": 26.3202,
+          "miou_6s": 4.525,
+          "iou_6s": 14.1462,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.09,
+          "ms_per_frame": 50.474
+        },
+        "10s_20f": {
+          "future_steps": 20,
+          "miou_per_step": [
+            36.9277,
+            24.8786,
+            17.8686,
+            13.8334,
+            11.1246,
+            9.3264,
+            7.8617,
+            6.815,
+            5.9772,
+            5.2982,
+            4.8313,
+            4.525,
+            4.2593,
+            4.0739,
+            3.7607,
+            3.5991,
+            3.3304,
+            3.1151,
+            3.0001,
+            2.8189
+          ],
+          "iou_per_step": [
+            42.1924,
+            34.0131,
+            28.4006,
+            24.7874,
+            22.0668,
+            20.1602,
+            18.6164,
+            17.3162,
+            16.0773,
+            15.2493,
+            14.5538,
+            14.1462,
+            13.5062,
+            13.0596,
+            12.6561,
+            12.1711,
+            11.6547,
+            11.318,
+            11.0218,
+            10.8084
+          ],
+          "miou_avg": 8.8613,
+          "iou_avg": 18.1888,
+          "miou_1s": 24.8786,
+          "miou_2s": 13.8334,
+          "miou_3s": 9.3264,
+          "miou_123s_avg": 16.0128,
+          "iou_1s": 34.0131,
+          "iou_2s": 24.7874,
+          "iou_3s": 20.1602,
+          "iou_123s_avg": 26.3202,
+          "miou_6s": 4.525,
+          "iou_6s": 14.1462,
+          "miou_10s": 2.8189,
+          "iou_10s": 10.8084,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.131,
+          "ms_per_frame": 52.638
+        }
+      },
+      "batch_3s": [
+        {
+          "bs": 1,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 0.885,
+          "total_ms": 239.4,
+          "ms_per_frame": 39.9,
+          "gpu_history_mb": 13.433,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 8,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 3.846,
+          "total_ms": 1120.27,
+          "ms_per_frame": 23.339,
+          "gpu_history_mb": 107.465,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 16,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 7.203,
+          "total_ms": 2297.08,
+          "ms_per_frame": 23.928,
+          "gpu_history_mb": 214.93,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 32,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 13.921,
+          "total_ms": 4635.67,
+          "ms_per_frame": 24.144,
+          "gpu_history_mb": 429.859,
+          "archive_mb": 0.0
+        }
+      ]
+    },
+    "arm3_threedoor_door1_jpi_gptq": {
+      "weight_info": {
+        "n_jpi_layers": 157,
+        "n_uniform_int4_layers": 0,
+        "n_unquant_linear_layers": 4,
+        "hot_gb": 0.0045,
+        "cold_gb": 0.0201,
+        "unquant_linear_gb": 0.0001,
+        "other_gb": 0.126,
+        "total_gb": 0.1508,
+        "total_mb": 154.38
+      },
+      "jpi_layers_meta": [
+        {
+          "name": "transformer.temporal_attentions_en.0.0.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.0.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.0.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.0.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.1.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.1.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.1.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.1.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.2.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.2.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.2.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.2.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.3.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.3.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.3.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.3.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.4.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.4.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.4.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.4.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.5.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.5.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.5.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.0.5.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.0.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.0.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.0.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.0.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.1.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.1.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.1.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.1.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.2.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.2.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.2.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.2.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.3.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.3.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.3.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.3.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.4.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.4.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.4.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.4.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.5.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.5.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.5.2.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_en.1.5.2.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.0.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.0.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.0.2.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.0.2.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.1.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.1.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.1.2.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.1.2.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.2.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.2.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.2.2.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.2.2.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.3.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.3.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.3.2.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.3.2.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.4.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.4.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.4.2.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.4.2.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.5.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.5.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.5.2.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.0.5.2.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.0.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.0.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.0.2.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.0.2.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.1.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.1.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.1.2.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.1.2.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.2.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.2.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.2.2.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.2.2.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.3.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.3.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.3.2.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.3.2.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.4.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.4.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.4.2.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.4.2.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.5.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.5.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.5.2.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.temporal_attentions_de.1.5.2.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_en.0.0.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.0.0.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.0.0.2.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.0.0.2.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.0.0.4.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_en.0.0.4.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_en.0.1.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.0.1.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.0.1.2.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.0.1.2.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.0.1.4.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_en.0.1.4.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_en.1.0.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.1.0.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.1.0.2.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.1.0.2.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.1.0.4.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_en.1.0.4.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_en.1.1.0.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.1.1.0.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.1.1.2.qkv_proj",
+          "shape": [
+            384,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 8480,
+          "cold_bytes": 27648
+        },
+        {
+          "name": "transformer.pose_attn_en.1.1.2.out_proj",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_attn_en.1.1.4.fc1",
+          "shape": [
+            512,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 11296,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_en.1.1.4.fc2",
+          "shape": [
+            128,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 9088,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_en.0.0",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_en.0.2",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_en.1.0",
+          "shape": [
+            256,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 5664,
+          "cold_bytes": 18432
+        },
+        {
+          "name": "transformer.pose_en.1.2",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_de.0.0.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.pose_attn_de.0.0.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_de.0.0.2.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.pose_attn_de.0.0.2.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_de.0.0.4.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.pose_attn_de.0.0.4.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.pose_attn_de.0.1.0.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.pose_attn_de.0.1.0.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_de.0.1.2.qkv_proj",
+          "shape": [
+            1536,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 107648,
+          "cold_bytes": 442368
+        },
+        {
+          "name": "transformer.pose_attn_de.0.1.2.out_proj",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_de.0.1.4.fc1",
+          "shape": [
+            2048,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 143488,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.pose_attn_de.0.1.4.fc2",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_hot": 64,
+          "hot_pct": 3.12,
+          "hot_bytes": 68864,
+          "cold_bytes": 589824
+        },
+        {
+          "name": "transformer.pose_attn_de.1.0.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.pose_attn_de.1.0.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_de.1.0.2.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.pose_attn_de.1.0.2.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_de.1.0.4.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_de.1.0.4.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_de.1.1.0.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.pose_attn_de.1.1.0.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_de.1.1.2.qkv_proj",
+          "shape": [
+            768,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 29248,
+          "cold_bytes": 110592
+        },
+        {
+          "name": "transformer.pose_attn_de.1.1.2.out_proj",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_attn_de.1.1.4.fc1",
+          "shape": [
+            1024,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 38976,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_attn_de.1.1.4.fc2",
+          "shape": [
+            256,
+            1024
+          ],
+          "k_hot": 64,
+          "hot_pct": 6.25,
+          "hot_bytes": 34560,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_de.0.0",
+          "shape": [
+            256,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 18048,
+          "cold_bytes": 73728
+        },
+        {
+          "name": "transformer.pose_de.0.2",
+          "shape": [
+            256,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 9792,
+          "cold_bytes": 36864
+        },
+        {
+          "name": "transformer.pose_de.1.0",
+          "shape": [
+            128,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 4928,
+          "cold_bytes": 18432
+        },
+        {
+          "name": "transformer.pose_de.1.2",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        },
+        {
+          "name": "transformer.pose_up.0",
+          "shape": [
+            256,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 18048,
+          "cold_bytes": 73728
+        },
+        {
+          "name": "transformer.pose_up.1",
+          "shape": [
+            128,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 4928,
+          "cold_bytes": 18432
+        },
+        {
+          "name": "transformer.pose_mid.0",
+          "shape": [
+            512,
+            256
+          ],
+          "k_hot": 16,
+          "hot_pct": 6.25,
+          "hot_bytes": 19520,
+          "cold_bytes": 73728
+        },
+        {
+          "name": "transformer.pose_mid.2",
+          "shape": [
+            512,
+            512
+          ],
+          "k_hot": 32,
+          "hot_pct": 6.25,
+          "hot_bytes": 35968,
+          "cold_bytes": 147456
+        },
+        {
+          "name": "transformer.pose_out",
+          "shape": [
+            128,
+            128
+          ],
+          "k_hot": 8,
+          "hot_pct": 6.25,
+          "hot_bytes": 2848,
+          "cold_bytes": 9216
+        }
+      ],
+      "eval": {
+        "3s_6f": {
+          "future_steps": 6,
+          "miou_per_step": [
+            37.5772,
+            25.9697,
+            19.3189,
+            15.1057,
+            12.0154,
+            10.0879
+          ],
+          "iou_per_step": [
+            42.3108,
+            34.1442,
+            28.6154,
+            25.0406,
+            22.1408,
+            20.268
+          ],
+          "miou_avg": 20.0125,
+          "iou_avg": 28.7533,
+          "miou_1s": 25.9697,
+          "miou_2s": 15.1057,
+          "miou_3s": 10.0879,
+          "miou_123s_avg": 17.0544,
+          "iou_1s": 34.1442,
+          "iou_2s": 25.0406,
+          "iou_3s": 20.268,
+          "iou_123s_avg": 26.4843,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.211,
+          "ms_per_frame": 32.041
+        },
+        "6s_12f": {
+          "future_steps": 12,
+          "miou_per_step": [
+            37.5772,
+            25.9697,
+            19.3189,
+            15.1057,
+            12.0154,
+            10.0879,
+            8.5342,
+            7.3877,
+            6.5078,
+            5.799,
+            5.2451,
+            4.81
+          ],
+          "iou_per_step": [
+            42.3108,
+            34.1442,
+            28.6154,
+            25.0406,
+            22.1408,
+            20.268,
+            18.7012,
+            17.5106,
+            16.3313,
+            15.4151,
+            14.6521,
+            14.1343
+          ],
+          "miou_avg": 13.1966,
+          "iou_avg": 22.4387,
+          "miou_1s": 25.9697,
+          "miou_2s": 15.1057,
+          "miou_3s": 10.0879,
+          "miou_123s_avg": 17.0544,
+          "iou_1s": 34.1442,
+          "iou_2s": 25.0406,
+          "iou_3s": 20.268,
+          "iou_123s_avg": 26.4843,
+          "miou_6s": 4.81,
+          "iou_6s": 14.1343,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.301,
+          "ms_per_frame": 37.414
+        },
+        "10s_20f": {
+          "future_steps": 20,
+          "miou_per_step": [
+            37.5772,
+            25.9697,
+            19.3189,
+            15.1057,
+            12.0154,
+            10.0879,
+            8.5342,
+            7.3877,
+            6.5078,
+            5.799,
+            5.2451,
+            4.81,
+            4.5508,
+            4.284,
+            4.0089,
+            3.8059,
+            3.5542,
+            3.3118,
+            3.199,
+            2.9881
+          ],
+          "iou_per_step": [
+            42.3108,
+            34.1442,
+            28.6154,
+            25.0406,
+            22.1408,
+            20.268,
+            18.7012,
+            17.5106,
+            16.3313,
+            15.4151,
+            14.6521,
+            14.1343,
+            13.4612,
+            13.0735,
+            12.583,
+            11.9898,
+            11.4991,
+            11.1873,
+            10.922,
+            10.6988
+          ],
+          "miou_avg": 9.4031,
+          "iou_avg": 18.234,
+          "miou_1s": 25.9697,
+          "miou_2s": 15.1057,
+          "miou_3s": 10.0879,
+          "miou_123s_avg": 17.0544,
+          "iou_1s": 34.1442,
+          "iou_2s": 25.0406,
+          "iou_3s": 20.268,
+          "iou_123s_avg": 26.4843,
+          "miou_6s": 4.81,
+          "iou_6s": 14.1343,
+          "miou_10s": 2.9881,
+          "iou_10s": 10.6988,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.33,
+          "ms_per_frame": 39.584
+        }
+      },
+      "batch_3s": [
+        {
+          "bs": 1,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 1.09,
+          "total_ms": 161.44,
+          "ms_per_frame": 26.906,
+          "gpu_history_mb": 13.433,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 8,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 4.135,
+          "total_ms": 1080.66,
+          "ms_per_frame": 22.514,
+          "gpu_history_mb": 107.465,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 16,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 7.587,
+          "total_ms": 2250.46,
+          "ms_per_frame": 23.442,
+          "gpu_history_mb": 214.93,
+          "archive_mb": 0.0
+        },
+        {
+          "bs": 32,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 14.495,
+          "total_ms": 4578.2,
+          "ms_per_frame": 23.845,
+          "gpu_history_mb": 429.859,
+          "archive_mb": 0.0
+        }
+      ]
+    },
+    "arm4_threedoor_door12_ddr5_kv": {
+      "weight_info": {
+        "n_jpi_layers": 157,
+        "n_uniform_int4_layers": 0,
+        "n_unquant_linear_layers": 4,
+        "hot_gb": 0.0045,
+        "cold_gb": 0.0201,
+        "unquant_linear_gb": 0.0001,
+        "other_gb": 0.126,
+        "total_gb": 0.1508,
+        "total_mb": 154.38
+      },
+      "w_hot": 6,
+      "eval": {
+        "3s_6f": {
+          "future_steps": 6,
+          "miou_per_step": [
+            37.4686,
+            26.2408,
+            19.5001,
+            15.0048,
+            12.0315,
+            10.2421
+          ],
+          "iou_per_step": [
+            42.3294,
+            34.1772,
+            28.7512,
+            25.135,
+            22.3897,
+            20.4337
+          ],
+          "miou_avg": 20.0813,
+          "iou_avg": 28.8694,
+          "miou_1s": 26.2408,
+          "miou_2s": 15.0048,
+          "miou_3s": 10.2421,
+          "miou_123s_avg": 17.1626,
+          "iou_1s": 34.1772,
+          "iou_2s": 25.135,
+          "iou_3s": 20.4337,
+          "iou_123s_avg": 26.582,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.18,
+          "ms_per_frame": 31.099
+        },
+        "6s_12f": {
+          "future_steps": 12,
+          "miou_per_step": [
+            37.4686,
+            26.2408,
+            19.5001,
+            15.0048,
+            12.0315,
+            10.2421,
+            8.7647,
+            7.6639,
+            6.7742,
+            6.0065,
+            5.4207,
+            5.0234
+          ],
+          "iou_per_step": [
+            42.3294,
+            34.1772,
+            28.7512,
+            25.135,
+            22.3897,
+            20.4337,
+            18.8889,
+            17.6822,
+            16.4485,
+            15.5334,
+            14.8022,
+            14.3687
+          ],
+          "miou_avg": 13.3451,
+          "iou_avg": 22.5783,
+          "miou_1s": 26.2408,
+          "miou_2s": 15.0048,
+          "miou_3s": 10.2421,
+          "miou_123s_avg": 17.1626,
+          "iou_1s": 34.1772,
+          "iou_2s": 25.135,
+          "iou_3s": 20.4337,
+          "iou_123s_avg": 26.582,
+          "miou_6s": 5.0234,
+          "iou_6s": 14.3687,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.23,
+          "ms_per_frame": 30.901
+        },
+        "10s_20f": {
+          "future_steps": 20,
+          "miou_per_step": [
+            37.4686,
+            26.2408,
+            19.5001,
+            15.0048,
+            12.0315,
+            10.2421,
+            8.7647,
+            7.6639,
+            6.7742,
+            6.0065,
+            5.4207,
+            5.0234,
+            4.6375,
+            4.4155,
+            4.1763,
+            3.9757,
+            3.7097,
+            3.4874,
+            3.3575,
+            3.1381
+          ],
+          "iou_per_step": [
+            42.3294,
+            34.1772,
+            28.7512,
+            25.135,
+            22.3897,
+            20.4337,
+            18.8889,
+            17.6822,
+            16.4485,
+            15.5334,
+            14.8022,
+            14.3687,
+            13.6863,
+            13.2721,
+            12.813,
+            12.2872,
+            11.7381,
+            11.4044,
+            11.1597,
+            10.888
+          ],
+          "miou_avg": 9.5519,
+          "iou_avg": 18.4094,
+          "miou_1s": 26.2408,
+          "miou_2s": 15.0048,
+          "miou_3s": 10.2421,
+          "miou_123s_avg": 17.1626,
+          "iou_1s": 34.1772,
+          "iou_2s": 25.135,
+          "iou_3s": 20.4337,
+          "iou_123s_avg": 26.582,
+          "miou_6s": 5.0234,
+          "iou_6s": 14.3687,
+          "miou_10s": 3.1381,
+          "iou_10s": 10.888,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.259,
+          "ms_per_frame": 30.073
+        }
+      },
+      "batch_3s": [
+        {
+          "bs": 1,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 1.072,
+          "total_ms": 149.75,
+          "ms_per_frame": 24.959,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 3.358
+        },
+        {
+          "bs": 8,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 3.995,
+          "total_ms": 928.2,
+          "ms_per_frame": 19.337,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 26.867
+        },
+        {
+          "bs": 16,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 7.307,
+          "total_ms": 1884.04,
+          "ms_per_frame": 19.625,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 53.734
+        },
+        {
+          "bs": 32,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 13.931,
+          "total_ms": 3862.56,
+          "ms_per_frame": 20.117,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 107.468
+        }
+      ],
+      "batch_10s": [
+        {
+          "bs": 1,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 1.072,
+          "total_ms": 481.0,
+          "ms_per_frame": 24.05,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 7.633
+        },
+        {
+          "bs": 8,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 3.995,
+          "total_ms": 2853.26,
+          "ms_per_frame": 17.833,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 61.061
+        },
+        {
+          "bs": 16,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 7.307,
+          "total_ms": 5966.86,
+          "ms_per_frame": 18.646,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 122.122
+        },
+        {
+          "bs": 32,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 13.931,
+          "total_ms": 12171.16,
+          "ms_per_frame": 19.017,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 244.244
+        }
+      ]
+    },
+    "arm5_threedoor_full_door123": {
+      "weight_info": {
+        "n_jpi_layers": 157,
+        "n_uniform_int4_layers": 0,
+        "n_unquant_linear_layers": 4,
+        "hot_gb": 0.0045,
+        "cold_gb": 0.0201,
+        "unquant_linear_gb": 0.0001,
+        "other_gb": 0.126,
+        "total_gb": 0.1508,
+        "total_mb": 154.38
+      },
+      "w_hot": 6,
+      "eval": {
+        "3s_6f": {
+          "future_steps": 6,
+          "miou_per_step": [
+            37.4686,
+            26.2408,
+            19.5001,
+            15.0048,
+            12.0315,
+            10.2421
+          ],
+          "iou_per_step": [
+            42.3294,
+            34.1772,
+            28.7512,
+            25.135,
+            22.3897,
+            20.4337
+          ],
+          "miou_avg": 20.0813,
+          "iou_avg": 28.8694,
+          "miou_1s": 26.2408,
+          "miou_2s": 15.0048,
+          "miou_3s": 10.2421,
+          "miou_123s_avg": 17.1626,
+          "iou_1s": 34.1772,
+          "iou_2s": 25.135,
+          "iou_3s": 20.4337,
+          "iou_123s_avg": 26.582,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.18,
+          "ms_per_frame": 31.099
+        },
+        "6s_12f": {
+          "future_steps": 12,
+          "miou_per_step": [
+            37.4686,
+            26.2408,
+            19.5001,
+            15.0048,
+            12.0315,
+            10.2421,
+            8.7647,
+            7.6639,
+            6.7742,
+            6.0065,
+            5.4207,
+            5.0234
+          ],
+          "iou_per_step": [
+            42.3294,
+            34.1772,
+            28.7512,
+            25.135,
+            22.3897,
+            20.4337,
+            18.8889,
+            17.6822,
+            16.4485,
+            15.5334,
+            14.8022,
+            14.3687
+          ],
+          "miou_avg": 13.3451,
+          "iou_avg": 22.5783,
+          "miou_1s": 26.2408,
+          "miou_2s": 15.0048,
+          "miou_3s": 10.2421,
+          "miou_123s_avg": 17.1626,
+          "iou_1s": 34.1772,
+          "iou_2s": 25.135,
+          "iou_3s": 20.4337,
+          "iou_123s_avg": 26.582,
+          "miou_6s": 5.0234,
+          "iou_6s": 14.3687,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.23,
+          "ms_per_frame": 30.901
+        },
+        "10s_20f": {
+          "future_steps": 20,
+          "miou_per_step": [
+            37.4686,
+            26.2408,
+            19.5001,
+            15.0048,
+            12.0315,
+            10.2421,
+            8.7647,
+            7.6639,
+            6.7742,
+            6.0065,
+            5.4207,
+            5.0234,
+            4.6375,
+            4.4155,
+            4.1763,
+            3.9757,
+            3.7097,
+            3.4874,
+            3.3575,
+            3.1381
+          ],
+          "iou_per_step": [
+            42.3294,
+            34.1772,
+            28.7512,
+            25.135,
+            22.3897,
+            20.4337,
+            18.8889,
+            17.6822,
+            16.4485,
+            15.5334,
+            14.8022,
+            14.3687,
+            13.6863,
+            13.2721,
+            12.813,
+            12.2872,
+            11.7381,
+            11.4044,
+            11.1597,
+            10.888
+          ],
+          "miou_avg": 9.5519,
+          "iou_avg": 18.4094,
+          "miou_1s": 26.2408,
+          "miou_2s": 15.0048,
+          "miou_3s": 10.2421,
+          "miou_123s_avg": 17.1626,
+          "iou_1s": 34.1772,
+          "iou_2s": 25.135,
+          "iou_3s": 20.4337,
+          "iou_123s_avg": 26.582,
+          "miou_6s": 5.0234,
+          "iou_6s": 14.3687,
+          "miou_10s": 3.1381,
+          "iou_10s": 10.888,
+          "n_scenes": 150,
+          "peak_vram_gb": 1.259,
+          "ms_per_frame": 30.073
+        }
+      },
+      "batch_3s": [
+        {
+          "bs": 1,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 1.072,
+          "total_ms": 149.75,
+          "ms_per_frame": 24.959,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 3.358
+        },
+        {
+          "bs": 8,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 3.995,
+          "total_ms": 928.2,
+          "ms_per_frame": 19.337,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 26.867
+        },
+        {
+          "bs": 16,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 7.307,
+          "total_ms": 1884.04,
+          "ms_per_frame": 19.625,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 53.734
+        },
+        {
+          "bs": 32,
+          "future_steps": 6,
+          "oom": false,
+          "peak_vram_gb": 13.931,
+          "total_ms": 3862.56,
+          "ms_per_frame": 20.117,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 107.468
+        }
+      ],
+      "batch_10s": [
+        {
+          "bs": 1,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 1.072,
+          "total_ms": 481.0,
+          "ms_per_frame": 24.05,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 7.633
+        },
+        {
+          "bs": 8,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 3.995,
+          "total_ms": 2853.26,
+          "ms_per_frame": 17.833,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 61.061
+        },
+        {
+          "bs": 16,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 7.307,
+          "total_ms": 5966.86,
+          "ms_per_frame": 18.646,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 122.122
+        },
+        {
+          "bs": 32,
+          "future_steps": 20,
+          "oom": false,
+          "peak_vram_gb": 13.931,
+          "total_ms": 12171.16,
+          "ms_per_frame": 19.017,
+          "gpu_history_mb": 0.0,
+          "archive_mb": 244.244
+        }
+      ],
+      "door3_integrity": {
+        "n_scenes_checked": 10,
+        "all_pass": true,
+        "max_h0_diff_across_all": 0.0,
+        "mean_rollback_ms": 0.01868,
+        "max_rollback_ms": 0.031,
+        "ecc_total_stripes": 80,
+        "ecc_total_healed": 80,
+        "ecc_total_residual_bit_errors": 0,
+        "ecc_mean_verify_ms": 0.023,
+        "ecc_sample": {
+          "n_stripes": 8,
+          "stripe_words_u64": 64,
+          "corrupted_words_injected": 8,
+          "healed_words": 8,
+          "recovery_rate_pct": 100.0,
+          "residual_bit_errors": 0,
+          "seal_ms": 0.038,
+          "verify_heal_ms": 0.025,
+          "parity_overhead_pct_of_stripe": 6.25,
+          "total_archive_mb": 3.36,
+          "pass": true,
+          "stripes": [
+            {
+              "stripe": 0,
+              "injected_u16_idx": 3,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            },
+            {
+              "stripe": 1,
+              "injected_u16_idx": 10,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            },
+            {
+              "stripe": 2,
+              "injected_u16_idx": 17,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            },
+            {
+              "stripe": 3,
+              "injected_u16_idx": 24,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            },
+            {
+              "stripe": 4,
+              "injected_u16_idx": 31,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            },
+            {
+              "stripe": 5,
+              "injected_u16_idx": 38,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            },
+            {
+              "stripe": 6,
+              "injected_u16_idx": 45,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            },
+            {
+              "stripe": 7,
+              "injected_u16_idx": 52,
+              "healed_words": 1,
+              "residual_bit_errors": 0
+            }
+          ]
+        },
+        "sample_branches": [
+          {
+            "branch": "turn_right",
+            "status": "rolled_back",
+            "rollback_ms": 0.02577
+          },
+          {
+            "branch": "turn_left",
+            "status": "rolled_back",
+            "rollback_ms": 0.01717
+          },
+          {
+            "branch": "go_straight",
+            "status": "rolled_back",
+            "rollback_ms": 0.01685
+          },
+          {
+            "branch": "gt_commit",
+            "status": "committed",
+            "rollback_ms": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "paired_statistics": {
+    "door1_vs_unif4_3s_6f_miou": {
+      "n": 150,
+      "mean_a": 54.42233,
+      "mean_b": 54.12834,
+      "mean_diff_a_minus_b": 0.29398,
+      "ci95_lo": 0.15717,
+      "ci95_hi": 0.43125,
+      "wilcoxon_p": 1.13631e-05,
+      "win_rate_a_gt_b": 0.6733,
+      "holm_bonferroni_p": 0.000102268
+    },
+    "door1_vs_native_3s_6f_miou": {
+      "n": 150,
+      "mean_a": 54.42233,
+      "mean_b": 54.51903,
+      "mean_diff_a_minus_b": -0.0967,
+      "ci95_lo": -0.19433,
+      "ci95_hi": -0.00048,
+      "wilcoxon_p": 0.0287603,
+      "win_rate_a_gt_b": 0.42,
+      "holm_bonferroni_p": 0.172562
+    },
+    "door12_vs_door1_3s_6f_miou": {
+      "n": 150,
+      "mean_a": 54.43466,
+      "mean_b": 54.42233,
+      "mean_diff_a_minus_b": 0.01233,
+      "ci95_lo": -0.06267,
+      "ci95_hi": 0.08619,
+      "wilcoxon_p": 0.427946,
+      "win_rate_a_gt_b": 0.5133,
+      "holm_bonferroni_p": 0.482088
+    },
+    "door1_vs_unif4_6s_12f_miou": {
+      "n": 150,
+      "mean_a": 50.46651,
+      "mean_b": 50.27929,
+      "mean_diff_a_minus_b": 0.18722,
+      "ci95_lo": 0.06034,
+      "ci95_hi": 0.30765,
+      "wilcoxon_p": 5.08383e-05,
+      "win_rate_a_gt_b": 0.6533,
+      "holm_bonferroni_p": 0.000406706
+    },
+    "door1_vs_native_6s_12f_miou": {
+      "n": 150,
+      "mean_a": 50.46651,
+      "mean_b": 50.58133,
+      "mean_diff_a_minus_b": -0.11482,
+      "ci95_lo": -0.23375,
+      "ci95_hi": -0.01143,
+      "wilcoxon_p": 0.140035,
+      "win_rate_a_gt_b": 0.4733,
+      "holm_bonferroni_p": 0.482088
+    },
+    "door12_vs_door1_6s_12f_miou": {
+      "n": 150,
+      "mean_a": 50.54758,
+      "mean_b": 50.46651,
+      "mean_diff_a_minus_b": 0.08107,
+      "ci95_lo": 0.00298,
+      "ci95_hi": 0.16803,
+      "wilcoxon_p": 0.225134,
+      "win_rate_a_gt_b": 0.5333,
+      "holm_bonferroni_p": 0.482088
+    },
+    "door1_vs_unif4_10s_20f_miou": {
+      "n": 150,
+      "mean_a": 48.21328,
+      "mean_b": 48.107,
+      "mean_diff_a_minus_b": 0.10628,
+      "ci95_lo": -0.01512,
+      "ci95_hi": 0.21436,
+      "wilcoxon_p": 0.00170099,
+      "win_rate_a_gt_b": 0.5933,
+      "holm_bonferroni_p": 0.0119069
+    },
+    "door1_vs_native_10s_20f_miou": {
+      "n": 150,
+      "mean_a": 48.21328,
+      "mean_b": 48.3465,
+      "mean_diff_a_minus_b": -0.13322,
+      "ci95_lo": -0.26761,
+      "ci95_hi": -0.02012,
+      "wilcoxon_p": 0.120522,
+      "win_rate_a_gt_b": 0.46,
+      "holm_bonferroni_p": 0.482088
+    },
+    "door12_vs_door1_10s_20f_miou": {
+      "n": 150,
+      "mean_a": 48.31426,
+      "mean_b": 48.21328,
+      "mean_diff_a_minus_b": 0.10098,
+      "ci95_lo": 0.01948,
+      "ci95_hi": 0.19325,
+      "wilcoxon_p": 0.058466,
+      "win_rate_a_gt_b": 0.5667,
+      "holm_bonferroni_p": 0.29233
+    }
+  }
+}

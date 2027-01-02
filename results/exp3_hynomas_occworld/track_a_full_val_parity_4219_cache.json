@@ -1,0 +1,19 @@
+{
+  "miou_1s": 25.47,
+  "miou_2s": 15.14,
+  "miou_3s": 10.57,
+  "iou_1s": 34.48,
+  "iou_2s": 25.27,
+  "iou_3s": 20.50,
+  "n_windows": 4219,
+  "elapsed_s": 881.3,
+  "source_task": "task-5850",
+  "published_ref": {
+    "miou_1s": 25.47,
+    "miou_2s": 15.14,
+    "miou_3s": 10.58,
+    "iou_1s": 34.48,
+    "iou_2s": 25.27,
+    "iou_3s": 20.51
+  }
+}
